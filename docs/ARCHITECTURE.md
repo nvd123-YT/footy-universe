@@ -27,4 +27,4 @@ Career saves are local and versioned. New schema changes require a migration ste
 
 ## Current known gaps
 
-This foundation does not yet contain the full real club inventory, every association's lower-tier divisions, every domestic cup draw rule, UEFA's full annual access list/coefficient calculation, a fully constrained UEFA league-phase draw, or the complete Laws of the Game. Those are data and feature milestones, not hidden claims of completion.
+The current roster catalogue covers 54 UEFA top flights and a selected set of 30 lower divisions; it is not yet a complete European pyramid. Domestic cup catalogues and rules remain incomplete outside the researched Liechtenstein Cup. The 2026/27 UEFA coefficient/access-list data and coefficient calculation are implemented, but the continental league-phase draw is not fully constrained. The league engine supports common split-group round robins, while custom knockout play-offs, unusual home/away calendars, and some promotion/relegation transitions still need explicit implementations. The full Laws of the Game and detailed referee/disciplinary system are also outside the current scope.
