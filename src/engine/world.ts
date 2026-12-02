@@ -253,8 +253,10 @@ export function nextScheduledFixtures(world: WorldState, limit = 20): Fixture[] 
 export function beginNewSeason(world: WorldState, startDate: string): void {
   const year = Number(startDate.slice(0, 4));
   const nextSeason = String(year) + "/" + String(year + 1).slice(-2);
-  const advancingLeagues = world.leagues.filter((league) => leagueCalendarType(league) === "split-season");
-  if (!advancingLeagues.length || advancingLeagues.every((league) => (league.season ?? world.season) === nextSeason)) return;
+  const splitSeasonLeagues = world.leagues.filter((league) => leagueCalendarType(league) === "split-season");
+  const advancingLeagues = splitSeasonLeagues.filter((league) => (league.season ?? world.season) !== nextSeason);
+  if (!splitSeasonLeagues.length) return;
+  if (!advancingLeagues.length) { world.season = nextSeason; return; }
   storeSeasonHistoryAndApplyMovement(world, advancingLeagues);
   const advancingClubIds = new Set(advancingLeagues.flatMap((league) => league.clubIds));
   const advancingClubs = world.clubs.filter((club) => advancingClubIds.has(club.id));
@@ -278,7 +280,7 @@ export function beginNewSeason(world: WorldState, startDate: string): void {
 
 export function beginCalendarYearSeason(world: WorldState, startDate: string): void {
   const year = Number(startDate.slice(0, 4));
-  const advancingLeagues = world.leagues.filter((league) => leagueCalendarType(league) === "calendar-year");
+  const advancingLeagues = world.leagues.filter((league) => leagueCalendarType(league) === "calendar-year" && (league.season ?? "") !== String(year));
   if (!advancingLeagues.length) return;
   storeSeasonHistoryAndApplyMovement(world, advancingLeagues);
   const advancingClubIds = new Set(advancingLeagues.flatMap((league) => league.clubIds));
