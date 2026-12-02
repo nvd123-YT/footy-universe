@@ -103,7 +103,7 @@ Do **not** paste every old “missing top division” list yet. The new sources 
 
 ## Split-phase formats
 
-The 2026/27 split-phase audit is recorded separately in [COMPETITION_FORMATS.md](COMPETITION_FORMATS.md). It covers ten leagues with documented multi-stage structures. Some phase rules are sourced from official federation/league material; other entries are explicitly provisional until the primary season regulation is obtained.
+The 2026/27 split-phase audit is recorded separately in [COMPETITION_FORMATS.md](COMPETITION_FORMATS.md). It covers eleven leagues with documented multi-stage structures. Some phase rules are sourced from official federation/league material; other entries are explicitly provisional until the primary season regulation is obtained.
 
 Important: identifying a split format online does not mean the current simulator can already schedule it correctly. The current engine still generates generic round-robin fixtures and only stores limited split metadata. See the implementation gap at the end of [COMPETITION_FORMATS.md](COMPETITION_FORMATS.md).
 
