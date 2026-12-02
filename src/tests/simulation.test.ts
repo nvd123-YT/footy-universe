@@ -9,6 +9,7 @@ import { advanceOneDay, createEmptyWorld, createWorldFromDataPack, getLeagueTabl
 import { simulateMatch } from "../engine/match";
 import { advanceSeasonLifecycle } from "../engine/lifecycle";
 import { calculateAssociationSeasonCoefficient, calculateFiveYearAssociationCoefficient, compareAssociationCoefficients, getUefaLeaguePhasePositionBonus, getUefaMatchPoints, getUefaProgressionBonus, rankAssociationCoefficients } from "../engine/coefficients";
+import { CATALOG_ASSOCIATION_IDS, createCatalogDataPack, summarizeCatalogSelection } from "../engine/catalogDataPack";
 
 function makePack(): WorldDataPack {
   const clubIds = ["real-club-a", "real-club-b", "real-club-c", "real-club-d"];
@@ -34,6 +35,72 @@ function makeClub(id: string, rating: number, nation = "england"): Club {
     seasonStats: { played: 0, won: 0, drawn: 0, lost: 0, goalsFor: 0, goalsAgainst: 0, points: 0 }, history: []
   };
 }
+
+describe("European catalogue world builder", () => {
+  it("summarizes the published catalogue coverage without fabricating clubs", () => {
+    const summary = summarizeCatalogSelection({
+      associationIds: CATALOG_ASSOCIATION_IDS,
+      includeLowerDivisions: true,
+      legs: 2
+    });
+    expect(CATALOG_ASSOCIATION_IDS).toHaveLength(54);
+    expect(summary.associationCount).toBe(54);
+    expect(summary.topFlightCount).toBe(54);
+    expect(summary.lowerDivisionCount).toBe(30);
+    expect(summary.topFlightClubCount).toBe(737);
+    expect(summary.lowerDivisionClubCount).toBe(566);
+    expect(summary.clubCount).toBe(1303);
+  });
+
+  it("builds a valid provisional data pack for a selected association and inherits its league calendar", () => {
+    const pack = createCatalogDataPack({
+      associationIds: ["spain"],
+      includeLowerDivisions: true,
+      legs: 2
+    });
+    expect(pack.kind).toBe("footy-universe-data-pack");
+    expect(pack.clubs.length).toBe(62);
+    expect(pack.leagues).toHaveLength(3);
+    expect(pack.leagues.every((league) => league.calendarType === "split-season")).toBe(true);
+    expect(pack.leagues.every((league) => league.season === "2026/27")).toBe(true);
+    expect(pack.leagues.every((league) => league.seasonStart === "2026-08-01")).toBe(true);
+    expect(pack.leagues.every((league) => league.verification === "provisional")).toBe(true);
+    expect(pack.assumptions?.length).toBeGreaterThan(0);
+    expect(pack.coverage?.complete).toBe(false);
+  });
+
+  it("keeps calendar-year northern leagues separate from autumn-to-spring leagues", () => {
+    const pack = createCatalogDataPack({
+      associationIds: ["norway", "finland", "sweden", "lithuania", "england"],
+      includeLowerDivisions: false,
+      legs: 2
+    });
+    const leagueFor = (id: string) => pack.leagues.find((league) => league.associationId === id)!;
+    for (const country of ["norway", "finland", "sweden", "lithuania"]) {
+      expect(leagueFor(country).calendarType).toBe("calendar-year");
+      expect(leagueFor(country).season).toBe("2026");
+      expect(leagueFor(country).seasonStart).toBe("2026-03-01");
+    }
+    expect(leagueFor("england").calendarType).toBe("split-season");
+    expect(leagueFor("england").season).toBe("2026/27");
+    expect(leagueFor("england").seasonStart).toBe("2026-08-01");
+  });
+
+  it("creates an importable world and persists the assumptions used by the builder", () => {
+    const pack = createCatalogDataPack({
+      associationIds: ["spain"],
+      includeLowerDivisions: false,
+      legs: 2
+    });
+    const world = createWorldFromDataPack(pack, 500);
+    expect(world.dataMode).toBe("real_data_pack");
+    expect(world.clubs).toHaveLength(20);
+    expect(world.leagues).toHaveLength(1);
+    expect(world.fixtures).toHaveLength(380);
+    expect(world.dataAssumptions).toEqual(pack.assumptions);
+    expect(world.leagues[0].calendarType).toBe("split-season");
+  });
+});
 
 describe("Footy Universe core", () => {
   it("registers all 55 UEFA associations and a country-specific player-name pool for each", () => {
