@@ -318,7 +318,7 @@ function StatisticsPage({ world }: { world: WorldState }) {
   const scorers = [...world.players].sort((a, b) => (b.seasonStats[playerSeasonForWorld(world, b)]?.goals ?? 0) - (a.seasonStats[playerSeasonForWorld(world, a)]?.goals ?? 0)).slice(0, 10);
   const assists = [...world.players].sort((a, b) => (b.seasonStats[playerSeasonForWorld(world, b)]?.assists ?? 0) - (a.seasonStats[playerSeasonForWorld(world, a)]?.assists ?? 0)).slice(0, 10);
   const best = [...world.players].filter((player) => (player.seasonStats[playerSeasonForWorld(world, player)]?.appearances ?? 0) > 0)
-    .sort((a, b) => playerAverage(b, world.season).localeCompare(playerAverage(a, world.season))).slice(0, 10);
+    .sort((a, b) => playerAverage(b, playerSeasonForWorld(world, b)).localeCompare(playerAverage(a, playerSeasonForWorld(world, a))).slice(0, 10);
   return <><PageHeading eyebrow="THE NUMBERS GAME" title="Statistics." subtitle="Season leaders, player form and club performance across the complete simulated world." />
     <div className="metric-grid"><Metric label="TOTAL GOALS" value={String(world.fixtures.reduce((sum, f) => sum + (f.homeGoals ?? 0) + (f.awayGoals ?? 0), 0))} sub="All competitions" icon="⚽" /><Metric label="FIXTURES PLAYED" value={String(world.fixtures.filter((f) => f.status === "played").length)} sub="Across the world" icon="◉" /><Metric label="RETIRED PLAYERS" value={String(world.retiredPlayers.length)} sub="Career records preserved" icon="↗" /><Metric label="WORLD DAYS" value={world.dayNumber.toLocaleString()} sub="Since creation" icon="◷" /></div>
     {world.players.length ? <div className="three-column"><Leaderboard title="TOP SCORERS" subtitle="Goals this season" players={scorers} world={world} stat="goals" /><Leaderboard title="MOST ASSISTS" subtitle="Assists this season" players={assists} world={world} stat="assists" /><Leaderboard title="AVERAGE RATING" subtitle="Minimum one appearance" players={best} world={world} stat="rating" /></div> : <Empty text="Statistics will appear after the real club database and generated squads are loaded." />}
@@ -326,7 +326,7 @@ function StatisticsPage({ world }: { world: WorldState }) {
 }
 function Leaderboard({ title, subtitle, players, world, stat }: { title: string; subtitle: string; players: Player[]; world: WorldState; stat: "goals" | "assists" | "rating" }) {
   return <section className="panel"><div className="panel-head"><div><div className="eyebrow">{title}</div><h2>{subtitle}</h2></div></div><div className="leaderboard">
-    {players.map((player, index) => <div className="leader-row" key={player.id}><span className="leader-rank">{index + 1}</span><div className="leader-player"><strong>{player.fullName}</strong><small>{clubName(world, player.clubId)}</small></div><b>{stat === "rating" ? playerAverage(player, world.season) : player.seasonStats[playerSeasonForWorld(world, player)]?.[stat] ?? 0}</b></div>)}
+    {players.map((player, index) => <div className="leader-row" key={player.id}><span className="leader-rank">{index + 1}</span><div className="leader-player"><strong>{player.fullName}</strong><small>{clubName(world, player.clubId)}</small></div><b>{stat === "rating" ? playerAverage(player, playerSeasonForWorld(world, player)) : player.seasonStats[playerSeasonForWorld(world, player)]?.[stat] ?? 0}</b></div>)}
   </div></section>;
 }
 function NewsList({ items, expanded = false }: { items: WorldState["news"]; expanded?: boolean }) {
