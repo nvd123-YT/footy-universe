@@ -226,8 +226,9 @@ function finishFixture(world: WorldState, fixture: Fixture, match: NonNullable<W
   home.seasonStats.played++; away.seasonStats.played++;
   home.seasonStats.goalsFor += match.homeScore; home.seasonStats.goalsAgainst += match.awayScore;
   away.seasonStats.goalsFor += match.awayScore; away.seasonStats.goalsAgainst += match.homeScore;
-  if (match.homeScore > match.awayScore) { home.seasonStats.won++; away.seasonStats.lost++; home.seasonStats.points += 3; }
-  else if (match.homeScore < match.awayScore) { away.seasonStats.won++; home.seasonStats.lost++; away.seasonStats.points += 3; }
+  const leaguePointsForWin = world.leagues.find((league) => league.id === fixture.competitionId)?.pointsForWin ?? 3;
+  if (match.homeScore > match.awayScore) { home.seasonStats.won++; away.seasonStats.lost++; home.seasonStats.points += leaguePointsForWin; }
+  else if (match.homeScore < match.awayScore) { away.seasonStats.won++; home.seasonStats.lost++; away.seasonStats.points += leaguePointsForWin; }
   else { home.seasonStats.drawn++; away.seasonStats.drawn++; home.seasonStats.points++; away.seasonStats.points++; }
   home.currentRating = Math.round(clamp(home.currentRating + (match.homeScore > match.awayScore ? 0.25 : match.homeScore < match.awayScore ? -0.18 : 0.03), 1, 99));
   away.currentRating = Math.round(clamp(away.currentRating + (match.awayScore > match.homeScore ? 0.25 : match.awayScore < match.homeScore ? -0.18 : 0.03), 1, 99));
