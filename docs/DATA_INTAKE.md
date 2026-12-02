@@ -131,3 +131,22 @@ Source: <official link or "user supplied">
 For a cup, provide every eligible club or the entry eligibility rules, and every round's entry/bye rules. Do not paste squad/player names; player squads are generated automatically.
 
 The user's pasted lists will be treated as a project data source and kept distinct from independently sourced data. The data manifest will record that the list was user supplied.
+
+
+## Catalogue world builder (implemented 2 December 2026)
+
+The application now includes a **World Builder** screen that converts selected catalogue entries into a schema-version-1 `footy-universe-data-pack`. It can load any subset of the 54 top-flight association rosters and optionally all 30 lower-division rosters currently catalogued (737 top-flight club identities and 566 lower-division identities in total). It does not create placeholder clubs.
+
+The builder offers one-, two- or three-meeting round-robin schedules. Calendar-year top flights use a separate 2026 season clock from the 2026/27 autumn-to-spring leagues. Lower divisions inherit their association's top-flight calendar where their roster entry has no calendar field. The builder requires explicit acceptance of the following draft assumptions:
+
+- calendar-year window: 1 March 2026 to 30 November 2026;
+- autumn-to-spring window: 1 August 2026 to 31 May 2027;
+- generated fixture ordering is a simple round robin, with no country-specific split, custom play-off, or asymmetric calendar;
+- promotion, relegation and domestic cups are not activated in this initial draft;
+- all generated league definitions are marked `provisional`.
+
+The world can be created directly from the builder, or the data pack can be exported and later imported through the existing data import control. The pack carries an `assumptions` list and an incomplete-coverage manifest so the caveats survive export and are stored with the created world.
+
+### Not yet included as playable competitions
+
+Liechtenstein remains a cup-only association. Its 18 entrants and UEFA Conference League qualifying route are displayed in the catalogue, but the cup is not auto-imported because reserve entrants need correct separate club records and real league affiliations. Wider lower-league pyramids, verified season dates, league split/play-off details and domestic cup progression still require sourced data and specific engine support.
