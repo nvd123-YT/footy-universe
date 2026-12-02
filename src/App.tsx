@@ -134,6 +134,10 @@ function Overview({ world, currentLeague, table, progress, upcoming, onLeague, o
   return <>
     <PageHeading eyebrow="EUROPEAN FOOTBALL · WORLD CENTRE" title="The world at a glance." subtitle="One connected calendar for domestic football and Europe. Real clubs only; player identities are generated." right={<div className="date-large"><span className="muted">WORLD DATE</span><strong>{formatDate(world.date)}</strong></div>} />
     {!world.dataCoverage.complete && <div className="data-notice"><span className="notice-icon">!</span><div><strong>{world.dataMode === "empty" ? "Real club data has not been loaded" : "This world has partial real club data"}</strong><span>{world.dataMode === "empty" ? "No clubs, divisions or domestic cups have been fabricated. Import a sourced 2026/27 data pack to create the playable European universe." : `${world.clubs.length} real clubs across ${world.dataCoverage.loadedAssociations.length} associations are loaded. ${world.dataCoverage.missingAssociations.length} associations and ${world.dataCoverage.missingDivisions.length} division entries remain outstanding. Missing competitions are not silently filled with invented clubs.`} UEFA competition formats and the 55-association registry are available.</span></div><b>DATA INCOMPLETE</b></div>}
+    {world.dataAssumptions && world.dataAssumptions.length > 0 && <div className="data-disclaimer builder-world-assumptions">
+      <strong>PROVISIONAL WORLD SETUP</strong>
+      <ul>{world.dataAssumptions.map((assumption) => <li key={assumption}>{assumption}</li>)}</ul>
+    </div>}
     <div className="metric-grid">
       <Metric label="ASSOCIATIONS" value="55" sub="UEFA member registry" icon="◎" />
       <Metric label="REAL CLUBS" value={world.clubs.length.toLocaleString()} sub={world.dataMode === "empty" ? "Awaiting club data" : "Sourced club identities"} icon="♜" />
