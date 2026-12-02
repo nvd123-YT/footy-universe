@@ -1,0 +1,147 @@
+import { useMemo, useState } from "react";
+import type { WorldDataPack } from "./domain/types";
+import { ASSOCIATIONS } from "./data/associations";
+import { CATALOG_ASSOCIATION_IDS, createCatalogDataPack, summarizeCatalogSelection } from "./engine/catalogDataPack";
+
+interface WorldBuilderPageProps {
+  onCreateWorld: (pack: WorldDataPack) => void;
+}
+
+const availableAssociations = ASSOCIATIONS.filter((association) => CATALOG_ASSOCIATION_IDS.includes(association.id));
+const allAssociationIds = availableAssociations.map((association) => association.id);
+
+export default function WorldBuilderPage({ onCreateWorld }: WorldBuilderPageProps) {
+  const [selectedIds, setSelectedIds] = useState<string[]>(allAssociationIds);
+  const [includeLower, setIncludeLower] = useState(true);
+  const [legs, setLegs] = useState<1 | 2 | 3>(2);
+  const [search, setSearch] = useState("");
+  const [acceptedAssumptions, setAcceptedAssumptions] = useState(false);
+
+  const selected = useMemo(() => new Set(selectedIds), [selectedIds]);
+  const visibleAssociations = useMemo(() => availableAssociations.filter((association) =>
+    association.name.toLocaleLowerCase().includes(search.trim().toLocaleLowerCase())
+  ), [search]);
+  const options = useMemo(() => ({
+    associationIds: selectedIds,
+    includeLowerDivisions: includeLower,
+    legs
+  }), [selectedIds, includeLower, legs]);
+  const summary = useMemo(() => summarizeCatalogSelection(options), [options]);
+  const pack = useMemo(() => summary.clubCount > 0 ? createCatalogDataPack(options) : null, [options, summary.clubCount]);
+
+  function toggleAssociation(id: string, checked: boolean) {
+    setSelectedIds((current) => checked ? [...current, id] : current.filter((item) => item !== id));
+    setAcceptedAssumptions(false);
+  }
+  function setAll(checked: boolean) {
+    setSelectedIds(checked ? allAssociationIds : []);
+    setAcceptedAssumptions(false);
+  }
+  function downloadPack() {
+    if (!pack) return;
+    const blob = new Blob([JSON.stringify(pack, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement("a");
+    anchor.href = url;
+    anchor.download = `footy-universe-data-pack-${pack.season.replace("/", "-")}.json`;
+    anchor.click();
+    URL.revokeObjectURL(url);
+  }
+
+  return <>
+    <div className="page-heading">
+      <div>
+        <div className="eyebrow">EUROPEAN FOOTBALL · SEASON SETUP</div>
+        <h1>Build your world.</h1>
+        <p>Turn the sourced club catalogues into a playable 2026/27 draft. Choose the associations and divisions to load, review the explicit schedule assumptions, then create the world or export its data pack.</p>
+      </div>
+    </div>
+
+    <div className="metric-grid">
+      <div className="metric-card"><div className="metric-top"><span>SELECTED ASSOCIATIONS</span><i>◎</i></div><strong>{summary.associationCount}</strong><small>Of 54 league catalogues</small></div>
+      <div className="metric-card"><div className="metric-top"><span>LEAGUE DIVISIONS</span><i>▤</i></div><strong>{summary.topFlightCount + summary.lowerDivisionCount}</strong><small>{summary.topFlightCount} top flight · {summary.lowerDivisionCount} lower</small></div>
+      <div className="metric-card"><div className="metric-top"><span>REAL CLUB IDENTITIES</span><i>♜</i></div><strong>{summary.clubCount.toLocaleString("en-GB")}</strong><small>{summary.topFlightClubCount} top flight · {summary.lowerDivisionClubCount} lower</small></div>
+      <div className="metric-card"><div className="metric-top"><span>SEASON CALENDARS</span><i>◷</i></div><strong>{summary.calendarYearLeagues} / {summary.splitSeasonLeagues}</strong><small>Calendar-year / autumn–spring</small></div>
+    </div>
+
+    <section className="panel builder-panel">
+      <div className="panel-head">
+        <div><div className="eyebrow">STEP 1 · ASSOCIATION SELECTION</div><h2>Choose the leagues to load</h2></div>
+        <span className="count-badge">{selectedIds.length} / {availableAssociations.length} selected</span>
+      </div>
+      <div className="builder-toolbar">
+        <input className="database-search" type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Filter associations…" aria-label="Filter associations" />
+        <div className="builder-quick-actions">
+          <button className="small-button secondary-button" onClick={() => setAll(true)}>Select all</button>
+          <button className="small-button secondary-button" onClick={() => setAll(false)}>Clear</button>
+        </div>
+      </div>
+      <div className="builder-association-grid">
+        {visibleAssociations.map((association) => <label className="builder-association" key={association.id}>
+          <input type="checkbox" checked={selected.has(association.id)} onChange={(event) => toggleAssociation(association.id, event.target.checked)} />
+          <span>{association.name}</span>
+          <small>{association.status === "suspended" ? "Suspended by UEFA" : association.region}</small>
+        </label>)}
+        {visibleAssociations.length === 0 && <div className="empty-state">No associations match that filter.</div>}
+      </div>
+      <div className="builder-option-row">
+        <label className="database-check builder-toggle">
+          <input type="checkbox" checked={includeLower} onChange={(event) => { setIncludeLower(event.target.checked); setAcceptedAssumptions(false); }} />
+          Include all 30 currently catalogued lower divisions (566 clubs)
+        </label>
+        <label className="builder-leg-setting">
+          <span>Meetings per opponent</span>
+          <select value={legs} onChange={(event) => { setLegs(Number(event.target.value) as 1 | 2 | 3); setAcceptedAssumptions(false); }}>
+            <option value={1}>1 meeting</option>
+            <option value={2}>2 meetings (home and away)</option>
+            <option value={3}>3 meetings</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <section className="panel builder-panel">
+      <div className="panel-head">
+        <div><div className="eyebrow">STEP 2 · FORMAT AND CALENDAR</div><h2>Review the draft rules</h2></div>
+        <span className="database-status provisional">Provisional schedule</span>
+      </div>
+      <div className="builder-assumptions">
+        <div><strong>League format</strong><span>All selected leagues use a {legs}-meeting round robin. Country-specific splits, play-offs and special fixture sequences are not yet applied.</span></div>
+        <div><strong>Calendar-year divisions</strong><span>1 March 2026 – 30 November 2026. Norway, Finland, Sweden, Lithuania and other calendar-year leagues retain their separate season clock.</span></div>
+        <div><strong>Autumn–spring divisions</strong><span>1 August 2026 – 31 May 2027. Lower divisions inherit the calendar of their association's top flight.</span></div>
+        <div><strong>Promotion and relegation</strong><span>Disabled in this generated draft. No promotion, relegation, or playoff places are invented.</span></div>
+      </div>
+      <div className="builder-warning">
+        <strong>This is a playable draft, not a verified replica of every league.</strong>
+        <span>Roster sources provide real club names, but most do not confirm the precise 2026/27 competition format or dates. All generated league definitions are marked provisional. Review country-specific formats before treating results as historically accurate.</span>
+      </div>
+      <label className="builder-accept">
+        <input type="checkbox" checked={acceptedAssumptions} onChange={(event) => setAcceptedAssumptions(event.target.checked)} />
+        <span>I understand that the generated fixture calendars and simple round-robin formats are provisional assumptions.</span>
+      </label>
+    </section>
+
+    <section className="panel builder-panel builder-summary">
+      <div className="panel-head">
+        <div><div className="eyebrow">STEP 3 · CREATE THE WORLD</div><h2>Ready to initialize</h2></div>
+        <span className="count-badge">{summary.clubCount.toLocaleString("en-GB")} clubs</span>
+      </div>
+      <p className="database-hint">The world will start on {summary.calendarYearLeagues > 0 ? "1 March 2026" : "1 August 2026"} so the selected competition calendars can run independently. Player identities and squads are generated; club identities come from the catalogues.</p>
+      <div className="builder-final-actions">
+        <button className="primary-button" disabled={!pack || !acceptedAssumptions} onClick={() => pack && onCreateWorld(pack)}>
+          <span>▶</span><div><strong>Create playable world</strong><small>Load clubs, generate squads and schedules</small></div>
+        </button>
+        <button className="secondary-button" disabled={!pack} onClick={downloadPack}>
+          <span>↧</span><div><strong>Export data pack JSON</strong><small>Keep a reusable, editable source pack</small></div>
+        </button>
+      </div>
+      {!selectedIds.length && <p className="builder-error">Select at least one association to continue.</p>}
+    </section>
+
+    <section className="panel builder-cup-note">
+      <div className="eyebrow">CUP-ONLY ASSOCIATION · LIECHTENSTEIN</div>
+      <h2>Liechtensteiner Cup · 18 entrants</h2>
+      <p>Liechtenstein has no domestic league. Its official cup catalogue and the winner's UEFA Conference League qualifying route remain visible in the Club database, but cup entry is held back until the first teams and reserve teams can be mapped to their actual Swiss-league affiliations.</p>
+    </section>
+  </>;
+}
