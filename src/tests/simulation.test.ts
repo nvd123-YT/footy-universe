@@ -5,7 +5,7 @@ import { NATION_NAME_POOLS, createFullName } from "../data/namePools";
 import { UEFA_FORMATS, UEFA_QUALIFYING_TRANSFERS } from "../data/uefaFormats";
 import { generateRoundRobinFixtures } from "../engine/fixtures";
 import { generateUefaLeaguePhase } from "../engine/uefaDraw";
-import { advanceOneDay, createEmptyWorld, createWorldFromDataPack, getLeagueTable, importWorld, startWatchingMatch, advanceWatchedMatch } from "../engine/world";
+import { advanceOneDay, createEmptyWorld, createWorldFromDataPack, getLeagueTable, importWorld, startWatchingMatch, advanceWatchedMatch, validateDataPack } from "../engine/world";
 import { simulateMatch } from "../engine/match";
 import { advanceSeasonLifecycle } from "../engine/lifecycle";
 import { calculateAssociationSeasonCoefficient, calculateFiveYearAssociationCoefficient, compareAssociationCoefficients, getUefaLeaguePhasePositionBonus, getUefaMatchPoints, getUefaProgressionBonus, rankAssociationCoefficients } from "../engine/coefficients";
@@ -50,6 +50,17 @@ describe("European catalogue world builder", () => {
     expect(summary.topFlightClubCount).toBe(737);
     expect(summary.lowerDivisionClubCount).toBe(566);
     expect(summary.clubCount).toBe(1303);
+  });
+
+  it("validates the full catalogue draft with all currently listed clubs and divisions", () => {
+    const pack = createCatalogDataPack({
+      associationIds: CATALOG_ASSOCIATION_IDS,
+      includeLowerDivisions: true,
+      legs: 2
+    });
+    expect(() => validateDataPack(pack)).not.toThrow();
+    expect(pack.leagues).toHaveLength(84);
+    expect(pack.clubs).toHaveLength(1303);
   });
 
   it("builds a valid provisional data pack for a selected association and inherits its league calendar", () => {
