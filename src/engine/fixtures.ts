@@ -9,10 +9,10 @@ function addDays(date: string, days: number): string {
 
 export function generateRoundRobinFixtures(
   clubIds: string[], competitionId: string, startDate: string,
-  legs = 2, seed = 1, season?: string
+  legs = 2, seed = 1, season?: string, stage = "League"
 ): Fixture[] {
   if (clubIds.length < 2) return [];
-  if (legs < 1 || legs > 2) throw new Error("Only one- or two-leg round robins are supported.");
+  if (!Number.isInteger(legs) || legs < 1 || legs > 3) throw new Error("Round robins support one to three meetings per pair.");
   const rotation: Array<string | null> = [...clubIds];
   if (rotation.length % 2 !== 0) rotation.push(null);
   const roundsPerLeg = rotation.length - 1;
@@ -35,22 +35,23 @@ export function generateRoundRobinFixtures(
   }
 
   const fixtures: Fixture[] = [];
+  const stageSuffix = stage === "League" ? "" : `-${stage.toLocaleLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`;
   for (let leg = 1; leg <= legs; leg++) {
     for (let round = 0; round < roundsPerLeg; round++) {
       const games = firstLeg[round];
       for (let gameIndex = 0; gameIndex < games.length; gameIndex++) {
         const game = games[gameIndex];
-        const home = leg === 1 ? game.home : game.away;
-        const away = leg === 1 ? game.away : game.home;
+        const home = leg % 2 === 1 ? game.home : game.away;
+        const away = leg % 2 === 1 ? game.away : game.home;
         fixtures.push({
-          id: `${competitionId}-r${round + 1}-l${leg}-${home}-${away}`,
+          id: `${competitionId}${stageSuffix}-r${round + 1}-l${leg}-${home}-${away}`,
           date: addDays(startDate, ((leg - 1) * roundsPerLeg + round) * 7),
-          season, competitionId, stage: "League",
+          season, competitionId, stage,
           round: (leg - 1) * roundsPerLeg + round + 1,
           homeClubId: home, awayClubId: away, status: "scheduled",
           homeGoals: null, awayGoals: null,
           matchSeed: seed + round * 101 + leg * 1009 + gameIndex * 17,
-          leg: leg as 1 | 2
+          leg: leg as 1 | 2 | 3
         });
       }
     }
