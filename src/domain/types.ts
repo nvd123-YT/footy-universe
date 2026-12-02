@@ -82,6 +82,7 @@ export interface WorldDataPack {
   sourceManifest: Array<{ title: string; url: string; accessed: string; license?: string }>;
   clubs: ClubDataEntry[]; leagues: LeagueDataEntry[]; domesticCompetitions?: CompetitionDataEntry[];
   coverage?: { complete?: boolean; missingDivisions?: string[] };
+  assumptions?: string[];
 }
 export interface WorldState {
   schemaVersion: 1; worldId: string; worldName: string; seed: number; date: string;
@@ -89,4 +90,5 @@ export interface WorldState {
   leagues: LeagueDefinition[]; competitions: CompetitionDefinition[]; fixtures: Fixture[];
   news: NewsItem[]; retiredPlayers: Player[]; watchedMatch: LiveMatch | null; dataMode: "empty" | "real_data_pack";
   dataCoverage: { complete: boolean; loadedAssociations: string[]; missingAssociations: string[]; missingDivisions: string[] };
+  dataAssumptions?: string[];
 }
