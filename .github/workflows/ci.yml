@@ -22,6 +22,8 @@ jobs:
           node-version: 22
       - name: Install dependencies
         run: npm install
+      - name: Audit dependency tree
+        run: npm audit --audit-level=high
       - name: Type-check
         run: npm run typecheck
       - name: Run simulation tests
