@@ -5,7 +5,7 @@ import { NATION_NAME_POOLS, createFullName } from "../data/namePools";
 import { UEFA_FORMATS, UEFA_QUALIFYING_TRANSFERS } from "../data/uefaFormats";
 import { generateRoundRobinFixtures } from "../engine/fixtures";
 import { generateUefaLeaguePhase } from "../engine/uefaDraw";
-import { createEmptyWorld, createWorldFromDataPack, getLeagueTable, importWorld, startWatchingMatch, advanceWatchedMatch } from "../engine/world";
+import { advanceOneDay, createEmptyWorld, createWorldFromDataPack, getLeagueTable, importWorld, startWatchingMatch, advanceWatchedMatch } from "../engine/world";
 import { simulateMatch } from "../engine/match";
 import { advanceSeasonLifecycle } from "../engine/lifecycle";
 import { calculateAssociationSeasonCoefficient, calculateFiveYearAssociationCoefficient, compareAssociationCoefficients, getUefaLeaguePhasePositionBonus, getUefaMatchPoints, getUefaProgressionBonus, rankAssociationCoefficients } from "../engine/coefficients";
@@ -83,6 +83,103 @@ describe("Footy Universe core", () => {
     const fixtures = generateRoundRobinFixtures(ids, "odd", "2026-08-01", 2, 11);
     expect(fixtures).toHaveLength(20);
     for (const id of ids) expect(fixtures.filter((fixture) => fixture.homeClubId === id || fixture.awayClubId === id)).toHaveLength(8);
+  });
+
+  it("generates three full meetings per opponent for triple round robins", () => {
+    const ids = ["a", "b", "c", "d", "e", "f"];
+    const fixtures = generateRoundRobinFixtures(ids, "triple", "2026-02-01", 3, 61, "2026");
+    expect(fixtures).toHaveLength(45);
+    for (const id of ids) expect(fixtures.filter((fixture) => fixture.homeClubId === id || fixture.awayClubId === id)).toHaveLength(15);
+    expect(new Set(fixtures.map((fixture) => fixture.leg))).toEqual(new Set([1, 2, 3]));
+    const pairCounts = new Map<string, number>();
+    for (const fixture of fixtures) {
+      const key = [fixture.homeClubId, fixture.awayClubId].sort().join("|");
+      pairCounts.set(key, (pairCounts.get(key) ?? 0) + 1);
+    }
+    expect(pairCounts.size).toBe(15);
+    expect([...pairCounts.values()].every((count) => count === 3)).toBe(true);
+  });
+
+  it("starts final groups after the regular phase and applies the declared carry rules", () => {
+    const pack = makePack();
+    const league = pack.leagues[0];
+    league.legs = 1;
+    league.splitAfterRounds = 3;
+    league.splitGroups = 2;
+    league.splitGroupSizes = [2, 2];
+    league.splitGroupLegs = [1, 1];
+    league.splitGroupNames = ["Championship group", "Relegation group"];
+    league.splitPointsPolicy = "halve-floor";
+    league.splitGoalDifferencePolicy = "reset";
+    const world = createWorldFromDataPack(pack);
+    const regular = world.fixtures.filter((fixture) => fixture.competitionId === league.id);
+    expect(regular).toHaveLength(6);
+    expect(regular.every((fixture) => fixture.stage === "Regular season")).toBe(true);
+    for (const fixture of regular) {
+      fixture.status = "played";
+      fixture.homeGoals = 1;
+      fixture.awayGoals = 0;
+    }
+
+    const tableAtSplit = getLeagueTable(world, league.id);
+    const pointsAtSplit = new Map<string, number>(tableAtSplit.map((row) => [row.clubId, row.points]));
+    world.date = regular.map((fixture) => fixture.date).sort().at(-1)!;
+    advanceOneDay(world);
+
+    const groupFixtures = world.fixtures.filter((fixture) => fixture.competitionId === league.id && fixture.stage !== "Regular season");
+    expect(groupFixtures).toHaveLength(2);
+    expect(new Set(groupFixtures.map((fixture) => fixture.stage))).toEqual(new Set(["Championship group", "Relegation group"]));
+    const clubsByGroup = new Map<string, Set<string>>();
+    for (const fixture of groupFixtures) {
+      const groupClubs = clubsByGroup.get(fixture.stage) ?? new Set<string>();
+      groupClubs.add(fixture.homeClubId);
+      groupClubs.add(fixture.awayClubId);
+      clubsByGroup.set(fixture.stage, groupClubs);
+    }
+    expect([...clubsByGroup.values()].every((groupClubs) => groupClubs.size === 2)).toBe(true);
+
+    for (const fixture of groupFixtures) {
+      fixture.status = "played";
+      fixture.homeGoals = 0;
+      fixture.awayGoals = 0;
+    }
+    const finalTable = getLeagueTable(world, league.id);
+    expect(finalTable).toHaveLength(4);
+    expect(finalTable.every((row) => row.groupName !== undefined && row.groupPosition !== undefined)).toBe(true);
+    for (const row of finalTable) {
+      expect(row.points).toBe(Math.floor(pointsAtSplit.get(row.clubId)! / 2) + 1);
+      expect(row.goalsFor).toBe(0);
+      expect(row.goalsAgainst).toBe(0);
+    }
+    expect(finalTable.map((row) => row.position)).toEqual([1, 2, 3, 4]);
+    expect(finalTable.map((row) => row.groupPosition).sort()).toEqual([1, 1, 2, 2]);
+  });
+
+  it("rolls calendar-year and autumn-to-spring leagues on separate dates", () => {
+    const calendarPack = makePack();
+    calendarPack.leagues[0].season = "2026";
+    calendarPack.leagues[0].calendarType = "calendar-year";
+    calendarPack.leagues[0].seasonStart = "2026-02-01";
+    calendarPack.leagues[0].seasonEnd = "2026-11-30";
+    const calendarWorld = createWorldFromDataPack(calendarPack);
+    expect(calendarWorld.season).toBe("2026/27");
+    expect(calendarWorld.leagues[0].season).toBe("2026");
+    expect(calendarWorld.fixtures.every((fixture) => fixture.season === "2026")).toBe(true);
+    calendarWorld.date = "2026-12-31";
+    advanceOneDay(calendarWorld);
+    expect(calendarWorld.date).toBe("2027-01-01");
+    expect(calendarWorld.leagues[0].season).toBe("2027");
+    expect(calendarWorld.competitions.find((competition) => competition.id === "test-league")?.season).toBe("2027");
+    expect(calendarWorld.season).toBe("2026/27");
+    expect(calendarWorld.fixtures.some((fixture) => fixture.season === "2027")).toBe(true);
+
+    const splitWorld = createWorldFromDataPack(makePack());
+    splitWorld.date = "2026-06-30";
+    advanceOneDay(splitWorld);
+    expect(splitWorld.date).toBe("2026-07-01");
+    expect(splitWorld.season).toBe("2027/28");
+    expect(splitWorld.leagues[0].season).toBe("2027/28");
+    expect(splitWorld.competitions.find((competition) => competition.id === "test-league")?.season).toBe("2027/28");
   });
 
   it("keeps verified 2026/27 UEFA competition league-phase formats separate", () => {
