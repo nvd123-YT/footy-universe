@@ -389,10 +389,10 @@ function calculateSplitLeagueTable(league: LeagueDefinition, clubs: Club[], fixt
     const groupClubIds = tableAtSplit.slice(clubOffset, clubOffset + groupSize).map((row) => row.clubId);
     const groupClubs = clubs.filter((club) => groupClubIds.includes(club.id));
     const thisGroupFixtures = groupFixtures.filter((fixture) => fixture.stage === groupName);
-    const beforeRows = calculateLeagueTable(groupClubs, regularFixtures, league.pointsForWin);
+    const beforeByClub = new Map(tableAtSplit.map((row) => [row.clubId, row]));
     const afterRows = calculateLeagueTable(groupClubs, thisGroupFixtures, league.pointsForWin);
     const afterByClub = new Map(afterRows.map((row) => [row.clubId, row]));
-    const combined = beforeRows.map((before) => {
+    const combined = groupClubIds.map((clubId) => beforeByClub.get(clubId)!).map((before) => {
       const after = afterByClub.get(before.clubId)!;
       const carriedPoints = league.splitPointsPolicy === "reset" ? 0
         : league.splitPointsPolicy === "halve-floor" ? Math.floor(before.points / 2)
