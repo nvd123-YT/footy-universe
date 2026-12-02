@@ -1,16 +1,54 @@
 # 2026/27 club and competition data intake
 
+Research snapshot: 2026-12-02.
+
 ## Non-negotiable rule
 
 **Do not add fictional, generated or guessed clubs.** Club identities, national competition names and competition formats must be sourced. If a fact is unavailable, leave the field empty and mark the definition provisional, or ask for a user-supplied list.
 
 Player records are generated separately and are always marked as generated.
 
-## 2026/27 sources located
+## Second-pass research: broader roster sources
 
-### Public fixture datasets with full team counts declared in the source files
+The original audit identified 10 top divisions and the English Championship. A broader second pass found useful season-by-season roster databases, so the old instruction to paste 45 national top-flight lists is no longer accurate.
 
-The first-pass audit located complete entrant lists for ten top divisions, plus one additional English tier. The OpenFootball Europe repository exposes these 2026/27 top-flight fixture files:
+### FootballDatabase
+
+https://footballdatabase.com
+
+FootballDatabase has dedicated 2026/27 league-table pages with named clubs, match counts, standings and results. It is useful for checking whether a current-season entrant list and competition phase are visible, rather than relying only on a declared club count. Examples inspected during this pass:
+
+- Denmark Superligaen 2026/27: https://footballdatabase.com/league-scores-tables/denmark-superliga-2026-2027
+- Cyprus 1st League Phase A 2026/27: https://footballdatabase.com/league-scores-tables/cyprus-1-division-2026-2027
+
+The Cyprus page is already showing a distinct “Phase A” standings table and all 14 participant clubs. Treat FootballDatabase as a valuable independent roster/results cross-check, not the primary authority for rule changes: the federation or league competition regulations should decide the format.
+
+### Citizen of Nowhere — Football Leagues of the World
+
+https://rankings.citizenofnowhere.org/football/world-leagues?p-moves=2
+
+This database exposes named top-division rosters for **54 European countries**. Its methodology says league rosters come from API-Football and are refreshed nightly; club identity matching uses API-Football IDs, falling back to names, and doubtful matches wait for human review. It identifies Liechtenstein as the UEFA association with no domestic league data in its tracker.
+
+This is a major discovery source for the national club lists and can replace the earlier 45-country paste request as the starting point. It is **not safe to bulk-import all 54 lists without checks**: the same page contains both calendar-year competitions (for example, 2026) and autumn-to-spring seasons (2026-27), and there are visible count/list anomalies. Every list still needs season-aware validation against federation, league, FootballDatabase or another independent source.
+
+Known inconsistencies found during this pass:
+- Finland: the API-derived roster page showed 13 entries, while FootballDatabase and the official 2026 Veikkausliiga data show 12.
+- Sweden: the API-derived page showed 18 entries; official federation documentation for the 2026 Allsvenskan identifies 16 clubs.
+- Estonia and Lithuania: the API list and the Argus coverage index disagree on the number of entrants.
+- Hungary: the API page has an obvious season-year text error (“2286-87”).
+- Republic of Ireland, Iceland, Norway, Finland, Sweden, Georgia, Kazakhstan, Belarus, Moldova, Lithuania and Latvia run calendar-year seasons in the data sources; those need the correct 2026 competition season label, not an invented 2026/27 season.
+
+### Argus Football coverage
+
+https://argus.football/coverage
+
+Argus reports coverage for many lower tiers as well as top divisions (its index advertises 116 leagues across 82 countries). The publicly visible coverage index is useful to discover competition names and team counts, but it does not expose all club identities in its index. A count is not an entrant list, and counts from different indexes sometimes disagree. Use it to identify further data targets, then obtain actual club names from league/federation pages or a roster database.
+
+## Structured fixture data already found
+
+### OpenFootball Europe
+
+The OpenFootball Europe repository exposes 2026/27 top-flight fixture files for:
 
 | Association | Competition | Teams declared | File |
 |---|---|---:|---|
@@ -25,7 +63,8 @@ The first-pass audit located complete entrant lists for ten top divisions, plus 
 
 Source repository: https://github.com/openfootball/europe
 
-England's OpenFootball repository exposes:
+### OpenFootball England
+
 | Association | Competition | Teams declared | File |
 |---|---|---:|---|
 | England | Premier League | 20 | `2026-27/1-premierleague.txt` |
@@ -34,32 +73,39 @@ England's OpenFootball repository exposes:
 Source: https://github.com/openfootball/england/tree/master/2026-27
 
 The official Bundesliga clubs page lists all 18 Bundesliga clubs for 2026/27:
-- https://www.bundesliga.com/en/bundesliga/clubs
+https://www.bundesliga.com/en/bundesliga/clubs
 
-The OpenFootball Europe data repository declares CC0 1.0:
-- https://github.com/openfootball/europe/blob/master/LICENSE.md
+OpenFootball Europe declares CC0 1.0:
+https://github.com/openfootball/europe/blob/master/LICENSE.md
 
-The listed OpenFootball files are fixture data, not proof that every division or cup in those associations has been covered. Czechia's 240-match and Greece's 182-match files describe their regular seasons, not the subsequent split/play-off stages. Scotland's file declares 198 matches (33 first-phase matches per club) and does not include the full split-phase calendar. Switzerland's file declares 132 matches and stops in February; it is not a full-season fixture list. The club identities are available for all four, but their complete 2026/27 formats and calendars still need validation before these leagues can be simulated accurately.
+These files help provide fixtures and named participants, but fixture files are not proof that all tiers, cups or the final phases of split leagues are covered.
 
-### Coverage index (not a team list)
+## Team-list coverage and what is still needed
 
-Argus' public coverage page reports 2026/27 coverage and club counts for many additional leagues, including two or more tiers in some associations:
-- https://argus.football/coverage
+The current state is now:
 
-The public index reports competition names and club counts but does not expose the complete team identities in the index itself. Do not treat the count as a verified entrant list.
+- **54 UEFA-country top-flight roster candidates** are visible in the broad Citizen of Nowhere roster index; Liechtenstein has no domestic league in that source.
+- Named 2026/27 rosters can be independently cross-checked in FootballDatabase for leagues with active season pages.
+- Several 2026/27 lists and formats are independently confirmed by official federation/league pages, including Albania, Austria, Cyprus, Czechia, Scotland, Serbia and Switzerland.
+- The previous 45-country paste list should not be used as the current to-do list.
+- Lower divisions are still far from complete. Some sources expose selected second and third tiers (for example England, Austria, Belgium and Portugal), but the complete 55-association pyramid and regional tiers are not yet verified.
+- All national cups still require actual competition identities, eligible entrants and season-specific formats.
 
-## Team lists still required from the project owner
+### Remaining user-supplied data request
 
-At the time of this audit, I have independently verified full 2026/27 entrant names for only ten top divisions (Czechia, England, France, Germany, Greece, Netherlands, Portugal, Scotland, Switzerland and Türkiye) and England's Championship. That is not a complete Europe database. The other **45 UEFA top divisions** have not yet been confirmed in a complete 2026/27 source list, and the lower tiers and domestic cup entry pools remain largely unverified.
+Please only paste data when you have a complete real entrant list that cannot be independently confirmed after the next association-by-association pass. The most valuable remaining inputs are:
+1. Lower divisions and regional tiers that are not exposed as named rosters in available databases.
+2. Clubs in a national association whose current season list remains contradictory after checking its federation/league source.
+3. Any domestic cup entrant pool or format that the association does not publish clearly.
+4. Liechtenstein's cup entrants and season rules (Liechtenstein has no domestic league; its clubs participate in other national league systems).
 
-Please paste the complete 2026/27 participants for:
-- The 2026/27 top division club lists for Albania, Andorra, Armenia, Austria, Azerbaijan, Belarus, Belgium, Bosnia and Herzegovina, Bulgaria, Croatia, Cyprus, Denmark, Estonia, Faroe Islands, Finland, Georgia, Gibraltar, Hungary, Iceland, Republic of Ireland, Israel, Italy, Kazakhstan, Kosovo, Latvia, Liechtenstein, Lithuania, Luxembourg, Malta, Moldova, Montenegro, North Macedonia, Northern Ireland, Norway, Poland, Romania, Russia, San Marino, Serbia, Slovakia, Slovenia, Spain, Sweden, Ukraine and Wales.
-- Every division below the first tier in all 55 associations, including England's League One and League Two, all National League levels and regional divisions, and all other regional/feeder divisions you want included.
-- Full 2026/27 Scottish Premiership post-split fixture format and Swiss Super League format/calendar.
-- All domestic cups: name, entry rounds, eligible divisions, byes, seeded pots, two-leg/single-leg rounds, replay rules, extra-time/penalties rules and final venue.
-- Any league with split phases, championship/relegation groups, promotion playoffs, regional groups or non-standard numbers of rounds not already covered by an exact rule source.
+Do **not** paste every old “missing top division” list yet. The new sources cover much more than the initial audit, and I will first reconcile the remaining top-flight discrepancies.
 
-The user's pasted lists will be treated as a project data source and kept distinct from independently sourced data. The data manifest will record that the list was user supplied.
+## Split-phase formats
+
+The 2026/27 split-phase audit is recorded separately in [COMPETITION_FORMATS.md](COMPETITION_FORMATS.md). It covers ten leagues with documented multi-stage structures. Some phase rules are sourced from official federation/league material; other entries are explicitly provisional until the primary season regulation is obtained.
+
+Important: identifying a split format online does not mean the current simulator can already schedule it correctly. The current engine still generates generic round-robin fixtures and only stores limited split metadata. See the implementation gap at the end of [COMPETITION_FORMATS.md](COMPETITION_FORMATS.md).
 
 ## Recommended paste format
 
@@ -67,7 +113,7 @@ Use one block per division. Names only are sufficient to create the canonical cl
 
 ```text
 Association: <association>
-Season: 2026/27
+Season: 2026/27 (or 2026 for calendar-year leagues)
 Division: <official division name>
 Tier: <number>
 Teams: <expected number>
@@ -83,3 +129,5 @@ Source: <official link or "user supplied">
 ```
 
 For a cup, provide every eligible club or the entry eligibility rules, and every round's entry/bye rules. Do not paste squad/player names; player squads are generated automatically.
+
+The user's pasted lists will be treated as a project data source and kept distinct from independently sourced data. The data manifest will record that the list was user supplied.

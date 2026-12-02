@@ -1,0 +1,61 @@
+# 2026/27 domestic competition formats
+
+Research snapshot: 2026-12-02.
+
+This file records season-specific format research. It is not a statement that the simulator already implements these rules. A split league requires phase-aware fixture generation, phase-specific standings, carry-over rules, and the correct final ranking logic.
+
+## Confirmed or strongly sourced 2026/27 split formats
+
+| Association | Regular phase | Final phase | Points at split | Evidence status |
+|---|---|---|---|---|
+| Albania | 10 clubs; three round-robin cycles, 27 rounds | 1–6 play-off: double round robin, 10 games. 7–10 play-out: triple round robin, 9 games. | Halved before both groups | Official FSHF decision |
+| Austria | 12 clubs; home-and-away, 22 rounds | 1–6 championship group and 7–12 qualification group; each group plays another double round robin (10 games). Three clubs then enter the European play-off. | Full points retained from 2026/27; halving is suspended | Official Bundesliga 2026/27 announcement |
+| Bulgaria | 14 clubs; double round robin, 26 rounds | Places 1–4 and 5–8 each play double round robin (6 games); places 9–14 play single round robin (5 games). | Full points retained | Detailed 2026/27 competition regulations page; confirm against the federation's season regulations before marking the imported pack fully verified |
+| Cyprus | 14 clubs; double round robin, 26 rounds | Top 6 play double round robin (10 games); bottom 8 play single round robin (7 games). | The CFA summary announcement does not state the carry-over rule; verify the attached full regulation before implementing table carry-over. | Official CFA 2026/27 announcement |
+| Czechia | 16 clubs; double round robin, 30 rounds | 1–6 title group: single round robin (5 games); 7–10 placement play-off: two-leg semi-finals and two-leg final; 11–16 survival group: single round robin (5 games). | Full points retained in the title and survival groups | Official Chance Liga playing model and 2026/27 calendar |
+| Denmark | 12 clubs; double round robin, 22 rounds | 1–6 championship group and 7–12 relegation group; each group plays another double round robin (10 games). | Full points and goal difference carried | 2026/27 league guide and current official Superliga calendar; keep rule verification provisional until the competition regulation itself is attached |
+| Greece | 14 clubs; double round robin, 26 rounds | 1–4 play-off: double round robin (6 games); 5–8 Conference play-off: double round robin (6 games); 9–14 play-out: double round robin (10 games). | Carry-over treatment must be checked in the season regulation; do not infer it from the table. | 2026/27 league-format guide plus July 2026 season announcement; provisional pending the full league regulation |
+| Romania | 16 clubs; double round robin, 30 rounds | 1–6 play-off: double round robin (10 games); 7–16 play-out: single round robin (9 games). | Published 2026/27 format guidance says points are halved (rounded); goal difference resets. Recheck against the LPF regulation before final verification. | 2026/27 format sources; provisional pending the primary regulation |
+| Scotland | 12 clubs; each opponent met three times, 33 matches | Split into 1–6 and 7–12; each club then plays the other five in its group once (5 games), 38 total. 12th is relegated; 11th enters the Premiership play-off. | Full points retained | SPFL rules and current official table |
+| Serbia | 14 clubs in a transitional 2026/27 season; double round robin, 26 rounds | 1–6 play-off: single round robin (5 games); 7–14 play-out: single round robin (7 games). Four clubs leave the top flight at season end as the competition transitions to 12 clubs in 2027/28. | The FSS decision establishes the group structure but does not state the carry-over calculation in the cited section; verify the season's competition regulations. | Official FSS reorganisation decision |
+| Switzerland | 12 clubs; first phase is 33 rounds (the first 22 are home-and-away; rounds 23–33 complete a third meeting with every opponent) | Split into 1–6 championship and 7–12 relegation groups; each club plays each other club in its group once more (5 games), 38 total. | No point halving | SFL competition regulation; the SFL's 2026/27 match calendar also publishes rounds 23–33 |
+
+### Important details
+
+- **Austria is not the old half-points format in 2026/27.** The Austrian Bundesliga explicitly announced that points are no longer halved after the 22-round regular phase starting in 2026/27.
+- **Switzerland is not a 22-round regular phase followed by a 10-round group phase.** Its 12 clubs play 33 matches before the 6/6 split, then five more matches within their group.
+- **Scotland and Switzerland both finish after 38 matches per club**, but their first phases are different: 33 rounds in both, yet Scotland has three meetings per opponent before the split while Switzerland has the league's prescribed 33-round distribution.
+- **Serbia's 2026/27 format is transitional.** Do not carry over the old 16-club/8+8 format or the future 12-club format into this season.
+- **Czechia's middle four are not a round-robin group.** It is a two-leg knockout placement play-off (7th vs 10th and 8th vs 9th, then a two-leg final).
+- **Bulgaria's lower group is asymmetric.** The 9th–11th regular-phase teams receive three home games and two away games; 12th–14th receive two home and three away.
+- **Cyprus and Greece have three phase tables.** A generic top-six/bottom-six split is incorrect for both.
+
+## Source references
+
+- Albania Football Association (FSHF), 23 June 2026, new Abissnet Superiore format: https://fshf.org/sq/komiteti-ekzekutiv-i-fshf-se-miraton-ndryshimin-e-formatit-te-kampionatit-abissnet-superiore-per-sezonet-2026-2027-2027-2028-dhe-2028-2029/
+- Albania FSHF 2026/27 opening fixtures (confirms the participating 10 clubs): https://fshf.org/sq/abissnet-superiore-2026-2027-percaktohen-datat-dhe-oraret-e-5-javeve-te-para-te-sezonit-te-ri/
+- Austrian Bundesliga, 29 July 2026, season format: https://www.bundesliga.at/de/news/artikel/alles-wissenswerte-zur-saison-2026-27
+- Austrian Bundesliga, 15 October 2025, no point halving from 2026/27: https://www.bundesliga.at/de/news/artikel/neu-ab-2026-27-keine-punkteteilung-neuer-tv-verteilungsschluessel-inkl-oesterreicher-topf
+- Bulgaria 2026/27 competition regulations page: https://bulgarian-football.com/reglament.html
+- Cyprus Football Association, 10 July 2026, 2026/27 competition announcement and 14-club list: https://www.cfa.com.cy/Gr/news/53532
+- Chance Liga, official 2026/27 playing model and calendar: https://www.chanceliga.cz/text/122-
+- Danish Superliga official 2026/27 date plans: https://www.superliga.dk/datoplaner
+- Danish Superliga 2026/27 format guide (secondary source): https://sportportalen.dk/superligaen-2026-27
+- Greek Super League format guide for 2026/27 (secondary source): https://superbet.gr/blog/super-league-championship-round-play-out
+- Greece, 15 July 2026, confirmation that 14 clubs and the three-group format remain: https://www.novasports.gr/sport/podosfairo/event/super-league-1/article/14994384/paramenoun-14-oi-omades-sti-super-league/
+- Romania SuperLiga 2026/27 season format (secondary source): https://superbet.ro/wiki/ghid-complet-superliga
+- SPFL Rules and Regulations, 16 September 2025, Premiership rules C15–C19: https://spfl.co.uk/admin/filemanager/images/shares/September%202025/MASTER%20-%20Rules%20and%20Regulations%20%28CLEAN%20-%2016%20September%202025%29.pdf
+- SPFL Premiership live table and split explanation: https://spfl.co.uk/league/premiership/table
+- Serbian FA (FSS), 29 May 2025, competition-system reorganisation including the 2026/27 transition season: https://fss.rs/wp-content/uploads/2019/07/Odluka-o-planu-reorganizacije-sistema-takmicenja-FSS.pdf?script=lat
+- Swiss Football League, competition regulation (1 July 2024), Article 3: https://www.sfl-org.ch/fileadmin/user_upload/www.sfl.ch/Downloads/Reglemente_de/statuten_spielbetrieb/SFL_Reglement_Spielbetrieb_01-07-2024.pdf
+- Swiss Football League, 2026/27 fixture scheduling update: https://sfl.ch/articles/la-sfl-fixe-de-nouveaux-horaires-pour-la-saison-en-cours
+
+## Implementation impact
+
+The current project only stores limited split metadata and initially generates a generic round-robin fixture list. It does **not** yet:
+- generate fixtures for later split groups from the first-phase table;
+- apply league-specific carry-over, half-points, or goal-difference reset rules;
+- support all multi-stage competition shapes (including 3 regular-season legs, asymmetric home/away counts, or two-leg middle-group play-offs);
+- ensure the correct home/away allocation for each group or the correct relegation/European play-off routes.
+
+The data schema should evolve from a single `splitAfterRounds`/`splitGroups` pair to explicit ordered phases. Each phase needs its match-generation method, qualification positions, group sizes, number of legs, home/away balancing rules, table carry-over policy, final ranking rules, and promotion/relegation/UEFA consequences. Until that engine exists, format metadata must not be mistaken for a fully simulated league.
