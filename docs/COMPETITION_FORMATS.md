@@ -50,12 +50,20 @@ This file records season-specific format research. It is not a statement that th
 - Swiss Football League, competition regulation (1 July 2024), Article 3: https://www.sfl-org.ch/fileadmin/user_upload/www.sfl.ch/Downloads/Reglemente_de/statuten_spielbetrieb/SFL_Reglement_Spielbetrieb_01-07-2024.pdf
 - Swiss Football League, 2026/27 fixture scheduling update: https://sfl.ch/articles/la-sfl-fixe-de-nouveaux-horaires-pour-la-saison-en-cours
 
-## Implementation impact
+## Engine implementation status (2 December 2026)
 
-The current project only stores limited split metadata and initially generates a generic round-robin fixture list. It does **not** yet:
-- generate fixtures for later split groups from the first-phase table;
-- apply league-specific carry-over, half-points, or goal-difference reset rules;
-- support all multi-stage competition shapes (including 3 regular-season legs, asymmetric home/away counts, or two-leg middle-group play-offs);
-- ensure the correct home/away allocation for each group or the correct relegation/European play-off routes.
+The core simulator now supports:
+- one-, two-, and three-meeting round robins, with a distinct season identifier in every fixture ID;
+- independent calendar-year and autumn-to-spring division seasons, including separate player ageing, retirement, youth intake, and season-stat resets for only the leagues that roll over;
+- regular-season splits into two or more ordered final groups, including unequal group sizes;
+- a configurable number of round-robin meetings for each final group;
+- explicit table carry-over rules (carry, halve-and-floor, halve-and-round, or reset) and explicit goal-difference carry/reset behaviour;
+- league-specific points for a win, applied consistently to tables and club season totals.
 
-The data schema should evolve from a single `splitAfterRounds`/`splitGroups` pair to explicit ordered phases. Each phase needs its match-generation method, qualification positions, group sizes, number of legs, home/away balancing rules, table carry-over policy, final ranking rules, and promotion/relegation/UEFA consequences. Until that engine exists, format metadata must not be mistaken for a fully simulated league.
+A split-format data pack is rejected unless the initial round count, group sizes, group fixtures, points policy and goal-difference policy are explicit. This is deliberate: unknown rules must not be filled with a generic assumption.
+
+### Remaining format gaps
+
+The group phase engine models round-robin groups. It does not yet model arbitrary hand-authored home/away calendars, knockout play-offs inside a league phase (for example the Czech 7th–10th play-off), custom relegation play-offs, or all country-specific UEFA-qualification places. These formats need explicit fixture routes rather than being approximated as a round robin.
+
+The 54-association top-flight roster catalogue and the current selected lower-division catalogue are browseable in the Club database page, but they are not silently injected into a new playable world. A playable data pack still needs each division's dates, league calendar, points rules, promotion/relegation, and any split policy. Aggregator-derived rosters remain provisional until independently checked. Liechtenstein remains cup-only; its cup entrants and European route are catalogued separately.
