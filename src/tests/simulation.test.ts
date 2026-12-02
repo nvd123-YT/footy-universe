@@ -164,6 +164,69 @@ describe("Footy Universe core", () => {
     expect(finalTable.map((row) => row.groupPosition).sort()).toEqual([1, 1, 2, 2]);
   });
 
+  it("only advances player lifecycle for leagues whose season calendar rolls over", () => {
+    const pack = makePack();
+    const calendarClubIds = ["calendar-club-a", "calendar-club-b", "calendar-club-c", "calendar-club-d"];
+    pack.clubs.push(...calendarClubIds.map((id, index) => ({
+      id, name: "Calendar Club " + (index + 1), nation: "finland",
+      leagueId: "calendar-league", baseRating: 58 + index
+    })));
+    pack.leagues.push({
+      id: "calendar-league", associationId: "finland", name: "Calendar-year test league",
+      tier: 1, clubIds: calendarClubIds, legs: 2, season: "2026", calendarType: "calendar-year",
+      seasonStart: "2026-02-01", seasonEnd: "2026-11-30",
+      verification: "provisional", source: "https://example.invalid/calendar-rules"
+    });
+
+    const world = createWorldFromDataPack(pack);
+    const splitClubId = "real-club-a";
+    const splitPlayer = world.players.find((player) => player.clubId === splitClubId)!;
+    const calendarPlayer = world.players.find((player) => player.clubId === calendarClubIds[0])!;
+    const splitAge = splitPlayer.age;
+    const calendarAge = calendarPlayer.age;
+    splitPlayer.seasonStats["2026/27"].appearances = 7;
+    calendarPlayer.seasonStats["2026"].appearances = 9;
+
+    world.date = "2026-12-31";
+    advanceOneDay(world);
+    const afterJanuarySplitPlayer = world.players.find((player) => player.id === splitPlayer.id)!;
+    const afterJanuaryCalendarPlayer = world.players.find((player) => player.id === calendarPlayer.id)!;
+    expect(afterJanuarySplitPlayer.age).toBe(splitAge);
+    expect(afterJanuarySplitPlayer.seasonStats["2026/27"].appearances).toBe(7);
+    expect(afterJanuaryCalendarPlayer.age).toBe(calendarAge + 1);
+    expect(afterJanuaryCalendarPlayer.seasonStats["2027"]).toBeDefined();
+
+    world.date = "2027-06-30";
+    advanceOneDay(world);
+    const afterJulySplitPlayer = world.players.find((player) => player.clubId === splitClubId)!;
+    const afterJulyCalendarPlayer = world.players.find((player) => player.clubId === calendarClubIds[0])!;
+    expect(afterJulySplitPlayer.age).toBe(splitAge + 1);
+    expect(afterJulySplitPlayer.seasonStats["2027/28"]).toBeDefined();
+    expect(afterJulyCalendarPlayer.age).toBe(calendarAge + 1);
+    expect(afterJulyCalendarPlayer.seasonStats["2027"]?.appearances).toBeDefined();
+  });
+
+  it("uses each league's configured points for wins in club season totals", () => {
+    const pack = makePack();
+    pack.leagues[0].pointsForWin = 2;
+    const world = createWorldFromDataPack(pack);
+    const fixture = world.fixtures[0];
+    expect(startWatchingMatch(world, fixture.id)).toBe(true);
+    expect(advanceWatchedMatch(world, 90)).toBe(true);
+    const home = world.clubs.find((club) => club.id === fixture.homeClubId)!;
+    const away = world.clubs.find((club) => club.id === fixture.awayClubId)!;
+    if (fixture.homeGoals! > fixture.awayGoals!) {
+      expect(home.seasonStats.points).toBe(2);
+      expect(away.seasonStats.points).toBe(0);
+    } else if (fixture.homeGoals! < fixture.awayGoals!) {
+      expect(away.seasonStats.points).toBe(2);
+      expect(home.seasonStats.points).toBe(0);
+    } else {
+      expect(home.seasonStats.points).toBe(1);
+      expect(away.seasonStats.points).toBe(1);
+    }
+  });
+
   it("rolls calendar-year and autumn-to-spring leagues on separate dates", () => {
     const calendarPack = makePack();
     calendarPack.leagues[0].season = "2026";
