@@ -15,7 +15,7 @@
 - Match engine: deterministic minute-step event stream; live viewer and instant simulation use the same state transitions.
 - Competition engine: standings, playoff qualification and promotion/relegation resolution.
 - Lifecycle engine: growth, peak years, decline, retirement and youth intake.
-- World engine: advances one calendar day, simulates every fixture due that day, and transitions seasons indefinitely.
+- World engine: advances one calendar day, simulates every fixture due that day, and transitions split-season and calendar-year leagues independently. Player lifecycle and statistics follow the player's club league calendar.
 
 ## Data packs
 
