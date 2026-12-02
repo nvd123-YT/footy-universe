@@ -35,6 +35,7 @@ export function generateRoundRobinFixtures(
   }
 
   const fixtures: Fixture[] = [];
+  const seasonSuffix = season ? `-season-${season.toLocaleLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}` : "";
   const stageSuffix = stage === "League" ? "" : `-${stage.toLocaleLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`;
   for (let leg = 1; leg <= legs; leg++) {
     for (let round = 0; round < roundsPerLeg; round++) {
@@ -44,7 +45,7 @@ export function generateRoundRobinFixtures(
         const home = leg % 2 === 1 ? game.home : game.away;
         const away = leg % 2 === 1 ? game.away : game.home;
         fixtures.push({
-          id: `${competitionId}${stageSuffix}-r${round + 1}-l${leg}-${home}-${away}`,
+          id: `${competitionId}${seasonSuffix}${stageSuffix}-r${round + 1}-l${leg}-${home}-${away}`,
           date: addDays(startDate, ((leg - 1) * roundsPerLeg + round) * 7),
           season, competitionId, stage,
           round: (leg - 1) * roundsPerLeg + round + 1,
@@ -68,7 +69,8 @@ export function generateKnockoutRound(
   const fixtures: Fixture[] = [];
   for (let index = 0; index < shuffled.length; index += 2) {
     const a = shuffled[index]; const b = shuffled[index + 1];
-    const tieId = `${competitionId}-r${round}-tie${index / 2 + 1}`;
+    const seasonSuffix = season ? `-season-${season.toLocaleLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}` : "";
+    const tieId = `${competitionId}${seasonSuffix}-r${round}-tie${index / 2 + 1}`;
     fixtures.push({
       id: `${tieId}-leg1`, date, season, competitionId, stage: `Round ${round}`, round,
       homeClubId: a, awayClubId: b, status: "scheduled", homeGoals: null, awayGoals: null,
