@@ -20,6 +20,11 @@ function formatDate(value: string): string {
   return new Date(`${value}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 }
 function clubName(world: WorldState, id: string): string { return world.clubs.find((club) => club.id === id)?.shortName ?? id; }
+function playerSeasonForWorld(world: WorldState, player: Player): string {
+  const club = world.clubs.find((item) => item.id === player.clubId);
+  const league = club ? world.leagues.find((item) => item.id === club.leagueId) : undefined;
+  return league?.season ?? world.season;
+}
 function playerAverage(player: Player, season: string): string {
   const stats = player.seasonStats[season]; return stats?.appearances ? (stats.averageRatingTotal / stats.appearances).toFixed(2) : "—";
 }
@@ -263,17 +268,17 @@ function PlayersPage({ players, search, setSearch, selectedPlayer, onSelect, wor
 }) {
   const player = world.players.find((item) => item.id === selectedPlayer);
   if (player) {
-    const stats = player.seasonStats[world.season];
+    const stats = player.seasonStats[playerSeasonForWorld(world, player)];
     return <><PageHeading eyebrow="PLAYER PROFILE" title={player.fullName} subtitle={`${player.age} years old · ${player.position} · ${clubName(world, player.clubId)}`} right={<button className="secondary-button small-button" onClick={() => onSelect(null)}>← Back to players</button>} />
       <div className="player-hero"><div className="player-avatar">{player.fullName.split(" ").map((part) => part[0]).slice(0, 2).join("")}</div><div><div className="eyebrow">GENERATED PLAYER · {player.nation.toUpperCase()}</div><h2>{player.fullName}</h2><p>Fictional player identity created by the world generator.</p><div className="player-tags"><span>{player.age} YRS</span><span>{player.position}</span><span>ACADEMY: {player.isYouth ? "YES" : "NO"}</span></div></div><div className="overall-display"><small>OVERALL</small><strong>{player.overall}</strong><span>POT {player.potential}</span></div></div>
-      <div className="metric-grid three"><Metric label="APPEARANCES" value={String(stats?.appearances ?? 0)} sub="This season" icon="◉" /><Metric label="GOALS" value={String(stats?.goals ?? 0)} sub="This season" icon="⚽" /><Metric label="AVERAGE RATING" value={playerAverage(player, world.season)} sub="Match performance" icon="★" /></div>
+      <div className="metric-grid three"><Metric label="APPEARANCES" value={String(stats?.appearances ?? 0)} sub="This season" icon="◉" /><Metric label="GOALS" value={String(stats?.goals ?? 0)} sub="This season" icon="⚽" /><Metric label="AVERAGE RATING" value={playerAverage(player, playerSeasonForWorld(world, player))} sub="Match performance" icon="★" /></div>
       <section className="panel"><div className="panel-head"><div><div className="eyebrow">CAREER RECORD</div><h2>Player history</h2></div></div><div className="career-stats"><div><b>{player.career.appearances}</b><span>Career appearances</span></div><div><b>{player.career.goals}</b><span>Career goals</span></div><div><b>{player.career.assists}</b><span>Career assists</span></div><div><b>{player.potential}</b><span>Potential ceiling</span></div></div></section>
     </>;
   }
   return <><PageHeading eyebrow="PLAYER DATABASE" title="The players." subtitle="Generated player identities, 0–99 current ability and potential, nationality, position and career statistics." right={<div className="search-box"><span>⌕</span><input placeholder="Search players..." value={search} onChange={(e) => setSearch(e.target.value)} /></div>} />
     <div className="panel"><div className="panel-head"><div><div className="eyebrow">PLAYER INDEX</div><h2>{players.length.toLocaleString()} players</h2></div><span className="count-badge">OVR 0–99</span></div>
       {players.length === 0 ? <Empty text="Player squads are generated only for real clubs after loading a data pack." /> : <div className="table-wrap"><table className="league-table player-table"><thead><tr><th>PLAYER</th><th>CLUB</th><th>POS</th><th>AGE</th><th>OVR</th><th>POT</th><th>APPS</th><th>GOALS</th></tr></thead><tbody>
-        {players.slice(0, 100).map((item) => <tr key={item.id} className="click-row" onClick={() => onSelect(item.id)}><td className="club-cell"><span className="player-mini">{item.fullName.split(" ").map((p) => p[0]).slice(0, 2).join("")}</span>{item.fullName}</td><td>{clubName(world, item.clubId)}</td><td>{item.position}</td><td>{item.age}</td><td className="points">{item.overall}</td><td>{item.potential}</td><td>{item.seasonStats[world.season]?.appearances ?? 0}</td><td>{item.seasonStats[world.season]?.goals ?? 0}</td></tr>)}
+        {players.slice(0, 100).map((item) => <tr key={item.id} className="click-row" onClick={() => onSelect(item.id)}><td className="club-cell"><span className="player-mini">{item.fullName.split(" ").map((p) => p[0]).slice(0, 2).join("")}</span>{item.fullName}</td><td>{clubName(world, item.clubId)}</td><td>{item.position}</td><td>{item.age}</td><td className="points">{item.overall}</td><td>{item.potential}</td><td>{item.seasonStats[playerSeasonForWorld(world, item)]?.appearances ?? 0}</td><td>{item.seasonStats[playerSeasonForWorld(world, item)]?.goals ?? 0}</td></tr>)}
       </tbody></table></div>}
       {players.length > 100 && <div className="table-foot">Showing the top 100 matches. Refine your search to find other players.</div>}
     </div>
@@ -310,9 +315,9 @@ function NewsPage({ world }: { world: WorldState }) {
   return <><PageHeading eyebrow="NEWSROOM" title="The stories behind the scores." subtitle="Match reports, rising prospects, retirements and the moments that shape the football universe." /><section className="panel"><NewsList items={world.news} expanded /></section></>;
 }
 function StatisticsPage({ world }: { world: WorldState }) {
-  const scorers = [...world.players].sort((a, b) => (b.seasonStats[world.season]?.goals ?? 0) - (a.seasonStats[world.season]?.goals ?? 0)).slice(0, 10);
-  const assists = [...world.players].sort((a, b) => (b.seasonStats[world.season]?.assists ?? 0) - (a.seasonStats[world.season]?.assists ?? 0)).slice(0, 10);
-  const best = [...world.players].filter((player) => (player.seasonStats[world.season]?.appearances ?? 0) > 0)
+  const scorers = [...world.players].sort((a, b) => (b.seasonStats[playerSeasonForWorld(world, b)]?.goals ?? 0) - (a.seasonStats[playerSeasonForWorld(world, a)]?.goals ?? 0)).slice(0, 10);
+  const assists = [...world.players].sort((a, b) => (b.seasonStats[playerSeasonForWorld(world, b)]?.assists ?? 0) - (a.seasonStats[playerSeasonForWorld(world, a)]?.assists ?? 0)).slice(0, 10);
+  const best = [...world.players].filter((player) => (player.seasonStats[playerSeasonForWorld(world, player)]?.appearances ?? 0) > 0)
     .sort((a, b) => playerAverage(b, world.season).localeCompare(playerAverage(a, world.season))).slice(0, 10);
   return <><PageHeading eyebrow="THE NUMBERS GAME" title="Statistics." subtitle="Season leaders, player form and club performance across the complete simulated world." />
     <div className="metric-grid"><Metric label="TOTAL GOALS" value={String(world.fixtures.reduce((sum, f) => sum + (f.homeGoals ?? 0) + (f.awayGoals ?? 0), 0))} sub="All competitions" icon="⚽" /><Metric label="FIXTURES PLAYED" value={String(world.fixtures.filter((f) => f.status === "played").length)} sub="Across the world" icon="◉" /><Metric label="RETIRED PLAYERS" value={String(world.retiredPlayers.length)} sub="Career records preserved" icon="↗" /><Metric label="WORLD DAYS" value={world.dayNumber.toLocaleString()} sub="Since creation" icon="◷" /></div>
@@ -321,7 +326,7 @@ function StatisticsPage({ world }: { world: WorldState }) {
 }
 function Leaderboard({ title, subtitle, players, world, stat }: { title: string; subtitle: string; players: Player[]; world: WorldState; stat: "goals" | "assists" | "rating" }) {
   return <section className="panel"><div className="panel-head"><div><div className="eyebrow">{title}</div><h2>{subtitle}</h2></div></div><div className="leaderboard">
-    {players.map((player, index) => <div className="leader-row" key={player.id}><span className="leader-rank">{index + 1}</span><div className="leader-player"><strong>{player.fullName}</strong><small>{clubName(world, player.clubId)}</small></div><b>{stat === "rating" ? playerAverage(player, world.season) : player.seasonStats[world.season]?.[stat] ?? 0}</b></div>)}
+    {players.map((player, index) => <div className="leader-row" key={player.id}><span className="leader-rank">{index + 1}</span><div className="leader-player"><strong>{player.fullName}</strong><small>{clubName(world, player.clubId)}</small></div><b>{stat === "rating" ? playerAverage(player, world.season) : player.seasonStats[playerSeasonForWorld(world, player)]?.[stat] ?? 0}</b></div>)}
   </div></section>;
 }
 function NewsList({ items, expanded = false }: { items: WorldState["news"]; expanded?: boolean }) {
