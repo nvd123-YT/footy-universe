@@ -85,6 +85,15 @@ describe("Footy Universe core", () => {
     for (const id of ids) expect(fixtures.filter((fixture) => fixture.homeClubId === id || fixture.awayClubId === id)).toHaveLength(8);
   });
 
+  it("keeps historical and current-season fixture IDs distinct", () => {
+    const firstSeason = generateRoundRobinFixtures(["a", "b", "c", "d"], "multi-season", "2026-08-01", 2, 9, "2026/27");
+    const secondSeason = generateRoundRobinFixtures(["a", "b", "c", "d"], "multi-season", "2027-08-01", 2, 9, "2027/28");
+    const ids = [...firstSeason, ...secondSeason].map((fixture) => fixture.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(firstSeason.every((fixture) => fixture.id.includes("2026-27"))).toBe(true);
+    expect(secondSeason.every((fixture) => fixture.id.includes("2027-28"))).toBe(true);
+  });
+
   it("generates three full meetings per opponent for triple round robins", () => {
     const ids = ["a", "b", "c", "d", "e", "f"];
     const fixtures = generateRoundRobinFixtures(ids, "triple", "2026-02-01", 3, 61, "2026");
@@ -174,9 +183,9 @@ describe("Footy Universe core", () => {
     expect(calendarWorld.fixtures.some((fixture) => fixture.season === "2027")).toBe(true);
 
     const splitWorld = createWorldFromDataPack(makePack());
-    splitWorld.date = "2026-06-30";
+    splitWorld.date = "2027-06-30";
     advanceOneDay(splitWorld);
-    expect(splitWorld.date).toBe("2026-07-01");
+    expect(splitWorld.date).toBe("2027-07-01");
     expect(splitWorld.season).toBe("2027/28");
     expect(splitWorld.leagues[0].season).toBe("2027/28");
     expect(splitWorld.competitions.find((competition) => competition.id === "test-league")?.season).toBe("2027/28");
