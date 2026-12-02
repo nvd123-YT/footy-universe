@@ -9,7 +9,8 @@
     "title": "Football Leagues of the World – API-Football-derived association rosters",
     "url": "https://rankings.citizenofnowhere.org/football/world-leagues",
     "description": "Nightly API-Football league rosters matched to a club database; use as a discovery and roster candidate source, not as a definitive federation record.",
-    "accessed": "2026-12-02"
+    "accessed": "2026-12-02",
+    "verificationNote": "Where verificationSourceUrl points to an association/league source, that source is the independent cross-check. Remaining association lists are aggregator-derived and intentionally flagged provisional."
   },
   "coverage": {
     "uefaAssociations": 55,
@@ -70,7 +71,8 @@
           "id": "albania-vora-fk",
           "name": "Vora FK"
         }
-      ]
+      ],
+      "verificationSourceUrl": "https://fshf.org/sq/abissnet-superiore-2026-2027-percaktohen-datat-dhe-oraret-e-5-javeve-te-para-te-sezonit-te-ri/"
     },
     {
       "associationId": "andorra",
@@ -124,7 +126,8 @@
           "id": "andorra-sporting-club-d-escaldes",
           "name": "Sporting Club d'Escaldes"
         }
-      ]
+      ],
+      "verificationSourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues"
     },
     {
       "associationId": "armenia",
@@ -186,7 +189,8 @@
           "id": "armenia-sardarapat-fc",
           "name": "Sardarapat FC"
         }
-      ]
+      ],
+      "verificationSourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues"
     },
     {
       "associationId": "austria",
@@ -248,7 +252,8 @@
           "id": "austria-wsg-tirol",
           "name": "WSG Tirol"
         }
-      ]
+      ],
+      "verificationSourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues"
     },
     {
       "associationId": "azerbaijan",
@@ -310,7 +315,8 @@
           "id": "azerbaijan-zira-fk",
           "name": "Zira FK"
         }
-      ]
+      ],
+      "verificationSourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues"
     },
     {
       "associationId": "belarus",
@@ -388,7 +394,8 @@
           "id": "belarus-vitebsk",
           "name": "Vitebsk"
         }
-      ]
+      ],
+      "verificationSourceUrl": "https://www.globalscorex.com/football/league/vysheyshaya-liga/standings"
     },
     {
       "associationId": "belgium",
@@ -474,7 +481,8 @@
           "id": "belgium-union-st-gilloise",
           "name": "Union St. Gilloise"
         }
-      ]
+      ],
+      "verificationSourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues"
     },
     {
       "associationId": "bosnia-herzegovina",
@@ -528,7 +536,8 @@
           "id": "bosnia-herzegovina-hsk-zrinjski-mostar",
           "name": "HŠK Zrinjski Mostar"
         }
-      ]
+      ],
+      "verificationSourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues"
     },
     {
       "associationId": "bulgaria",
@@ -598,7 +607,8 @@
           "id": "bulgaria-pfc-spartak-varna",
           "name": "PFC Spartak Varna"
         }
-      ]
+      ],
+      "verificationSourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues"
     },
     {
       "associationId": "croatia",
@@ -652,7 +662,8 @@
           "id": "croatia-nk-varazdin",
           "name": "NK Varaždin"
         }
-      ]
+      ],
+      "verificationSourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues"
     },
     {
       "associationId": "cyprus",
@@ -722,7 +733,8 @@
           "id": "cyprus-pafos-fc",
           "name": "Pafos FC"
         }
-      ]
+      ],
+      "verificationSourceUrl": "https://www.cfa.com.cy/Gr/news/53532"
     },
     {
       "associationId": "czechia",
@@ -800,7 +812,8 @@
           "id": "czechia-sk-slavia-praha",
           "name": "SK Slavia Praha"
         }
-      ]
+      ],
+      "verificationSourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues"
     },
     {
       "associationId": "denmark",
@@ -862,7 +875,8 @@
           "id": "denmark-viborg-ff",
           "name": "Viborg FF"
         }
-      ]
+      ],
+      "verificationSourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues"
     },
     {
       "associationId": "england",
@@ -956,7 +970,8 @@
           "id": "england-tottenham-hotspur",
           "name": "Tottenham Hotspur"
         }
-      ]
+      ],
+      "verificationSourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues"
     },
     {
       "associationId": "estonia",
@@ -1010,7 +1025,8 @@
           "id": "estonia-fc-nomme-united",
           "name": "FC Nõmme United"
         }
-      ]
+      ],
+      "verificationSourceUrl": "https://jalgpall.ee/voistlused/premium-liiga/premium-liiga-tutvustus"
     },
     {
       "associationId": "faroe-islands",
@@ -1064,7 +1080,8 @@
           "id": "faroe-islands-vikingur-g-ta",
           "name": "Víkingur Gøta"
         }
-      ]
+      ],
+      "verificationSourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues"
     },
     {
       "associationId": "finland",
@@ -1126,7 +1143,8 @@
           "id": "finland-vps",
           "name": "VPS"
         }
-      ]
+      ],
+      "verificationSourceUrl": "https://www.veikkausliiga.com/tilastot/2026/veikkausliiga/joukkueet/"
     },
     {
       "associationId": "france",
@@ -1212,7 +1230,8 @@
           "id": "france-troyes-ac",
           "name": "Troyes AC"
         }
-      ]
+      ],
+      "verificationSourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues"
     },
     {
       "associationId": "georgia",
@@ -1266,7 +1285,8 @@
           "id": "georgia-fc-torpedo-kutaisi",
           "name": "FC Torpedo Kutaisi"
         }
-      ]
+      ],
+      "verificationSourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues"
     },
     {
       "associationId": "germany",
@@ -1352,7 +1372,8 @@
           "id": "germany-werder-bremen",
           "name": "Werder Bremen"
         }
-      ]
+      ],
+      "verificationSourceUrl": "https://www.bundesliga.com/en/bundesliga/clubs"
     },
     {
       "associationId": "gibraltar",
@@ -1410,7 +1431,8 @@
           "id": "gibraltar-st-joseph-s-gibraltar",
           "name": "St Joseph's Gibraltar"
         }
-      ]
+      ],
+      "verificationSourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues"
     },
     {
       "associationId": "greece",
@@ -1480,7 +1502,8 @@
           "id": "greece-volos-nfc",
           "name": "Volos NFC"
         }
-      ]
+      ],
+      "verificationSourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues"
     },
     {
       "associationId": "hungary",
@@ -1542,7 +1565,8 @@
           "id": "hungary-zalaegerszegi-te",
           "name": "Zalaegerszegi TE"
         }
-      ]
+      ],
+      "verificationSourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues"
     },
     {
       "associationId": "iceland",
@@ -1604,7 +1628,8 @@
           "id": "iceland-vikingur-reykjavik",
           "name": "Víkingur Reykjavík"
         }
-      ]
+      ],
+      "verificationSourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues"
     },
     {
       "associationId": "israel",
@@ -1674,7 +1699,8 @@
           "id": "israel-maccabi-tel-aviv",
           "name": "Maccabi Tel-Aviv"
         }
-      ]
+      ],
+      "verificationSourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues"
     },
     {
       "associationId": "italy",
@@ -1768,7 +1794,8 @@
           "id": "italy-venezia",
           "name": "Venezia"
         }
-      ]
+      ],
+      "verificationSourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues"
     },
     {
       "associationId": "kazakhstan",
@@ -1846,7 +1873,8 @@
           "id": "kazakhstan-kairat-almaty",
           "name": "Kairat Almaty"
         }
-      ]
+      ],
+      "verificationSourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues"
     },
     {
       "associationId": "kosovo",
@@ -1900,7 +1928,8 @@
           "id": "kosovo-kf-prishtina",
           "name": "KF Prishtina"
         }
-      ]
+      ],
+      "verificationSourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues"
     },
     {
       "associationId": "latvia",
@@ -1954,7 +1983,8 @@
           "id": "latvia-ogre-united",
           "name": "Ogre United"
         }
-      ]
+      ],
+      "verificationSourceUrl": "https://balticfootballnews.com/all-ten-clubs-granted-licences-for-virsliga-2026-season/"
     },
     {
       "associationId": "lithuania",
@@ -2008,7 +2038,8 @@
           "id": "lithuania-vilniaus-raj-transinvest",
           "name": "Vilniaus raj. TransINVEST"
         }
-      ]
+      ],
+      "verificationSourceUrl": "https://www.lff.lt/i-kova-del-fpro-lff-taures-siais-metais-stos-56-komandos/"
     },
     {
       "associationId": "luxembourg",
@@ -2086,7 +2117,8 @@
           "id": "luxembourg-us-rumelange",
           "name": "US Rumelange"
         }
-      ]
+      ],
+      "verificationSourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues"
     },
     {
       "associationId": "malta",
@@ -2148,7 +2180,8 @@
           "id": "malta-zabbar-st-patrick-fc",
           "name": "Żabbar St. Patrick FC"
         }
-      ]
+      ],
+      "verificationSourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues"
     },
     {
       "associationId": "moldova",
@@ -2194,7 +2227,8 @@
           "id": "moldova-fc-real-sireti",
           "name": "FC Real Sireți"
         }
-      ]
+      ],
+      "verificationSourceUrl": "https://www.fmf.md/noutate/17655/liga-7777-a-fost-stabilit-programul-meciurilor-din-faza-i-editia-202627?lang=en"
     },
     {
       "associationId": "montenegro",
@@ -2248,7 +2282,8 @@
           "id": "montenegro-ofk-petrovac",
           "name": "OFK Petrovac"
         }
-      ]
+      ],
+      "verificationSourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues"
     },
     {
       "associationId": "netherlands",
@@ -2334,7 +2369,8 @@
           "id": "netherlands-willem-ii-tilburg",
           "name": "Willem II Tilburg"
         }
-      ]
+      ],
+      "verificationSourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues"
     },
     {
       "associationId": "north-macedonia",
@@ -2388,7 +2424,8 @@
           "id": "north-macedonia-kf-shkendija-haracine",
           "name": "KF Shkëndija Haraçinë"
         }
-      ]
+      ],
+      "verificationSourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues"
     },
     {
       "associationId": "northern-ireland",
@@ -2450,7 +2487,8 @@
           "id": "northern-ireland-portadown-fc",
           "name": "Portadown FC"
         }
-      ]
+      ],
+      "verificationSourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues"
     },
     {
       "associationId": "norway",
@@ -2528,7 +2566,8 @@
           "id": "norway-viking-fk",
           "name": "Viking FK"
         }
-      ]
+      ],
+      "verificationSourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues"
     },
     {
       "associationId": "poland",
@@ -2614,7 +2653,8 @@
           "id": "poland-zag-ebie-lubin",
           "name": "Zagłębie Lubin"
         }
-      ]
+      ],
+      "verificationSourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues"
     },
     {
       "associationId": "portugal",
@@ -2700,7 +2740,8 @@
           "id": "portugal-vitoria-guimaraes",
           "name": "Vitória Guimarães"
         }
-      ]
+      ],
+      "verificationSourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues"
     },
     {
       "associationId": "republic-of-ireland",
@@ -2762,7 +2803,8 @@
           "id": "republic-of-ireland-waterford-fc",
           "name": "Waterford FC"
         }
-      ]
+      ],
+      "verificationSourceUrl": "https://www.leagueofireland.ie/news/2026-league-ireland-club-licences-awarded/"
     },
     {
       "associationId": "romania",
@@ -2840,7 +2882,8 @@
           "id": "romania-uta-arad",
           "name": "UTA Arad"
         }
-      ]
+      ],
+      "verificationSourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues"
     },
     {
       "associationId": "russia",
@@ -2919,7 +2962,8 @@
           "name": "Zenit St. Petersburg"
         }
       ],
-      "notes": "UEFA clubs are suspended; no European entry while suspension applies."
+      "notes": "UEFA clubs are suspended; no European entry while suspension applies.",
+      "verificationSourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues"
     },
     {
       "associationId": "san-marino",
@@ -2997,7 +3041,8 @@
           "id": "san-marino-ss-virtus",
           "name": "SS Virtus"
         }
-      ]
+      ],
+      "verificationSourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues"
     },
     {
       "associationId": "scotland",
@@ -3059,7 +3104,8 @@
           "id": "scotland-st-mirren",
           "name": "St. Mirren"
         }
-      ]
+      ],
+      "verificationSourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues"
     },
     {
       "associationId": "serbia",
@@ -3129,7 +3175,8 @@
           "id": "serbia-red-star-belgrade",
           "name": "Red Star Belgrade"
         }
-      ]
+      ],
+      "verificationSourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues"
     },
     {
       "associationId": "slovakia",
@@ -3191,7 +3238,8 @@
           "id": "slovakia-fk-zeleziarne-podbrezova",
           "name": "FK Železiarne Podbrezová"
         }
-      ]
+      ],
+      "verificationSourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues"
     },
     {
       "associationId": "slovenia",
@@ -3245,7 +3293,8 @@
           "id": "slovenia-ns-mura",
           "name": "NŠ Mura"
         }
-      ]
+      ],
+      "verificationSourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues"
     },
     {
       "associationId": "spain",
@@ -3339,7 +3388,8 @@
           "id": "spain-villarreal",
           "name": "Villarreal"
         }
-      ]
+      ],
+      "verificationSourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues"
     },
     {
       "associationId": "sweden",
@@ -3417,7 +3467,8 @@
           "id": "sweden-degerfors-if",
           "name": "Degerfors IF"
         }
-      ]
+      ],
+      "verificationSourceUrl": "https://www.svenskfotboll.se/4afe1c/globalassets/svff/dokumentdokumentblock/tavling/arsplaner--seriesammansattningar/2026/faststalld-seriesammansattning-allsvenskan-och-superettan-2026.pdf"
     },
     {
       "associationId": "switzerland",
@@ -3479,7 +3530,8 @@
           "id": "switzerland-servette-fc",
           "name": "Servette FC"
         }
-      ]
+      ],
+      "verificationSourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues"
     },
     {
       "associationId": "turkiye",
@@ -3565,7 +3617,8 @@
           "id": "turkiye-trabzonspor",
           "name": "Trabzonspor"
         }
-      ]
+      ],
+      "verificationSourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues"
     },
     {
       "associationId": "ukraine",
@@ -3643,7 +3696,8 @@
           "id": "ukraine-zorya-luhansk",
           "name": "Zorya Luhansk"
         }
-      ]
+      ],
+      "verificationSourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues"
     },
     {
       "associationId": "wales",
@@ -3721,7 +3775,75 @@
           "id": "wales-trefelin",
           "name": "Trefelin"
         }
-      ]
+      ],
+      "verificationSourceUrl": "https://faw.cymru/cymru-leagues/news/jd-cymru-leagues-2026-27-composition-confirmed/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Citizen of Nowhere – Football Leagues of the World (API-Football roster snapshots)",
+      "url": "https://rankings.citizenofnowhere.org/football/world-leagues",
+      "accessed": "2026-12-02"
+    },
+    {
+      "title": "OpenFootball England 2026/27 fixture and team reference",
+      "url": "https://github.com/openfootball/england/tree/master/2026-27",
+      "accessed": "2026-12-02"
+    },
+    {
+      "title": "OpenFootball Europe 2026/27 fixture reference",
+      "url": "https://github.com/openfootball/europe",
+      "accessed": "2026-12-02"
+    },
+    {
+      "title": "Finland 2026 Veikkausliiga official team stats",
+      "url": "https://www.veikkausliiga.com/tilastot/2026/veikkausliiga/joukkueet/",
+      "accessed": "2026-12-02"
+    },
+    {
+      "title": "Sweden 2026 official Allsvenskan and Superettan composition PDF",
+      "url": "https://www.svenskfotboll.se/4afe1c/globalassets/svff/dokumentdokumentblock/tavling/arsplaner--seriesammansattningar/2026/faststalld-seriesammansattning-allsvenskan-och-superettan-2026.pdf",
+      "accessed": "2026-12-02"
+    },
+    {
+      "title": "Estonia official Premium liiga introduction and calendar",
+      "url": "https://jalgpall.ee/voistlused/premium-liiga/premium-liiga-tutvustus",
+      "accessed": "2026-12-02"
+    },
+    {
+      "title": "Wales official 2026/27 league composition",
+      "url": "https://faw.cymru/cymru-leagues/news/jd-cymru-leagues-2026-27-composition-confirmed/",
+      "accessed": "2026-12-02"
+    },
+    {
+      "title": "Republic of Ireland 2026 LOI club licensing",
+      "url": "https://www.leagueofireland.ie/news/2026-league-ireland-club-licences-awarded/",
+      "accessed": "2026-12-02"
+    },
+    {
+      "title": "Lithuania LFF 2026 cup entrants",
+      "url": "https://www.lff.lt/i-kova-del-fpro-lff-taures-siais-metais-stos-56-komandos/",
+      "accessed": "2026-12-02"
+    },
+    {
+      "title": "Latvia 2026 Virsliga licence report based on LFF announcement",
+      "url": "https://balticfootballnews.com/all-ten-clubs-granted-licences-for-virsliga-2026-season/",
+      "accessed": "2026-12-02"
+    },
+    {
+      "title": "Moldova FMF Liga 7777 2026/27 opening phase",
+      "url": "https://www.fmf.md/noutate/17655/liga-7777-a-fost-stabilit-programul-meciurilor-din-faza-i-editia-202627?lang=en",
+      "accessed": "2026-12-02"
+    },
+    {
+      "title": "Germany official Bundesliga clubs",
+      "url": "https://www.bundesliga.com/en/bundesliga/clubs",
+      "accessed": "2026-12-02"
+    },
+    {
+      "title": "Belarus 2026 standings with 16-team roster",
+      "url": "https://www.globalscorex.com/football/league/vysheyshaya-liga/standings",
+      "accessed": "2026-12-02"
     }
   ]
 }

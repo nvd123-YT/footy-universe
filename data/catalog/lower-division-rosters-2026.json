@@ -338,8 +338,8 @@
       "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
       "clubs": [
         {
-          "id": "england-afc-flyde",
-          "name": "AFC Flyde"
+          "id": "england-afc-fylde",
+          "name": "AFC Fylde"
         },
         {
           "id": "england-aldershot-town",
@@ -2626,6 +2626,13 @@
           "name": "Unirea Slobozia"
         }
       ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Citizen of Nowhere – Football Leagues of the World",
+      "url": "https://rankings.citizenofnowhere.org/football/world-leagues",
+      "accessed": "2026-12-02"
     }
   ]
 }
