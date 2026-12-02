@@ -1,4 +1,7 @@
 export type CompetitionKind = "league" | "cup" | "continental" | "super_cup";
+export type SeasonCalendarType = "calendar-year" | "split-season";
+export type SplitPointsPolicy = "carry" | "halve-floor" | "halve-nearest" | "reset";
+export type SplitGoalDifferencePolicy = "carry" | "reset";
 export type MatchStatus = "scheduled" | "live" | "played" | "postponed";
 export type Position = "GK" | "CB" | "FB" | "DM" | "CM" | "AM" | "W" | "ST";
 export interface Association { id: string; name: string; isoCode: string; region: "north" | "west" | "central" | "south" | "east"; status: "active" | "restricted" | "suspended"; }
@@ -18,20 +21,22 @@ export interface Club {
 export interface LeagueDefinition {
   id: string; associationId: string; name: string; tier: number; clubIds: string[];
   teams: number; legs: number; pointsForWin: number; promotionPlaces: number;
-  relegationPlaces: number; playoffPlaces: number; splitAfterRounds?: number; splitGroups?: number;
+  relegationPlaces: number; playoffPlaces: number; calendarType?: SeasonCalendarType;
+  splitAfterRounds?: number; splitGroups?: number; splitGroupSizes?: number[]; splitGroupLegs?: number[];
+  splitGroupNames?: string[]; splitPointsPolicy?: SplitPointsPolicy; splitGoalDifferencePolicy?: SplitGoalDifferencePolicy;
   verification: "verified" | "provisional"; source?: string; season?: string;
   seasonStart?: string; seasonEnd?: string; playoffFormat?: string; tieBreakers?: string[];
 }
 export interface CompetitionDefinition {
   id: string; name: string; shortName: string; kind: CompetitionKind; associationId?: string;
-  season: string; format: string; entrantClubIds: string[];
+  season: string; format: string; entrantClubIds: string[]; calendarType?: SeasonCalendarType;
   status: "active" | "scheduled" | "completed"; verification: "verified" | "provisional"; source?: string;
 }
 export interface Fixture {
   id: string; date: string; season?: string; competitionId: string; stage: string; round: number;
   homeClubId: string; awayClubId: string; status: MatchStatus; homeGoals: number | null;
   awayGoals: number | null; homeXg?: number; awayXg?: number; matchSeed: number;
-  leg?: 1 | 2; tieId?: string; watched?: boolean;
+  leg?: 1 | 2 | 3; tieId?: string; watched?: boolean;
 }
 export interface MatchStats {
   possession: number; shots: number; shotsOnTarget: number; xg: number; passes: number;
@@ -63,11 +68,13 @@ export interface LeagueDataEntry {
   id: string; associationId: string; name: string; tier: number; clubIds: string[]; legs: number;
   pointsForWin?: number; promotionPlaces?: number; relegationPlaces?: number; playoffPlaces?: number;
   playoffFormat?: string; tieBreakers?: string[]; seasonStart: string; seasonEnd: string;
-  verification: "verified" | "provisional"; source: string; splitAfterRounds?: number; splitGroups?: number;
+  verification: "verified" | "provisional"; source: string; season?: string; calendarType?: SeasonCalendarType;
+  splitAfterRounds?: number; splitGroups?: number; splitGroupSizes?: number[]; splitGroupLegs?: number[];
+  splitGroupNames?: string[]; splitPointsPolicy?: SplitPointsPolicy; splitGoalDifferencePolicy?: SplitGoalDifferencePolicy;
 }
 export interface CompetitionDataEntry {
   id: string; name: string; shortName: string; kind: "cup" | "super_cup"; associationId: string;
-  season: string; format: string; entrantClubIds: string[]; source: string; verification: "verified" | "provisional";
+  season: string; format: string; entrantClubIds: string[]; source: string; verification: "verified" | "provisional"; calendarType?: SeasonCalendarType;
 }
 export interface WorldDataPack {
   kind: "footy-universe-data-pack"; schemaVersion: 1; season: string; seed?: number;
