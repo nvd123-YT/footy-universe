@@ -1,0 +1,115 @@
+{
+  "associationId": "liechtenstein",
+  "association": "Liechtenstein",
+  "season": "2026/27",
+  "name": "Liechtensteiner Cup",
+  "competitionType": "domestic-cup-only",
+  "entrantCount": 18,
+  "sourceVerification": "official-federation-schedule",
+  "sourceUrl": "https://www.lfv.li/nationale-wettbewerbe/interum-fl-cup/spielplan-2026/2027",
+  "winnerQualification": {
+    "competition": "UEFA Conference League",
+    "stage": "Qualifying phase",
+    "season": "2027/28",
+    "sourceUrl": "https://www.lfv.li/breitenfussball/vereinsfussball/erwachsenenfussball"
+  },
+  "stages": [
+    {
+      "stage": "Preliminary round 1",
+      "dates": [
+        "2026-08-07",
+        "2026-08-09"
+      ],
+      "byeTeams": [
+        "FC Ruggell 3",
+        "FC Schaan 1"
+      ],
+      "entrants": [
+        "FC Balzers 2",
+        "FC Balzers 3",
+        "FC Ruggell 2",
+        "FC Ruggell 3",
+        "FC Schaan 1",
+        "FC Schaan 2",
+        "FC Triesen 1",
+        "FC Triesen 2",
+        "FC Triesenberg 1",
+        "FC Triesenberg 2",
+        "FC Vaduz 2",
+        "FC Vaduz 3",
+        "USV Eschen/Mauren 2",
+        "USV Eschen/Mauren 3"
+      ]
+    },
+    {
+      "stage": "Preliminary round 2",
+      "dates": [
+        "2026-09-08",
+        "2026-09-09",
+        "2026-09-17"
+      ],
+      "note": "R1 winners plus the two bye teams"
+    },
+    {
+      "stage": "Quarter-finals",
+      "dates": [
+        "2026-10-27",
+        "2026-10-28",
+        "2026-11-03"
+      ],
+      "directEntrants": [
+        "FC Balzers 1",
+        "FC Ruggell 1",
+        "FC Vaduz 1",
+        "USV Eschen/Mauren 1"
+      ]
+    },
+    {
+      "stage": "Semi-finals",
+      "dates": [
+        "2027-04-06",
+        "2027-04-07"
+      ],
+      "currentPairings": [
+        [
+          "FC Ruggell 1",
+          "FC Vaduz 1"
+        ],
+        [
+          "FC Balzers 1",
+          "USV Eschen/Mauren 1"
+        ]
+      ]
+    },
+    {
+      "stage": "Final",
+      "dates": [],
+      "dateStatus": "To be announced"
+    }
+  ],
+  "entrants": [
+    "FC Balzers 1",
+    "FC Balzers 2",
+    "FC Balzers 3",
+    "FC Ruggell 1",
+    "FC Ruggell 2",
+    "FC Ruggell 3",
+    "FC Schaan 1",
+    "FC Schaan 2",
+    "FC Triesen 1",
+    "FC Triesen 2",
+    "FC Triesenberg 1",
+    "FC Triesenberg 2",
+    "FC Vaduz 1",
+    "FC Vaduz 2",
+    "FC Vaduz 3",
+    "USV Eschen/Mauren 1",
+    "USV Eschen/Mauren 2",
+    "USV Eschen/Mauren 3"
+  ],
+  "rulesNotes": [
+    "Liechtenstein has no domestic league; its clubs play in other national league systems, predominantly within the Swiss football pyramid.",
+    "The four highest-ranked first teams enter directly in the quarter-finals.",
+    "Reserve sides are separate cup entrants and must be kept separate from their senior sides."
+  ]
+}

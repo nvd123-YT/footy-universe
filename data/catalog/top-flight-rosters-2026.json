@@ -1,0 +1,3727 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-02",
+  "seasonScope": [
+    "2026/27",
+    "2026"
+  ],
+  "sourceMethodology": {
+    "title": "Football Leagues of the World – API-Football-derived association rosters",
+    "url": "https://rankings.citizenofnowhere.org/football/world-leagues",
+    "description": "Nightly API-Football league rosters matched to a club database; use as a discovery and roster candidate source, not as a definitive federation record.",
+    "accessed": "2026-12-02"
+  },
+  "coverage": {
+    "uefaAssociations": 55,
+    "domesticLeagueAssociations": 54,
+    "leagueCandidates": 54,
+    "liechtensteinIsCupOnly": true
+  },
+  "entries": [
+    {
+      "associationId": "albania",
+      "association": "Albania",
+      "season": "2026/27",
+      "calendarType": "split-season",
+      "tier": 1,
+      "competition": "Abissnet Superiore",
+      "expectedTeams": 10,
+      "actualTeams": 10,
+      "status": "aggregator-provisional",
+      "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
+      "clubs": [
+        {
+          "id": "albania-af-elbasani",
+          "name": "AF Elbasani"
+        },
+        {
+          "id": "albania-fc-dinamo-city",
+          "name": "FC Dinamo City"
+        },
+        {
+          "id": "albania-fk-egnatia",
+          "name": "FK Egnatia"
+        },
+        {
+          "id": "albania-kf-laci",
+          "name": "KF Laçi"
+        },
+        {
+          "id": "albania-kf-partizani",
+          "name": "KF Partizani"
+        },
+        {
+          "id": "albania-kf-tirana",
+          "name": "KF Tirana"
+        },
+        {
+          "id": "albania-ks-skenderbeu-korce",
+          "name": "KS Skënderbeu Korçë"
+        },
+        {
+          "id": "albania-ks-teuta-durres",
+          "name": "KS Teuta Durrës"
+        },
+        {
+          "id": "albania-ks-vllaznia",
+          "name": "KS Vllaznia"
+        },
+        {
+          "id": "albania-vora-fk",
+          "name": "Vora FK"
+        }
+      ]
+    },
+    {
+      "associationId": "andorra",
+      "association": "Andorra",
+      "season": "2026/27",
+      "calendarType": "split-season",
+      "tier": 1,
+      "competition": "Primera Divisió",
+      "expectedTeams": 10,
+      "actualTeams": 10,
+      "status": "aggregator-provisional",
+      "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
+      "clubs": [
+        {
+          "id": "andorra-ac-d-escaldes",
+          "name": "AC d'Escaldes"
+        },
+        {
+          "id": "andorra-ce-carroi",
+          "name": "CE Carroi"
+        },
+        {
+          "id": "andorra-ce-casa-de-portugal",
+          "name": "CE Casa de Portugal"
+        },
+        {
+          "id": "andorra-cf-esperanca-d-andorra",
+          "name": "CF Esperança d'Andorra"
+        },
+        {
+          "id": "andorra-fc-ordino",
+          "name": "FC Ordino"
+        },
+        {
+          "id": "andorra-fc-ranger-s",
+          "name": "FC Rànger's"
+        },
+        {
+          "id": "andorra-fc-santa-coloma",
+          "name": "FC Santa Coloma"
+        },
+        {
+          "id": "andorra-inter-club-d-escaldes",
+          "name": "Inter Club d'Escaldes"
+        },
+        {
+          "id": "andorra-penya-encarnada",
+          "name": "Penya Encarnada"
+        },
+        {
+          "id": "andorra-sporting-club-d-escaldes",
+          "name": "Sporting Club d'Escaldes"
+        }
+      ]
+    },
+    {
+      "associationId": "armenia",
+      "association": "Armenia",
+      "season": "2026/27",
+      "calendarType": "split-season",
+      "tier": 1,
+      "competition": "Armenian Premier League",
+      "expectedTeams": 12,
+      "actualTeams": 12,
+      "status": "aggregator-provisional",
+      "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
+      "clubs": [
+        {
+          "id": "armenia-alashkert-martuni",
+          "name": "Alashkert Martuni"
+        },
+        {
+          "id": "armenia-ararat-yerevan",
+          "name": "Ararat Yerevan"
+        },
+        {
+          "id": "armenia-bkma-yerevan",
+          "name": "BKMA Yerevan"
+        },
+        {
+          "id": "armenia-fc-ararat-armenia",
+          "name": "FC Ararat-Armenia"
+        },
+        {
+          "id": "armenia-fc-gandzasar-kapan",
+          "name": "FC Gandzasar Kapan"
+        },
+        {
+          "id": "armenia-fc-noah",
+          "name": "FC Noah"
+        },
+        {
+          "id": "armenia-fc-shirak",
+          "name": "FC Shirak"
+        },
+        {
+          "id": "armenia-fc-syunik",
+          "name": "FC Syunik"
+        },
+        {
+          "id": "armenia-fc-urartu",
+          "name": "FC Urartu"
+        },
+        {
+          "id": "armenia-fc-van",
+          "name": "FC Van"
+        },
+        {
+          "id": "armenia-pyunik-yerevan",
+          "name": "Pyunik Yerevan"
+        },
+        {
+          "id": "armenia-sardarapat-fc",
+          "name": "Sardarapat FC"
+        }
+      ]
+    },
+    {
+      "associationId": "austria",
+      "association": "Austria",
+      "season": "2026/27",
+      "calendarType": "split-season",
+      "tier": 1,
+      "competition": "Austrian Bundesliga",
+      "expectedTeams": 12,
+      "actualTeams": 12,
+      "status": "aggregator-provisional",
+      "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
+      "clubs": [
+        {
+          "id": "austria-fc-red-bull-salzburg",
+          "name": "FC Red Bull Salzburg"
+        },
+        {
+          "id": "austria-fk-austria-wien",
+          "name": "FK Austria Wien"
+        },
+        {
+          "id": "austria-grazer-ak",
+          "name": "Grazer AK"
+        },
+        {
+          "id": "austria-lask-linz",
+          "name": "LASK Linz"
+        },
+        {
+          "id": "austria-sc-austria-lustenau",
+          "name": "SC Austria Lustenau"
+        },
+        {
+          "id": "austria-sc-rheindorf-altach",
+          "name": "SC Rheindorf Altach"
+        },
+        {
+          "id": "austria-sk-rapid-wien",
+          "name": "SK Rapid Wien"
+        },
+        {
+          "id": "austria-sk-sturm-graz",
+          "name": "SK Sturm Graz"
+        },
+        {
+          "id": "austria-sv-ried",
+          "name": "SV Ried"
+        },
+        {
+          "id": "austria-tsv-hartberg",
+          "name": "TSV Hartberg"
+        },
+        {
+          "id": "austria-wolfsberger-ac",
+          "name": "Wolfsberger AC"
+        },
+        {
+          "id": "austria-wsg-tirol",
+          "name": "WSG Tirol"
+        }
+      ]
+    },
+    {
+      "associationId": "azerbaijan",
+      "association": "Azerbaijan",
+      "season": "2026/27",
+      "calendarType": "split-season",
+      "tier": 1,
+      "competition": "Premyer Liqa",
+      "expectedTeams": 12,
+      "actualTeams": 12,
+      "status": "aggregator-provisional",
+      "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
+      "clubs": [
+        {
+          "id": "azerbaijan-araz-nakhchivan",
+          "name": "Araz Nakhchivan"
+        },
+        {
+          "id": "azerbaijan-fc-kapaz-ganja",
+          "name": "FC Kapaz Ganja"
+        },
+        {
+          "id": "azerbaijan-fk-karabakh",
+          "name": "FK Karabakh"
+        },
+        {
+          "id": "azerbaijan-fk-qabala",
+          "name": "FK Qäbälä"
+        },
+        {
+          "id": "azerbaijan-fk-standard-sumgayit",
+          "name": "FK Standard Sumgayit"
+        },
+        {
+          "id": "azerbaijan-imisli-fk",
+          "name": "İmişli FK"
+        },
+        {
+          "id": "azerbaijan-pfc-neftchi",
+          "name": "PFC Neftchi"
+        },
+        {
+          "id": "azerbaijan-pfc-turan-tauz",
+          "name": "PFC Turan Tauz"
+        },
+        {
+          "id": "azerbaijan-sabah-fk",
+          "name": "Sabah FK"
+        },
+        {
+          "id": "azerbaijan-shafa-baku",
+          "name": "Shafa Baku"
+        },
+        {
+          "id": "azerbaijan-shamakhi-fk",
+          "name": "Shamakhi FK"
+        },
+        {
+          "id": "azerbaijan-zira-fk",
+          "name": "Zira FK"
+        }
+      ]
+    },
+    {
+      "associationId": "belarus",
+      "association": "Belarus",
+      "season": "2026",
+      "calendarType": "calendar-year",
+      "tier": 1,
+      "competition": "Vysshaya Liga",
+      "expectedTeams": 16,
+      "actualTeams": 16,
+      "status": "secondary-cross-checked",
+      "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
+      "clubs": [
+        {
+          "id": "belarus-arsenal-dzerzhinsk",
+          "name": "Arsenal Dzerzhinsk"
+        },
+        {
+          "id": "belarus-baranovichi",
+          "name": "Baranovichi"
+        },
+        {
+          "id": "belarus-bate-borisov",
+          "name": "BATE Borisov"
+        },
+        {
+          "id": "belarus-belshina",
+          "name": "Belshina"
+        },
+        {
+          "id": "belarus-dinamo-brest",
+          "name": "Dinamo Brest"
+        },
+        {
+          "id": "belarus-dinamo-minsk",
+          "name": "Dinamo Minsk"
+        },
+        {
+          "id": "belarus-dnepr-mogilev",
+          "name": "Dnepr Mogilev"
+        },
+        {
+          "id": "belarus-gomel",
+          "name": "Gomel"
+        },
+        {
+          "id": "belarus-isloch-minsk",
+          "name": "Isloch Minsk"
+        },
+        {
+          "id": "belarus-maxline-vitebsk",
+          "name": "Maxline Vitebsk"
+        },
+        {
+          "id": "belarus-minsk",
+          "name": "Minsk"
+        },
+        {
+          "id": "belarus-naftan-novopolotsk",
+          "name": "Naftan Novopolotsk"
+        },
+        {
+          "id": "belarus-neman-grodno",
+          "name": "Neman Grodno"
+        },
+        {
+          "id": "belarus-slavia-mozyr",
+          "name": "Slavia Mozyr"
+        },
+        {
+          "id": "belarus-torpedo-belaz-zhodino",
+          "name": "Torpedo-BelAZ Zhodino"
+        },
+        {
+          "id": "belarus-vitebsk",
+          "name": "Vitebsk"
+        }
+      ]
+    },
+    {
+      "associationId": "belgium",
+      "association": "Belgium",
+      "season": "2026/27",
+      "calendarType": "split-season",
+      "tier": 1,
+      "competition": "Jupiler Pro League",
+      "expectedTeams": 18,
+      "actualTeams": 18,
+      "status": "aggregator-provisional",
+      "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
+      "clubs": [
+        {
+          "id": "belgium-cercle-brugge",
+          "name": "Cercle Brugge"
+        },
+        {
+          "id": "belgium-charleroi",
+          "name": "Charleroi"
+        },
+        {
+          "id": "belgium-club-brugge",
+          "name": "Club Brugge"
+        },
+        {
+          "id": "belgium-kaa-gent",
+          "name": "KAA Gent"
+        },
+        {
+          "id": "belgium-ksk-beveren",
+          "name": "KSK Beveren"
+        },
+        {
+          "id": "belgium-kv-kortrijk",
+          "name": "KV Kortrijk"
+        },
+        {
+          "id": "belgium-kv-mechelen",
+          "name": "KV Mechelen"
+        },
+        {
+          "id": "belgium-kvc-westerlo",
+          "name": "KVC Westerlo"
+        },
+        {
+          "id": "belgium-lommel-sk",
+          "name": "Lommel SK"
+        },
+        {
+          "id": "belgium-oud-heverlee-leuven",
+          "name": "Oud Heverlee Leuven"
+        },
+        {
+          "id": "belgium-raa-louvieroise",
+          "name": "RAA Louviéroise"
+        },
+        {
+          "id": "belgium-racing-genk",
+          "name": "Racing Genk"
+        },
+        {
+          "id": "belgium-royal-antwerp-fc",
+          "name": "Royal Antwerp FC"
+        },
+        {
+          "id": "belgium-rsc-anderlecht",
+          "name": "RSC Anderlecht"
+        },
+        {
+          "id": "belgium-sint-truidense-vv",
+          "name": "Sint-Truidense VV"
+        },
+        {
+          "id": "belgium-standard-liege",
+          "name": "Standard Liège"
+        },
+        {
+          "id": "belgium-sv-zulte-waregem",
+          "name": "SV Zulte-Waregem"
+        },
+        {
+          "id": "belgium-union-st-gilloise",
+          "name": "Union St. Gilloise"
+        }
+      ]
+    },
+    {
+      "associationId": "bosnia-herzegovina",
+      "association": "Bosnia and Herzegovina",
+      "season": "2026/27",
+      "calendarType": "split-season",
+      "tier": 1,
+      "competition": "Premijer Liga",
+      "expectedTeams": 10,
+      "actualTeams": 10,
+      "status": "aggregator-provisional",
+      "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
+      "clubs": [
+        {
+          "id": "bosnia-herzegovina-bsk-banja-luka",
+          "name": "BSK Banja Luka"
+        },
+        {
+          "id": "bosnia-herzegovina-fk-borac-banja-luka",
+          "name": "FK Borac Banja Luka"
+        },
+        {
+          "id": "bosnia-herzegovina-fk-radnik-bijeljina",
+          "name": "FK Radnik Bijeljina"
+        },
+        {
+          "id": "bosnia-herzegovina-fk-sarajevo",
+          "name": "FK Sarajevo"
+        },
+        {
+          "id": "bosnia-herzegovina-fk-sloga-doboj",
+          "name": "FK Sloga Doboj"
+        },
+        {
+          "id": "bosnia-herzegovina-fk-velez-mostar",
+          "name": "FK Velež Mostar"
+        },
+        {
+          "id": "bosnia-herzegovina-nk-celik-zenica",
+          "name": "NK Čelik Zenica"
+        },
+        {
+          "id": "bosnia-herzegovina-nk-siroki-brijeg",
+          "name": "NK Široki Brijeg"
+        },
+        {
+          "id": "bosnia-herzegovina-nk-zeljeznicar",
+          "name": "NK Željezničar"
+        },
+        {
+          "id": "bosnia-herzegovina-hsk-zrinjski-mostar",
+          "name": "HŠK Zrinjski Mostar"
+        }
+      ]
+    },
+    {
+      "associationId": "bulgaria",
+      "association": "Bulgaria",
+      "season": "2026/27",
+      "calendarType": "split-season",
+      "tier": 1,
+      "competition": "First Professional Football League",
+      "expectedTeams": 14,
+      "actualTeams": 14,
+      "status": "aggregator-provisional",
+      "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
+      "clubs": [
+        {
+          "id": "bulgaria-botev-plovdiv",
+          "name": "Botev Plovdiv"
+        },
+        {
+          "id": "bulgaria-botev-vratsa",
+          "name": "Botev Vratsa"
+        },
+        {
+          "id": "bulgaria-cska-sofia",
+          "name": "CSKA Sofia"
+        },
+        {
+          "id": "bulgaria-dunav-rousse",
+          "name": "Dunav Rousse"
+        },
+        {
+          "id": "bulgaria-fc-arda-kardzhali",
+          "name": "FC Arda Kardzhali"
+        },
+        {
+          "id": "bulgaria-fc-cska-1948-sofia",
+          "name": "FC CSKA 1948 Sofia"
+        },
+        {
+          "id": "bulgaria-lokomotiv-plovdiv",
+          "name": "Lokomotiv Plovdiv"
+        },
+        {
+          "id": "bulgaria-lokomotiv-sofia",
+          "name": "Lokomotiv Sofia"
+        },
+        {
+          "id": "bulgaria-pfc-cherno-more-varna",
+          "name": "PFC Cherno More Varna"
+        },
+        {
+          "id": "bulgaria-pfc-levski-sofia",
+          "name": "PFC Levski Sofia"
+        },
+        {
+          "id": "bulgaria-pfc-ludogorets-razgrad",
+          "name": "PFC Ludogorets Razgrad"
+        },
+        {
+          "id": "bulgaria-pfc-septemvri-sofia",
+          "name": "PFC Septemvri Sofia"
+        },
+        {
+          "id": "bulgaria-pfc-slavia-sofia",
+          "name": "PFC Slavia Sofia"
+        },
+        {
+          "id": "bulgaria-pfc-spartak-varna",
+          "name": "PFC Spartak Varna"
+        }
+      ]
+    },
+    {
+      "associationId": "croatia",
+      "association": "Croatia",
+      "season": "2026/27",
+      "calendarType": "split-season",
+      "tier": 1,
+      "competition": "HNL",
+      "expectedTeams": 10,
+      "actualTeams": 10,
+      "status": "aggregator-provisional",
+      "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
+      "clubs": [
+        {
+          "id": "croatia-dinamo-zagreb",
+          "name": "Dinamo Zagreb"
+        },
+        {
+          "id": "croatia-hajduk-split",
+          "name": "Hajduk Split"
+        },
+        {
+          "id": "croatia-hnk-gorica",
+          "name": "HNK Gorica"
+        },
+        {
+          "id": "croatia-istra-1961-pula",
+          "name": "Istra 1961 Pula"
+        },
+        {
+          "id": "croatia-lokomotiva-zagreb",
+          "name": "Lokomotiva Zagreb"
+        },
+        {
+          "id": "croatia-nk-osijek",
+          "name": "NK Osijek"
+        },
+        {
+          "id": "croatia-nk-rijeka",
+          "name": "NK Rijeka"
+        },
+        {
+          "id": "croatia-nk-rudes",
+          "name": "NK Rudeš"
+        },
+        {
+          "id": "croatia-nk-slaven-koprivnica",
+          "name": "NK Slaven Koprivnica"
+        },
+        {
+          "id": "croatia-nk-varazdin",
+          "name": "NK Varaždin"
+        }
+      ]
+    },
+    {
+      "associationId": "cyprus",
+      "association": "Cyprus",
+      "season": "2026/27",
+      "calendarType": "split-season",
+      "tier": 1,
+      "competition": "Cyprus First Division",
+      "expectedTeams": 14,
+      "actualTeams": 14,
+      "status": "official-federation-list",
+      "sourceUrl": "https://www.uefa.com/nationalassociations/",
+      "clubs": [
+        {
+          "id": "cyprus-ac-omonia",
+          "name": "AC Omonia"
+        },
+        {
+          "id": "cyprus-aek-larnaca",
+          "name": "AEK Larnaca"
+        },
+        {
+          "id": "cyprus-ael-limassol",
+          "name": "AEL Limassol"
+        },
+        {
+          "id": "cyprus-anorthosis-famagusta",
+          "name": "Anorthosis Famagusta"
+        },
+        {
+          "id": "cyprus-apoel-fc",
+          "name": "APOEL FC"
+        },
+        {
+          "id": "cyprus-apollon-limassol-fc",
+          "name": "Apollon Limassol FC"
+        },
+        {
+          "id": "cyprus-aris-limassol-fc",
+          "name": "Aris Limassol FC"
+        },
+        {
+          "id": "cyprus-eny-digenis-ypsonas",
+          "name": "ENY Digenis Ypsonas"
+        },
+        {
+          "id": "cyprus-karmiotissa-fc",
+          "name": "Karmiotissa FC"
+        },
+        {
+          "id": "cyprus-nea-salamis-famagusta",
+          "name": "Nea Salamis Famagusta"
+        },
+        {
+          "id": "cyprus-olympiakos-nicosia-fc",
+          "name": "Olympiakos Nicosia FC"
+        },
+        {
+          "id": "cyprus-omonia-aradippou",
+          "name": "Omonia Aradippou"
+        },
+        {
+          "id": "cyprus-pac-omonia-29m",
+          "name": "PAC Omonia 29M"
+        },
+        {
+          "id": "cyprus-pafos-fc",
+          "name": "Pafos FC"
+        }
+      ]
+    },
+    {
+      "associationId": "czechia",
+      "association": "Czechia",
+      "season": "2026/27",
+      "calendarType": "split-season",
+      "tier": 1,
+      "competition": "Chance Liga",
+      "expectedTeams": 16,
+      "actualTeams": 16,
+      "status": "aggregator-provisional",
+      "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
+      "clubs": [
+        {
+          "id": "czechia-ac-sparta-praha",
+          "name": "AC Sparta Praha"
+        },
+        {
+          "id": "czechia-bohemians-1905",
+          "name": "Bohemians 1905"
+        },
+        {
+          "id": "czechia-fc-banik-ostrava",
+          "name": "FC Baník Ostrava"
+        },
+        {
+          "id": "czechia-fc-brno",
+          "name": "FC Brno"
+        },
+        {
+          "id": "czechia-fc-slovacko",
+          "name": "FC Slovácko"
+        },
+        {
+          "id": "czechia-fc-slovan-liberec",
+          "name": "FC Slovan Liberec"
+        },
+        {
+          "id": "czechia-fc-viktoria-plzen",
+          "name": "FC Viktoria Plzeň"
+        },
+        {
+          "id": "czechia-fc-zlin",
+          "name": "FC Zlín"
+        },
+        {
+          "id": "czechia-fk-jablonec-97",
+          "name": "FK Jablonec 97"
+        },
+        {
+          "id": "czechia-fk-mlada-boleslav",
+          "name": "FK Mladá Boleslav"
+        },
+        {
+          "id": "czechia-fk-pardubice",
+          "name": "FK Pardubice"
+        },
+        {
+          "id": "czechia-fk-teplice",
+          "name": "FK Teplice"
+        },
+        {
+          "id": "czechia-hradec-kralove-fc",
+          "name": "Hradec Králové FC"
+        },
+        {
+          "id": "czechia-sk-artis-brno",
+          "name": "SK Artis Brno"
+        },
+        {
+          "id": "czechia-sk-sigma-olomouc",
+          "name": "SK Sigma Olomouc"
+        },
+        {
+          "id": "czechia-sk-slavia-praha",
+          "name": "SK Slavia Praha"
+        }
+      ]
+    },
+    {
+      "associationId": "denmark",
+      "association": "Denmark",
+      "season": "2026/27",
+      "calendarType": "split-season",
+      "tier": 1,
+      "competition": "3F Superliga",
+      "expectedTeams": 12,
+      "actualTeams": 12,
+      "status": "aggregator-provisional",
+      "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
+      "clubs": [
+        {
+          "id": "denmark-ac-horsens",
+          "name": "AC Horsens"
+        },
+        {
+          "id": "denmark-agf-aarhus",
+          "name": "AGF Aarhus"
+        },
+        {
+          "id": "denmark-br-ndby-if",
+          "name": "Brøndby IF"
+        },
+        {
+          "id": "denmark-fc-k-benhavn",
+          "name": "FC København"
+        },
+        {
+          "id": "denmark-fc-midtjylland",
+          "name": "FC Midtjylland"
+        },
+        {
+          "id": "denmark-fc-nordsj-lland",
+          "name": "FC Nordsjælland"
+        },
+        {
+          "id": "denmark-lyngby-bk",
+          "name": "Lyngby BK"
+        },
+        {
+          "id": "denmark-odense-bk",
+          "name": "Odense BK"
+        },
+        {
+          "id": "denmark-randers-fc",
+          "name": "Randers FC"
+        },
+        {
+          "id": "denmark-silkeborg-if",
+          "name": "Silkeborg IF"
+        },
+        {
+          "id": "denmark-s-nderjyske",
+          "name": "SønderjyskE"
+        },
+        {
+          "id": "denmark-viborg-ff",
+          "name": "Viborg FF"
+        }
+      ]
+    },
+    {
+      "associationId": "england",
+      "association": "England",
+      "season": "2026/27",
+      "calendarType": "split-season",
+      "tier": 1,
+      "competition": "Premier League",
+      "expectedTeams": 20,
+      "actualTeams": 20,
+      "status": "aggregator-provisional",
+      "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
+      "clubs": [
+        {
+          "id": "england-afc-bournemouth",
+          "name": "AFC Bournemouth"
+        },
+        {
+          "id": "england-arsenal",
+          "name": "Arsenal"
+        },
+        {
+          "id": "england-aston-villa",
+          "name": "Aston Villa"
+        },
+        {
+          "id": "england-brentford",
+          "name": "Brentford"
+        },
+        {
+          "id": "england-brighton-hove-albion",
+          "name": "Brighton & Hove Albion"
+        },
+        {
+          "id": "england-chelsea",
+          "name": "Chelsea"
+        },
+        {
+          "id": "england-coventry-city",
+          "name": "Coventry City"
+        },
+        {
+          "id": "england-crystal-palace",
+          "name": "Crystal Palace"
+        },
+        {
+          "id": "england-everton",
+          "name": "Everton"
+        },
+        {
+          "id": "england-fulham",
+          "name": "Fulham"
+        },
+        {
+          "id": "england-hull-city",
+          "name": "Hull City"
+        },
+        {
+          "id": "england-ipswich-town",
+          "name": "Ipswich Town"
+        },
+        {
+          "id": "england-leeds-united",
+          "name": "Leeds United"
+        },
+        {
+          "id": "england-liverpool",
+          "name": "Liverpool"
+        },
+        {
+          "id": "england-manchester-city",
+          "name": "Manchester City"
+        },
+        {
+          "id": "england-manchester-united",
+          "name": "Manchester United"
+        },
+        {
+          "id": "england-newcastle-united",
+          "name": "Newcastle United"
+        },
+        {
+          "id": "england-nottingham-forest",
+          "name": "Nottingham Forest"
+        },
+        {
+          "id": "england-sunderland",
+          "name": "Sunderland"
+        },
+        {
+          "id": "england-tottenham-hotspur",
+          "name": "Tottenham Hotspur"
+        }
+      ]
+    },
+    {
+      "associationId": "estonia",
+      "association": "Estonia",
+      "season": "2026",
+      "calendarType": "calendar-year",
+      "tier": 1,
+      "competition": "Meistriliiga",
+      "expectedTeams": 10,
+      "actualTeams": 10,
+      "status": "official-federation-list",
+      "sourceUrl": "https://www.uefa.com/nationalassociations/",
+      "clubs": [
+        {
+          "id": "estonia-tallinna-fc-flora",
+          "name": "Tallinna FC Flora"
+        },
+        {
+          "id": "estonia-tallinna-fci-levadia",
+          "name": "Tallinna FCI Levadia"
+        },
+        {
+          "id": "estonia-nomme-kalju-fc",
+          "name": "Nõmme Kalju FC"
+        },
+        {
+          "id": "estonia-paide-linnameeskond",
+          "name": "Paide Linnameeskond"
+        },
+        {
+          "id": "estonia-jk-narva-trans",
+          "name": "JK Narva Trans"
+        },
+        {
+          "id": "estonia-parnu-jk-vaprus",
+          "name": "Pärnu JK Vaprus"
+        },
+        {
+          "id": "estonia-harju-jk-laagri",
+          "name": "Harju JK Laagri"
+        },
+        {
+          "id": "estonia-tartu-jk-tammeka",
+          "name": "Tartu JK Tammeka"
+        },
+        {
+          "id": "estonia-fc-kuressaare",
+          "name": "FC Kuressaare"
+        },
+        {
+          "id": "estonia-fc-nomme-united",
+          "name": "FC Nõmme United"
+        }
+      ]
+    },
+    {
+      "associationId": "faroe-islands",
+      "association": "Faroe Islands",
+      "season": "2026",
+      "calendarType": "calendar-year",
+      "tier": 1,
+      "competition": "Meistaradeildin",
+      "expectedTeams": 10,
+      "actualTeams": 10,
+      "status": "aggregator-provisional",
+      "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
+      "clubs": [
+        {
+          "id": "faroe-islands-07-vestur",
+          "name": "07 Vestur"
+        },
+        {
+          "id": "faroe-islands-argja-boltfelag",
+          "name": "Argja Bóltfelag"
+        },
+        {
+          "id": "faroe-islands-b36-torshavn",
+          "name": "B36 Tórshavn"
+        },
+        {
+          "id": "faroe-islands-b68-toftir",
+          "name": "B68 Toftir"
+        },
+        {
+          "id": "faroe-islands-eb-streymur",
+          "name": "EB/Streymur"
+        },
+        {
+          "id": "faroe-islands-hb-torshavn",
+          "name": "HB Tórshavn"
+        },
+        {
+          "id": "faroe-islands-ki-klaksvik",
+          "name": "KÍ Klaksvík"
+        },
+        {
+          "id": "faroe-islands-nsi-runavik",
+          "name": "NSÍ Runavík"
+        },
+        {
+          "id": "faroe-islands-skala-if",
+          "name": "Skála ÍF"
+        },
+        {
+          "id": "faroe-islands-vikingur-g-ta",
+          "name": "Víkingur Gøta"
+        }
+      ]
+    },
+    {
+      "associationId": "finland",
+      "association": "Finland",
+      "season": "2026",
+      "calendarType": "calendar-year",
+      "tier": 1,
+      "competition": "Veikkausliiga",
+      "expectedTeams": 12,
+      "actualTeams": 12,
+      "status": "official-federation-list",
+      "sourceUrl": "https://www.uefa.com/nationalassociations/",
+      "clubs": [
+        {
+          "id": "finland-ac-oulu",
+          "name": "AC Oulu"
+        },
+        {
+          "id": "finland-fc-inter",
+          "name": "FC Inter"
+        },
+        {
+          "id": "finland-fc-lahti",
+          "name": "FC Lahti"
+        },
+        {
+          "id": "finland-ff-jaro",
+          "name": "FF Jaro"
+        },
+        {
+          "id": "finland-hjk",
+          "name": "HJK"
+        },
+        {
+          "id": "finland-if-gnistan",
+          "name": "IF Gnistan"
+        },
+        {
+          "id": "finland-ifk-mariehamn",
+          "name": "IFK Mariehamn"
+        },
+        {
+          "id": "finland-ilves",
+          "name": "Ilves"
+        },
+        {
+          "id": "finland-kups",
+          "name": "KuPS"
+        },
+        {
+          "id": "finland-sjk",
+          "name": "SJK"
+        },
+        {
+          "id": "finland-tps",
+          "name": "TPS"
+        },
+        {
+          "id": "finland-vps",
+          "name": "VPS"
+        }
+      ]
+    },
+    {
+      "associationId": "france",
+      "association": "France",
+      "season": "2026/27",
+      "calendarType": "split-season",
+      "tier": 1,
+      "competition": "Ligue 1",
+      "expectedTeams": 18,
+      "actualTeams": 18,
+      "status": "aggregator-provisional",
+      "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
+      "clubs": [
+        {
+          "id": "france-aj-auxerre",
+          "name": "AJ Auxerre"
+        },
+        {
+          "id": "france-angers-sco",
+          "name": "Angers SCO"
+        },
+        {
+          "id": "france-as-monaco",
+          "name": "AS Monaco"
+        },
+        {
+          "id": "france-fc-lorient",
+          "name": "FC Lorient"
+        },
+        {
+          "id": "france-le-havre-ac",
+          "name": "Le Havre AC"
+        },
+        {
+          "id": "france-le-mans-fc",
+          "name": "Le Mans FC"
+        },
+        {
+          "id": "france-lille-osc",
+          "name": "Lille OSC"
+        },
+        {
+          "id": "france-ogc-nice",
+          "name": "OGC Nice"
+        },
+        {
+          "id": "france-olympique-lyonnais",
+          "name": "Olympique Lyonnais"
+        },
+        {
+          "id": "france-olympique-marseille",
+          "name": "Olympique Marseille"
+        },
+        {
+          "id": "france-paris-fc",
+          "name": "Paris FC"
+        },
+        {
+          "id": "france-paris-saint-germain",
+          "name": "Paris Saint-Germain"
+        },
+        {
+          "id": "france-rc-lens",
+          "name": "RC Lens"
+        },
+        {
+          "id": "france-rc-strasbourg",
+          "name": "RC Strasbourg"
+        },
+        {
+          "id": "france-stade-brestois",
+          "name": "Stade Brestois"
+        },
+        {
+          "id": "france-stade-rennais-fc",
+          "name": "Stade Rennais FC"
+        },
+        {
+          "id": "france-toulouse-fc",
+          "name": "Toulouse FC"
+        },
+        {
+          "id": "france-troyes-ac",
+          "name": "Troyes AC"
+        }
+      ]
+    },
+    {
+      "associationId": "georgia",
+      "association": "Georgia",
+      "season": "2026",
+      "calendarType": "calendar-year",
+      "tier": 1,
+      "competition": "Erovnuli Liga",
+      "expectedTeams": 10,
+      "actualTeams": 10,
+      "status": "aggregator-provisional",
+      "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
+      "clubs": [
+        {
+          "id": "georgia-dinamo-batumi",
+          "name": "Dinamo Batumi"
+        },
+        {
+          "id": "georgia-dinamo-tbilisi",
+          "name": "Dinamo Tbilisi"
+        },
+        {
+          "id": "georgia-fc-dila-gori",
+          "name": "FC Dila Gori"
+        },
+        {
+          "id": "georgia-fc-gagra",
+          "name": "FC Gagra"
+        },
+        {
+          "id": "georgia-fc-iberia-1999",
+          "name": "FC Iberia 1999"
+        },
+        {
+          "id": "georgia-fc-meshakhte-tkibuli",
+          "name": "FC Meshakhte Tkibuli"
+        },
+        {
+          "id": "georgia-fc-rustavi",
+          "name": "FC Rustavi"
+        },
+        {
+          "id": "georgia-fc-samgurali-tskhaltubo",
+          "name": "FC Samgurali Tskhaltubo"
+        },
+        {
+          "id": "georgia-fc-spaeri",
+          "name": "FC Spaeri"
+        },
+        {
+          "id": "georgia-fc-torpedo-kutaisi",
+          "name": "FC Torpedo Kutaisi"
+        }
+      ]
+    },
+    {
+      "associationId": "germany",
+      "association": "Germany",
+      "season": "2026/27",
+      "calendarType": "split-season",
+      "tier": 1,
+      "competition": "Bundesliga",
+      "expectedTeams": 18,
+      "actualTeams": 18,
+      "status": "official-club-directory",
+      "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
+      "clubs": [
+        {
+          "id": "germany-1-fc-koln",
+          "name": "1. FC Köln"
+        },
+        {
+          "id": "germany-bayer-leverkusen",
+          "name": "Bayer Leverkusen"
+        },
+        {
+          "id": "germany-bayern-munich",
+          "name": "Bayern Munich"
+        },
+        {
+          "id": "germany-borussia-dortmund",
+          "name": "Borussia Dortmund"
+        },
+        {
+          "id": "germany-borussia-monchengladbach",
+          "name": "Borussia Mönchengladbach"
+        },
+        {
+          "id": "germany-eintracht-frankfurt",
+          "name": "Eintracht Frankfurt"
+        },
+        {
+          "id": "germany-fc-augsburg",
+          "name": "FC Augsburg"
+        },
+        {
+          "id": "germany-fc-schalke-04",
+          "name": "FC Schalke 04"
+        },
+        {
+          "id": "germany-fc-union-berlin",
+          "name": "FC Union Berlin"
+        },
+        {
+          "id": "germany-hamburger-sv",
+          "name": "Hamburger SV"
+        },
+        {
+          "id": "germany-mainz-05",
+          "name": "Mainz 05"
+        },
+        {
+          "id": "germany-rb-leipzig",
+          "name": "RB Leipzig"
+        },
+        {
+          "id": "germany-sc-freiburg",
+          "name": "SC Freiburg"
+        },
+        {
+          "id": "germany-sc-paderborn-07",
+          "name": "SC Paderborn 07"
+        },
+        {
+          "id": "germany-sv-elversberg",
+          "name": "SV Elversberg"
+        },
+        {
+          "id": "germany-tsg-hoffenheim",
+          "name": "TSG Hoffenheim"
+        },
+        {
+          "id": "germany-vfb-stuttgart",
+          "name": "VfB Stuttgart"
+        },
+        {
+          "id": "germany-werder-bremen",
+          "name": "Werder Bremen"
+        }
+      ]
+    },
+    {
+      "associationId": "gibraltar",
+      "association": "Gibraltar",
+      "season": "2026/27",
+      "calendarType": "split-season",
+      "tier": 1,
+      "competition": "Gibraltar Football League Premier Division",
+      "expectedTeams": 11,
+      "actualTeams": 11,
+      "status": "aggregator-provisional",
+      "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
+      "clubs": [
+        {
+          "id": "gibraltar-college-1975-fc",
+          "name": "College 1975 FC"
+        },
+        {
+          "id": "gibraltar-college-europa-fc",
+          "name": "College Europa FC"
+        },
+        {
+          "id": "gibraltar-europa-point-fc",
+          "name": "Europa Point FC"
+        },
+        {
+          "id": "gibraltar-fc-bruno-s-magpies",
+          "name": "FC Bruno's Magpies"
+        },
+        {
+          "id": "gibraltar-fc-hound-dogs",
+          "name": "FC Hound Dogs"
+        },
+        {
+          "id": "gibraltar-glacis-united-fc",
+          "name": "Glacis United FC"
+        },
+        {
+          "id": "gibraltar-lincoln-red-imps-fc",
+          "name": "Lincoln Red Imps FC"
+        },
+        {
+          "id": "gibraltar-lions-fc",
+          "name": "Lions FC"
+        },
+        {
+          "id": "gibraltar-lynx-fc",
+          "name": "Lynx FC"
+        },
+        {
+          "id": "gibraltar-mons-calpe-sc",
+          "name": "Mons Calpe SC"
+        },
+        {
+          "id": "gibraltar-st-joseph-s-gibraltar",
+          "name": "St Joseph's Gibraltar"
+        }
+      ]
+    },
+    {
+      "associationId": "greece",
+      "association": "Greece",
+      "season": "2026/27",
+      "calendarType": "split-season",
+      "tier": 1,
+      "competition": "Super League 1",
+      "expectedTeams": 14,
+      "actualTeams": 14,
+      "status": "aggregator-provisional",
+      "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
+      "clubs": [
+        {
+          "id": "greece-ae-kifisia",
+          "name": "AE Kifisia"
+        },
+        {
+          "id": "greece-aek-athens",
+          "name": "AEK Athens"
+        },
+        {
+          "id": "greece-aris-thessaloniki",
+          "name": "Aris Thessaloniki"
+        },
+        {
+          "id": "greece-asteras-tripolis",
+          "name": "Asteras Tripolis"
+        },
+        {
+          "id": "greece-atromitos",
+          "name": "Atromitos"
+        },
+        {
+          "id": "greece-iraklis",
+          "name": "Iraklis"
+        },
+        {
+          "id": "greece-kalamata",
+          "name": "Kalamata"
+        },
+        {
+          "id": "greece-levadiakos-fc",
+          "name": "Levadiakos FC"
+        },
+        {
+          "id": "greece-ofi-crete",
+          "name": "OFI Crete"
+        },
+        {
+          "id": "greece-olympiakos-cfp",
+          "name": "Olympiakos CFP"
+        },
+        {
+          "id": "greece-panathinaikos",
+          "name": "Panathinaikos"
+        },
+        {
+          "id": "greece-panetolikos-fc",
+          "name": "Panetolikos FC"
+        },
+        {
+          "id": "greece-paok-thessaloniki",
+          "name": "PAOK Thessaloniki"
+        },
+        {
+          "id": "greece-volos-nfc",
+          "name": "Volos NFC"
+        }
+      ]
+    },
+    {
+      "associationId": "hungary",
+      "association": "Hungary",
+      "season": "2026/27",
+      "calendarType": "split-season",
+      "tier": 1,
+      "competition": "Nemzeti Bajnokság I",
+      "expectedTeams": 12,
+      "actualTeams": 12,
+      "status": "secondary-corrected-season-label",
+      "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
+      "clubs": [
+        {
+          "id": "hungary-budapest-honved-fc",
+          "name": "Budapest Honvéd FC"
+        },
+        {
+          "id": "hungary-debreceni-vsc",
+          "name": "Debreceni VSC"
+        },
+        {
+          "id": "hungary-ferencvarosi-tc",
+          "name": "Ferencvárosi TC"
+        },
+        {
+          "id": "hungary-gyori-eto-fc",
+          "name": "Győri ETO FC"
+        },
+        {
+          "id": "hungary-kisvarda-fc",
+          "name": "Kisvárda FC"
+        },
+        {
+          "id": "hungary-mtk-hungaria-fc",
+          "name": "MTK Hungária FC"
+        },
+        {
+          "id": "hungary-nyiregyhaza-spartacus",
+          "name": "Nyíregyháza Spartacus"
+        },
+        {
+          "id": "hungary-paksi-se",
+          "name": "Paksi SE"
+        },
+        {
+          "id": "hungary-puskas-akademia",
+          "name": "Puskás Akadémia"
+        },
+        {
+          "id": "hungary-ujpest-fc",
+          "name": "Újpest FC"
+        },
+        {
+          "id": "hungary-vasas-sc",
+          "name": "Vasas SC"
+        },
+        {
+          "id": "hungary-zalaegerszegi-te",
+          "name": "Zalaegerszegi TE"
+        }
+      ]
+    },
+    {
+      "associationId": "iceland",
+      "association": "Iceland",
+      "season": "2026",
+      "calendarType": "calendar-year",
+      "tier": 1,
+      "competition": "Besta deild karla",
+      "expectedTeams": 12,
+      "actualTeams": 12,
+      "status": "aggregator-provisional",
+      "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
+      "clubs": [
+        {
+          "id": "iceland-brei-ablik-ubk",
+          "name": "Breiðablik UBK"
+        },
+        {
+          "id": "iceland-fh-hafnarfjor-ur",
+          "name": "FH Hafnarfjörður"
+        },
+        {
+          "id": "iceland-fram-reykjavik",
+          "name": "Fram Reykjavík"
+        },
+        {
+          "id": "iceland-ia",
+          "name": "ÍA"
+        },
+        {
+          "id": "iceland-ibv",
+          "name": "ÍBV"
+        },
+        {
+          "id": "iceland-ka-akureyri",
+          "name": "KA Akureyri"
+        },
+        {
+          "id": "iceland-keflavik-if",
+          "name": "Keflavík IF"
+        },
+        {
+          "id": "iceland-kr-reykjavik",
+          "name": "KR Reykjavík"
+        },
+        {
+          "id": "iceland-or-akureyri",
+          "name": "Þór Akureyri"
+        },
+        {
+          "id": "iceland-stjarnan-fc",
+          "name": "Stjarnan FC"
+        },
+        {
+          "id": "iceland-valur-reykjavik",
+          "name": "Valur Reykjavík"
+        },
+        {
+          "id": "iceland-vikingur-reykjavik",
+          "name": "Víkingur Reykjavík"
+        }
+      ]
+    },
+    {
+      "associationId": "israel",
+      "association": "Israel",
+      "season": "2026/27",
+      "calendarType": "split-season",
+      "tier": 1,
+      "competition": "Ligat Ha'al",
+      "expectedTeams": 14,
+      "actualTeams": 14,
+      "status": "aggregator-provisional",
+      "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
+      "clubs": [
+        {
+          "id": "israel-beitar-jerusalem",
+          "name": "Beitar Jerusalem"
+        },
+        {
+          "id": "israel-bnei-sakhnin-fc",
+          "name": "Bnei Sakhnin FC"
+        },
+        {
+          "id": "israel-hapoel-beer-sheva",
+          "name": "Hapoel Beer Sheva"
+        },
+        {
+          "id": "israel-hapoel-haifa-fc",
+          "name": "Hapoel Haifa FC"
+        },
+        {
+          "id": "israel-hapoel-ironi-kiryat-shmona",
+          "name": "Hapoel Ironi Kiryat Shmona"
+        },
+        {
+          "id": "israel-hapoel-jerusalem",
+          "name": "Hapoel Jerusalem"
+        },
+        {
+          "id": "israel-hapoel-petah-tikva",
+          "name": "Hapoel Petah-Tikva"
+        },
+        {
+          "id": "israel-hapoel-ramat-gan",
+          "name": "Hapoel Ramat-Gan"
+        },
+        {
+          "id": "israel-hapoel-tel-aviv",
+          "name": "Hapoel Tel-Aviv"
+        },
+        {
+          "id": "israel-ironi-tiberias",
+          "name": "Ironi Tiberias"
+        },
+        {
+          "id": "israel-maccabi-haifa",
+          "name": "Maccabi Haifa"
+        },
+        {
+          "id": "israel-maccabi-netanya",
+          "name": "Maccabi Netanya"
+        },
+        {
+          "id": "israel-maccabi-petah-tikva",
+          "name": "Maccabi Petah-Tikva"
+        },
+        {
+          "id": "israel-maccabi-tel-aviv",
+          "name": "Maccabi Tel-Aviv"
+        }
+      ]
+    },
+    {
+      "associationId": "italy",
+      "association": "Italy",
+      "season": "2026/27",
+      "calendarType": "split-season",
+      "tier": 1,
+      "competition": "Serie A",
+      "expectedTeams": 20,
+      "actualTeams": 20,
+      "status": "aggregator-provisional",
+      "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
+      "clubs": [
+        {
+          "id": "italy-ac-milan",
+          "name": "AC Milan"
+        },
+        {
+          "id": "italy-as-roma",
+          "name": "AS Roma"
+        },
+        {
+          "id": "italy-atalanta",
+          "name": "Atalanta"
+        },
+        {
+          "id": "italy-bologna",
+          "name": "Bologna"
+        },
+        {
+          "id": "italy-cagliari",
+          "name": "Cagliari"
+        },
+        {
+          "id": "italy-como",
+          "name": "Como"
+        },
+        {
+          "id": "italy-fiorentina",
+          "name": "Fiorentina"
+        },
+        {
+          "id": "italy-frosinone",
+          "name": "Frosinone"
+        },
+        {
+          "id": "italy-genoa",
+          "name": "Genoa"
+        },
+        {
+          "id": "italy-internazionale",
+          "name": "Internazionale"
+        },
+        {
+          "id": "italy-juventus",
+          "name": "Juventus"
+        },
+        {
+          "id": "italy-lazio",
+          "name": "Lazio"
+        },
+        {
+          "id": "italy-monza",
+          "name": "Monza"
+        },
+        {
+          "id": "italy-parma",
+          "name": "Parma"
+        },
+        {
+          "id": "italy-sassuolo",
+          "name": "Sassuolo"
+        },
+        {
+          "id": "italy-ssc-napoli",
+          "name": "SSC Napoli"
+        },
+        {
+          "id": "italy-torino-fc",
+          "name": "Torino FC"
+        },
+        {
+          "id": "italy-udinese",
+          "name": "Udinese"
+        },
+        {
+          "id": "italy-us-lecce",
+          "name": "US Lecce"
+        },
+        {
+          "id": "italy-venezia",
+          "name": "Venezia"
+        }
+      ]
+    },
+    {
+      "associationId": "kazakhstan",
+      "association": "Kazakhstan",
+      "season": "2026",
+      "calendarType": "calendar-year",
+      "tier": 1,
+      "competition": "Premier League",
+      "expectedTeams": 16,
+      "actualTeams": 16,
+      "status": "aggregator-provisional",
+      "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
+      "clubs": [
+        {
+          "id": "kazakhstan-fc-altai",
+          "name": "FC Altai"
+        },
+        {
+          "id": "kazakhstan-fc-astana",
+          "name": "FC Astana"
+        },
+        {
+          "id": "kazakhstan-fc-caspiy",
+          "name": "FC Caspiy"
+        },
+        {
+          "id": "kazakhstan-fc-elimai",
+          "name": "FC Elimai"
+        },
+        {
+          "id": "kazakhstan-fc-irtysh-pavlodar",
+          "name": "FC Irtysh Pavlodar"
+        },
+        {
+          "id": "kazakhstan-fc-kaisar",
+          "name": "FC Kaisar"
+        },
+        {
+          "id": "kazakhstan-fc-kyzylzhar",
+          "name": "FC Kyzylzhar"
+        },
+        {
+          "id": "kazakhstan-fc-okzhetpes",
+          "name": "FC Okzhetpes"
+        },
+        {
+          "id": "kazakhstan-fc-ordabasy",
+          "name": "FC Ordabasy"
+        },
+        {
+          "id": "kazakhstan-fc-tobol",
+          "name": "FC Tobol"
+        },
+        {
+          "id": "kazakhstan-fc-ulytau",
+          "name": "FC Ulytau"
+        },
+        {
+          "id": "kazakhstan-fc-zhenis",
+          "name": "FC Zhenis"
+        },
+        {
+          "id": "kazakhstan-fc-zhetysu",
+          "name": "FC Zhetysu"
+        },
+        {
+          "id": "kazakhstan-fk-aktobe",
+          "name": "FK Aktobe"
+        },
+        {
+          "id": "kazakhstan-fk-atyrau",
+          "name": "FK Atyrau"
+        },
+        {
+          "id": "kazakhstan-kairat-almaty",
+          "name": "Kairat Almaty"
+        }
+      ]
+    },
+    {
+      "associationId": "kosovo",
+      "association": "Kosovo",
+      "season": "2026/27",
+      "calendarType": "split-season",
+      "tier": 1,
+      "competition": "Superliga e Kosovës",
+      "expectedTeams": 10,
+      "actualTeams": 10,
+      "status": "aggregator-provisional",
+      "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
+      "clubs": [
+        {
+          "id": "kosovo-fc-vushtrria",
+          "name": "FC Vushtrria"
+        },
+        {
+          "id": "kosovo-kf-ballkani",
+          "name": "KF Ballkani"
+        },
+        {
+          "id": "kosovo-kf-drenica",
+          "name": "KF Drenica"
+        },
+        {
+          "id": "kosovo-kf-drita",
+          "name": "KF Drita"
+        },
+        {
+          "id": "kosovo-kf-dukagjini",
+          "name": "KF Dukagjini"
+        },
+        {
+          "id": "kosovo-kf-feronikeli",
+          "name": "KF Feronikeli"
+        },
+        {
+          "id": "kosovo-kf-gjilani",
+          "name": "KF Gjilani"
+        },
+        {
+          "id": "kosovo-kf-llapi",
+          "name": "KF Llapi"
+        },
+        {
+          "id": "kosovo-kf-malisheva",
+          "name": "KF Malisheva"
+        },
+        {
+          "id": "kosovo-kf-prishtina",
+          "name": "KF Prishtina"
+        }
+      ]
+    },
+    {
+      "associationId": "latvia",
+      "association": "Latvia",
+      "season": "2026",
+      "calendarType": "calendar-year",
+      "tier": 1,
+      "competition": "Virslīga",
+      "expectedTeams": 10,
+      "actualTeams": 10,
+      "status": "official-federation-list",
+      "sourceUrl": "https://www.uefa.com/nationalassociations/",
+      "clubs": [
+        {
+          "id": "latvia-riga-fc",
+          "name": "Riga FC"
+        },
+        {
+          "id": "latvia-fc-rfs",
+          "name": "FC RFS"
+        },
+        {
+          "id": "latvia-fk-liepaja",
+          "name": "FK Liepāja"
+        },
+        {
+          "id": "latvia-bfc-daugavpils",
+          "name": "BFC Daugavpils"
+        },
+        {
+          "id": "latvia-fk-auda",
+          "name": "FK Auda"
+        },
+        {
+          "id": "latvia-fs-jelgava",
+          "name": "FS Jelgava"
+        },
+        {
+          "id": "latvia-fk-tukums-2000",
+          "name": "FK Tukums 2000"
+        },
+        {
+          "id": "latvia-sk-super-nova",
+          "name": "SK Super Nova"
+        },
+        {
+          "id": "latvia-fk-grobina",
+          "name": "FK Grobiņa"
+        },
+        {
+          "id": "latvia-ogre-united",
+          "name": "Ogre United"
+        }
+      ]
+    },
+    {
+      "associationId": "lithuania",
+      "association": "Lithuania",
+      "season": "2026",
+      "calendarType": "calendar-year",
+      "tier": 1,
+      "competition": "A Lyga",
+      "expectedTeams": 10,
+      "actualTeams": 10,
+      "status": "official-federation-entrants",
+      "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
+      "clubs": [
+        {
+          "id": "lithuania-kauno-zalgiris",
+          "name": "Kauno Žalgiris"
+        },
+        {
+          "id": "lithuania-kauno-raj-hegelmann",
+          "name": "Kauno raj. Hegelmann"
+        },
+        {
+          "id": "lithuania-vilniaus-zalgiris",
+          "name": "Vilniaus Žalgiris"
+        },
+        {
+          "id": "lithuania-marijampoles-suduva",
+          "name": "Marijampolės Sūduva"
+        },
+        {
+          "id": "lithuania-fa-siauliai",
+          "name": "FA Šiauliai"
+        },
+        {
+          "id": "lithuania-fk-panevezys",
+          "name": "FK Panevėžys"
+        },
+        {
+          "id": "lithuania-telsiu-dziugas",
+          "name": "Telšių Džiugas"
+        },
+        {
+          "id": "lithuania-gargzdu-banga",
+          "name": "Gargždų Banga"
+        },
+        {
+          "id": "lithuania-vilniaus-riteriai",
+          "name": "Vilniaus Riteriai"
+        },
+        {
+          "id": "lithuania-vilniaus-raj-transinvest",
+          "name": "Vilniaus raj. TransINVEST"
+        }
+      ]
+    },
+    {
+      "associationId": "luxembourg",
+      "association": "Luxembourg",
+      "season": "2026/27",
+      "calendarType": "split-season",
+      "tier": 1,
+      "competition": "National Division",
+      "expectedTeams": 16,
+      "actualTeams": 16,
+      "status": "aggregator-provisional",
+      "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
+      "clubs": [
+        {
+          "id": "luxembourg-f91-dudelange",
+          "name": "F91 Dudelange"
+        },
+        {
+          "id": "luxembourg-fc-atert-bissen",
+          "name": "FC Atert Bissen"
+        },
+        {
+          "id": "luxembourg-fc-differdange-03",
+          "name": "FC Differdange 03"
+        },
+        {
+          "id": "luxembourg-fc-etzella-ettelbruck",
+          "name": "FC Etzella Ettelbruck"
+        },
+        {
+          "id": "luxembourg-fc-victoria-rosport",
+          "name": "FC Victoria Rosport"
+        },
+        {
+          "id": "luxembourg-fc-wiltz-71",
+          "name": "FC Wiltz 71"
+        },
+        {
+          "id": "luxembourg-jeunesse-d-esch",
+          "name": "Jeunesse d'Esch"
+        },
+        {
+          "id": "luxembourg-progres-niederkorn",
+          "name": "Progrès Niederkorn"
+        },
+        {
+          "id": "luxembourg-racing-luxembourg",
+          "name": "Racing Luxembourg"
+        },
+        {
+          "id": "luxembourg-residence-walferdange",
+          "name": "Résidence Walferdange"
+        },
+        {
+          "id": "luxembourg-swift-hesperange",
+          "name": "Swift Hesperange"
+        },
+        {
+          "id": "luxembourg-un-kaerjeng-97",
+          "name": "UN Käerjeng 97"
+        },
+        {
+          "id": "luxembourg-una-strassen",
+          "name": "UNA Strassen"
+        },
+        {
+          "id": "luxembourg-us-hostert",
+          "name": "US Hostert"
+        },
+        {
+          "id": "luxembourg-us-mondorf-les-bains",
+          "name": "US Mondorf-les-Bains"
+        },
+        {
+          "id": "luxembourg-us-rumelange",
+          "name": "US Rumelange"
+        }
+      ]
+    },
+    {
+      "associationId": "malta",
+      "association": "Malta",
+      "season": "2026/27",
+      "calendarType": "split-season",
+      "tier": 1,
+      "competition": "Maltese Premier League",
+      "expectedTeams": 12,
+      "actualTeams": 12,
+      "status": "aggregator-provisional",
+      "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
+      "clubs": [
+        {
+          "id": "malta-balzan-fc",
+          "name": "Balzan FC"
+        },
+        {
+          "id": "malta-birkirkara-fc",
+          "name": "Birkirkara FC"
+        },
+        {
+          "id": "malta-birzebbuga-st-peter-s",
+          "name": "Birżebbuġa St. Peter's"
+        },
+        {
+          "id": "malta-floriana-fc",
+          "name": "Floriana FC"
+        },
+        {
+          "id": "malta-gzira-united",
+          "name": "Gżira United"
+        },
+        {
+          "id": "malta-hamrun-spartans",
+          "name": "Hamrun Spartans"
+        },
+        {
+          "id": "malta-hibernians-fc",
+          "name": "Hibernians FC"
+        },
+        {
+          "id": "malta-marsaxlokk-fc",
+          "name": "Marsaxlokk FC"
+        },
+        {
+          "id": "malta-mosta-fc",
+          "name": "Mosta FC"
+        },
+        {
+          "id": "malta-sliema-wanderers-fc",
+          "name": "Sliema Wanderers FC"
+        },
+        {
+          "id": "malta-valletta-fc",
+          "name": "Valletta FC"
+        },
+        {
+          "id": "malta-zabbar-st-patrick-fc",
+          "name": "Żabbar St. Patrick FC"
+        }
+      ]
+    },
+    {
+      "associationId": "moldova",
+      "association": "Moldova",
+      "season": "2026/27",
+      "calendarType": "split-season",
+      "tier": 1,
+      "competition": "Liga 7777",
+      "expectedTeams": 8,
+      "actualTeams": 8,
+      "status": "official-federation-list",
+      "sourceUrl": "https://www.uefa.com/nationalassociations/",
+      "clubs": [
+        {
+          "id": "moldova-fc-petrocub",
+          "name": "FC Petrocub"
+        },
+        {
+          "id": "moldova-fc-sheriff",
+          "name": "FC Sheriff"
+        },
+        {
+          "id": "moldova-fc-zimbru",
+          "name": "FC Zimbru"
+        },
+        {
+          "id": "moldova-fc-milsami",
+          "name": "FC Milsami"
+        },
+        {
+          "id": "moldova-csf-balti",
+          "name": "CSF Bălți"
+        },
+        {
+          "id": "moldova-dacia-buiucani",
+          "name": "Dacia Buiucani"
+        },
+        {
+          "id": "moldova-fc-politehnica-utm",
+          "name": "FC Politehnica UTM"
+        },
+        {
+          "id": "moldova-fc-real-sireti",
+          "name": "FC Real Sireți"
+        }
+      ]
+    },
+    {
+      "associationId": "montenegro",
+      "association": "Montenegro",
+      "season": "2026/27",
+      "calendarType": "split-season",
+      "tier": 1,
+      "competition": "First League",
+      "expectedTeams": 10,
+      "actualTeams": 10,
+      "status": "aggregator-provisional",
+      "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
+      "clubs": [
+        {
+          "id": "montenegro-fk-arsenal-tivat",
+          "name": "FK Arsenal Tivat"
+        },
+        {
+          "id": "montenegro-fk-bokelj",
+          "name": "FK Bokelj"
+        },
+        {
+          "id": "montenegro-fk-buducnost",
+          "name": "FK Budućnost"
+        },
+        {
+          "id": "montenegro-fk-decic",
+          "name": "FK Dečić"
+        },
+        {
+          "id": "montenegro-fk-jezero",
+          "name": "FK Jezero"
+        },
+        {
+          "id": "montenegro-fk-mornar",
+          "name": "FK Mornar"
+        },
+        {
+          "id": "montenegro-fk-otrant-olympic",
+          "name": "FK Otrant-Olympic"
+        },
+        {
+          "id": "montenegro-fk-sutjeska-niksic",
+          "name": "FK Sutjeska Nikšić"
+        },
+        {
+          "id": "montenegro-ofk-mladost-donja-gorica",
+          "name": "OFK Mladost Donja Gorica"
+        },
+        {
+          "id": "montenegro-ofk-petrovac",
+          "name": "OFK Petrovac"
+        }
+      ]
+    },
+    {
+      "associationId": "netherlands",
+      "association": "Netherlands",
+      "season": "2026/27",
+      "calendarType": "split-season",
+      "tier": 1,
+      "competition": "Eredivisie",
+      "expectedTeams": 18,
+      "actualTeams": 18,
+      "status": "aggregator-provisional",
+      "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
+      "clubs": [
+        {
+          "id": "netherlands-ado-den-haag",
+          "name": "ADO Den Haag"
+        },
+        {
+          "id": "netherlands-ajax",
+          "name": "Ajax"
+        },
+        {
+          "id": "netherlands-az-alkmaar",
+          "name": "AZ Alkmaar"
+        },
+        {
+          "id": "netherlands-cambuur-leeuwarden",
+          "name": "Cambuur Leeuwarden"
+        },
+        {
+          "id": "netherlands-excelsior-rotterdam",
+          "name": "Excelsior Rotterdam"
+        },
+        {
+          "id": "netherlands-fc-groningen",
+          "name": "FC Groningen"
+        },
+        {
+          "id": "netherlands-fc-twente",
+          "name": "FC Twente"
+        },
+        {
+          "id": "netherlands-fc-utrecht",
+          "name": "FC Utrecht"
+        },
+        {
+          "id": "netherlands-feyenoord",
+          "name": "Feyenoord"
+        },
+        {
+          "id": "netherlands-fortuna-sittard",
+          "name": "Fortuna Sittard"
+        },
+        {
+          "id": "netherlands-go-ahead-eagles",
+          "name": "Go Ahead Eagles"
+        },
+        {
+          "id": "netherlands-nec-nijmegen",
+          "name": "NEC Nijmegen"
+        },
+        {
+          "id": "netherlands-pec-zwolle",
+          "name": "PEC Zwolle"
+        },
+        {
+          "id": "netherlands-psv-eindhoven",
+          "name": "PSV Eindhoven"
+        },
+        {
+          "id": "netherlands-sc-heerenveen",
+          "name": "SC Heerenveen"
+        },
+        {
+          "id": "netherlands-sc-telstar",
+          "name": "SC Telstar"
+        },
+        {
+          "id": "netherlands-sparta-rotterdam",
+          "name": "Sparta Rotterdam"
+        },
+        {
+          "id": "netherlands-willem-ii-tilburg",
+          "name": "Willem II Tilburg"
+        }
+      ]
+    },
+    {
+      "associationId": "north-macedonia",
+      "association": "North Macedonia",
+      "season": "2026/27",
+      "calendarType": "split-season",
+      "tier": 1,
+      "competition": "First League",
+      "expectedTeams": 10,
+      "actualTeams": 10,
+      "status": "aggregator-provisional",
+      "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
+      "clubs": [
+        {
+          "id": "north-macedonia-fc-struga",
+          "name": "FC Struga"
+        },
+        {
+          "id": "north-macedonia-fk-bashkimi",
+          "name": "FK Bashkimi"
+        },
+        {
+          "id": "north-macedonia-fk-bregalnica",
+          "name": "FK Bregalnica"
+        },
+        {
+          "id": "north-macedonia-fk-sileks",
+          "name": "FK Sileks"
+        },
+        {
+          "id": "north-macedonia-fk-skendija-79",
+          "name": "FK Škendija 79"
+        },
+        {
+          "id": "north-macedonia-fk-skopje",
+          "name": "FK Skopje"
+        },
+        {
+          "id": "north-macedonia-fk-tikves",
+          "name": "FK Tikveš"
+        },
+        {
+          "id": "north-macedonia-fk-vardar",
+          "name": "FK Vardar"
+        },
+        {
+          "id": "north-macedonia-kf-arsimi",
+          "name": "KF Arsimi"
+        },
+        {
+          "id": "north-macedonia-kf-shkendija-haracine",
+          "name": "KF Shkëndija Haraçinë"
+        }
+      ]
+    },
+    {
+      "associationId": "northern-ireland",
+      "association": "Northern Ireland",
+      "season": "2026/27",
+      "calendarType": "split-season",
+      "tier": 1,
+      "competition": "NIFL Premiership",
+      "expectedTeams": 12,
+      "actualTeams": 12,
+      "status": "aggregator-provisional",
+      "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
+      "clubs": [
+        {
+          "id": "northern-ireland-ballymena-united",
+          "name": "Ballymena United"
+        },
+        {
+          "id": "northern-ireland-bangor-fc",
+          "name": "Bangor FC"
+        },
+        {
+          "id": "northern-ireland-carrick-rangers",
+          "name": "Carrick Rangers"
+        },
+        {
+          "id": "northern-ireland-cliftonville-fc",
+          "name": "Cliftonville FC"
+        },
+        {
+          "id": "northern-ireland-coleraine-fc",
+          "name": "Coleraine FC"
+        },
+        {
+          "id": "northern-ireland-crusaders-fc",
+          "name": "Crusaders FC"
+        },
+        {
+          "id": "northern-ireland-dungannon-swifts-fc",
+          "name": "Dungannon Swifts FC"
+        },
+        {
+          "id": "northern-ireland-glentoran-fc",
+          "name": "Glentoran FC"
+        },
+        {
+          "id": "northern-ireland-larne-fc",
+          "name": "Larne FC"
+        },
+        {
+          "id": "northern-ireland-limavady-united",
+          "name": "Limavady United"
+        },
+        {
+          "id": "northern-ireland-linfield-fc",
+          "name": "Linfield FC"
+        },
+        {
+          "id": "northern-ireland-portadown-fc",
+          "name": "Portadown FC"
+        }
+      ]
+    },
+    {
+      "associationId": "norway",
+      "association": "Norway",
+      "season": "2026",
+      "calendarType": "calendar-year",
+      "tier": 1,
+      "competition": "Eliteserien",
+      "expectedTeams": 16,
+      "actualTeams": 16,
+      "status": "aggregator-provisional",
+      "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
+      "clubs": [
+        {
+          "id": "norway-aalesunds-fk",
+          "name": "Aalesunds FK"
+        },
+        {
+          "id": "norway-fk-bod-glimt",
+          "name": "FK Bodø/Glimt"
+        },
+        {
+          "id": "norway-fredrikstad-fk",
+          "name": "Fredrikstad FK"
+        },
+        {
+          "id": "norway-hamarkameratene",
+          "name": "Hamarkameratene"
+        },
+        {
+          "id": "norway-ik-start",
+          "name": "IK Start"
+        },
+        {
+          "id": "norway-kfum-oslo",
+          "name": "KFUM Oslo"
+        },
+        {
+          "id": "norway-kristiansund-bk",
+          "name": "Kristiansund BK"
+        },
+        {
+          "id": "norway-lillestr-m-sk",
+          "name": "Lillestrøm SK"
+        },
+        {
+          "id": "norway-molde-fk",
+          "name": "Molde FK"
+        },
+        {
+          "id": "norway-rosenborg-bk",
+          "name": "Rosenborg BK"
+        },
+        {
+          "id": "norway-sandefjord-fotball",
+          "name": "Sandefjord Fotball"
+        },
+        {
+          "id": "norway-sarpsborg-08",
+          "name": "Sarpsborg 08"
+        },
+        {
+          "id": "norway-sk-brann",
+          "name": "SK Brann"
+        },
+        {
+          "id": "norway-troms-il",
+          "name": "Tromsø IL"
+        },
+        {
+          "id": "norway-valerenga-if",
+          "name": "Vålerenga IF"
+        },
+        {
+          "id": "norway-viking-fk",
+          "name": "Viking FK"
+        }
+      ]
+    },
+    {
+      "associationId": "poland",
+      "association": "Poland",
+      "season": "2026/27",
+      "calendarType": "split-season",
+      "tier": 1,
+      "competition": "Ekstraklasa",
+      "expectedTeams": 18,
+      "actualTeams": 18,
+      "status": "aggregator-provisional",
+      "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
+      "clubs": [
+        {
+          "id": "poland-gks-katowice",
+          "name": "GKS Katowice"
+        },
+        {
+          "id": "poland-gornik-zabrze",
+          "name": "Górnik Zabrze"
+        },
+        {
+          "id": "poland-jagiellonia-bia-ystok",
+          "name": "Jagiellonia Białystok"
+        },
+        {
+          "id": "poland-korona-kielce",
+          "name": "Korona Kielce"
+        },
+        {
+          "id": "poland-ks-cracovia",
+          "name": "KS Cracovia"
+        },
+        {
+          "id": "poland-lech-poznan",
+          "name": "Lech Poznań"
+        },
+        {
+          "id": "poland-legia-warszawa",
+          "name": "Legia Warszawa"
+        },
+        {
+          "id": "poland-motor-lublin",
+          "name": "Motor Lublin"
+        },
+        {
+          "id": "poland-piast-gliwice",
+          "name": "Piast Gliwice"
+        },
+        {
+          "id": "poland-pogon-szczecin",
+          "name": "Pogoń Szczecin"
+        },
+        {
+          "id": "poland-radomiak-radom",
+          "name": "Radomiak Radom"
+        },
+        {
+          "id": "poland-rakow-czestochowa",
+          "name": "Raków Częstochowa"
+        },
+        {
+          "id": "poland-slask-wroc-aw",
+          "name": "Śląsk Wrocław"
+        },
+        {
+          "id": "poland-widzew-odz",
+          "name": "Widzew Łódź"
+        },
+        {
+          "id": "poland-wieczysta-krakow",
+          "name": "Wieczysta Kraków"
+        },
+        {
+          "id": "poland-wis-a-krakow",
+          "name": "Wisła Kraków"
+        },
+        {
+          "id": "poland-wis-a-p-ock",
+          "name": "Wisła Płock"
+        },
+        {
+          "id": "poland-zag-ebie-lubin",
+          "name": "Zagłębie Lubin"
+        }
+      ]
+    },
+    {
+      "associationId": "portugal",
+      "association": "Portugal",
+      "season": "2026/27",
+      "calendarType": "split-season",
+      "tier": 1,
+      "competition": "Primeira Liga",
+      "expectedTeams": 18,
+      "actualTeams": 18,
+      "status": "aggregator-provisional",
+      "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
+      "clubs": [
+        {
+          "id": "portugal-academico-de-viseu",
+          "name": "Académico de Viseu"
+        },
+        {
+          "id": "portugal-benfica",
+          "name": "Benfica"
+        },
+        {
+          "id": "portugal-casa-pia-ac",
+          "name": "Casa Pia AC"
+        },
+        {
+          "id": "portugal-cd-nacional-madeira",
+          "name": "CD Nacional Madeira"
+        },
+        {
+          "id": "portugal-cd-santa-clara",
+          "name": "CD Santa Clara"
+        },
+        {
+          "id": "portugal-cf-estrela-amadora",
+          "name": "CF Estrela Amadora"
+        },
+        {
+          "id": "portugal-cs-maritimo",
+          "name": "CS Marítimo"
+        },
+        {
+          "id": "portugal-fc-alverca",
+          "name": "FC Alverca"
+        },
+        {
+          "id": "portugal-fc-arouca",
+          "name": "FC Arouca"
+        },
+        {
+          "id": "portugal-fc-famalicao",
+          "name": "FC Famalicão"
+        },
+        {
+          "id": "portugal-fc-porto",
+          "name": "FC Porto"
+        },
+        {
+          "id": "portugal-gd-estoril-praia",
+          "name": "GD Estoril-Praia"
+        },
+        {
+          "id": "portugal-gil-vicente-fc",
+          "name": "Gil Vicente FC"
+        },
+        {
+          "id": "portugal-moreirense-fc",
+          "name": "Moreirense FC"
+        },
+        {
+          "id": "portugal-rio-ave-fc",
+          "name": "Rio Ave FC"
+        },
+        {
+          "id": "portugal-sporting-braga",
+          "name": "Sporting Braga"
+        },
+        {
+          "id": "portugal-sporting-clube-de-portugal",
+          "name": "Sporting Clube de Portugal"
+        },
+        {
+          "id": "portugal-vitoria-guimaraes",
+          "name": "Vitória Guimarães"
+        }
+      ]
+    },
+    {
+      "associationId": "republic-of-ireland",
+      "association": "Republic of Ireland",
+      "season": "2026",
+      "calendarType": "calendar-year",
+      "tier": 1,
+      "competition": "Premier Division",
+      "expectedTeams": 12,
+      "actualTeams": 12,
+      "status": "official-federation-cross-checked",
+      "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
+      "clubs": [
+        {
+          "id": "republic-of-ireland-bohemian-fc",
+          "name": "Bohemian FC"
+        },
+        {
+          "id": "republic-of-ireland-cork-city-fc",
+          "name": "Cork City FC"
+        },
+        {
+          "id": "republic-of-ireland-derry-city-fc",
+          "name": "Derry City FC"
+        },
+        {
+          "id": "republic-of-ireland-drogheda-united-fc",
+          "name": "Drogheda United FC"
+        },
+        {
+          "id": "republic-of-ireland-dundalk-fc",
+          "name": "Dundalk FC"
+        },
+        {
+          "id": "republic-of-ireland-galway-united-fc",
+          "name": "Galway United FC"
+        },
+        {
+          "id": "republic-of-ireland-shamrock-rovers-fc",
+          "name": "Shamrock Rovers FC"
+        },
+        {
+          "id": "republic-of-ireland-shelbourne-fc",
+          "name": "Shelbourne FC"
+        },
+        {
+          "id": "republic-of-ireland-sligo-rovers-fc",
+          "name": "Sligo Rovers FC"
+        },
+        {
+          "id": "republic-of-ireland-st-patrick-s-athletic-fc",
+          "name": "St. Patrick's Athletic FC"
+        },
+        {
+          "id": "republic-of-ireland-ucd-afc",
+          "name": "UCD AFC"
+        },
+        {
+          "id": "republic-of-ireland-waterford-fc",
+          "name": "Waterford FC"
+        }
+      ]
+    },
+    {
+      "associationId": "romania",
+      "association": "Romania",
+      "season": "2026/27",
+      "calendarType": "split-season",
+      "tier": 1,
+      "competition": "SuperLiga",
+      "expectedTeams": 16,
+      "actualTeams": 16,
+      "status": "aggregator-provisional",
+      "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
+      "clubs": [
+        {
+          "id": "romania-as-miercurea-ciuc",
+          "name": "AS Miercurea Ciuc"
+        },
+        {
+          "id": "romania-cfr-1907-cluj-napoca",
+          "name": "CFR 1907 Cluj-Napoca"
+        },
+        {
+          "id": "romania-corvinul-hunedoara",
+          "name": "Corvinul Hunedoara"
+        },
+        {
+          "id": "romania-dinamo-bucuresti",
+          "name": "Dinamo Bucureşti"
+        },
+        {
+          "id": "romania-farul-constanta",
+          "name": "Farul Constanţa"
+        },
+        {
+          "id": "romania-fc-arges",
+          "name": "FC Argeș"
+        },
+        {
+          "id": "romania-fc-botosani",
+          "name": "FC Botoșani"
+        },
+        {
+          "id": "romania-fc-voluntari",
+          "name": "FC Voluntari"
+        },
+        {
+          "id": "romania-otelul-galati",
+          "name": "Oțelul Galați"
+        },
+        {
+          "id": "romania-petrolul-ploiesti",
+          "name": "Petrolul Ploiești"
+        },
+        {
+          "id": "romania-rapid-bucuresti",
+          "name": "Rapid București"
+        },
+        {
+          "id": "romania-sepsi-osk",
+          "name": "Sepsi OSK"
+        },
+        {
+          "id": "romania-steaua-bucuresti",
+          "name": "Steaua București"
+        },
+        {
+          "id": "romania-universitatea-cluj",
+          "name": "Universitatea Cluj"
+        },
+        {
+          "id": "romania-universitatea-craiova",
+          "name": "Universitatea Craiova"
+        },
+        {
+          "id": "romania-uta-arad",
+          "name": "UTA Arad"
+        }
+      ]
+    },
+    {
+      "associationId": "russia",
+      "association": "Russia",
+      "season": "2026/27",
+      "calendarType": "split-season",
+      "tier": 1,
+      "competition": "Russian Premier League",
+      "expectedTeams": 16,
+      "actualTeams": 16,
+      "status": "aggregator-provisional-suspended-uefa",
+      "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
+      "clubs": [
+        {
+          "id": "russia-cska-moscow",
+          "name": "CSKA Moscow"
+        },
+        {
+          "id": "russia-dinamo-moscow",
+          "name": "Dinamo Moscow"
+        },
+        {
+          "id": "russia-fc-akhmat-grozny",
+          "name": "FC Akhmat Grozny"
+        },
+        {
+          "id": "russia-fc-akron-tolyatti",
+          "name": "FC Akron Tolyatti"
+        },
+        {
+          "id": "russia-fc-baltika-kaliningrad",
+          "name": "FC Baltika Kaliningrad"
+        },
+        {
+          "id": "russia-fc-dynamo-makhachkala",
+          "name": "FC Dynamo Makhachkala"
+        },
+        {
+          "id": "russia-fc-fakel-voronezh",
+          "name": "FC Fakel Voronezh"
+        },
+        {
+          "id": "russia-fc-krasnodar",
+          "name": "FC Krasnodar"
+        },
+        {
+          "id": "russia-fc-orenburg",
+          "name": "FC Orenburg"
+        },
+        {
+          "id": "russia-fc-rodina-moscow",
+          "name": "FC Rodina Moscow"
+        },
+        {
+          "id": "russia-fc-rostov",
+          "name": "FC Rostov"
+        },
+        {
+          "id": "russia-fc-rubin-kazan",
+          "name": "FC Rubin Kazan"
+        },
+        {
+          "id": "russia-fc-spartak-moscow",
+          "name": "FC Spartak Moscow"
+        },
+        {
+          "id": "russia-krylya-sovetov-samara",
+          "name": "Krylya Sovetov Samara"
+        },
+        {
+          "id": "russia-lokomotiv-moscow",
+          "name": "Lokomotiv Moscow"
+        },
+        {
+          "id": "russia-zenit-st-petersburg",
+          "name": "Zenit St. Petersburg"
+        }
+      ],
+      "notes": "UEFA clubs are suspended; no European entry while suspension applies."
+    },
+    {
+      "associationId": "san-marino",
+      "association": "San Marino",
+      "season": "2026/27",
+      "calendarType": "split-season",
+      "tier": 1,
+      "competition": "Campionato Sammarinese",
+      "expectedTeams": 16,
+      "actualTeams": 16,
+      "status": "aggregator-provisional",
+      "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
+      "clubs": [
+        {
+          "id": "san-marino-ac-juvenes-dogana",
+          "name": "AC Juvenes/Dogana"
+        },
+        {
+          "id": "san-marino-ac-libertas",
+          "name": "AC Libertas"
+        },
+        {
+          "id": "san-marino-fc-domagnano",
+          "name": "FC Domagnano"
+        },
+        {
+          "id": "san-marino-fc-fiorentino",
+          "name": "FC Fiorentino"
+        },
+        {
+          "id": "san-marino-san-marino-academy-u22",
+          "name": "San Marino Academy U22"
+        },
+        {
+          "id": "san-marino-sc-faetano",
+          "name": "SC Faetano"
+        },
+        {
+          "id": "san-marino-sp-cailungo",
+          "name": "SP Cailungo"
+        },
+        {
+          "id": "san-marino-sp-la-fiorita",
+          "name": "SP La Fiorita"
+        },
+        {
+          "id": "san-marino-sp-tre-fiori",
+          "name": "SP Tre Fiori"
+        },
+        {
+          "id": "san-marino-sp-tre-penne",
+          "name": "SP Tre Penne"
+        },
+        {
+          "id": "san-marino-ss-cosmos",
+          "name": "SS Cosmos"
+        },
+        {
+          "id": "san-marino-ss-folgore",
+          "name": "SS Folgore"
+        },
+        {
+          "id": "san-marino-ss-murata",
+          "name": "SS Murata"
+        },
+        {
+          "id": "san-marino-ss-pennarossa",
+          "name": "SS Pennarossa"
+        },
+        {
+          "id": "san-marino-ss-san-giovanni",
+          "name": "SS San Giovanni"
+        },
+        {
+          "id": "san-marino-ss-virtus",
+          "name": "SS Virtus"
+        }
+      ]
+    },
+    {
+      "associationId": "scotland",
+      "association": "Scotland",
+      "season": "2026/27",
+      "calendarType": "split-season",
+      "tier": 1,
+      "competition": "Scottish Premiership",
+      "expectedTeams": 12,
+      "actualTeams": 12,
+      "status": "aggregator-provisional",
+      "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
+      "clubs": [
+        {
+          "id": "scotland-aberdeen",
+          "name": "Aberdeen"
+        },
+        {
+          "id": "scotland-celtic",
+          "name": "Celtic"
+        },
+        {
+          "id": "scotland-dundee-fc",
+          "name": "Dundee FC"
+        },
+        {
+          "id": "scotland-dundee-united",
+          "name": "Dundee United"
+        },
+        {
+          "id": "scotland-falkirk",
+          "name": "Falkirk"
+        },
+        {
+          "id": "scotland-heart-of-midlothian",
+          "name": "Heart of Midlothian"
+        },
+        {
+          "id": "scotland-hibernian",
+          "name": "Hibernian"
+        },
+        {
+          "id": "scotland-kilmarnock",
+          "name": "Kilmarnock"
+        },
+        {
+          "id": "scotland-motherwell",
+          "name": "Motherwell"
+        },
+        {
+          "id": "scotland-rangers",
+          "name": "Rangers"
+        },
+        {
+          "id": "scotland-st-johnstone",
+          "name": "St. Johnstone"
+        },
+        {
+          "id": "scotland-st-mirren",
+          "name": "St. Mirren"
+        }
+      ]
+    },
+    {
+      "associationId": "serbia",
+      "association": "Serbia",
+      "season": "2026/27",
+      "calendarType": "split-season",
+      "tier": 1,
+      "competition": "Serbian SuperLiga",
+      "expectedTeams": 14,
+      "actualTeams": 14,
+      "status": "aggregator-provisional",
+      "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
+      "clubs": [
+        {
+          "id": "serbia-fk-cukaricki-stankom",
+          "name": "FK Čukarički Stankom"
+        },
+        {
+          "id": "serbia-fk-imt",
+          "name": "FK IMT"
+        },
+        {
+          "id": "serbia-fk-macva-sabac",
+          "name": "FK Mačva Šabac"
+        },
+        {
+          "id": "serbia-fk-mladost-lucani",
+          "name": "FK Mladost Lučani"
+        },
+        {
+          "id": "serbia-fk-novi-pazar",
+          "name": "FK Novi Pazar"
+        },
+        {
+          "id": "serbia-fk-partizan",
+          "name": "FK Partizan"
+        },
+        {
+          "id": "serbia-fk-radnicki-1923",
+          "name": "FK Radnički 1923"
+        },
+        {
+          "id": "serbia-fk-radnicki-nis",
+          "name": "FK Radnički Niš"
+        },
+        {
+          "id": "serbia-fk-vojvodina",
+          "name": "FK Vojvodina"
+        },
+        {
+          "id": "serbia-fk-zeleznicar-pancevo",
+          "name": "FK Železničar Pančevo"
+        },
+        {
+          "id": "serbia-fk-zemun",
+          "name": "FK Zemun"
+        },
+        {
+          "id": "serbia-ofk-beograd",
+          "name": "OFK Beograd"
+        },
+        {
+          "id": "serbia-radnik-surdulica",
+          "name": "Radnik Surdulica"
+        },
+        {
+          "id": "serbia-red-star-belgrade",
+          "name": "Red Star Belgrade"
+        }
+      ]
+    },
+    {
+      "associationId": "slovakia",
+      "association": "Slovakia",
+      "season": "2026/27",
+      "calendarType": "split-season",
+      "tier": 1,
+      "competition": "Niké Liga",
+      "expectedTeams": 12,
+      "actualTeams": 12,
+      "status": "aggregator-provisional",
+      "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
+      "clubs": [
+        {
+          "id": "slovakia-as-trencin",
+          "name": "AS Trenčín"
+        },
+        {
+          "id": "slovakia-dac-dunajska-streda",
+          "name": "DAC Dunajská Streda"
+        },
+        {
+          "id": "slovakia-fc-kosice",
+          "name": "FC Košice"
+        },
+        {
+          "id": "slovakia-fc-spartak-trnava",
+          "name": "FC Spartak Trnava"
+        },
+        {
+          "id": "slovakia-fk-dukla-banska-bystrica",
+          "name": "FK Dukla Banská Bystrica"
+        },
+        {
+          "id": "slovakia-kfc-komarno",
+          "name": "KFC Komárno"
+        },
+        {
+          "id": "slovakia-mfk-ruzomberok",
+          "name": "MFK Ružomberok"
+        },
+        {
+          "id": "slovakia-mfk-skalica",
+          "name": "MFK Skalica"
+        },
+        {
+          "id": "slovakia-mfk-zemplin-michalovce",
+          "name": "MFK Zemplín Michalovce"
+        },
+        {
+          "id": "slovakia-msk-zilina",
+          "name": "MŠK Žilina"
+        },
+        {
+          "id": "slovakia-sk-slovan-bratislava",
+          "name": "ŠK Slovan Bratislava"
+        },
+        {
+          "id": "slovakia-fk-zeleziarne-podbrezova",
+          "name": "FK Železiarne Podbrezová"
+        }
+      ]
+    },
+    {
+      "associationId": "slovenia",
+      "association": "Slovenia",
+      "season": "2026/27",
+      "calendarType": "split-season",
+      "tier": 1,
+      "competition": "PrvaLiga",
+      "expectedTeams": 10,
+      "actualTeams": 10,
+      "status": "aggregator-provisional",
+      "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
+      "clubs": [
+        {
+          "id": "slovenia-brinje-grosuplje",
+          "name": "Brinje Grosuplje"
+        },
+        {
+          "id": "slovenia-fc-koper",
+          "name": "FC Koper"
+        },
+        {
+          "id": "slovenia-nk-aluminij",
+          "name": "NK Aluminij"
+        },
+        {
+          "id": "slovenia-nk-bravo",
+          "name": "NK Bravo"
+        },
+        {
+          "id": "slovenia-nk-celje",
+          "name": "NK Celje"
+        },
+        {
+          "id": "slovenia-nk-maribor",
+          "name": "NK Maribor"
+        },
+        {
+          "id": "slovenia-nk-nafta-1903",
+          "name": "NK Nafta 1903"
+        },
+        {
+          "id": "slovenia-nk-olimpija",
+          "name": "NK Olimpija"
+        },
+        {
+          "id": "slovenia-nk-radomlje",
+          "name": "NK Radomlje"
+        },
+        {
+          "id": "slovenia-ns-mura",
+          "name": "NŠ Mura"
+        }
+      ]
+    },
+    {
+      "associationId": "spain",
+      "association": "Spain",
+      "season": "2026/27",
+      "calendarType": "split-season",
+      "tier": 1,
+      "competition": "La Liga",
+      "expectedTeams": 20,
+      "actualTeams": 20,
+      "status": "aggregator-provisional",
+      "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
+      "clubs": [
+        {
+          "id": "spain-athletic-bilbao",
+          "name": "Athletic Bilbao"
+        },
+        {
+          "id": "spain-atletico-de-madrid",
+          "name": "Atlético de Madrid"
+        },
+        {
+          "id": "spain-ca-osasuna",
+          "name": "CA Osasuna"
+        },
+        {
+          "id": "spain-celta-de-vigo",
+          "name": "Celta de Vigo"
+        },
+        {
+          "id": "spain-deportivo-alaves",
+          "name": "Deportivo Alavés"
+        },
+        {
+          "id": "spain-deportivo-de-la-coruna",
+          "name": "Deportivo de la Coruña"
+        },
+        {
+          "id": "spain-elche-cf",
+          "name": "Elche CF"
+        },
+        {
+          "id": "spain-fc-barcelona",
+          "name": "FC Barcelona"
+        },
+        {
+          "id": "spain-getafe",
+          "name": "Getafe"
+        },
+        {
+          "id": "spain-levante-ud",
+          "name": "Levante UD"
+        },
+        {
+          "id": "spain-malaga-cf",
+          "name": "Málaga CF"
+        },
+        {
+          "id": "spain-racing-santander",
+          "name": "Racing Santander"
+        },
+        {
+          "id": "spain-rayo-vallecano",
+          "name": "Rayo Vallecano"
+        },
+        {
+          "id": "spain-rcd-espanyol",
+          "name": "RCD Espanyol"
+        },
+        {
+          "id": "spain-real-betis",
+          "name": "Real Betis"
+        },
+        {
+          "id": "spain-real-madrid",
+          "name": "Real Madrid"
+        },
+        {
+          "id": "spain-real-sociedad",
+          "name": "Real Sociedad"
+        },
+        {
+          "id": "spain-sevilla-fc",
+          "name": "Sevilla FC"
+        },
+        {
+          "id": "spain-valencia",
+          "name": "Valencia"
+        },
+        {
+          "id": "spain-villarreal",
+          "name": "Villarreal"
+        }
+      ]
+    },
+    {
+      "associationId": "sweden",
+      "association": "Sweden",
+      "season": "2026",
+      "calendarType": "calendar-year",
+      "tier": 1,
+      "competition": "Allsvenskan",
+      "expectedTeams": 16,
+      "actualTeams": 16,
+      "status": "official-federation-list",
+      "sourceUrl": "https://www.uefa.com/nationalassociations/",
+      "clubs": [
+        {
+          "id": "sweden-mjallby-aif",
+          "name": "Mjällby AIF"
+        },
+        {
+          "id": "sweden-bk-hacken",
+          "name": "BK Häcken"
+        },
+        {
+          "id": "sweden-gais",
+          "name": "GAIS"
+        },
+        {
+          "id": "sweden-ifk-goteborg",
+          "name": "IFK Göteborg"
+        },
+        {
+          "id": "sweden-orgryte-is-fotboll",
+          "name": "Örgryte IS Fotboll"
+        },
+        {
+          "id": "sweden-halmstads-bk",
+          "name": "Halmstads BK"
+        },
+        {
+          "id": "sweden-malmo-ff",
+          "name": "Malmö FF"
+        },
+        {
+          "id": "sweden-kalmar-ff",
+          "name": "Kalmar FF"
+        },
+        {
+          "id": "sweden-aik",
+          "name": "AIK"
+        },
+        {
+          "id": "sweden-djurgardens-if",
+          "name": "Djurgårdens IF"
+        },
+        {
+          "id": "sweden-hammarby-if",
+          "name": "Hammarby IF"
+        },
+        {
+          "id": "sweden-if-brommapojkarna",
+          "name": "IF Brommapojkarna"
+        },
+        {
+          "id": "sweden-ik-sirius-fk",
+          "name": "IK Sirius FK"
+        },
+        {
+          "id": "sweden-if-elfsborg",
+          "name": "IF Elfsborg"
+        },
+        {
+          "id": "sweden-vasteras-sk-fk",
+          "name": "Västerås SK FK"
+        },
+        {
+          "id": "sweden-degerfors-if",
+          "name": "Degerfors IF"
+        }
+      ]
+    },
+    {
+      "associationId": "switzerland",
+      "association": "Switzerland",
+      "season": "2026/27",
+      "calendarType": "split-season",
+      "tier": 1,
+      "competition": "Swiss Super League",
+      "expectedTeams": 12,
+      "actualTeams": 12,
+      "status": "aggregator-provisional",
+      "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
+      "clubs": [
+        {
+          "id": "switzerland-ac-lugano",
+          "name": "AC Lugano"
+        },
+        {
+          "id": "switzerland-bsc-young-boys",
+          "name": "BSC Young Boys"
+        },
+        {
+          "id": "switzerland-fc-basel",
+          "name": "FC Basel"
+        },
+        {
+          "id": "switzerland-fc-luzern",
+          "name": "FC Luzern"
+        },
+        {
+          "id": "switzerland-fc-sion",
+          "name": "FC Sion"
+        },
+        {
+          "id": "switzerland-fc-st-gallen",
+          "name": "FC St. Gallen"
+        },
+        {
+          "id": "switzerland-fc-thun",
+          "name": "FC Thun"
+        },
+        {
+          "id": "switzerland-fc-vaduz",
+          "name": "FC Vaduz"
+        },
+        {
+          "id": "switzerland-fc-zurich",
+          "name": "FC Zürich"
+        },
+        {
+          "id": "switzerland-grasshopper-club-zurich",
+          "name": "Grasshopper Club Zürich"
+        },
+        {
+          "id": "switzerland-lausanne-sport",
+          "name": "Lausanne-Sport"
+        },
+        {
+          "id": "switzerland-servette-fc",
+          "name": "Servette FC"
+        }
+      ]
+    },
+    {
+      "associationId": "turkiye",
+      "association": "Türkiye",
+      "season": "2026/27",
+      "calendarType": "split-season",
+      "tier": 1,
+      "competition": "Süper Lig",
+      "expectedTeams": 18,
+      "actualTeams": 18,
+      "status": "aggregator-provisional",
+      "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
+      "clubs": [
+        {
+          "id": "turkiye-alanyaspor",
+          "name": "Alanyaspor"
+        },
+        {
+          "id": "turkiye-amedspor",
+          "name": "Amedspor"
+        },
+        {
+          "id": "turkiye-besiktas-jk",
+          "name": "Beşiktaş JK"
+        },
+        {
+          "id": "turkiye-caykur-rizespor",
+          "name": "Çaykur Rizespor"
+        },
+        {
+          "id": "turkiye-corum-fk",
+          "name": "Çorum FK"
+        },
+        {
+          "id": "turkiye-erzurumspor",
+          "name": "Erzurumspor"
+        },
+        {
+          "id": "turkiye-eyupspor",
+          "name": "Eyüpspor"
+        },
+        {
+          "id": "turkiye-fenerbahce-sk",
+          "name": "Fenerbahçe SK"
+        },
+        {
+          "id": "turkiye-galatasaray-sk",
+          "name": "Galatasaray SK"
+        },
+        {
+          "id": "turkiye-gaziantep-fk",
+          "name": "Gaziantep FK"
+        },
+        {
+          "id": "turkiye-genclerbirligi",
+          "name": "Gençlerbirliği"
+        },
+        {
+          "id": "turkiye-goztepe-as",
+          "name": "Göztepe AŞ"
+        },
+        {
+          "id": "turkiye-istanbul-basaksehir-fk",
+          "name": "İstanbul Başakşehir FK"
+        },
+        {
+          "id": "turkiye-kas-mpasa-sk",
+          "name": "Kasımpaşa SK"
+        },
+        {
+          "id": "turkiye-kocaelispor",
+          "name": "Kocaelispor"
+        },
+        {
+          "id": "turkiye-konyaspor",
+          "name": "Konyaspor"
+        },
+        {
+          "id": "turkiye-samsunspor",
+          "name": "Samsunspor"
+        },
+        {
+          "id": "turkiye-trabzonspor",
+          "name": "Trabzonspor"
+        }
+      ]
+    },
+    {
+      "associationId": "ukraine",
+      "association": "Ukraine",
+      "season": "2026/27",
+      "calendarType": "split-season",
+      "tier": 1,
+      "competition": "Ukrainian Premier League",
+      "expectedTeams": 16,
+      "actualTeams": 16,
+      "status": "aggregator-provisional",
+      "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
+      "clubs": [
+        {
+          "id": "ukraine-chornomorets-odesa",
+          "name": "Chornomorets Odesa"
+        },
+        {
+          "id": "ukraine-dynamo-kyiv",
+          "name": "Dynamo Kyiv"
+        },
+        {
+          "id": "ukraine-fc-bukovyna-chernivtsi",
+          "name": "FC Bukovyna Chernivtsi"
+        },
+        {
+          "id": "ukraine-fc-epitsentr-dunaivtsi",
+          "name": "FC Epitsentr Dunaivtsi"
+        },
+        {
+          "id": "ukraine-fc-kharkiv",
+          "name": "FC Kharkiv"
+        },
+        {
+          "id": "ukraine-fc-livyi-bereh-kyiv",
+          "name": "FC Livyi Bereh Kyiv"
+        },
+        {
+          "id": "ukraine-fc-obolon-kyiv",
+          "name": "FC Obolon Kyiv"
+        },
+        {
+          "id": "ukraine-fc-polissya-zhytomyr",
+          "name": "FC Polissya Zhytomyr"
+        },
+        {
+          "id": "ukraine-fc-shakhtar-donetsk",
+          "name": "FC Shakhtar Donetsk"
+        },
+        {
+          "id": "ukraine-fk-kudrivka",
+          "name": "FK Kudrivka"
+        },
+        {
+          "id": "ukraine-karpaty-lviv",
+          "name": "Karpaty Lviv"
+        },
+        {
+          "id": "ukraine-kolos-kovalivka",
+          "name": "Kolos Kovalivka"
+        },
+        {
+          "id": "ukraine-kryvbas",
+          "name": "Kryvbas"
+        },
+        {
+          "id": "ukraine-lnz-cherkasy",
+          "name": "LNZ Cherkasy"
+        },
+        {
+          "id": "ukraine-nk-veres-rivne",
+          "name": "NK Veres Rivne"
+        },
+        {
+          "id": "ukraine-zorya-luhansk",
+          "name": "Zorya Luhansk"
+        }
+      ]
+    },
+    {
+      "associationId": "wales",
+      "association": "Wales",
+      "season": "2026/27",
+      "calendarType": "split-season",
+      "tier": 1,
+      "competition": "Cymru Premier",
+      "expectedTeams": 16,
+      "actualTeams": 16,
+      "status": "official-federation-list",
+      "sourceUrl": "https://www.uefa.com/nationalassociations/",
+      "clubs": [
+        {
+          "id": "wales-airbus-uk-broughton",
+          "name": "Airbus UK Broughton"
+        },
+        {
+          "id": "wales-ammanford",
+          "name": "Ammanford"
+        },
+        {
+          "id": "wales-barry-town-united",
+          "name": "Barry Town United"
+        },
+        {
+          "id": "wales-briton-ferry-llansawel",
+          "name": "Briton Ferry Llansawel"
+        },
+        {
+          "id": "wales-caernarfon-town",
+          "name": "Caernarfon Town"
+        },
+        {
+          "id": "wales-cambrian-united",
+          "name": "Cambrian United"
+        },
+        {
+          "id": "wales-cardiff-met",
+          "name": "Cardiff Met"
+        },
+        {
+          "id": "wales-colwyn-bay",
+          "name": "Colwyn Bay"
+        },
+        {
+          "id": "wales-connah-s-quay-nomads",
+          "name": "Connah's Quay Nomads"
+        },
+        {
+          "id": "wales-flint-town-united",
+          "name": "Flint Town United"
+        },
+        {
+          "id": "wales-haverfordwest-county",
+          "name": "Haverfordwest County"
+        },
+        {
+          "id": "wales-holywell-town",
+          "name": "Holywell Town"
+        },
+        {
+          "id": "wales-llandudno",
+          "name": "Llandudno"
+        },
+        {
+          "id": "wales-penybont",
+          "name": "Penybont"
+        },
+        {
+          "id": "wales-the-new-saints",
+          "name": "The New Saints"
+        },
+        {
+          "id": "wales-trefelin",
+          "name": "Trefelin"
+        }
+      ]
+    }
+  ]
+}

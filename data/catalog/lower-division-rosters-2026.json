@@ -1,0 +1,2631 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-02",
+  "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
+  "entries": [
+    {
+      "associationId": "england",
+      "name": "Championship",
+      "tier": 2,
+      "season": "2026/27",
+      "expectedTeams": 24,
+      "actualTeams": 24,
+      "status": "aggregator-provisional",
+      "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
+      "clubs": [
+        {
+          "id": "england-birmingham-city",
+          "name": "Birmingham City"
+        },
+        {
+          "id": "england-blackburn-rovers",
+          "name": "Blackburn Rovers"
+        },
+        {
+          "id": "england-bolton-wanderers",
+          "name": "Bolton Wanderers"
+        },
+        {
+          "id": "england-bristol-city",
+          "name": "Bristol City"
+        },
+        {
+          "id": "england-burnley",
+          "name": "Burnley"
+        },
+        {
+          "id": "england-cardiff-city",
+          "name": "Cardiff City"
+        },
+        {
+          "id": "england-charlton-athletic",
+          "name": "Charlton Athletic"
+        },
+        {
+          "id": "england-derby-county",
+          "name": "Derby County"
+        },
+        {
+          "id": "england-lincoln-city",
+          "name": "Lincoln City"
+        },
+        {
+          "id": "england-middlesbrough",
+          "name": "Middlesbrough"
+        },
+        {
+          "id": "england-millwall",
+          "name": "Millwall"
+        },
+        {
+          "id": "england-norwich-city",
+          "name": "Norwich City"
+        },
+        {
+          "id": "england-portsmouth",
+          "name": "Portsmouth"
+        },
+        {
+          "id": "england-preston-north-end",
+          "name": "Preston North End"
+        },
+        {
+          "id": "england-queens-park-rangers",
+          "name": "Queens Park Rangers"
+        },
+        {
+          "id": "england-sheffield-united",
+          "name": "Sheffield United"
+        },
+        {
+          "id": "england-southampton",
+          "name": "Southampton"
+        },
+        {
+          "id": "england-stoke-city",
+          "name": "Stoke City"
+        },
+        {
+          "id": "england-swansea-city",
+          "name": "Swansea City"
+        },
+        {
+          "id": "england-watford",
+          "name": "Watford"
+        },
+        {
+          "id": "england-west-bromwich-albion",
+          "name": "West Bromwich Albion"
+        },
+        {
+          "id": "england-west-ham-united",
+          "name": "West Ham United"
+        },
+        {
+          "id": "england-wolverhampton-wanderers",
+          "name": "Wolverhampton Wanderers"
+        },
+        {
+          "id": "england-wrexham",
+          "name": "Wrexham"
+        }
+      ]
+    },
+    {
+      "associationId": "england",
+      "name": "League One",
+      "tier": 3,
+      "season": "2026/27",
+      "expectedTeams": 24,
+      "actualTeams": 24,
+      "status": "aggregator-provisional",
+      "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
+      "clubs": [
+        {
+          "id": "england-afc-wimbledon",
+          "name": "AFC Wimbledon"
+        },
+        {
+          "id": "england-barnsley",
+          "name": "Barnsley"
+        },
+        {
+          "id": "england-blackpool",
+          "name": "Blackpool"
+        },
+        {
+          "id": "england-bradford-city",
+          "name": "Bradford City"
+        },
+        {
+          "id": "england-bromley",
+          "name": "Bromley"
+        },
+        {
+          "id": "england-burton-albion",
+          "name": "Burton Albion"
+        },
+        {
+          "id": "england-cambridge-united",
+          "name": "Cambridge United"
+        },
+        {
+          "id": "england-doncaster-rovers",
+          "name": "Doncaster Rovers"
+        },
+        {
+          "id": "england-huddersfield-town",
+          "name": "Huddersfield Town"
+        },
+        {
+          "id": "england-leicester-city",
+          "name": "Leicester City"
+        },
+        {
+          "id": "england-leyton-orient",
+          "name": "Leyton Orient"
+        },
+        {
+          "id": "england-luton-town",
+          "name": "Luton Town"
+        },
+        {
+          "id": "england-mansfield-town",
+          "name": "Mansfield Town"
+        },
+        {
+          "id": "england-milton-keynes-dons",
+          "name": "Milton Keynes Dons"
+        },
+        {
+          "id": "england-notts-county",
+          "name": "Notts County"
+        },
+        {
+          "id": "england-oxford-united",
+          "name": "Oxford United"
+        },
+        {
+          "id": "england-peterborough-united",
+          "name": "Peterborough United"
+        },
+        {
+          "id": "england-plymouth-argyle",
+          "name": "Plymouth Argyle"
+        },
+        {
+          "id": "england-reading",
+          "name": "Reading"
+        },
+        {
+          "id": "england-sheffield-wednesday",
+          "name": "Sheffield Wednesday"
+        },
+        {
+          "id": "england-stevenage",
+          "name": "Stevenage"
+        },
+        {
+          "id": "england-stockport-county",
+          "name": "Stockport County"
+        },
+        {
+          "id": "england-wigan-athletic",
+          "name": "Wigan Athletic"
+        },
+        {
+          "id": "england-wycombe-wanderers",
+          "name": "Wycombe Wanderers"
+        }
+      ]
+    },
+    {
+      "associationId": "england",
+      "name": "League Two",
+      "tier": 4,
+      "season": "2026/27",
+      "expectedTeams": 24,
+      "actualTeams": 24,
+      "status": "aggregator-provisional",
+      "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
+      "clubs": [
+        {
+          "id": "england-accrington-stanley-fc",
+          "name": "Accrington Stanley FC"
+        },
+        {
+          "id": "england-barnet",
+          "name": "Barnet"
+        },
+        {
+          "id": "england-bristol-rovers",
+          "name": "Bristol Rovers"
+        },
+        {
+          "id": "england-cheltenham-town",
+          "name": "Cheltenham Town"
+        },
+        {
+          "id": "england-chesterfield",
+          "name": "Chesterfield"
+        },
+        {
+          "id": "england-colchester-united",
+          "name": "Colchester United"
+        },
+        {
+          "id": "england-crawley-town",
+          "name": "Crawley Town"
+        },
+        {
+          "id": "england-crewe-alexandra",
+          "name": "Crewe Alexandra"
+        },
+        {
+          "id": "england-exeter-city",
+          "name": "Exeter City"
+        },
+        {
+          "id": "england-fleetwood-town",
+          "name": "Fleetwood Town"
+        },
+        {
+          "id": "england-gillingham",
+          "name": "Gillingham"
+        },
+        {
+          "id": "england-grimsby-town",
+          "name": "Grimsby Town"
+        },
+        {
+          "id": "england-newport-county",
+          "name": "Newport County"
+        },
+        {
+          "id": "england-northampton-town",
+          "name": "Northampton Town"
+        },
+        {
+          "id": "england-oldham-athletic",
+          "name": "Oldham Athletic"
+        },
+        {
+          "id": "england-port-vale",
+          "name": "Port Vale"
+        },
+        {
+          "id": "england-rochdale",
+          "name": "Rochdale"
+        },
+        {
+          "id": "england-rotherham-united",
+          "name": "Rotherham United"
+        },
+        {
+          "id": "england-salford-city",
+          "name": "Salford City"
+        },
+        {
+          "id": "england-shrewsbury-town",
+          "name": "Shrewsbury Town"
+        },
+        {
+          "id": "england-swindon-town",
+          "name": "Swindon Town"
+        },
+        {
+          "id": "england-tranmere-rovers",
+          "name": "Tranmere Rovers"
+        },
+        {
+          "id": "england-walsall",
+          "name": "Walsall"
+        },
+        {
+          "id": "england-york-city",
+          "name": "York City"
+        }
+      ]
+    },
+    {
+      "associationId": "england",
+      "name": "National League",
+      "tier": 5,
+      "season": "2026/27",
+      "expectedTeams": 24,
+      "actualTeams": 24,
+      "status": "aggregator-provisional",
+      "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
+      "clubs": [
+        {
+          "id": "england-afc-flyde",
+          "name": "AFC Flyde"
+        },
+        {
+          "id": "england-aldershot-town",
+          "name": "Aldershot Town"
+        },
+        {
+          "id": "england-altrincham",
+          "name": "Altrincham"
+        },
+        {
+          "id": "england-barrow",
+          "name": "Barrow"
+        },
+        {
+          "id": "england-boreham-wood",
+          "name": "Boreham Wood"
+        },
+        {
+          "id": "england-boston-united",
+          "name": "Boston United"
+        },
+        {
+          "id": "england-carlisle-united",
+          "name": "Carlisle United"
+        },
+        {
+          "id": "england-eastleigh",
+          "name": "Eastleigh"
+        },
+        {
+          "id": "england-fc-halifax-town",
+          "name": "FC Halifax Town"
+        },
+        {
+          "id": "england-forest-green-rovers",
+          "name": "Forest Green Rovers"
+        },
+        {
+          "id": "england-gateshead",
+          "name": "Gateshead"
+        },
+        {
+          "id": "england-harrogate-town",
+          "name": "Harrogate Town"
+        },
+        {
+          "id": "england-hartlepool-united",
+          "name": "Hartlepool United"
+        },
+        {
+          "id": "england-hornchurch",
+          "name": "Hornchurch"
+        },
+        {
+          "id": "england-kidderminster-harriers",
+          "name": "Kidderminster Harriers"
+        },
+        {
+          "id": "england-scunthorpe-united",
+          "name": "Scunthorpe United"
+        },
+        {
+          "id": "england-solihull-moors",
+          "name": "Solihull Moors"
+        },
+        {
+          "id": "england-southend-united",
+          "name": "Southend United"
+        },
+        {
+          "id": "england-sutton-united",
+          "name": "Sutton United"
+        },
+        {
+          "id": "england-tamworth",
+          "name": "Tamworth"
+        },
+        {
+          "id": "england-wealdstone",
+          "name": "Wealdstone"
+        },
+        {
+          "id": "england-woking",
+          "name": "Woking"
+        },
+        {
+          "id": "england-worthing-fc",
+          "name": "Worthing FC"
+        },
+        {
+          "id": "england-yeovil-town",
+          "name": "Yeovil Town"
+        }
+      ]
+    },
+    {
+      "associationId": "england",
+      "name": "National League North",
+      "tier": 6,
+      "season": "2026/27",
+      "expectedTeams": 24,
+      "actualTeams": 24,
+      "status": "aggregator-provisional",
+      "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
+      "clubs": [
+        {
+          "id": "england-afc-telford-united",
+          "name": "AFC Telford United"
+        },
+        {
+          "id": "england-bedford-town",
+          "name": "Bedford Town"
+        },
+        {
+          "id": "england-brackley-town",
+          "name": "Brackley Town"
+        },
+        {
+          "id": "england-buxton",
+          "name": "Buxton"
+        },
+        {
+          "id": "england-chester",
+          "name": "Chester"
+        },
+        {
+          "id": "england-chorley",
+          "name": "Chorley"
+        },
+        {
+          "id": "england-darlington",
+          "name": "Darlington"
+        },
+        {
+          "id": "england-harborough-town",
+          "name": "Harborough Town"
+        },
+        {
+          "id": "england-hebburn-town",
+          "name": "Hebburn Town"
+        },
+        {
+          "id": "england-hednesford-town",
+          "name": "Hednesford Town"
+        },
+        {
+          "id": "england-hereford-fc",
+          "name": "Hereford FC"
+        },
+        {
+          "id": "england-king-s-lynn-town",
+          "name": "King's Lynn Town"
+        },
+        {
+          "id": "england-macclesfield",
+          "name": "Macclesfield"
+        },
+        {
+          "id": "england-marine",
+          "name": "Marine"
+        },
+        {
+          "id": "england-merthyr-town",
+          "name": "Merthyr Town"
+        },
+        {
+          "id": "england-morecambe",
+          "name": "Morecambe"
+        },
+        {
+          "id": "england-oxford-city",
+          "name": "Oxford City"
+        },
+        {
+          "id": "england-radcliffe-fc",
+          "name": "Radcliffe FC"
+        },
+        {
+          "id": "england-scarborough-athletic",
+          "name": "Scarborough Athletic"
+        },
+        {
+          "id": "england-south-shields",
+          "name": "South Shields"
+        },
+        {
+          "id": "england-southport",
+          "name": "Southport"
+        },
+        {
+          "id": "england-spalding-united",
+          "name": "Spalding United"
+        },
+        {
+          "id": "england-spennymoor-town",
+          "name": "Spennymoor Town"
+        },
+        {
+          "id": "england-worksop-town",
+          "name": "Worksop Town"
+        }
+      ]
+    },
+    {
+      "associationId": "england",
+      "name": "National League South",
+      "tier": 6,
+      "season": "2026/27",
+      "expectedTeams": 24,
+      "actualTeams": 24,
+      "status": "aggregator-provisional",
+      "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
+      "clubs": [
+        {
+          "id": "england-afc-totton",
+          "name": "AFC Totton"
+        },
+        {
+          "id": "england-billericay-town",
+          "name": "Billericay Town"
+        },
+        {
+          "id": "england-braintree-town",
+          "name": "Braintree Town"
+        },
+        {
+          "id": "england-chelmsford-city",
+          "name": "Chelmsford City"
+        },
+        {
+          "id": "england-chesham-united",
+          "name": "Chesham United"
+        },
+        {
+          "id": "england-dagenham-redbridge",
+          "name": "Dagenham & Redbridge"
+        },
+        {
+          "id": "england-dorking-wanderers",
+          "name": "Dorking Wanderers"
+        },
+        {
+          "id": "england-dover-athletic",
+          "name": "Dover Athletic"
+        },
+        {
+          "id": "england-ebbsfleet-united",
+          "name": "Ebbsfleet United"
+        },
+        {
+          "id": "england-farnborough",
+          "name": "Farnborough"
+        },
+        {
+          "id": "england-farnham-town",
+          "name": "Farnham Town"
+        },
+        {
+          "id": "england-folkestone-invicta",
+          "name": "Folkestone Invicta"
+        },
+        {
+          "id": "england-hampton-richmond-borough",
+          "name": "Hampton & Richmond Borough"
+        },
+        {
+          "id": "england-hemel-hempstead-town",
+          "name": "Hemel Hempstead Town"
+        },
+        {
+          "id": "england-horsham",
+          "name": "Horsham"
+        },
+        {
+          "id": "england-maidenhead-united",
+          "name": "Maidenhead United"
+        },
+        {
+          "id": "england-maidstone-united",
+          "name": "Maidstone United"
+        },
+        {
+          "id": "england-salisbury-city",
+          "name": "Salisbury City"
+        },
+        {
+          "id": "england-slough-town",
+          "name": "Slough Town"
+        },
+        {
+          "id": "england-tonbridge-angels",
+          "name": "Tonbridge Angels"
+        },
+        {
+          "id": "england-torquay-united",
+          "name": "Torquay United"
+        },
+        {
+          "id": "england-truro-city",
+          "name": "Truro City"
+        },
+        {
+          "id": "england-walton-hersham",
+          "name": "Walton & Hersham"
+        },
+        {
+          "id": "england-weston-super-mare",
+          "name": "Weston-super-Mare"
+        }
+      ]
+    },
+    {
+      "associationId": "england",
+      "name": "Northern Premier League Premier Division",
+      "tier": 7,
+      "season": "2026/27",
+      "expectedTeams": 22,
+      "actualTeams": 22,
+      "status": "aggregator-provisional",
+      "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
+      "clubs": [
+        {
+          "id": "england-alfreton-town",
+          "name": "Alfreton Town"
+        },
+        {
+          "id": "england-ashton-united",
+          "name": "Ashton United"
+        },
+        {
+          "id": "england-avro",
+          "name": "Avro"
+        },
+        {
+          "id": "england-bamber-bridge",
+          "name": "Bamber Bridge"
+        },
+        {
+          "id": "england-bury",
+          "name": "Bury"
+        },
+        {
+          "id": "england-cleethorpes-town",
+          "name": "Cleethorpes Town"
+        },
+        {
+          "id": "england-curzon-ashton",
+          "name": "Curzon Ashton"
+        },
+        {
+          "id": "england-emley",
+          "name": "Emley"
+        },
+        {
+          "id": "england-fc-united-of-manchester",
+          "name": "FC United of Manchester"
+        },
+        {
+          "id": "england-gainsborough-trinity",
+          "name": "Gainsborough Trinity"
+        },
+        {
+          "id": "england-guiseley",
+          "name": "Guiseley"
+        },
+        {
+          "id": "england-hyde-united",
+          "name": "Hyde United"
+        },
+        {
+          "id": "england-ilkeston-town",
+          "name": "Ilkeston Town"
+        },
+        {
+          "id": "england-lancaster-city",
+          "name": "Lancaster City"
+        },
+        {
+          "id": "england-leek-town",
+          "name": "Leek Town"
+        },
+        {
+          "id": "england-quorn",
+          "name": "Quorn"
+        },
+        {
+          "id": "england-redcar-athletic",
+          "name": "Redcar Athletic"
+        },
+        {
+          "id": "england-stockton-town",
+          "name": "Stockton Town"
+        },
+        {
+          "id": "england-warrington-rylands",
+          "name": "Warrington Rylands"
+        },
+        {
+          "id": "england-warrington-town",
+          "name": "Warrington Town"
+        },
+        {
+          "id": "england-whitby-town",
+          "name": "Whitby Town"
+        },
+        {
+          "id": "england-workington",
+          "name": "Workington"
+        }
+      ]
+    },
+    {
+      "associationId": "england",
+      "name": "Isthmian League Premier Division",
+      "tier": 7,
+      "season": "2026/27",
+      "expectedTeams": 22,
+      "actualTeams": 22,
+      "status": "aggregator-provisional",
+      "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
+      "clubs": [
+        {
+          "id": "england-aveley",
+          "name": "Aveley"
+        },
+        {
+          "id": "england-brentwood-town",
+          "name": "Brentwood Town"
+        },
+        {
+          "id": "england-burgess-hill-town",
+          "name": "Burgess Hill Town"
+        },
+        {
+          "id": "england-carshalton-athletic",
+          "name": "Carshalton Athletic"
+        },
+        {
+          "id": "england-chatham-town",
+          "name": "Chatham Town"
+        },
+        {
+          "id": "england-cheshunt-fc",
+          "name": "Cheshunt FC"
+        },
+        {
+          "id": "england-cray-wanderers",
+          "name": "Cray Wanderers"
+        },
+        {
+          "id": "england-dartford",
+          "name": "Dartford"
+        },
+        {
+          "id": "england-dulwich-hamlet",
+          "name": "Dulwich Hamlet"
+        },
+        {
+          "id": "england-eastbourne-borough",
+          "name": "Eastbourne Borough"
+        },
+        {
+          "id": "england-enfield-town",
+          "name": "Enfield Town"
+        },
+        {
+          "id": "england-leatherhead",
+          "name": "Leatherhead"
+        },
+        {
+          "id": "england-lewes",
+          "name": "Lewes"
+        },
+        {
+          "id": "england-maldon-tiptree",
+          "name": "Maldon & Tiptree"
+        },
+        {
+          "id": "england-ramsgate",
+          "name": "Ramsgate"
+        },
+        {
+          "id": "england-st-albans-city",
+          "name": "St. Albans City"
+        },
+        {
+          "id": "england-stanway-rovers",
+          "name": "Stanway Rovers"
+        },
+        {
+          "id": "england-three-bridges",
+          "name": "Three Bridges"
+        },
+        {
+          "id": "england-welling-united",
+          "name": "Welling United"
+        },
+        {
+          "id": "england-whitehawk",
+          "name": "Whitehawk"
+        },
+        {
+          "id": "england-whyteleafe",
+          "name": "Whyteleafe"
+        },
+        {
+          "id": "england-wingate-finchley",
+          "name": "Wingate & Finchley"
+        }
+      ]
+    },
+    {
+      "associationId": "england",
+      "name": "Southern League Premier Central",
+      "tier": 7,
+      "season": "2026/27",
+      "expectedTeams": 22,
+      "actualTeams": 22,
+      "status": "aggregator-provisional",
+      "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
+      "clubs": [
+        {
+          "id": "england-alvechurch",
+          "name": "Alvechurch"
+        },
+        {
+          "id": "england-anstey-nomads",
+          "name": "Anstey Nomads"
+        },
+        {
+          "id": "england-banbury-united",
+          "name": "Banbury United"
+        },
+        {
+          "id": "england-bishop-s-stortford",
+          "name": "Bishop's Stortford"
+        },
+        {
+          "id": "england-bromsgrove-sporting",
+          "name": "Bromsgrove Sporting"
+        },
+        {
+          "id": "england-bury-town",
+          "name": "Bury Town"
+        },
+        {
+          "id": "england-halesowen-town",
+          "name": "Halesowen Town"
+        },
+        {
+          "id": "england-hitchin-town",
+          "name": "Hitchin Town"
+        },
+        {
+          "id": "england-kettering-town",
+          "name": "Kettering Town"
+        },
+        {
+          "id": "england-leamington",
+          "name": "Leamington"
+        },
+        {
+          "id": "england-leighton-town",
+          "name": "Leighton Town"
+        },
+        {
+          "id": "england-leiston",
+          "name": "Leiston"
+        },
+        {
+          "id": "england-needham-market",
+          "name": "Needham Market"
+        },
+        {
+          "id": "england-peterborough-sports",
+          "name": "Peterborough Sports"
+        },
+        {
+          "id": "england-racing-club-warwick",
+          "name": "Racing Club Warwick"
+        },
+        {
+          "id": "england-real-bedford",
+          "name": "Real Bedford"
+        },
+        {
+          "id": "england-redditch-united",
+          "name": "Redditch United"
+        },
+        {
+          "id": "england-rushall-olympic",
+          "name": "Rushall Olympic"
+        },
+        {
+          "id": "england-stamford-afc",
+          "name": "Stamford AFC"
+        },
+        {
+          "id": "england-stourbridge",
+          "name": "Stourbridge"
+        },
+        {
+          "id": "england-stratford-town",
+          "name": "Stratford Town"
+        },
+        {
+          "id": "england-worcester-city",
+          "name": "Worcester City"
+        }
+      ]
+    },
+    {
+      "associationId": "spain",
+      "name": "Segunda División",
+      "tier": 2,
+      "season": "2026/27",
+      "expectedTeams": 22,
+      "actualTeams": 22,
+      "status": "aggregator-provisional",
+      "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
+      "clubs": [
+        {
+          "id": "spain-ad-ceuta-fc",
+          "name": "AD Ceuta FC"
+        },
+        {
+          "id": "spain-albacete-balompie",
+          "name": "Albacete Balompié"
+        },
+        {
+          "id": "spain-burgos-cf",
+          "name": "Burgos CF"
+        },
+        {
+          "id": "spain-cadiz-cf",
+          "name": "Cádiz CF"
+        },
+        {
+          "id": "spain-cd-castellon",
+          "name": "CD Castellón"
+        },
+        {
+          "id": "spain-cd-eldense",
+          "name": "CD Eldense"
+        },
+        {
+          "id": "spain-cd-leganes",
+          "name": "CD Leganés"
+        },
+        {
+          "id": "spain-cd-tenerife",
+          "name": "CD Tenerife"
+        },
+        {
+          "id": "spain-ce-sabadell",
+          "name": "CE Sabadell"
+        },
+        {
+          "id": "spain-celta-de-vigo-b",
+          "name": "Celta de Vigo B"
+        },
+        {
+          "id": "spain-cordoba-cf",
+          "name": "Córdoba CF"
+        },
+        {
+          "id": "spain-fc-andorra",
+          "name": "FC Andorra"
+        },
+        {
+          "id": "spain-girona-fc",
+          "name": "Girona FC"
+        },
+        {
+          "id": "spain-granada-cf",
+          "name": "Granada CF"
+        },
+        {
+          "id": "spain-rcd-mallorca",
+          "name": "RCD Mallorca"
+        },
+        {
+          "id": "spain-real-oviedo",
+          "name": "Real Oviedo"
+        },
+        {
+          "id": "spain-real-sociedad-b",
+          "name": "Real Sociedad B"
+        },
+        {
+          "id": "spain-real-valladolid",
+          "name": "Real Valladolid"
+        },
+        {
+          "id": "spain-sd-eibar",
+          "name": "SD Eibar"
+        },
+        {
+          "id": "spain-sporting-gijon",
+          "name": "Sporting Gijón"
+        },
+        {
+          "id": "spain-ud-almeria",
+          "name": "UD Almería"
+        },
+        {
+          "id": "spain-ud-las-palmas",
+          "name": "UD Las Palmas"
+        }
+      ]
+    },
+    {
+      "associationId": "spain",
+      "name": "Primera Federación Group 1",
+      "tier": 3,
+      "season": "2026/27",
+      "expectedTeams": 20,
+      "actualTeams": 20,
+      "status": "aggregator-provisional",
+      "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
+      "clubs": [
+        {
+          "id": "spain-arenas-de-getxo",
+          "name": "Arenas de Getxo"
+        },
+        {
+          "id": "spain-athletic-bilbao-b",
+          "name": "Athletic Bilbao B"
+        },
+        {
+          "id": "spain-barakaldo-cf",
+          "name": "Barakaldo CF"
+        },
+        {
+          "id": "spain-cacereno",
+          "name": "Cacereño"
+        },
+        {
+          "id": "spain-cd-coria",
+          "name": "CD Coria"
+        },
+        {
+          "id": "spain-cd-lugo",
+          "name": "CD Lugo"
+        },
+        {
+          "id": "spain-cd-mirandes",
+          "name": "CD Mirandés"
+        },
+        {
+          "id": "spain-cultural-leonesa",
+          "name": "Cultural Leonesa"
+        },
+        {
+          "id": "spain-deportivo-fabril",
+          "name": "Deportivo Fabril"
+        },
+        {
+          "id": "spain-extremadura",
+          "name": "Extremadura"
+        },
+        {
+          "id": "spain-merida-ad",
+          "name": "Mérida AD"
+        },
+        {
+          "id": "spain-pontevedra-cf",
+          "name": "Pontevedra CF"
+        },
+        {
+          "id": "spain-racing-ferrol",
+          "name": "Racing Ferrol"
+        },
+        {
+          "id": "spain-real-aviles",
+          "name": "Real Avilés"
+        },
+        {
+          "id": "spain-real-union-club",
+          "name": "Real Unión Club"
+        },
+        {
+          "id": "spain-sd-ponferradina",
+          "name": "SD Ponferradina"
+        },
+        {
+          "id": "spain-ud-logrones",
+          "name": "UD Logroñés"
+        },
+        {
+          "id": "spain-ud-ourense",
+          "name": "UD Ourense"
+        },
+        {
+          "id": "spain-unionistas-de-salamanca",
+          "name": "Unionistas de Salamanca"
+        },
+        {
+          "id": "spain-zamora-cf",
+          "name": "Zamora CF"
+        }
+      ]
+    },
+    {
+      "associationId": "france",
+      "name": "Ligue 2",
+      "tier": 2,
+      "season": "2026/27",
+      "expectedTeams": 18,
+      "actualTeams": 18,
+      "status": "aggregator-provisional",
+      "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
+      "clubs": [
+        {
+          "id": "france-as-nancy",
+          "name": "AS Nancy"
+        },
+        {
+          "id": "france-as-saint-etienne",
+          "name": "AS Saint-Étienne"
+        },
+        {
+          "id": "france-clermont-foot",
+          "name": "Clermont Foot"
+        },
+        {
+          "id": "france-dijon-fco",
+          "name": "Dijon FCO"
+        },
+        {
+          "id": "france-en-avant-guingamp",
+          "name": "En Avant Guingamp"
+        },
+        {
+          "id": "france-fc-annecy",
+          "name": "FC Annecy"
+        },
+        {
+          "id": "france-fc-metz",
+          "name": "FC Metz"
+        },
+        {
+          "id": "france-fc-nantes",
+          "name": "FC Nantes"
+        },
+        {
+          "id": "france-fc-sochaux-montbeliard",
+          "name": "FC Sochaux-Montbéliard"
+        },
+        {
+          "id": "france-grenoble-foot",
+          "name": "Grenoble Foot"
+        },
+        {
+          "id": "france-montpellier-hsc",
+          "name": "Montpellier HSC"
+        },
+        {
+          "id": "france-pau-fc",
+          "name": "Pau FC"
+        },
+        {
+          "id": "france-red-star-fc",
+          "name": "Red Star FC"
+        },
+        {
+          "id": "france-rodez-af",
+          "name": "Rodez AF"
+        },
+        {
+          "id": "france-stade-lavallois",
+          "name": "Stade Lavallois"
+        },
+        {
+          "id": "france-stade-de-reims",
+          "name": "Stade de Reims"
+        },
+        {
+          "id": "france-us-boulogne",
+          "name": "US Boulogne"
+        },
+        {
+          "id": "france-usl-dunkerque",
+          "name": "USL Dunkerque"
+        }
+      ]
+    },
+    {
+      "associationId": "portugal",
+      "name": "Liga Portugal 2",
+      "tier": 2,
+      "season": "2026/27",
+      "expectedTeams": 18,
+      "actualTeams": 18,
+      "status": "aggregator-provisional",
+      "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
+      "clubs": [
+        {
+          "id": "portugal-academica",
+          "name": "Académica"
+        },
+        {
+          "id": "portugal-amarante-fc",
+          "name": "Amarante FC"
+        },
+        {
+          "id": "portugal-avs-futebol-sad",
+          "name": "AVS Futebol SAD"
+        },
+        {
+          "id": "portugal-benfica-b",
+          "name": "Benfica B"
+        },
+        {
+          "id": "portugal-cd-feirense",
+          "name": "CD Feirense"
+        },
+        {
+          "id": "portugal-cd-tondela",
+          "name": "CD Tondela"
+        },
+        {
+          "id": "portugal-fc-felgueiras",
+          "name": "FC Felgueiras"
+        },
+        {
+          "id": "portugal-fc-penafiel",
+          "name": "FC Penafiel"
+        },
+        {
+          "id": "portugal-fc-porto-b",
+          "name": "FC Porto B"
+        },
+        {
+          "id": "portugal-fc-vizela",
+          "name": "FC Vizela"
+        },
+        {
+          "id": "portugal-gd-chaves",
+          "name": "GD Chaves"
+        },
+        {
+          "id": "portugal-leixoes-sc",
+          "name": "Leixões SC"
+        },
+        {
+          "id": "portugal-lusitania-fc",
+          "name": "Lusitânia FC"
+        },
+        {
+          "id": "portugal-portimonense-sc",
+          "name": "Portimonense SC"
+        },
+        {
+          "id": "portugal-sc-farense",
+          "name": "SC Farense"
+        },
+        {
+          "id": "portugal-scu-torreense",
+          "name": "SCU Torreense"
+        },
+        {
+          "id": "portugal-sporting-cp-b",
+          "name": "Sporting CP B"
+        },
+        {
+          "id": "portugal-ud-leiria",
+          "name": "UD Leiria"
+        }
+      ]
+    },
+    {
+      "associationId": "switzerland",
+      "name": "Challenge League",
+      "tier": 2,
+      "season": "2026/27",
+      "expectedTeams": 10,
+      "actualTeams": 10,
+      "status": "aggregator-provisional",
+      "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
+      "clubs": [
+        {
+          "id": "switzerland-etoile-carouge-fc",
+          "name": "Étoile Carouge FC"
+        },
+        {
+          "id": "switzerland-fc-aarau",
+          "name": "FC Aarau"
+        },
+        {
+          "id": "switzerland-fc-rapperswil-jona",
+          "name": "FC Rapperswil-Jona"
+        },
+        {
+          "id": "switzerland-fc-stade-lausanne-ouchy",
+          "name": "FC Stade Lausanne Ouchy"
+        },
+        {
+          "id": "switzerland-fc-stade-nyonnais",
+          "name": "FC Stade Nyonnais"
+        },
+        {
+          "id": "switzerland-fc-wil-1900",
+          "name": "FC Wil 1900"
+        },
+        {
+          "id": "switzerland-fc-winterthur",
+          "name": "FC Winterthur"
+        },
+        {
+          "id": "switzerland-neuchatel-xamax",
+          "name": "Neuchâtel Xamax"
+        },
+        {
+          "id": "switzerland-sc-kriens",
+          "name": "SC Kriens"
+        },
+        {
+          "id": "switzerland-yverdon-sport-fc",
+          "name": "Yverdon-Sport FC"
+        }
+      ]
+    },
+    {
+      "associationId": "germany",
+      "name": "2. Bundesliga",
+      "tier": 2,
+      "season": "2026/27",
+      "expectedTeams": 18,
+      "actualTeams": 18,
+      "status": "aggregator-provisional",
+      "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
+      "clubs": [
+        {
+          "id": "germany-1-fc-kaiserslautern",
+          "name": "1. FC Kaiserslautern"
+        },
+        {
+          "id": "germany-1-fc-nurnberg",
+          "name": "1. FC Nürnberg"
+        },
+        {
+          "id": "germany-dsc-arminia-bielefeld",
+          "name": "DSC Arminia Bielefeld"
+        },
+        {
+          "id": "germany-dynamo-dresden",
+          "name": "Dynamo Dresden"
+        },
+        {
+          "id": "germany-eintracht-braunschweig",
+          "name": "Eintracht Braunschweig"
+        },
+        {
+          "id": "germany-energie-cottbus",
+          "name": "Energie Cottbus"
+        },
+        {
+          "id": "germany-fc-heidenheim",
+          "name": "FC Heidenheim"
+        },
+        {
+          "id": "germany-fc-holstein-kiel",
+          "name": "FC Holstein Kiel"
+        },
+        {
+          "id": "germany-fc-magdeburg",
+          "name": "FC Magdeburg"
+        },
+        {
+          "id": "germany-fc-st-pauli",
+          "name": "FC St. Pauli"
+        },
+        {
+          "id": "germany-hannover-96",
+          "name": "Hannover 96"
+        },
+        {
+          "id": "germany-hertha-bsc-berlin",
+          "name": "Hertha BSC Berlin"
+        },
+        {
+          "id": "germany-karlsruher-sc",
+          "name": "Karlsruher SC"
+        },
+        {
+          "id": "germany-spvgg-greuther-furth",
+          "name": "SpVgg Greuther Fürth"
+        },
+        {
+          "id": "germany-sv-darmstadt-98",
+          "name": "SV Darmstadt 98"
+        },
+        {
+          "id": "germany-vfl-bochum",
+          "name": "VfL Bochum"
+        },
+        {
+          "id": "germany-vfl-osnabruck",
+          "name": "VfL Osnabrück"
+        },
+        {
+          "id": "germany-vfl-wolfsburg",
+          "name": "VfL Wolfsburg"
+        }
+      ]
+    },
+    {
+      "associationId": "germany",
+      "name": "3. Liga",
+      "tier": 3,
+      "season": "2026/27",
+      "expectedTeams": 20,
+      "actualTeams": 20,
+      "status": "aggregator-provisional",
+      "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
+      "clubs": [
+        {
+          "id": "germany-fc-hansa-rostock",
+          "name": "FC Hansa Rostock"
+        },
+        {
+          "id": "germany-fc-ingolstadt-04",
+          "name": "FC Ingolstadt 04"
+        },
+        {
+          "id": "germany-fc-saarbrucken",
+          "name": "FC Saarbrücken"
+        },
+        {
+          "id": "germany-fortuna-dusseldorf",
+          "name": "Fortuna Düsseldorf"
+        },
+        {
+          "id": "germany-fortuna-koln",
+          "name": "Fortuna Köln"
+        },
+        {
+          "id": "germany-jahn-regensburg",
+          "name": "Jahn Regensburg"
+        },
+        {
+          "id": "germany-msv-duisburg",
+          "name": "MSV Duisburg"
+        },
+        {
+          "id": "germany-rot-wei-essen",
+          "name": "Rot-Weiß Essen"
+        },
+        {
+          "id": "germany-sc-preu-en-munster",
+          "name": "SC Preußen Münster"
+        },
+        {
+          "id": "germany-sc-verl",
+          "name": "SC Verl"
+        },
+        {
+          "id": "germany-sg-sonnenhof-gro-aspach",
+          "name": "SG Sonnenhof Großaspach"
+        },
+        {
+          "id": "germany-sv-meppen",
+          "name": "SV Meppen"
+        },
+        {
+          "id": "germany-sv-waldhof-mannheim",
+          "name": "SV Waldhof Mannheim"
+        },
+        {
+          "id": "germany-sv-wehen-wiesbaden",
+          "name": "SV Wehen Wiesbaden"
+        },
+        {
+          "id": "germany-tsg-hoffenheim-ii",
+          "name": "TSG Hoffenheim II"
+        },
+        {
+          "id": "germany-tsv-alemannia-aachen",
+          "name": "TSV Alemannia Aachen"
+        },
+        {
+          "id": "germany-tsv-havelse",
+          "name": "TSV Havelse"
+        },
+        {
+          "id": "germany-vfb-stuttgart-ii",
+          "name": "VfB Stuttgart II"
+        },
+        {
+          "id": "germany-viktoria-koln",
+          "name": "Viktoria Köln"
+        },
+        {
+          "id": "germany-wurzburger-kickers",
+          "name": "Würzburger Kickers"
+        }
+      ]
+    },
+    {
+      "associationId": "netherlands",
+      "name": "Eerste Divisie",
+      "tier": 2,
+      "season": "2026/27",
+      "expectedTeams": 20,
+      "actualTeams": 20,
+      "status": "aggregator-provisional",
+      "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
+      "clubs": [
+        {
+          "id": "netherlands-almere-city-fc",
+          "name": "Almere City FC"
+        },
+        {
+          "id": "netherlands-de-graafschap",
+          "name": "De Graafschap"
+        },
+        {
+          "id": "netherlands-fc-den-bosch",
+          "name": "FC Den Bosch"
+        },
+        {
+          "id": "netherlands-fc-dordrecht",
+          "name": "FC Dordrecht"
+        },
+        {
+          "id": "netherlands-fc-eindhoven",
+          "name": "FC Eindhoven"
+        },
+        {
+          "id": "netherlands-fc-emmen",
+          "name": "FC Emmen"
+        },
+        {
+          "id": "netherlands-fc-volendam",
+          "name": "FC Volendam"
+        },
+        {
+          "id": "netherlands-helmond-sport",
+          "name": "Helmond Sport"
+        },
+        {
+          "id": "netherlands-heracles-almelo",
+          "name": "Heracles Almelo"
+        },
+        {
+          "id": "netherlands-jong-ajax",
+          "name": "Jong Ajax"
+        },
+        {
+          "id": "netherlands-jong-az-alkmaar",
+          "name": "Jong AZ Alkmaar"
+        },
+        {
+          "id": "netherlands-jong-fc-utrecht",
+          "name": "Jong FC Utrecht"
+        },
+        {
+          "id": "netherlands-jong-psv-eindhoven",
+          "name": "Jong PSV Eindhoven"
+        },
+        {
+          "id": "netherlands-mvv-maastricht",
+          "name": "MVV Maastricht"
+        },
+        {
+          "id": "netherlands-nac-breda",
+          "name": "NAC Breda"
+        },
+        {
+          "id": "netherlands-rkc-waalwijk",
+          "name": "RKC Waalwijk"
+        },
+        {
+          "id": "netherlands-roda-jc",
+          "name": "Roda JC"
+        },
+        {
+          "id": "netherlands-top-oss",
+          "name": "TOP Oss"
+        },
+        {
+          "id": "netherlands-vitesse-arnhem",
+          "name": "Vitesse Arnhem"
+        },
+        {
+          "id": "netherlands-vvv-venlo",
+          "name": "VVV Venlo"
+        }
+      ]
+    },
+    {
+      "associationId": "netherlands",
+      "name": "Tweede Divisie",
+      "tier": 3,
+      "season": "2026/27",
+      "expectedTeams": 18,
+      "actualTeams": 18,
+      "status": "aggregator-provisional",
+      "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
+      "clubs": [
+        {
+          "id": "netherlands-afc-amsterdam",
+          "name": "AFC Amsterdam"
+        },
+        {
+          "id": "netherlands-bvv-barendrecht",
+          "name": "BVV Barendrecht"
+        },
+        {
+          "id": "netherlands-de-treffers",
+          "name": "De Treffers"
+        },
+        {
+          "id": "netherlands-gvvv",
+          "name": "GVVV"
+        },
+        {
+          "id": "netherlands-hhc-hardenberg",
+          "name": "HHC Hardenberg"
+        },
+        {
+          "id": "netherlands-hsv-hoek",
+          "name": "HSV Hoek"
+        },
+        {
+          "id": "netherlands-ijsselmeervogels",
+          "name": "IJsselmeervogels"
+        },
+        {
+          "id": "netherlands-jong-almere-city-fc",
+          "name": "Jong Almere City FC"
+        },
+        {
+          "id": "netherlands-jong-sparta-rotterdam",
+          "name": "Jong Sparta Rotterdam"
+        },
+        {
+          "id": "netherlands-katwijk",
+          "name": "Katwijk"
+        },
+        {
+          "id": "netherlands-koninklijke-hfc",
+          "name": "Koninklijke HFC"
+        },
+        {
+          "id": "netherlands-kozakken-boys",
+          "name": "Kozakken Boys"
+        },
+        {
+          "id": "netherlands-quick-boys",
+          "name": "Quick Boys"
+        },
+        {
+          "id": "netherlands-rijnsburgse-boys",
+          "name": "Rijnsburgse Boys"
+        },
+        {
+          "id": "netherlands-rkav-volendam",
+          "name": "RKAV Volendam"
+        },
+        {
+          "id": "netherlands-rohda-raalte",
+          "name": "Rohda Raalte"
+        },
+        {
+          "id": "netherlands-sv-spakenburg",
+          "name": "SV Spakenburg"
+        },
+        {
+          "id": "netherlands-vv-kloetinge",
+          "name": "VV Kloetinge"
+        }
+      ]
+    },
+    {
+      "associationId": "italy",
+      "name": "Serie B",
+      "tier": 2,
+      "season": "2026/27",
+      "expectedTeams": 20,
+      "actualTeams": 20,
+      "status": "aggregator-provisional",
+      "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
+      "clubs": [
+        {
+          "id": "italy-ac-cesena",
+          "name": "AC Cesena"
+        },
+        {
+          "id": "italy-arezzo",
+          "name": "Arezzo"
+        },
+        {
+          "id": "italy-ascoli",
+          "name": "Ascoli"
+        },
+        {
+          "id": "italy-avellino",
+          "name": "Avellino"
+        },
+        {
+          "id": "italy-benevento",
+          "name": "Benevento"
+        },
+        {
+          "id": "italy-carrarese",
+          "name": "Carrarese"
+        },
+        {
+          "id": "italy-catanzaro",
+          "name": "Catanzaro"
+        },
+        {
+          "id": "italy-empoli",
+          "name": "Empoli"
+        },
+        {
+          "id": "italy-hellas-verona",
+          "name": "Hellas Verona"
+        },
+        {
+          "id": "italy-juve-stabia",
+          "name": "Juve Stabia"
+        },
+        {
+          "id": "italy-mantova",
+          "name": "Mantova"
+        },
+        {
+          "id": "italy-modena",
+          "name": "Modena"
+        },
+        {
+          "id": "italy-padova",
+          "name": "Padova"
+        },
+        {
+          "id": "italy-palermo",
+          "name": "Palermo"
+        },
+        {
+          "id": "italy-pisa",
+          "name": "Pisa"
+        },
+        {
+          "id": "italy-sampdoria",
+          "name": "Sampdoria"
+        },
+        {
+          "id": "italy-sudtirol-alto-adige",
+          "name": "Südtirol-Alto Adige"
+        },
+        {
+          "id": "italy-us-cremonese",
+          "name": "US Cremonese"
+        },
+        {
+          "id": "italy-vicenza",
+          "name": "Vicenza"
+        },
+        {
+          "id": "italy-virtus-entella",
+          "name": "Virtus Entella"
+        }
+      ]
+    },
+    {
+      "associationId": "italy",
+      "name": "Serie C Girone A",
+      "tier": 3,
+      "season": "2026/27",
+      "expectedTeams": 20,
+      "actualTeams": 20,
+      "status": "aggregator-provisional",
+      "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
+      "clubs": [
+        {
+          "id": "italy-ac-lumezzane",
+          "name": "AC Lumezzane"
+        },
+        {
+          "id": "italy-ac-renate",
+          "name": "AC Renate"
+        },
+        {
+          "id": "italy-ac-trento",
+          "name": "AC Trento"
+        },
+        {
+          "id": "italy-albinoleffe",
+          "name": "Albinoleffe"
+        },
+        {
+          "id": "italy-alcione-milano",
+          "name": "Alcione Milano"
+        },
+        {
+          "id": "italy-arzignano-valchiampo",
+          "name": "Arzignano Valchiampo"
+        },
+        {
+          "id": "italy-as-giana-erminio",
+          "name": "AS Giana Erminio"
+        },
+        {
+          "id": "italy-athletic-carpi",
+          "name": "Athletic Carpi"
+        },
+        {
+          "id": "italy-cittadella",
+          "name": "Cittadella"
+        },
+        {
+          "id": "italy-desenzano",
+          "name": "Desenzano"
+        },
+        {
+          "id": "italy-dolomiti-bellunesi",
+          "name": "Dolomiti Bellunesi"
+        },
+        {
+          "id": "italy-folgore-caratese",
+          "name": "Folgore Caratese"
+        },
+        {
+          "id": "italy-juventus-u23",
+          "name": "Juventus U23"
+        },
+        {
+          "id": "italy-lecco",
+          "name": "Lecco"
+        },
+        {
+          "id": "italy-novara",
+          "name": "Novara"
+        },
+        {
+          "id": "italy-ospitaletto",
+          "name": "Ospitaletto"
+        },
+        {
+          "id": "italy-pro-vercelli",
+          "name": "Pro Vercelli"
+        },
+        {
+          "id": "italy-treviso",
+          "name": "Treviso"
+        },
+        {
+          "id": "italy-union-brescia",
+          "name": "Union Brescia"
+        },
+        {
+          "id": "italy-us-pergolettese",
+          "name": "US Pergolettese"
+        }
+      ]
+    },
+    {
+      "associationId": "italy",
+      "name": "Serie C Girone B",
+      "tier": 3,
+      "season": "2026/27",
+      "expectedTeams": 20,
+      "actualTeams": 20,
+      "status": "aggregator-provisional",
+      "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
+      "clubs": [
+        {
+          "id": "italy-as-gubbio",
+          "name": "AS Gubbio"
+        },
+        {
+          "id": "italy-atalanta-u23",
+          "name": "Atalanta U23"
+        },
+        {
+          "id": "italy-campobasso",
+          "name": "Campobasso"
+        },
+        {
+          "id": "italy-forli",
+          "name": "Forlì"
+        },
+        {
+          "id": "italy-guidonia-montecelio",
+          "name": "Guidonia Montecelio"
+        },
+        {
+          "id": "italy-latina",
+          "name": "Latina"
+        },
+        {
+          "id": "italy-livorno",
+          "name": "Livorno"
+        },
+        {
+          "id": "italy-ostia-mare",
+          "name": "Ostia Mare"
+        },
+        {
+          "id": "italy-perugia",
+          "name": "Perugia"
+        },
+        {
+          "id": "italy-pescara",
+          "name": "Pescara"
+        },
+        {
+          "id": "italy-pineto-calcio",
+          "name": "Pineto Calcio"
+        },
+        {
+          "id": "italy-ravenna",
+          "name": "Ravenna"
+        },
+        {
+          "id": "italy-reggiana",
+          "name": "Reggiana"
+        },
+        {
+          "id": "italy-sambenedettese",
+          "name": "Sambenedettese"
+        },
+        {
+          "id": "italy-spezia",
+          "name": "Spezia"
+        },
+        {
+          "id": "italy-torres-1903",
+          "name": "Torres 1903"
+        },
+        {
+          "id": "italy-us-grosseto",
+          "name": "US Grosseto"
+        },
+        {
+          "id": "italy-us-pianese",
+          "name": "US Pianese"
+        },
+        {
+          "id": "italy-vado",
+          "name": "Vado"
+        },
+        {
+          "id": "italy-vis-pesaro",
+          "name": "Vis Pesaro"
+        }
+      ]
+    },
+    {
+      "associationId": "italy",
+      "name": "Serie C Girone C",
+      "tier": 3,
+      "season": "2026/27",
+      "expectedTeams": 20,
+      "actualTeams": 20,
+      "status": "aggregator-provisional",
+      "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
+      "clubs": [
+        {
+          "id": "italy-audace-cerignola",
+          "name": "Audace Cerignola"
+        },
+        {
+          "id": "italy-az-picerno",
+          "name": "AZ Picerno"
+        },
+        {
+          "id": "italy-bari",
+          "name": "Bari"
+        },
+        {
+          "id": "italy-barletta",
+          "name": "Barletta"
+        },
+        {
+          "id": "italy-casarano",
+          "name": "Casarano"
+        },
+        {
+          "id": "italy-casertana",
+          "name": "Casertana"
+        },
+        {
+          "id": "italy-catania",
+          "name": "Catania"
+        },
+        {
+          "id": "italy-cavese",
+          "name": "Cavese"
+        },
+        {
+          "id": "italy-cosenza",
+          "name": "Cosenza"
+        },
+        {
+          "id": "italy-crotone",
+          "name": "Crotone"
+        },
+        {
+          "id": "italy-fc-savoia",
+          "name": "FC Savoia"
+        },
+        {
+          "id": "italy-giugliano",
+          "name": "Giugliano"
+        },
+        {
+          "id": "italy-internazionale-u23",
+          "name": "Internazionale U23"
+        },
+        {
+          "id": "italy-monopoli",
+          "name": "Monopoli"
+        },
+        {
+          "id": "italy-potenza-sc",
+          "name": "Potenza SC"
+        },
+        {
+          "id": "italy-salernitana",
+          "name": "Salernitana"
+        },
+        {
+          "id": "italy-scafatese",
+          "name": "Scafatese"
+        },
+        {
+          "id": "italy-sorrento",
+          "name": "Sorrento"
+        },
+        {
+          "id": "italy-team-altamura",
+          "name": "Team Altamura"
+        },
+        {
+          "id": "italy-us-foggia",
+          "name": "US Foggia"
+        }
+      ]
+    },
+    {
+      "associationId": "denmark",
+      "name": "1. Division",
+      "tier": 2,
+      "season": "2026/27",
+      "expectedTeams": 12,
+      "actualTeams": 12,
+      "status": "aggregator-provisional",
+      "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
+      "clubs": [
+        {
+          "id": "denmark-aalborg-bk",
+          "name": "Aalborg BK"
+        },
+        {
+          "id": "denmark-aarhus-fremad",
+          "name": "Aarhus Fremad"
+        },
+        {
+          "id": "denmark-akademisk-boldklub",
+          "name": "Akademisk Boldklub"
+        },
+        {
+          "id": "denmark-esbjerg-fb",
+          "name": "Esbjerg fB"
+        },
+        {
+          "id": "denmark-fc-fredericia",
+          "name": "FC Fredericia"
+        },
+        {
+          "id": "denmark-hb-k-ge",
+          "name": "HB Køge"
+        },
+        {
+          "id": "denmark-hiller-d-fodbold",
+          "name": "Hillerød Fodbold"
+        },
+        {
+          "id": "denmark-hobro-ik",
+          "name": "Hobro IK"
+        },
+        {
+          "id": "denmark-hvidovre-if",
+          "name": "Hvidovre IF"
+        },
+        {
+          "id": "denmark-kolding-if",
+          "name": "Kolding IF"
+        },
+        {
+          "id": "denmark-vejle-boldklub",
+          "name": "Vejle Boldklub"
+        },
+        {
+          "id": "denmark-vendsyssel-ff",
+          "name": "Vendsyssel FF"
+        }
+      ]
+    },
+    {
+      "associationId": "austria",
+      "name": "2. Liga",
+      "tier": 2,
+      "season": "2026/27",
+      "expectedTeams": 16,
+      "actualTeams": 16,
+      "status": "aggregator-provisional",
+      "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
+      "clubs": [
+        {
+          "id": "austria-ask-voitsberg",
+          "name": "ASK Voitsberg"
+        },
+        {
+          "id": "austria-fac-team-fur-wien",
+          "name": "FAC Team für Wien"
+        },
+        {
+          "id": "austria-fc-admira-wacker-modling",
+          "name": "FC Admira Wacker Mödling"
+        },
+        {
+          "id": "austria-fc-blau-wei-linz",
+          "name": "FC Blau-Weiß Linz"
+        },
+        {
+          "id": "austria-fc-hertha-wels",
+          "name": "FC Hertha Wels"
+        },
+        {
+          "id": "austria-fc-liefering",
+          "name": "FC Liefering"
+        },
+        {
+          "id": "austria-fc-wacker-innsbruck-2002",
+          "name": "FC Wacker Innsbruck 2002"
+        },
+        {
+          "id": "austria-first-vienna-fc",
+          "name": "First Vienna FC"
+        },
+        {
+          "id": "austria-fk-austria-wien-ii",
+          "name": "FK Austria Wien II"
+        },
+        {
+          "id": "austria-kapfenberger-sv",
+          "name": "Kapfenberger SV"
+        },
+        {
+          "id": "austria-sc-bregenz",
+          "name": "SC Bregenz"
+        },
+        {
+          "id": "austria-sk-rapid-wien-ii",
+          "name": "SK Rapid Wien II"
+        },
+        {
+          "id": "austria-sk-sturm-graz-ii",
+          "name": "SK Sturm Graz II"
+        },
+        {
+          "id": "austria-skn-st-polten",
+          "name": "SKN St. Pölten"
+        },
+        {
+          "id": "austria-sku-amstetten",
+          "name": "SKU Amstetten"
+        },
+        {
+          "id": "austria-sv-austria-salzburg",
+          "name": "SV Austria Salzburg"
+        }
+      ]
+    },
+    {
+      "associationId": "greece",
+      "name": "Super League 2",
+      "tier": 2,
+      "season": "2026/27",
+      "expectedTeams": 16,
+      "actualTeams": 16,
+      "status": "aggregator-provisional",
+      "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
+      "clubs": [
+        {
+          "id": "greece-ael-1964",
+          "name": "AEL 1964"
+        },
+        {
+          "id": "greece-anagennisi-karditsa",
+          "name": "Anagennisi Karditsa"
+        },
+        {
+          "id": "greece-apollon-pontus-fc",
+          "name": "Apollon Pontus FC"
+        },
+        {
+          "id": "greece-asteras-tripolis-b",
+          "name": "Asteras Tripolis B"
+        },
+        {
+          "id": "greece-gs-marko",
+          "name": "GS Marko"
+        },
+        {
+          "id": "greece-hellas-syros",
+          "name": "Hellas Syros"
+        },
+        {
+          "id": "greece-kallithea-fc",
+          "name": "Kallithea FC"
+        },
+        {
+          "id": "greece-nestos-chrysoupoli",
+          "name": "Nestos Chrysoupoli"
+        },
+        {
+          "id": "greece-niki-volou",
+          "name": "Niki Volou"
+        },
+        {
+          "id": "greece-olympiakos-cfp-b",
+          "name": "Olympiakos CFP B"
+        },
+        {
+          "id": "greece-panionios-nfc",
+          "name": "Panionios NFC"
+        },
+        {
+          "id": "greece-panserraikos-fc",
+          "name": "Panserraikos FC"
+        },
+        {
+          "id": "greece-panthrakikos-fc",
+          "name": "Panthrakikos FC"
+        },
+        {
+          "id": "greece-paok-thessaloniki-b",
+          "name": "PAOK Thessaloniki B"
+        },
+        {
+          "id": "greece-pas-pyrgos",
+          "name": "PAS Pyrgos"
+        },
+        {
+          "id": "greece-zakynthos-fc",
+          "name": "Zakynthos FC"
+        }
+      ]
+    },
+    {
+      "associationId": "scotland",
+      "name": "Championship",
+      "tier": 2,
+      "season": "2026/27",
+      "expectedTeams": 10,
+      "actualTeams": 10,
+      "status": "aggregator-provisional",
+      "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
+      "clubs": [
+        {
+          "id": "scotland-arbroath",
+          "name": "Arbroath"
+        },
+        {
+          "id": "scotland-ayr-united",
+          "name": "Ayr United"
+        },
+        {
+          "id": "scotland-dunfermline-athletic",
+          "name": "Dunfermline Athletic"
+        },
+        {
+          "id": "scotland-greenock-morton",
+          "name": "Greenock Morton"
+        },
+        {
+          "id": "scotland-inverness-caledonian-thistle",
+          "name": "Inverness Caledonian Thistle"
+        },
+        {
+          "id": "scotland-livingston",
+          "name": "Livingston"
+        },
+        {
+          "id": "scotland-partick-thistle",
+          "name": "Partick Thistle"
+        },
+        {
+          "id": "scotland-queen-s-park",
+          "name": "Queen's Park"
+        },
+        {
+          "id": "scotland-raith-rovers",
+          "name": "Raith Rovers"
+        },
+        {
+          "id": "scotland-stenhousemuir",
+          "name": "Stenhousemuir"
+        }
+      ]
+    },
+    {
+      "associationId": "scotland",
+      "name": "League One",
+      "tier": 3,
+      "season": "2026/27",
+      "expectedTeams": 10,
+      "actualTeams": 10,
+      "status": "aggregator-provisional",
+      "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
+      "clubs": [
+        {
+          "id": "scotland-airdrieonians-fc",
+          "name": "Airdrieonians FC"
+        },
+        {
+          "id": "scotland-alloa-athletic",
+          "name": "Alloa Athletic"
+        },
+        {
+          "id": "scotland-cove-rangers",
+          "name": "Cove Rangers"
+        },
+        {
+          "id": "scotland-east-fife",
+          "name": "East Fife"
+        },
+        {
+          "id": "scotland-east-kilbride",
+          "name": "East Kilbride"
+        },
+        {
+          "id": "scotland-hamilton-academical",
+          "name": "Hamilton Academical"
+        },
+        {
+          "id": "scotland-montrose",
+          "name": "Montrose"
+        },
+        {
+          "id": "scotland-peterhead",
+          "name": "Peterhead"
+        },
+        {
+          "id": "scotland-queen-of-the-south",
+          "name": "Queen of the South"
+        },
+        {
+          "id": "scotland-ross-county",
+          "name": "Ross County"
+        }
+      ]
+    },
+    {
+      "associationId": "scotland",
+      "name": "League Two",
+      "tier": 4,
+      "season": "2026/27",
+      "expectedTeams": 10,
+      "actualTeams": 10,
+      "status": "aggregator-provisional",
+      "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
+      "clubs": [
+        {
+          "id": "scotland-albion-rovers",
+          "name": "Albion Rovers"
+        },
+        {
+          "id": "scotland-annan-athletic",
+          "name": "Annan Athletic"
+        },
+        {
+          "id": "scotland-bonnyrigg-rose",
+          "name": "Bonnyrigg Rose"
+        },
+        {
+          "id": "scotland-clyde",
+          "name": "Clyde"
+        },
+        {
+          "id": "scotland-dumbarton",
+          "name": "Dumbarton"
+        },
+        {
+          "id": "scotland-edinburgh-city",
+          "name": "Edinburgh City"
+        },
+        {
+          "id": "scotland-elgin-city",
+          "name": "Elgin City"
+        },
+        {
+          "id": "scotland-forfar-athletic",
+          "name": "Forfar Athletic"
+        },
+        {
+          "id": "scotland-stirling-albion",
+          "name": "Stirling Albion"
+        },
+        {
+          "id": "scotland-stranraer",
+          "name": "Stranraer"
+        }
+      ]
+    },
+    {
+      "associationId": "czechia",
+      "name": "FNL",
+      "tier": 2,
+      "season": "2026/27",
+      "expectedTeams": 16,
+      "actualTeams": 16,
+      "status": "aggregator-provisional",
+      "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
+      "clubs": [
+        {
+          "id": "czechia-fc-banik-ostrava-b",
+          "name": "FC Baník Ostrava B"
+        },
+        {
+          "id": "czechia-fc-graffin-vlasim",
+          "name": "FC Graffin Vlašim"
+        },
+        {
+          "id": "czechia-fc-vysocina-jihlava",
+          "name": "FC Vysočina Jihlava"
+        },
+        {
+          "id": "czechia-fk-arsenal-ceska-lipa",
+          "name": "FK Arsenal Česká Lípa"
+        },
+        {
+          "id": "czechia-fk-dukla-praha",
+          "name": "FK Dukla Praha"
+        },
+        {
+          "id": "czechia-fk-fotbal-trinec",
+          "name": "FK Fotbal Třinec"
+        },
+        {
+          "id": "czechia-fk-mas-taborsko",
+          "name": "FK MAS Táborsko"
+        },
+        {
+          "id": "czechia-fk-pribram",
+          "name": "FK Příbram"
+        },
+        {
+          "id": "czechia-fk-usti-nad-labem",
+          "name": "FK Ústí nad Labem"
+        },
+        {
+          "id": "czechia-fk-viktoria-zizkov",
+          "name": "FK Viktoria Žižkov"
+        },
+        {
+          "id": "czechia-mfk-karvina",
+          "name": "MFK Karviná"
+        },
+        {
+          "id": "czechia-sfc-opava",
+          "name": "SFC Opava"
+        },
+        {
+          "id": "czechia-sk-hanacka-slavia-kromeriz",
+          "name": "SK Hanácká Slavia Kroměříž"
+        },
+        {
+          "id": "czechia-sk-kladno",
+          "name": "SK Kladno"
+        },
+        {
+          "id": "czechia-sk-prostejov",
+          "name": "SK Prostějov"
+        },
+        {
+          "id": "czechia-sk-slavia-praha-b",
+          "name": "SK Slavia Praha B"
+        }
+      ]
+    },
+    {
+      "associationId": "romania",
+      "name": "Liga II",
+      "tier": 2,
+      "season": "2026/27",
+      "expectedTeams": 22,
+      "actualTeams": 22,
+      "status": "provisional-source-format-check",
+      "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
+      "clubs": [
+        {
+          "id": "romania-selimbar",
+          "name": "Șelimbăr"
+        },
+        {
+          "id": "romania-acs-fc-bacau",
+          "name": "ACS FC Bacău"
+        },
+        {
+          "id": "romania-asa-targu-mures",
+          "name": "ASA Târgu Mureș"
+        },
+        {
+          "id": "romania-cetate-suceava",
+          "name": "Cetate Suceava"
+        },
+        {
+          "id": "romania-chimia-ramnicu-valcea",
+          "name": "Chimia Râmnicu Vâlcea"
+        },
+        {
+          "id": "romania-cs-afumati",
+          "name": "CS Afumați"
+        },
+        {
+          "id": "romania-cs-concordia-chiajna",
+          "name": "CS Concordia Chiajna"
+        },
+        {
+          "id": "romania-cs-dinamo-bucuresti",
+          "name": "CS Dinamo București"
+        },
+        {
+          "id": "romania-cs-stefanesti",
+          "name": "CS Ștefănești"
+        },
+        {
+          "id": "romania-csa-steaua-bucuresti",
+          "name": "CSA Steaua București"
+        },
+        {
+          "id": "romania-csc-dumbravita",
+          "name": "CSC Dumbrăvița"
+        },
+        {
+          "id": "romania-csm-resita",
+          "name": "CSM Reșița"
+        },
+        {
+          "id": "romania-csm-slatina",
+          "name": "CSM Slatina"
+        },
+        {
+          "id": "romania-fc-bihor-oradea",
+          "name": "FC Bihor Oradea"
+        },
+        {
+          "id": "romania-fc-chindia-targoviste",
+          "name": "FC Chindia Târgoviște"
+        },
+        {
+          "id": "romania-fc-metaloglobus-bucuresti",
+          "name": "FC Metaloglobus București"
+        },
+        {
+          "id": "romania-fcu-politehnica-timisoara",
+          "name": "FCU Politehnica Timișoara"
+        },
+        {
+          "id": "romania-gloria-bistrita",
+          "name": "Gloria Bistrița"
+        },
+        {
+          "id": "romania-metalul-buzau",
+          "name": "Metalul Buzău"
+        },
+        {
+          "id": "romania-olimpia-satu-mare",
+          "name": "Olimpia Satu Mare"
+        },
+        {
+          "id": "romania-sc-popesti-leordeni",
+          "name": "SC Popești-Leordeni"
+        },
+        {
+          "id": "romania-unirea-slobozia",
+          "name": "Unirea Slobozia"
+        }
+      ]
+    }
+  ]
+}

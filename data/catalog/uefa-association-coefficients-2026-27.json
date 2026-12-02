@@ -1,0 +1,670 @@
+{
+  "schemaVersion": 1,
+  "snapshotDate": "2026-12-02",
+  "accessRankingSeason": "2026/27",
+  "accessRankingOfficialSource": "https://www.uefa.com/nationalassociations/uefarankings/accesslist/allcompetitions/",
+  "liveSecondarySource": "https://www.futskor.com/coefficients",
+  "liveSecondarySnapshotPeriod": "2022/23–2026/27 (rolling five-year table); source's 2026/27 in-season points are provisional and may lag UEFA's official live table.",
+  "officialLiveSeasonSnapshotDate": "2026-11-26",
+  "officialLiveSeasonTopTen": [
+    {
+      "rank": 1,
+      "associationId": "england",
+      "clubs": "9/9",
+      "bonus": 30,
+      "points": 94.5,
+      "average": 10.5
+    },
+    {
+      "rank": 2,
+      "associationId": "portugal",
+      "clubs": "5/5",
+      "bonus": 12,
+      "points": 49.5,
+      "average": 9.9
+    },
+    {
+      "rank": 3,
+      "associationId": "belgium",
+      "clubs": "5/5",
+      "bonus": 6,
+      "points": 48,
+      "average": 9.6
+    },
+    {
+      "rank": 4,
+      "associationId": "germany",
+      "clubs": "7/7",
+      "bonus": 24,
+      "points": 67,
+      "average": 9.571
+    },
+    {
+      "rank": 5,
+      "associationId": "turkiye",
+      "clubs": "4/5",
+      "bonus": 12,
+      "points": 47.5,
+      "average": 9.5
+    },
+    {
+      "rank": 6,
+      "associationId": "italy",
+      "clubs": "7/7",
+      "bonus": 24,
+      "points": 64.5,
+      "average": 9.214
+    },
+    {
+      "rank": 7,
+      "associationId": "spain",
+      "clubs": "8/8",
+      "bonus": 30,
+      "points": 73,
+      "average": 9.125
+    },
+    {
+      "rank": 8,
+      "associationId": "netherlands",
+      "clubs": "6/6",
+      "bonus": 12,
+      "points": 52,
+      "average": 8.666
+    },
+    {
+      "rank": 9,
+      "associationId": "france",
+      "clubs": "7/7",
+      "bonus": 18,
+      "points": 58.5,
+      "average": 8.357
+    },
+    {
+      "rank": 10,
+      "associationId": "denmark",
+      "clubs": "4/4",
+      "bonus": 0,
+      "points": 32,
+      "average": 8
+    }
+  ],
+  "associations": [
+    {
+      "associationId": "england",
+      "accessRank2026_27": 1,
+      "accessListBasis": "2020/21–2024/25 coefficients, final at end of 2024/25",
+      "secondaryLiveSnapshot2026_27": {
+        "fiveYearTotal": 105.685,
+        "seasonRollingOff2021_22": 21,
+        "season2026_27": 7.166
+      }
+    },
+    {
+      "associationId": "italy",
+      "accessRank2026_27": 2,
+      "accessListBasis": "2020/21–2024/25 coefficients, final at end of 2024/25",
+      "secondaryLiveSnapshot2026_27": {
+        "fiveYearTotal": 90.017,
+        "seasonRollingOff2021_22": 15.714,
+        "season2026_27": 5.785
+      }
+    },
+    {
+      "associationId": "spain",
+      "accessRank2026_27": 3,
+      "accessListBasis": "2020/21–2024/25 coefficients, final at end of 2024/25",
+      "secondaryLiveSnapshot2026_27": {
+        "fiveYearTotal": 83.993,
+        "seasonRollingOff2021_22": 18.428,
+        "season2026_27": 5.375
+      }
+    },
+    {
+      "associationId": "germany",
+      "accessRank2026_27": 4,
+      "accessListBasis": "2020/21–2024/25 coefficients, final at end of 2024/25",
+      "secondaryLiveSnapshot2026_27": {
+        "fiveYearTotal": 82.83,
+        "seasonRollingOff2021_22": 16.214,
+        "season2026_27": 6.142
+      }
+    },
+    {
+      "associationId": "france",
+      "accessRank2026_27": 5,
+      "accessListBasis": "2020/21–2024/25 coefficients, final at end of 2024/25",
+      "secondaryLiveSnapshot2026_27": {
+        "fiveYearTotal": 70.867,
+        "seasonRollingOff2021_22": 18.416,
+        "season2026_27": 5.785
+      }
+    },
+    {
+      "associationId": "netherlands",
+      "accessRank2026_27": 6,
+      "accessListBasis": "2020/21–2024/25 coefficients, final at end of 2024/25",
+      "secondaryLiveSnapshot2026_27": {
+        "fiveYearTotal": 55.395,
+        "seasonRollingOff2021_22": 19.2,
+        "season2026_27": 6.666
+      }
+    },
+    {
+      "associationId": "portugal",
+      "accessRank2026_27": 7,
+      "accessListBasis": "2020/21–2024/25 coefficients, final at end of 2024/25",
+      "secondaryLiveSnapshot2026_27": {
+        "fiveYearTotal": 67.75,
+        "seasonRollingOff2021_22": 12.916,
+        "season2026_27": 7.5
+      }
+    },
+    {
+      "associationId": "belgium",
+      "accessRank2026_27": 8,
+      "accessListBasis": "2020/21–2024/25 coefficients, final at end of 2024/25",
+      "secondaryLiveSnapshot2026_27": {
+        "fiveYearTotal": 64.05,
+        "seasonRollingOff2021_22": 6.6,
+        "season2026_27": 8.4
+      }
+    },
+    {
+      "associationId": "czechia",
+      "accessRank2026_27": 9,
+      "accessListBasis": "2020/21–2024/25 coefficients, final at end of 2024/25",
+      "secondaryLiveSnapshot2026_27": {
+        "fiveYearTotal": 45.925,
+        "seasonRollingOff2021_22": 6.7,
+        "season2026_27": 4.1
+      }
+    },
+    {
+      "associationId": "turkiye",
+      "accessRank2026_27": 10,
+      "accessListBasis": "2020/21–2024/25 coefficients, final at end of 2024/25",
+      "secondaryLiveSnapshot2026_27": {
+        "fiveYearTotal": 52.275,
+        "seasonRollingOff2021_22": 6.7,
+        "season2026_27": 7.1
+      }
+    },
+    {
+      "associationId": "norway",
+      "accessRank2026_27": 11,
+      "accessListBasis": "2020/21–2024/25 coefficients, final at end of 2024/25",
+      "secondaryLiveSnapshot2026_27": {
+        "fiveYearTotal": 39.212,
+        "seasonRollingOff2021_22": 7.625,
+        "season2026_27": 5.6
+      }
+    },
+    {
+      "associationId": "greece",
+      "accessRank2026_27": 12,
+      "accessListBasis": "2020/21–2024/25 coefficients, final at end of 2024/25",
+      "secondaryLiveSnapshot2026_27": {
+        "fiveYearTotal": 46.412,
+        "seasonRollingOff2021_22": 8,
+        "season2026_27": 6
+      }
+    },
+    {
+      "associationId": "austria",
+      "accessRank2026_27": 13,
+      "accessListBasis": "2020/21–2024/25 coefficients, final at end of 2024/25",
+      "secondaryLiveSnapshot2026_27": {
+        "fiveYearTotal": 28.85,
+        "seasonRollingOff2021_22": 10.4,
+        "season2026_27": 5.4
+      }
+    },
+    {
+      "associationId": "scotland",
+      "accessRank2026_27": 14,
+      "accessListBasis": "2020/21–2024/25 coefficients, final at end of 2024/25",
+      "secondaryLiveSnapshot2026_27": {
+        "fiveYearTotal": 27.25,
+        "seasonRollingOff2021_22": 7.9,
+        "season2026_27": 3.1
+      }
+    },
+    {
+      "associationId": "poland",
+      "accessRank2026_27": 15,
+      "accessListBasis": "2020/21–2024/25 coefficients, final at end of 2024/25",
+      "secondaryLiveSnapshot2026_27": {
+        "fiveYearTotal": 46.125,
+        "seasonRollingOff2021_22": 4.625,
+        "season2026_27": 4
+      }
+    },
+    {
+      "associationId": "denmark",
+      "accessRank2026_27": 16,
+      "accessListBasis": "2020/21–2024/25 coefficients, final at end of 2024/25",
+      "secondaryLiveSnapshot2026_27": {
+        "fiveYearTotal": 42.306,
+        "seasonRollingOff2021_22": 7.8,
+        "season2026_27": 8
+      }
+    },
+    {
+      "associationId": "switzerland",
+      "accessRank2026_27": 17,
+      "accessListBasis": "2020/21–2024/25 coefficients, final at end of 2024/25",
+      "secondaryLiveSnapshot2026_27": {
+        "fiveYearTotal": 32.2,
+        "seasonRollingOff2021_22": 7.75,
+        "season2026_27": 5.25
+      }
+    },
+    {
+      "associationId": "israel",
+      "accessRank2026_27": 18,
+      "accessListBasis": "2020/21–2024/25 coefficients, final at end of 2024/25",
+      "secondaryLiveSnapshot2026_27": {
+        "fiveYearTotal": 24.125,
+        "seasonRollingOff2021_22": 6.75,
+        "season2026_27": 3.375
+      }
+    },
+    {
+      "associationId": "cyprus",
+      "accessRank2026_27": 19,
+      "accessListBasis": "2020/21–2024/25 coefficients, final at end of 2024/25",
+      "secondaryLiveSnapshot2026_27": {
+        "fiveYearTotal": 35.443,
+        "seasonRollingOff2021_22": 4.125,
+        "season2026_27": 3.875
+      }
+    },
+    {
+      "associationId": "sweden",
+      "accessRank2026_27": 20,
+      "accessListBasis": "2020/21–2024/25 coefficients, final at end of 2024/25",
+      "secondaryLiveSnapshot2026_27": {
+        "fiveYearTotal": 26.75,
+        "seasonRollingOff2021_22": 5.125,
+        "season2026_27": 2.5
+      }
+    },
+    {
+      "associationId": "croatia",
+      "accessRank2026_27": 21,
+      "accessListBasis": "2020/21–2024/25 coefficients, final at end of 2024/25",
+      "secondaryLiveSnapshot2026_27": {
+        "fiveYearTotal": 27.906,
+        "seasonRollingOff2021_22": 6,
+        "season2026_27": 5.75
+      }
+    },
+    {
+      "associationId": "serbia",
+      "accessRank2026_27": 22,
+      "accessListBasis": "2020/21–2024/25 coefficients, final at end of 2024/25",
+      "secondaryLiveSnapshot2026_27": {
+        "fiveYearTotal": 19.25,
+        "seasonRollingOff2021_22": 9.5,
+        "season2026_27": 3
+      }
+    },
+    {
+      "associationId": "ukraine",
+      "accessRank2026_27": 23,
+      "accessListBasis": "2020/21–2024/25 coefficients, final at end of 2024/25",
+      "secondaryLiveSnapshot2026_27": {
+        "fiveYearTotal": 23.337,
+        "seasonRollingOff2021_22": 4.2,
+        "season2026_27": 1.625
+      }
+    },
+    {
+      "associationId": "hungary",
+      "accessRank2026_27": 24,
+      "accessListBasis": "2020/21–2024/25 coefficients, final at end of 2024/25",
+      "secondaryLiveSnapshot2026_27": {
+        "fiveYearTotal": 29.562,
+        "seasonRollingOff2021_22": 2.75,
+        "season2026_27": 5.125
+      }
+    },
+    {
+      "associationId": "romania",
+      "accessRank2026_27": 25,
+      "accessListBasis": "2020/21–2024/25 coefficients, final at end of 2024/25",
+      "secondaryLiveSnapshot2026_27": {
+        "fiveYearTotal": 26.125,
+        "seasonRollingOff2021_22": 2.25,
+        "season2026_27": 3.125
+      }
+    },
+    {
+      "associationId": "russia",
+      "accessRank2026_27": 26,
+      "accessListBasis": "2020/21–2024/25 coefficients, final at end of 2024/25",
+      "secondaryLiveSnapshot2026_27": {
+        "fiveYearTotal": 17.332,
+        "seasonRollingOff2021_22": 5.3,
+        "season2026_27": 0
+      }
+    },
+    {
+      "associationId": "slovakia",
+      "accessRank2026_27": 27,
+      "accessListBasis": "2020/21–2024/25 coefficients, final at end of 2024/25",
+      "secondaryLiveSnapshot2026_27": {
+        "fiveYearTotal": 20.875,
+        "seasonRollingOff2021_22": 4.125,
+        "season2026_27": 2.625
+      }
+    },
+    {
+      "associationId": "slovenia",
+      "accessRank2026_27": 28,
+      "accessListBasis": "2020/21–2024/25 coefficients, final at end of 2024/25",
+      "secondaryLiveSnapshot2026_27": {
+        "fiveYearTotal": 23.843,
+        "seasonRollingOff2021_22": 3,
+        "season2026_27": 2.375
+      }
+    },
+    {
+      "associationId": "bulgaria",
+      "accessRank2026_27": 29,
+      "accessListBasis": "2020/21–2024/25 coefficients, final at end of 2024/25",
+      "secondaryLiveSnapshot2026_27": {
+        "fiveYearTotal": 22.062,
+        "seasonRollingOff2021_22": 3.375,
+        "season2026_27": 4.375
+      }
+    },
+    {
+      "associationId": "azerbaijan",
+      "accessRank2026_27": 30,
+      "accessListBasis": "2020/21–2024/25 coefficients, final at end of 2024/25",
+      "secondaryLiveSnapshot2026_27": {
+        "fiveYearTotal": 22.687,
+        "seasonRollingOff2021_22": 4.375,
+        "season2026_27": 4.125
+      }
+    },
+    {
+      "associationId": "republic-of-ireland",
+      "accessRank2026_27": 31,
+      "accessListBasis": "2020/21–2024/25 coefficients, final at end of 2024/25",
+      "secondaryLiveSnapshot2026_27": {
+        "fiveYearTotal": 17.759,
+        "seasonRollingOff2021_22": 2.875,
+        "season2026_27": 1.875
+      }
+    },
+    {
+      "associationId": "moldova",
+      "accessRank2026_27": 32,
+      "accessListBasis": "2020/21–2024/25 coefficients, final at end of 2024/25",
+      "secondaryLiveSnapshot2026_27": {
+        "fiveYearTotal": 10.25,
+        "seasonRollingOff2021_22": 5.25,
+        "season2026_27": 0.875
+      }
+    },
+    {
+      "associationId": "iceland",
+      "accessRank2026_27": 33,
+      "accessListBasis": "2020/21–2024/25 coefficients, final at end of 2024/25",
+      "secondaryLiveSnapshot2026_27": {
+        "fiveYearTotal": 17.02,
+        "seasonRollingOff2021_22": 1.5,
+        "season2026_27": 2
+      }
+    },
+    {
+      "associationId": "bosnia-herzegovina",
+      "accessRank2026_27": 34,
+      "accessListBasis": "2020/21–2024/25 coefficients, final at end of 2024/25",
+      "secondaryLiveSnapshot2026_27": {
+        "fiveYearTotal": 14.468,
+        "seasonRollingOff2021_22": 1.625,
+        "season2026_27": 2.375
+      }
+    },
+    {
+      "associationId": "armenia",
+      "accessRank2026_27": 35,
+      "accessListBasis": "2020/21–2024/25 coefficients, final at end of 2024/25",
+      "secondaryLiveSnapshot2026_27": {
+        "fiveYearTotal": 15.812,
+        "seasonRollingOff2021_22": 1.875,
+        "season2026_27": 2.625
+      }
+    },
+    {
+      "associationId": "latvia",
+      "accessRank2026_27": 36,
+      "accessListBasis": "2020/21–2024/25 coefficients, final at end of 2024/25",
+      "secondaryLiveSnapshot2026_27": {
+        "fiveYearTotal": 14.625,
+        "seasonRollingOff2021_22": 2.625,
+        "season2026_27": 4.375
+      }
+    },
+    {
+      "associationId": "kosovo",
+      "accessRank2026_27": 37,
+      "accessListBasis": "2020/21–2024/25 coefficients, final at end of 2024/25",
+      "secondaryLiveSnapshot2026_27": {
+        "fiveYearTotal": 14.031,
+        "seasonRollingOff2021_22": 2.333,
+        "season2026_27": 2.375
+      }
+    },
+    {
+      "associationId": "finland",
+      "accessRank2026_27": 38,
+      "accessListBasis": "2020/21–2024/25 coefficients, final at end of 2024/25",
+      "secondaryLiveSnapshot2026_27": {
+        "fiveYearTotal": 13.875,
+        "seasonRollingOff2021_22": 3.75,
+        "season2026_27": 3.625
+      }
+    },
+    {
+      "associationId": "kazakhstan",
+      "accessRank2026_27": 39,
+      "accessListBasis": "2020/21–2024/25 coefficients, final at end of 2024/25",
+      "secondaryLiveSnapshot2026_27": {
+        "fiveYearTotal": 13.375,
+        "seasonRollingOff2021_22": 2.875,
+        "season2026_27": 2.5
+      }
+    },
+    {
+      "associationId": "faroe-islands",
+      "accessRank2026_27": 40,
+      "accessListBasis": "2020/21–2024/25 coefficients, final at end of 2024/25",
+      "secondaryLiveSnapshot2026_27": {
+        "fiveYearTotal": 9.875,
+        "seasonRollingOff2021_22": 1.5,
+        "season2026_27": 1.625
+      }
+    },
+    {
+      "associationId": "malta",
+      "accessRank2026_27": 41,
+      "accessListBasis": "2020/21–2024/25 coefficients, final at end of 2024/25",
+      "secondaryLiveSnapshot2026_27": {
+        "fiveYearTotal": 7.625,
+        "seasonRollingOff2021_22": 1.875,
+        "season2026_27": 0.5
+      }
+    },
+    {
+      "associationId": "northern-ireland",
+      "accessRank2026_27": 42,
+      "accessListBasis": "2020/21–2024/25 coefficients, final at end of 2024/25",
+      "secondaryLiveSnapshot2026_27": {
+        "fiveYearTotal": 6.625,
+        "seasonRollingOff2021_22": 1.625,
+        "season2026_27": 1
+      }
+    },
+    {
+      "associationId": "lithuania",
+      "accessRank2026_27": 43,
+      "accessListBasis": "2020/21–2024/25 coefficients, final at end of 2024/25",
+      "secondaryLiveSnapshot2026_27": {
+        "fiveYearTotal": 8.625,
+        "seasonRollingOff2021_22": 1.75,
+        "season2026_27": 2.625
+      }
+    },
+    {
+      "associationId": "liechtenstein",
+      "accessRank2026_27": 44,
+      "accessListBasis": "2020/21–2024/25 coefficients, final at end of 2024/25",
+      "secondaryLiveSnapshot2026_27": {
+        "fiveYearTotal": 11,
+        "seasonRollingOff2021_22": 0,
+        "season2026_27": 2.5
+      }
+    },
+    {
+      "associationId": "estonia",
+      "accessRank2026_27": 45,
+      "accessListBasis": "2020/21–2024/25 coefficients, final at end of 2024/25",
+      "secondaryLiveSnapshot2026_27": {
+        "fiveYearTotal": 7.291,
+        "seasonRollingOff2021_22": 3.666,
+        "season2026_27": 2.5
+      }
+    },
+    {
+      "associationId": "albania",
+      "accessRank2026_27": 46,
+      "accessListBasis": "2020/21–2024/25 coefficients, final at end of 2024/25",
+      "secondaryLiveSnapshot2026_27": {
+        "fiveYearTotal": 10,
+        "seasonRollingOff2021_22": 1.625,
+        "season2026_27": 3.5
+      }
+    },
+    {
+      "associationId": "montenegro",
+      "accessRank2026_27": 47,
+      "accessListBasis": "2020/21–2024/25 coefficients, final at end of 2024/25",
+      "secondaryLiveSnapshot2026_27": {
+        "fiveYearTotal": 5.833,
+        "seasonRollingOff2021_22": 0.75,
+        "season2026_27": 0
+      }
+    },
+    {
+      "associationId": "luxembourg",
+      "accessRank2026_27": 48,
+      "accessListBasis": "2020/21–2024/25 coefficients, final at end of 2024/25",
+      "secondaryLiveSnapshot2026_27": {
+        "fiveYearTotal": 6.25,
+        "seasonRollingOff2021_22": 1.25,
+        "season2026_27": 0.875
+      }
+    },
+    {
+      "associationId": "wales",
+      "accessRank2026_27": 49,
+      "accessListBasis": "2020/21–2024/25 coefficients, final at end of 2024/25",
+      "secondaryLiveSnapshot2026_27": {
+        "fiveYearTotal": 4.499,
+        "seasonRollingOff2021_22": 1.5,
+        "season2026_27": 0.375
+      }
+    },
+    {
+      "associationId": "georgia",
+      "accessRank2026_27": 50,
+      "accessListBasis": "2020/21–2024/25 coefficients, final at end of 2024/25",
+      "secondaryLiveSnapshot2026_27": {
+        "fiveYearTotal": 7.25,
+        "seasonRollingOff2021_22": 1.25,
+        "season2026_27": 2.5
+      }
+    },
+    {
+      "associationId": "north-macedonia",
+      "accessRank2026_27": 51,
+      "accessListBasis": "2020/21–2024/25 coefficients, final at end of 2024/25",
+      "secondaryLiveSnapshot2026_27": {
+        "fiveYearTotal": 8.967,
+        "seasonRollingOff2021_22": 0.625,
+        "season2026_27": 1.833
+      }
+    },
+    {
+      "associationId": "belarus",
+      "accessRank2026_27": 52,
+      "accessListBasis": "2020/21–2024/25 coefficients, final at end of 2024/25",
+      "secondaryLiveSnapshot2026_27": {
+        "fiveYearTotal": 8.708,
+        "seasonRollingOff2021_22": 0.25,
+        "season2026_27": 2.333
+      }
+    },
+    {
+      "associationId": "andorra",
+      "accessRank2026_27": 53,
+      "accessListBasis": "2020/21–2024/25 coefficients, final at end of 2024/25",
+      "secondaryLiveSnapshot2026_27": {
+        "fiveYearTotal": 8.498,
+        "seasonRollingOff2021_22": 1.5,
+        "season2026_27": 3.166
+      }
+    },
+    {
+      "associationId": "gibraltar",
+      "accessRank2026_27": 54,
+      "accessListBasis": "2020/21–2024/25 coefficients, final at end of 2024/25",
+      "secondaryLiveSnapshot2026_27": {
+        "fiveYearTotal": 7.874,
+        "seasonRollingOff2021_22": 1.25,
+        "season2026_27": 2
+      }
+    },
+    {
+      "associationId": "san-marino",
+      "accessRank2026_27": 55,
+      "accessListBasis": "2020/21–2024/25 coefficients, final at end of 2024/25",
+      "secondaryLiveSnapshot2026_27": {
+        "fiveYearTotal": 2.998,
+        "seasonRollingOff2021_22": 0.166,
+        "season2026_27": 0.333
+      }
+    }
+  ],
+  "notes": [
+    "The official 2026/27 access-list ranking is frozen from the five seasons ending 2024/25. The live five-year coefficient ranking is a separate, moving calculation.",
+    "The complete 55-association live five-year numeric snapshot is a secondary-source reference, not an official UEFA export. The official UEFA 26 November 2026 season-ranking top ten is stored separately.",
+    "Russia remains suspended from UEFA club competitions; its domestic roster is stored for domestic simulation, but do not create UEFA entrants while suspension remains."
+  ],
+  "sources": [
+    {
+      "title": "UEFA coefficient methodology and 2026/27 access-list reference period",
+      "url": "https://www.uefa.com/nationalassociations/uefarankings/country/seasons/?year=2027",
+      "accessed": "2026-12-02"
+    },
+    {
+      "title": "UEFA 2026/27 official men's access list",
+      "url": "https://www.uefa.com/nationalassociations/uefarankings/accesslist/allcompetitions/",
+      "accessed": "2026-12-02"
+    },
+    {
+      "title": "UEFA 2026/27 season association coefficients",
+      "url": "https://www.uefa.com/nationalassociations/uefarankings/country/seasons/?year=2027",
+      "accessed": "2026-12-02"
+    },
+    {
+      "title": "FutSkor all-55 rolling five-year coefficient snapshot",
+      "url": "https://www.futskor.com/coefficients",
+      "accessed": "2026-12-02"
+    }
+  ]
+}
