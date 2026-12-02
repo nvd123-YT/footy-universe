@@ -246,6 +246,11 @@ describe("Footy Universe core", () => {
     expect(calendarWorld.fixtures.some((fixture) => fixture.season === "2027")).toBe(true);
 
     const splitWorld = createWorldFromDataPack(makePack());
+    splitWorld.date = "2026-06-30";
+    advanceOneDay(splitWorld);
+    expect(splitWorld.date).toBe("2026-07-01");
+    expect(splitWorld.season).toBe("2026/27");
+    expect(splitWorld.leagues[0].season).toBe("2026/27");
     splitWorld.date = "2027-06-30";
     advanceOneDay(splitWorld);
     expect(splitWorld.date).toBe("2027-07-01");
@@ -280,6 +285,16 @@ describe("Footy Universe core", () => {
     expect(world.clubs.every((club) => club.currentRating === club.baseRating)).toBe(true);
     expect(world.players.every((player) => player.isGenerated && player.overall >= 0 && player.overall <= 99)).toBe(true);
     expect(world.clubs.map((club) => club.name)).toEqual(["Test Association Club 1", "Test Association Club 2", "Test Association Club 3", "Test Association Club 4"]);
+  });
+
+  it("accepts a club registered in one UEFA association playing in another association's league", () => {
+    const pack = makePack();
+    pack.clubs[0].nation = "liechtenstein";
+    const world = createWorldFromDataPack(pack);
+    expect(world.clubs[0].nation).toBe("liechtenstein");
+    expect(world.leagues[0].associationId).toBe("england");
+    expect(world.dataCoverage.loadedAssociations).toContain("liechtenstein");
+    expect(world.dataCoverage.loadedAssociations).toContain("england");
   });
 
   it("rejects data packs with missing team records instead of auto-filling a league", () => {
