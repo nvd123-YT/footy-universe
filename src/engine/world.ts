@@ -79,7 +79,7 @@ export function createWorldFromDataPack(pack: WorldDataPack, seed = pack.seed ??
     clubs, players, leagues, competitions, fixtures, news: [], retiredPlayers: [],
     watchedMatch: null, dataMode: "real_data_pack",
     dataCoverage: (() => {
-      const loadedAssociations = [...new Set(leagues.map((league) => league.associationId))].sort();
+      const loadedAssociations = [...new Set([...leagues.map((league) => league.associationId), ...clubs.map((club) => club.nation)])].sort();
       const missingAssociations = ASSOCIATIONS.filter((association) => !loadedAssociations.includes(association.id)).map((association) => association.id);
       const missingDivisions = [...(pack.coverage?.missingDivisions ?? [])];
       return {
@@ -147,7 +147,7 @@ export function validateDataPack(pack: WorldDataPack): void {
   for (const league of pack.leagues) for (const clubId of league.clubIds) {
     const club = clubs.get(clubId);
     if (!club) throw new Error(`League ${league.name} references missing club ${clubId}.`);
-    if (club.leagueId !== league.id || club.nation !== league.associationId) throw new Error(`Club ${club.name} has a mismatched league/association assignment.`);
+    if (club.leagueId !== league.id) throw new Error(`Club ${club.name} has a mismatched league assignment.`);
     if (assigned.has(clubId)) throw new Error(`Club ${club.name} is assigned to multiple divisions in the same season.`);
     assigned.add(clubId);
   }
