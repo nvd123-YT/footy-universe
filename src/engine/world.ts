@@ -169,8 +169,8 @@ export function advanceWatchedMatch(world: WorldState, minutes = 1): boolean {
   const home = world.clubs.find((club) => club.id === fixture.homeClubId);
   const away = world.clubs.find((club) => club.id === fixture.awayClubId);
   if (!home || !away) return false;
-  for (let i = 0; i < Math.max(1, Math.min(90, minutes)); i++) { if (match.status === "finished") break; stepLiveMatch(match, home, away, world.players); }
-  if (match.status === "finished") finishFixture(world, fixture, match, home, away);
+  for (let i = 0; i < Math.max(1, Math.min(90, minutes)); i++) { if (String(match.status) === "finished") break; stepLiveMatch(match, home, away, world.players); }
+  if (String(match.status) === "finished") finishFixture(world, fixture, match, home, away);
   return true;
 }
 function simulateFixturesForDate(world: WorldState, date: string): number {
