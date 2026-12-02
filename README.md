@@ -1,24 +1,22 @@
 # Footy Universe
 
-A persistent, data-driven European football universe simulator.
+A persistent European football universe simulator.
 
-> **Current status:** foundational implementation in progress. The simulation engine is being built around verified competition rules and replaceable data packs. Do not treat placeholder/demo clubs or unverified domestic rules as real-world data.
+**There are no fictional or placeholder clubs in this project.** A world starts without a club database and becomes playable only after real club identities and season-specific competition data are loaded. Players and squads are generated; clubs and competition structures are not.
 
-## Product goals
+## Core goals
 
-- Model all 55 UEFA member associations, their senior domestic pyramids, lower divisions, promotion/relegation and domestic cups.
-- Model the UEFA Champions League, Europa League and Conference League from qualifying through finals, including the official cross-competition entry paths.
-- Generate fictional player identities and squads using country-specific name pools. Every club starts with a persistent 0–99 base rating.
-- Run one continuous, date-based world. Advance one day, simulate the next football date, or fast-forward indefinitely.
-- Give players persistent careers: match statistics, development/regression, youth intake, retirement and historical records.
-- Provide a global dashboard, news feed, league tables, competition pages, club profiles, player profiles, statistics and a watchable minute-by-minute text commentary feed.
+- All 55 UEFA member associations, domestic league pyramids, lower divisions, promotion/relegation and domestic cups.
+- UEFA Champions League, Europa League and Conference League, from their association-coefficient access lists and qualifying rounds through finals.
+- Procedurally generated player identities using country-specific name pools. Player current ability and potential use a 0–99 scale.
+- A persistent base rating from 0–99 for every real club, stored separately from its evolving current rating.
+- An infinite shared calendar with one-day advance, next-matchday simulation and fast-forward.
+- Player growth, decline, retirement, youth intake, career records, match statistics and news.
+- Global dashboard, competition pages, club/player profiles, tables, statistics and a live text match centre.
 
 ## Technology
 
-- TypeScript domain and simulation engine
-- React + Vite desktop-friendly web UI
-- Deterministic seeded simulation for reproducible worlds and tests
-- Browser persistence for local careers; versioned import/export JSON data packs
+TypeScript simulation engine, React + Vite interface, deterministic match simulation and local versioned world saves.
 
 ## Run
 
@@ -31,23 +29,28 @@ npm test
 npm run build
 ```
 
-## Data integrity rules
+## Data integrity
 
-1. The simulation engine does not invent real-world clubs, league rules, cup entry rounds or UEFA access-list places.
-2. Domestic competition data is versioned by season and association. A competition definition records its source, verification date and confidence.
-3. Generated player identities are explicitly marked as fictional. Country-specific name pools are used for nationality and birthplace context; generated names are not presented as real people.
-4. Club `baseRating` is captured when the world is created and never silently overwritten. Current strength can evolve separately.
-5. Save files use a schema version and must migrate without deleting a user's world.
+- Real-world club identities are required; the app never fills missing league slots with invented clubs.
+- Each league definition stores its association, tier, team count, season dates, format, promotion/relegation/play-off rules, source URL and verification status.
+- Clubs can omit unverified city/stadium details instead of receiving guessed information.
+- Generated players are explicitly marked as fictional.
+- A club's `baseRating` is assigned once when a data pack is loaded. `currentRating` can evolve independently.
+- Saves are schema-versioned and do not overwrite the original source packs.
 
-## Project status
+## Data coverage and remaining work
 
-The first implementation slice establishes the world/player/club schema, nation registry, competition-format templates, seeded player generator, deterministic match engine, calendar progression, player lifecycle and initial dashboard. Full association-by-association club databases, domestic league/cup rule research, coefficient access lists and deeper match laws are a continuing data and simulation task.
+The 2026/27 data intake audit is in [docs/DATA_INTAKE.md](docs/DATA_INTAKE.md). The repository contains no bundled club list yet. A real club database must be imported before a playable world can be created.
 
-## Sources
+The current implementation establishes the 55-association registry, generated name pools, strict club/league data-pack validation, 0–99 club/player ratings, round-robin scheduling, league tables, a deterministic live match feed, generated player squads, season lifecycle, news, local save import/export and 2026/27 UEFA format templates.
 
-- UEFA national associations: https://www.uefa.com/nationalassociations/
-- 2026/27 UEFA Champions League regulations: https://documents.uefa.com/r/Regulations-of-the-UEFA-Champions-League-2026/27-Online
-- 2026/27 UEFA Europa League regulations: https://documents.uefa.com/r/Regulations-of-the-UEFA-Europa-League-2026/27-Online
-- 2026/27 UEFA Conference League regulations: https://documents.uefa.com/r/Regulations-of-the-UEFA-Conference-League-2026/27-Online
+Still to implement: association-by-association club and cup datasets; exact domestic format engines for split leagues, playoffs and multi-stage cups; the final UEFA coefficient/access-list calculation and constrained draws; cup round progression; transfers/contracts; deeper match laws and in-match substitutions; and historical world records.
 
-Competition regulations change by season; data packs must carry their season and source metadata.
+## UEFA 2026/27 regulation sources
+
+- [Champions League regulations](https://documents.uefa.com/r/Regulations-of-the-UEFA-Champions-League-2026/27-Online)
+- [Europa League regulations](https://documents.uefa.com/r/Regulations-of-the-UEFA-Europa-League-2026/27-Online)
+- [Conference League regulations](https://documents.uefa.com/r/Regulations-of-the-UEFA-Conference-League-2026/27-Online)
+- [UEFA national associations](https://www.uefa.com/nationalassociations/)
+
+Competition regulations and association access lists change each season. Every imported data pack must record the applicable season and exact source URLs.

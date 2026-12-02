@@ -1,0 +1,169 @@
+import { describe, expect, it } from "vitest";
+import type { Club, WorldDataPack } from "../domain/types";
+import { ASSOCIATIONS } from "../data/associations";
+import { NATION_NAME_POOLS, createFullName } from "../data/namePools";
+import { UEFA_FORMATS, UEFA_QUALIFYING_TRANSFERS } from "../data/uefaFormats";
+import { generateRoundRobinFixtures } from "../engine/fixtures";
+import { generateUefaLeaguePhase } from "../engine/uefaDraw";
+import { createEmptyWorld, createWorldFromDataPack, getLeagueTable, importWorld, startWatchingMatch, advanceWatchedMatch } from "../engine/world";
+import { simulateMatch } from "../engine/match";
+import { advanceSeasonLifecycle } from "../engine/lifecycle";
+
+function makePack(): WorldDataPack {
+  const clubIds = ["real-club-a", "real-club-b", "real-club-c", "real-club-d"];
+  return {
+    kind: "footy-universe-data-pack", schemaVersion: 1, season: "2026/27", seed: 77,
+    sourceManifest: [{ title: "Unit test fixture data", url: "https://example.invalid/source", accessed: "2026-12-02", license: "Test-only" }],
+    clubs: clubIds.map((id, index) => ({
+      id, name: `Test Association Club ${index + 1}`, nation: "england",
+      leagueId: "test-league", baseRating: 60 + index
+    })),
+    leagues: [{
+      id: "test-league", associationId: "england", name: "Test league definition",
+      tier: 1, clubIds, legs: 2, seasonStart: "2026-08-01", seasonEnd: "2027-05-31",
+      verification: "provisional", source: "https://example.invalid/rules",
+      promotionPlaces: 0, relegationPlaces: 0
+    }]
+  };
+}
+function makeClub(id: string, rating: number, nation = "england"): Club {
+  return {
+    id, name: id, shortName: id, nation, city: "", leagueId: "uefa-test", tier: 1,
+    baseRating: rating, currentRating: rating, reputation: rating, stadium: "", foundedYear: 0,
+    seasonStats: { played: 0, won: 0, drawn: 0, lost: 0, goalsFor: 0, goalsAgainst: 0, points: 0 }, history: []
+  };
+}
+
+describe("Footy Universe core", () => {
+  it("registers all 55 UEFA associations and a country-specific player-name pool for each", () => {
+    expect(ASSOCIATIONS).toHaveLength(55);
+    expect(Object.keys(NATION_NAME_POOLS)).toHaveLength(55);
+    for (const association of ASSOCIATIONS) {
+      const pool = NATION_NAME_POOLS[association.id];
+      expect(pool.given.length).toBeGreaterThanOrEqual(10);
+      expect(pool.family.length).toBeGreaterThanOrEqual(10);
+    }
+  });
+
+  it("creates deterministic generated names for the selected nationality", () => {
+    const name1 = createFullName("italy", () => 0.2);
+    const name2 = createFullName("italy", () => 0.2);
+    expect(name1).toBe(name2);
+    expect(name1).not.toBe("");
+  });
+
+  it("starts with no clubs rather than generated or placeholder club identities", () => {
+    const world = createEmptyWorld(21);
+    expect(world.dataMode).toBe("empty");
+    expect(world.clubs).toHaveLength(0);
+    expect(world.players).toHaveLength(0);
+    expect(world.leagues).toHaveLength(0);
+    expect(world.fixtures).toHaveLength(0);
+    expect(world.associations).toHaveLength(55);
+  });
+
+  it("generates a valid double round robin for even-sized divisions", () => {
+    const ids = ["a", "b", "c", "d", "e", "f"];
+    const fixtures = generateRoundRobinFixtures(ids, "test", "2026-08-01", 2, 99, "2026/27");
+    expect(fixtures).toHaveLength(30);
+    for (const id of ids) expect(fixtures.filter((fixture) => fixture.homeClubId === id || fixture.awayClubId === id)).toHaveLength(10);
+    const pairCounts = new Map<string, number>();
+    for (const fixture of fixtures) {
+      const key = [fixture.homeClubId, fixture.awayClubId].sort().join("|");
+      pairCounts.set(key, (pairCounts.get(key) ?? 0) + 1);
+    }
+    expect(pairCounts.size).toBe(15);
+    expect([...pairCounts.values()].every((count) => count === 2)).toBe(true);
+  });
+
+  it("generates bye rounds for odd-sized divisions", () => {
+    const ids = ["a", "b", "c", "d", "e"];
+    const fixtures = generateRoundRobinFixtures(ids, "odd", "2026-08-01", 2, 11);
+    expect(fixtures).toHaveLength(20);
+    for (const id of ids) expect(fixtures.filter((fixture) => fixture.homeClubId === id || fixture.awayClubId === id)).toHaveLength(8);
+  });
+
+  it("keeps verified 2026/27 UEFA competition league-phase formats separate", () => {
+    expect(UEFA_FORMATS.map((format) => format.leaguePhaseGames)).toEqual([8, 8, 6]);
+    expect(UEFA_FORMATS.every((format) => format.leaguePhaseTeams === 36)).toBe(true);
+    expect(UEFA_FORMATS.every((format) => format.playoffPlaces[0] === 9 && format.playoffPlaces[1] === 24)).toBe(true);
+    expect(UEFA_QUALIFYING_TRANSFERS.length).toBeGreaterThan(10);
+    expect(UEFA_QUALIFYING_TRANSFERS.some((route) => route.from.includes("UCL · Champions Path · Q1") && route.to.includes("UECL"))).toBe(true);
+  });
+
+  it("creates eight league-phase fixtures for each of 36 clubs in a UCL schedule skeleton", () => {
+    const clubs = Array.from({ length: 36 }, (_, index) => makeClub(`club-${index + 1}`, 50 + index % 25));
+    const fixtures = generateUefaLeaguePhase(clubs, "uefa-champions-league", "2026-09-01", 77);
+    expect(fixtures).toHaveLength(144);
+    for (const club of clubs) expect(fixtures.filter((fixture) => fixture.homeClubId === club.id || fixture.awayClubId === club.id)).toHaveLength(8);
+  });
+
+  it("creates only supplied real clubs and generates player squads for them", () => {
+    const world = createWorldFromDataPack(makePack());
+    expect(world.clubs).toHaveLength(4);
+    expect(world.players).toHaveLength(4 * 23);
+    expect(world.dataCoverage.complete).toBe(false);
+    expect(world.dataCoverage.loadedAssociations).toEqual(["england"]);
+    expect(world.dataCoverage.missingAssociations).toHaveLength(54);
+    expect(world.clubs.every((club) => club.baseRating >= 0 && club.baseRating <= 99)).toBe(true);
+    expect(world.clubs.every((club) => club.currentRating === club.baseRating)).toBe(true);
+    expect(world.players.every((player) => player.isGenerated && player.overall >= 0 && player.overall <= 99)).toBe(true);
+    expect(world.clubs.map((club) => club.name)).toEqual(["Test Association Club 1", "Test Association Club 2", "Test Association Club 3", "Test Association Club 4"]);
+  });
+
+  it("rejects data packs with missing team records instead of auto-filling a league", () => {
+    const pack = makePack();
+    pack.leagues[0].clubIds.push("missing-club");
+    expect(() => createWorldFromDataPack(pack)).toThrow(/references missing club/);
+  });
+
+  it("does not overwrite a club's starting rating while current rating changes", () => {
+    const world = createWorldFromDataPack(makePack());
+    const club = world.clubs[0];
+    const baseline = club.baseRating;
+    club.currentRating = Math.min(99, club.currentRating + 6);
+    expect(club.baseRating).toBe(baseline);
+    expect(club.currentRating).not.toBe(baseline);
+  });
+
+  it("simulates a deterministic match and records the match event stream", () => {
+    const world = createWorldFromDataPack(makePack());
+    const fixture = world.fixtures[0];
+    const home = world.clubs.find((club) => club.id === fixture.homeClubId)!;
+    const away = world.clubs.find((club) => club.id === fixture.awayClubId)!;
+    const first = simulateMatch(fixture, home, away, world.players);
+    const second = simulateMatch(fixture, home, away, world.players);
+    expect(first).toEqual(second);
+    expect(first.minute).toBe(90);
+    expect(first.status).toBe("finished");
+    expect(first.events.at(-1)?.kind).toBe("fulltime");
+  });
+
+  it("supports a live watched match and commits its final result", () => {
+    const world = createWorldFromDataPack(makePack());
+    const fixture = world.fixtures[0];
+    expect(startWatchingMatch(world, fixture.id)).toBe(true);
+    expect(advanceWatchedMatch(world, 10)).toBe(true);
+    expect(world.watchedMatch?.minute).toBe(10);
+    expect(advanceWatchedMatch(world, 90)).toBe(true);
+    expect(world.watchedMatch?.status).toBe("finished");
+    expect(fixture.status).toBe("played");
+    expect(fixture.homeGoals).not.toBeNull();
+    expect(getLeagueTable(world, "test-league")).toHaveLength(4);
+  });
+
+  it("ages players and creates academy intakes at season rollover", () => {
+    const world = createWorldFromDataPack(makePack());
+    const result = advanceSeasonLifecycle(world.players, world.clubs, "2027/28", 77, "2027-07-01");
+    expect(result.activePlayers.length).toBeGreaterThan(world.players.length);
+    expect(result.activePlayers.some((player) => player.isYouth)).toBe(true);
+    expect(result.activePlayers.every((player) => player.overall >= 0 && player.overall <= 99)).toBe(true);
+  });
+
+  it("imports a data pack through the same strict validation path", () => {
+    const world = importWorld(JSON.stringify(makePack()));
+    expect(world.dataMode).toBe("real_data_pack");
+    expect(world.clubs).toHaveLength(4);
+    expect(world.dataCoverage.complete).toBe(false);
+  });
+});

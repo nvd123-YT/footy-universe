@@ -1,0 +1,84 @@
+export type CompetitionKind = "league" | "cup" | "continental" | "super_cup";
+export type MatchStatus = "scheduled" | "live" | "played" | "postponed";
+export type Position = "GK" | "CB" | "FB" | "DM" | "CM" | "AM" | "W" | "ST";
+export interface Association { id: string; name: string; isoCode: string; region: "north" | "west" | "central" | "south" | "east"; status: "active" | "restricted" | "suspended"; }
+export interface PlayerSeasonStats { appearances: number; starts: number; minutes: number; goals: number; assists: number; cleanSheets: number; yellowCards: number; redCards: number; averageRatingTotal: number; }
+export interface Player {
+  id: string; fullName: string; nation: string; age: number; overall: number; potential: number;
+  position: Position; clubId: string; isGenerated: true; isYouth: boolean; retired: boolean;
+  seasonStats: Record<string, PlayerSeasonStats>; career: { appearances: number; goals: number; assists: number };
+}
+export interface Club {
+  id: string; name: string; shortName: string; nation: string; city: string; leagueId: string;
+  tier: number; baseRating: number; currentRating: number; reputation: number;
+  stadium: string; foundedYear: number;
+  seasonStats: { played: number; won: number; drawn: number; lost: number; goalsFor: number; goalsAgainst: number; points: number };
+  history: Array<{ season: string; leagueId: string; position: number; points: number }>;
+}
+export interface LeagueDefinition {
+  id: string; associationId: string; name: string; tier: number; clubIds: string[];
+  teams: number; legs: number; pointsForWin: number; promotionPlaces: number;
+  relegationPlaces: number; playoffPlaces: number; splitAfterRounds?: number; splitGroups?: number;
+  verification: "verified" | "provisional"; source?: string; season?: string;
+  seasonStart?: string; seasonEnd?: string; playoffFormat?: string; tieBreakers?: string[];
+}
+export interface CompetitionDefinition {
+  id: string; name: string; shortName: string; kind: CompetitionKind; associationId?: string;
+  season: string; format: string; entrantClubIds: string[];
+  status: "active" | "scheduled" | "completed"; verification: "verified" | "provisional"; source?: string;
+}
+export interface Fixture {
+  id: string; date: string; season?: string; competitionId: string; stage: string; round: number;
+  homeClubId: string; awayClubId: string; status: MatchStatus; homeGoals: number | null;
+  awayGoals: number | null; homeXg?: number; awayXg?: number; matchSeed: number;
+  leg?: 1 | 2; tieId?: string; watched?: boolean;
+}
+export interface MatchStats {
+  possession: number; shots: number; shotsOnTarget: number; xg: number; passes: number;
+  accuratePasses: number; tackles: number; corners: number; fouls: number; yellowCards: number; redCards: number;
+}
+export interface MatchEvent {
+  id: string; minute: number; addedTime?: number;
+  kind: "kickoff" | "commentary" | "chance" | "save" | "goal" | "yellow" | "red" | "corner" | "halftime" | "fulltime" | "substitution";
+  clubId?: string; playerId?: string; text: string; homeScore: number; awayScore: number;
+}
+export interface LiveMatch {
+  fixtureId: string; minute: number; status: "live" | "halftime" | "finished";
+  homeScore: number; awayScore: number; homeStats: MatchStats; awayStats: MatchStats;
+  events: MatchEvent[]; rngState: number; homePossessionTicks: number; awayPossessionTicks: number; scorerIds: string[];
+}
+export interface NewsItem {
+  id: string; date: string; category: "match" | "transfer" | "development" | "retirement" | "competition" | "world";
+  headline: string; body: string; clubIds: string[]; playerIds: string[];
+}
+export interface LeagueRow {
+  clubId: string; position: number; played: number; won: number; drawn: number; lost: number;
+  goalsFor: number; goalsAgainst: number; goalDifference: number; points: number; form: string[];
+}
+export interface ClubDataEntry {
+  id: string; name: string; shortName?: string; nation: string; city?: string; leagueId: string;
+  stadium?: string; foundedYear?: number; baseRating?: number; reputation?: number;
+}
+export interface LeagueDataEntry {
+  id: string; associationId: string; name: string; tier: number; clubIds: string[]; legs: number;
+  pointsForWin?: number; promotionPlaces?: number; relegationPlaces?: number; playoffPlaces?: number;
+  playoffFormat?: string; tieBreakers?: string[]; seasonStart: string; seasonEnd: string;
+  verification: "verified" | "provisional"; source: string; splitAfterRounds?: number; splitGroups?: number;
+}
+export interface CompetitionDataEntry {
+  id: string; name: string; shortName: string; kind: "cup" | "super_cup"; associationId: string;
+  season: string; format: string; entrantClubIds: string[]; source: string; verification: "verified" | "provisional";
+}
+export interface WorldDataPack {
+  kind: "footy-universe-data-pack"; schemaVersion: 1; season: string; seed?: number;
+  sourceManifest: Array<{ title: string; url: string; accessed: string; license?: string }>;
+  clubs: ClubDataEntry[]; leagues: LeagueDataEntry[]; domesticCompetitions?: CompetitionDataEntry[];
+  coverage?: { complete?: boolean; missingDivisions?: string[] };
+}
+export interface WorldState {
+  schemaVersion: 1; worldId: string; worldName: string; seed: number; date: string;
+  season: string; dayNumber: number; associations: Association[]; clubs: Club[]; players: Player[];
+  leagues: LeagueDefinition[]; competitions: CompetitionDefinition[]; fixtures: Fixture[];
+  news: NewsItem[]; retiredPlayers: Player[]; watchedMatch: LiveMatch | null; dataMode: "empty" | "real_data_pack";
+  dataCoverage: { complete: boolean; loadedAssociations: string[]; missingAssociations: string[]; missingDivisions: string[] };
+}
