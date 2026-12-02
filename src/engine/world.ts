@@ -245,9 +245,10 @@ export function nextScheduledFixtures(world: WorldState, limit = 20): Fixture[] 
     .sort((a, b) => a.date.localeCompare(b.date) || a.round - b.round).slice(0, limit);
 }
 export function beginNewSeason(world: WorldState, startDate: string): void {
-  const year = Number(world.season.slice(0, 4)) + 1;
+  const year = Number(startDate.slice(0, 4));
   const nextSeason = String(year) + "/" + String(year + 1).slice(-2);
   const advancingLeagues = world.leagues.filter((league) => leagueCalendarType(league) === "split-season");
+  if (!advancingLeagues.length || advancingLeagues.every((league) => (league.season ?? world.season) === nextSeason)) return;
   storeSeasonHistoryAndApplyMovement(world, advancingLeagues);
   const lifecycle = advanceSeasonLifecycle(world.players, world.clubs, nextSeason, world.seed + world.dayNumber, startDate);
   const youthCount = lifecycle.activePlayers.filter((player) => player.isYouth).length;
