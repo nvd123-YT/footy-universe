@@ -133,9 +133,15 @@ export function validateDataPack(pack: WorldDataPack): void {
         sizes.reduce((total, size) => total + size, 0) !== league.clubIds.length) {
         throw new Error("Split group sizes do not match the clubs in " + league.name + ".");
       }
+      const expectedRegularRounds = (league.clubIds.length % 2 === 0 ? league.clubIds.length - 1 : league.clubIds.length) * league.legs;
+      if (league.splitAfterRounds !== expectedRegularRounds) {
+        throw new Error("Split league " + league.name + " requires " + expectedRegularRounds + " generated regular-season rounds, not " + league.splitAfterRounds + ".");
+      }
       if (!league.splitPointsPolicy) throw new Error("Split league " + league.name + " needs an explicit points-carry policy; unresolved rules must not be guessed.");
-      if (league.splitGroupLegs && (league.splitGroupLegs.length !== league.splitGroups || league.splitGroupLegs.some((legs) => !Number.isInteger(legs) || legs < 1 || legs > 3))) {
-        throw new Error("Invalid split group meeting count for " + league.name + ".");
+      if (!league.splitGoalDifferencePolicy) throw new Error("Split league " + league.name + " needs an explicit goal-difference policy.");
+      if (!league.splitGroupLegs || league.splitGroupLegs.length !== league.splitGroups ||
+        league.splitGroupLegs.some((legs) => !Number.isInteger(legs) || legs < 1 || legs > 3)) {
+        throw new Error("Split league " + league.name + " needs a valid meeting count for every final group.");
       }
       if (league.splitGroupNames && (league.splitGroupNames.length !== league.splitGroups || new Set(league.splitGroupNames).size !== league.splitGroupNames.length)) {
         throw new Error("Split group names must be unique and match the groups in " + league.name + ".");
