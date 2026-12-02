@@ -7,7 +7,7 @@ import { calculateLeagueTable, leagueProgress } from "./engine/competition";
 import CoefficientPage from "./CoefficientPage";
 import DatabasePage from "./DatabasePage";
 import WorldBuilderPage from "./WorldBuilderPage";
-import { advanceOneDay, advanceWatchedMatch, createEmptyWorld, exportWorld, fastForwardDays,
+import { advanceOneDay, advanceWatchedMatch, createEmptyWorld, createWorldFromDataPack, exportWorld, fastForwardDays,
   getLeagueTable, importWorld, nextScheduledFixtures, simulateNextMatchday, startWatchingMatch } from "./engine/world";
 
 type Page = "overview" | "competitions" | "coefficients" | "database" | "builder" | "clubs" | "players" | "live" | "news" | "statistics";
@@ -68,7 +68,8 @@ export default function App() {
   const pages: Array<{ id: Page; label: string; icon: string }> = [
     { id: "overview", label: "World overview", icon: "◫" }, { id: "competitions", label: "Competitions", icon: "▤" },
     { id: "coefficients", label: "UEFA coefficients", icon: "∑" },
-    { id: "database", label: "Club database", icon: "▦" },\n    { id: "builder", label: "World builder", icon: "⚙" },
+    { id: "database", label: "Club database", icon: "▦" },
+    { id: "builder", label: "World builder", icon: "⚙" },
     { id: "clubs", label: "Clubs", icon: "♜" }, { id: "players", label: "Players", icon: "♙" },
     { id: "live", label: "Live centre", icon: "◉" }, { id: "news", label: "World news", icon: "▧" },
     { id: "statistics", label: "Statistics", icon: "⌁" }
@@ -102,7 +103,11 @@ export default function App() {
           onWatch={watch} onNavigate={setPage} />}
         {page === "competitions" && <Competitions world={world} onViewLeague={(id) => { setSelectedLeague(id); setPage("overview"); }} />}
         {page === "coefficients" && <CoefficientPage />}
-        {page === "database" && <DatabasePage />}\n        {page === "builder" && <WorldBuilderPage onCreateWorld={(pack: WorldDataPack) => {\n          setWorld(createWorldFromDataPack(pack)); setPage("overview");\n          notify("Playable draft world created. League rules remain provisional.");\n        }} />}
+        {page === "database" && <DatabasePage />}
+        {page === "builder" && <WorldBuilderPage onCreateWorld={(pack: WorldDataPack) => {
+          setWorld(createWorldFromDataPack(pack)); setPage("overview");
+          notify("Playable draft world created. League rules remain provisional.");
+        }} />}
         {page === "clubs" && <ClubsPage world={world} selectedClubId={selectedClub} onSelectClub={setSelectedClub} onSelectPlayer={(id) => { setSelectedPlayer(id); setPage("players"); }} />}
         {page === "players" && <PlayersPage players={playersFiltered} search={search} setSearch={setSearch} selectedPlayer={selectedPlayer} onSelect={setSelectedPlayer} world={world} />}
         {page === "live" && <LivePage world={world} fixture={watchedFixture} home={matchHome} away={matchAway} onWatch={watch} onAdvance={advanceMatch} />}
