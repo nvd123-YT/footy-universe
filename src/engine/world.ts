@@ -77,6 +77,7 @@ export function createWorldFromDataPack(pack: WorldDataPack, seed = pack.seed ??
     seed, date: pack.leagues.map((league) => league.seasonStart).sort()[0] ?? "2026-07-01",
     season: pack.season, dayNumber: 1, associations: structuredClone(ASSOCIATIONS),
     clubs, players, leagues, competitions, fixtures, news: [], retiredPlayers: [],
+    dataAssumptions: [...(pack.assumptions ?? [])],
     watchedMatch: null, dataMode: "real_data_pack",
     dataCoverage: (() => {
       const loadedAssociations = [...new Set([...leagues.map((league) => league.associationId), ...clubs.map((club) => club.nation)])].sort();
