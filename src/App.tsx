@@ -1,15 +1,16 @@
 import { useEffect, useMemo, useState } from "react";
 import type { ReactNode } from "react";
-import type { Club, Fixture, LeagueDefinition, Player, WorldState } from "./domain/types";
+import type { Club, Fixture, LeagueDefinition, Player, WorldDataPack, WorldState } from "./domain/types";
 import { ASSOCIATION_BY_ID } from "./data/associations";
 import { UEFA_FORMATS, UEFA_QUALIFYING_TRANSFERS } from "./data/uefaFormats";
 import { calculateLeagueTable, leagueProgress } from "./engine/competition";
 import CoefficientPage from "./CoefficientPage";
 import DatabasePage from "./DatabasePage";
+import WorldBuilderPage from "./WorldBuilderPage";
 import { advanceOneDay, advanceWatchedMatch, createEmptyWorld, exportWorld, fastForwardDays,
   getLeagueTable, importWorld, nextScheduledFixtures, simulateNextMatchday, startWatchingMatch } from "./engine/world";
 
-type Page = "overview" | "competitions" | "coefficients" | "database" | "clubs" | "players" | "live" | "news" | "statistics";
+type Page = "overview" | "competitions" | "coefficients" | "database" | "builder" | "clubs" | "players" | "live" | "news" | "statistics";
 const SAVE_KEY = "footy-universe-world-v1";
 function loadWorld(): WorldState {
   try { const saved = localStorage.getItem(SAVE_KEY); if (saved) return importWorld(saved); }
@@ -67,7 +68,7 @@ export default function App() {
   const pages: Array<{ id: Page; label: string; icon: string }> = [
     { id: "overview", label: "World overview", icon: "◫" }, { id: "competitions", label: "Competitions", icon: "▤" },
     { id: "coefficients", label: "UEFA coefficients", icon: "∑" },
-    { id: "database", label: "Club database", icon: "▦" },
+    { id: "database", label: "Club database", icon: "▦" },\n    { id: "builder", label: "World builder", icon: "⚙" },
     { id: "clubs", label: "Clubs", icon: "♜" }, { id: "players", label: "Players", icon: "♙" },
     { id: "live", label: "Live centre", icon: "◉" }, { id: "news", label: "World news", icon: "▧" },
     { id: "statistics", label: "Statistics", icon: "⌁" }
@@ -101,7 +102,7 @@ export default function App() {
           onWatch={watch} onNavigate={setPage} />}
         {page === "competitions" && <Competitions world={world} onViewLeague={(id) => { setSelectedLeague(id); setPage("overview"); }} />}
         {page === "coefficients" && <CoefficientPage />}
-        {page === "database" && <DatabasePage />}
+        {page === "database" && <DatabasePage />}\n        {page === "builder" && <WorldBuilderPage onCreateWorld={(pack: WorldDataPack) => {\n          setWorld(createWorldFromDataPack(pack)); setPage("overview");\n          notify("Playable draft world created. League rules remain provisional.");\n        }} />}
         {page === "clubs" && <ClubsPage world={world} selectedClubId={selectedClub} onSelectClub={setSelectedClub} onSelectPlayer={(id) => { setSelectedPlayer(id); setPage("players"); }} />}
         {page === "players" && <PlayersPage players={playersFiltered} search={search} setSearch={setSearch} selectedPlayer={selectedPlayer} onSelect={setSelectedPlayer} world={world} />}
         {page === "live" && <LivePage world={world} fixture={watchedFixture} home={matchHome} away={matchAway} onWatch={watch} onAdvance={advanceMatch} />}
