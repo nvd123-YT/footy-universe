@@ -8,7 +8,7 @@ A persistent European football universe simulator.
 
 - All 55 UEFA member associations, domestic league pyramids, lower divisions, promotion/relegation and domestic cups.
 - UEFA Champions League, Europa League and Conference League, from their association-coefficient access lists and qualifying rounds through finals.
-- Procedurally generated player identities using country-specific name pools. Player current ability and potential use a 0–99 scale.
+- Procedurally generated player identities using 55 offline association-specific name pools. The current banks include 22,502 given-name entries and 28,237 family-name entries (at least 100 given names and 94 family names per association); player current ability and potential use a 0–99 scale.
 - A persistent base rating from 0–99 for every real club, stored separately from its evolving current rating.
 - An infinite shared calendar with one-day advance, next-matchday simulation and fast-forward.
 - Player growth, decline, retirement, youth intake, career records, match statistics and news.

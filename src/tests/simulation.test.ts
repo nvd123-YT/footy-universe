@@ -40,8 +40,9 @@ describe("Footy Universe core", () => {
     expect(Object.keys(NATION_NAME_POOLS)).toHaveLength(55);
     for (const association of ASSOCIATIONS) {
       const pool = NATION_NAME_POOLS[association.id];
-      expect(pool.given.length).toBeGreaterThanOrEqual(10);
-      expect(pool.family.length).toBeGreaterThanOrEqual(10);
+      expect(pool.given.length).toBeGreaterThanOrEqual(100);
+      expect(pool.family.length).toBeGreaterThanOrEqual(90);
+      expect(pool.sourceLocales.length).toBeGreaterThan(0);
     }
   });
 
