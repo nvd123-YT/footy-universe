@@ -19,7 +19,7 @@
 
 ## Data packs
 
-Real-world association, club, league and domestic cup definitions are external, versioned data. The game will reject duplicate IDs and broken references. Every rule set must include season, source URL, verification date and a verification state. Missing rules are shown as unverified instead of silently filled with generic assumptions.
+Real-world association, club, league and domestic cup definitions are external, versioned data. The game rejects duplicate IDs and broken references. Every rule set stores season, source URL and a verification state. Missing rules are not silently presented as facts. The World Builder can generate an explicitly acknowledged provisional baseline from the roster catalogues; its date windows and round-robin assumptions are copied into the data pack and persisted with the created world. Each generated league remains marked provisional until country-specific rules are verified.
 
 ## Save compatibility
 
@@ -27,4 +27,4 @@ Career saves are local and versioned. New schema changes require a migration ste
 
 ## Current known gaps
 
-The current roster catalogue covers 54 UEFA top flights and a selected set of 30 lower divisions; it is not yet a complete European pyramid. Domestic cup catalogues and rules remain incomplete outside the researched Liechtenstein Cup. The 2026/27 UEFA coefficient/access-list data and coefficient calculation are implemented, but the continental league-phase draw is not fully constrained. The league engine supports common split-group round robins, while custom knockout play-offs, unusual home/away calendars, and some promotion/relegation transitions still need explicit implementations. The full Laws of the Game and detailed referee/disciplinary system are also outside the current scope.
+The current roster catalogue covers 54 UEFA top flights (737 clubs) and a selected set of 30 lower divisions (566 clubs); it is not yet a complete European pyramid. The World Builder can initialize a playable draft from any subset or all of those catalogues, with one-, two- or three-meeting round robins and independent calendar-year/autumn-to-spring schedules. The generated pack explicitly records provisional season windows and missing formats; it does not claim those schedules match the real competitions. Domestic cup catalogues and rules remain incomplete outside the researched Liechtenstein Cup. The 2026/27 UEFA coefficient/access-list data and coefficient calculation are implemented, but the continental league-phase draw is not fully constrained. The league engine supports common split-group round robins, while custom knockout play-offs, unusual home/away calendars, and some promotion/relegation transitions still need explicit implementations. The full Laws of the Game and detailed referee/disciplinary system are also outside the current scope.
