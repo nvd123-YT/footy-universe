@@ -39,7 +39,7 @@ The official Bundesliga clubs page lists all 18 Bundesliga clubs for 2026/27:
 The OpenFootball Europe data repository declares CC0 1.0:
 - https://github.com/openfootball/europe/blob/master/LICENSE.md
 
-The listed OpenFootball files are fixture data, not proof that every division or cup in those associations has been covered. Scotland's file declares 198 matches (33 first-phase matches per club) and does not include the full split-phase calendar. Switzerland's file declares 132 matches and stops in February; it is not a full-season fixture list. The club identities are available, but their complete 2026/27 formats and calendars still need validation before these leagues can be simulated accurately.
+The listed OpenFootball files are fixture data, not proof that every division or cup in those associations has been covered. Czechia's 240-match and Greece's 182-match files describe their regular seasons, not the subsequent split/play-off stages. Scotland's file declares 198 matches (33 first-phase matches per club) and does not include the full split-phase calendar. Switzerland's file declares 132 matches and stops in February; it is not a full-season fixture list. The club identities are available for all four, but their complete 2026/27 formats and calendars still need validation before these leagues can be simulated accurately.
 
 ### Coverage index (not a team list)
 
