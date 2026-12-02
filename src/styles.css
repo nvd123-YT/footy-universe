@@ -183,3 +183,23 @@ button{cursor:pointer}
 .warning-dot{background:#e9b65e;box-shadow:0 0 8px #e9b65e77}
 .waiting-pill{color:#f2c879;border-color:#604c27;background:#292316;font-size:8px}
 .loaded-pill{color:#a7e18e;border-color:#39543b;background:#14241d;font-size:8px}
+
+.clickable-club{width:100%;color:#e8eef5;font:inherit;text-align:left;display:block;cursor:pointer;transition:border-color .15s,transform .15s}
+.clickable-club:hover{border-color:#789d63;transform:translateY(-2px)}
+.club-open-hint{display:block;margin-top:12px;font:8px "DM Mono",monospace;letter-spacing:.8px;color:#a8d77a}
+.domestic-league-panel{margin:18px 0 24px}
+.domestic-league-list{display:grid}
+.domestic-league-row{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid #203146}
+.domestic-league-row:last-child{border-bottom:0}
+.domestic-league-main{display:grid;gap:4px;flex:1;min-width:0}
+.domestic-league-main strong{font:700 10px Manrope,sans-serif;color:#e0e9ec}
+.domestic-league-main small{font-size:8px;color:#8094a5}
+.domestic-league-format{font:8px "DM Mono",monospace;color:#91a6b2;text-transform:uppercase}
+.club-profile-hero{align-items:center}
+.club-profile-hero .club-crest{flex-shrink:0}
+.club-profile-hero .player-tags{flex-wrap:wrap}
+.result-pill{width:22px;height:22px;border-radius:5px;display:grid;place-items:center;font:800 9px "DM Mono",monospace;flex-shrink:0}
+.result-w{color:#a8e29a;background:#183426;border:1px solid #315e3e}
+.result-d{color:#d0d9df;background:#263442;border:1px solid #465768}
+.result-l{color:#e5a39b;background:#402724;border:1px solid #74443e}
+@media(max-width:600px){.domestic-league-row{align-items:flex-start;flex-wrap:wrap}.domestic-league-format{width:100%;padding-left:1px}.domestic-league-row .watch-mini{margin-left:auto}}

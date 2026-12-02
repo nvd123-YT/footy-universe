@@ -26,6 +26,7 @@ export default function App() {
   const [page, setPage] = useState<Page>("overview");
   const [selectedLeague, setSelectedLeague] = useState("");
   const [selectedPlayer, setSelectedPlayer] = useState<string | null>(null);
+  const [selectedClub, setSelectedClub] = useState<string | null>(null);
   const [search, setSearch] = useState("");
   const [toast, setToast] = useState("");
   useEffect(() => { localStorage.setItem(SAVE_KEY, JSON.stringify(world)); }, [world]);
@@ -89,8 +90,8 @@ export default function App() {
           onMatchday={() => changeWorld((draft) => { const count = simulateNextMatchday(draft); notify(`Simulated next matchday · ${count} fixtures played`); })}
           onFast={() => changeWorld((draft) => { const count = fastForwardDays(draft, 7); notify(`Simulated 7 days · ${count} fixtures played`); })}
           onWatch={watch} onNavigate={setPage} />}
-        {page === "competitions" && <Competitions world={world} />}
-        {page === "clubs" && <ClubsPage world={world} />}
+        {page === "competitions" && <Competitions world={world} onViewLeague={(id) => { setSelectedLeague(id); setPage("overview"); }} />}
+        {page === "clubs" && <ClubsPage world={world} selectedClubId={selectedClub} onSelectClub={setSelectedClub} onSelectPlayer={(id) => { setSelectedPlayer(id); setPage("players"); }} />}
         {page === "players" && <PlayersPage players={playersFiltered} search={search} setSearch={setSearch} selectedPlayer={selectedPlayer} onSelect={setSelectedPlayer} world={world} />}
         {page === "live" && <LivePage world={world} fixture={watchedFixture} home={matchHome} away={matchAway} onWatch={watch} onAdvance={advanceMatch} />}
         {page === "news" && <NewsPage world={world} />}
@@ -157,7 +158,7 @@ function FixtureRow({ fixture, world, onWatch }: { fixture: Fixture; world: Worl
   return <div className="fixture-row"><div className="fixture-date">{formatDate(fixture.date)}<small>{comp?.shortName ?? fixture.stage}</small></div>
     <div className="fixture-teams"><strong>{clubName(world, fixture.homeClubId)}</strong><span>vs</span><strong>{clubName(world, fixture.awayClubId)}</strong></div><button className="watch-mini" onClick={() => onWatch(fixture)}>WATCH</button></div>;
 }
-function Competitions({ world }: { world: WorldState }) {
+function Competitions({ world, onViewLeague }: { world: WorldState; onViewLeague: (id: string) => void }) {
   return <>
     <PageHeading eyebrow="THE COMPETITION NETWORK" title="Every route matters." subtitle="Domestic pyramids, cup paths and the three UEFA club competitions are connected through one calendar." />
     <div className="section-heading"><div><div className="eyebrow">CONTINENTAL COMPETITIONS</div><h2>UEFA club football · 2026/27 rules</h2></div><span className="verified-label">Official format templates</span></div>
@@ -172,27 +173,83 @@ function Competitions({ world }: { world: WorldState }) {
       <p className="muted">Official 2026/27 qualification transfers between the UCL, UEL and UECL. Knocked-out clubs are moved into the stated phase rather than removed from Europe.</p>
       <div className="transfer-grid">{UEFA_QUALIFYING_TRANSFERS.map((route) => <div className="transfer-row" key={route.id}><span>{route.from}</span><b>→</b><strong>{route.to}</strong></div>)}</div>
     </section>
+    <section className="panel domestic-league-panel"><div className="panel-head"><div><div className="eyebrow">DOMESTIC LEAGUES</div><h2>{world.leagues.length} loaded divisions</h2></div><span className="count-badge">{world.clubs.length} clubs</span></div>
+      {world.leagues.length === 0 ? <Empty text="No domestic divisions have been loaded. Only competition formats and association records are present." /> : <div className="domestic-league-list">
+        {[...world.leagues].sort((a,b) => a.associationId.localeCompare(b.associationId) || a.tier-b.tier).map((league) => {
+          const association = ASSOCIATION_BY_ID[league.associationId];
+          return <div className="domestic-league-row" key={league.id}>
+            <div className="domestic-league-main"><strong>{league.name}</strong><small>{association?.name ?? league.associationId} · Tier {league.tier} · {league.teams} clubs</small></div>
+            <div className="domestic-league-format">{league.legs} {league.legs === 1 ? "leg" : "legs"} · {league.verification}</div>
+            <button className="watch-mini" onClick={() => onViewLeague(league.id)}>OPEN TABLE</button>
+          </div>;
+        })}
+      </div>}
+    </section>
     <div className="section-heading"><div><div className="eyebrow">NATIONAL FOOTBALL</div><h2>55 UEFA associations</h2></div><span className="pending-tag">DOMESTIC DATA STATUS</span></div>
     <div className="association-grid">{world.associations.map((association) => <div className="association-chip" key={association.id}><span className={`flag-dot ${association.status}`} />{association.name}<small>{world.leagues.some((league) => league.associationId === association.id) ? `${world.leagues.filter((league) => league.associationId === association.id).length} divisions` : "Awaiting data"}</small></div>)}</div>
     <div className="data-disclaimer">Only sourced club lists and rule sets are loaded. A country without a verified 2026/27 division stays empty instead of being filled with invented clubs.</div>
   </>;
 }
-function ClubsPage({ world }: { world: WorldState }) {
+function ClubsPage({ world, selectedClubId, onSelectClub, onSelectPlayer }: {
+  world: WorldState; selectedClubId: string | null; onSelectClub: (id: string | null) => void; onSelectPlayer: (id: string) => void;
+}) {
   const [query, setQuery] = useState("");
-  const clubs = world.clubs.filter((club) => `${club.name} ${club.city}`.toLowerCase().includes(query.toLowerCase()));
+  const selectedClub = world.clubs.find((club) => club.id === selectedClubId);
+  const clubs = world.clubs.filter((club) => `${club.name} ${club.city} ${ASSOCIATION_BY_ID[club.nation]?.name ?? club.nation}`.toLowerCase().includes(query.toLowerCase()));
+  if (selectedClub) return <ClubProfile world={world} club={selectedClub} onBack={() => onSelectClub(null)} onSelectPlayer={onSelectPlayer} />;
   return <>
-    <PageHeading eyebrow="CLUB DIRECTORY" title="The clubs." subtitle="Real football clubs only. Starting base ratings are fixed when the world is created; current ratings can change." right={<div className="search-box"><span>⌕</span><input placeholder="Search clubs..." value={query} onChange={(e) => setQuery(e.target.value)} /></div>} />
+    <PageHeading eyebrow="CLUB DIRECTORY" title="The clubs." subtitle="Real football clubs only. Open a club to inspect its squad, history and performance." right={<div className="search-box"><span>⌕</span><input placeholder="Search clubs..." value={query} onChange={(e) => setQuery(e.target.value)} /></div>} />
     <div className="club-grid">{clubs.map((club) => {
       const players = world.players.filter((player) => player.clubId === club.id && !player.retired);
       const average = players.length ? Math.round(players.reduce((sum, player) => sum + player.overall, 0) / players.length) : 0;
-      return <article className="club-card" key={club.id}><div className="club-card-head"><div className="club-crest">{club.shortName.slice(0, 2).toUpperCase()}</div><span className="tier-tag">TIER {club.tier}</span></div>
+      return <button className="club-card clickable-club" key={club.id} onClick={() => onSelectClub(club.id)}>
+        <div className="club-card-head"><div className="club-crest">{club.shortName.slice(0, 2).toUpperCase()}</div><span className="tier-tag">TIER {club.tier}</span></div>
         <div className="club-card-title"><h3>{club.name}</h3><span>{club.city || "City not supplied"} · {ASSOCIATION_BY_ID[club.nation]?.name ?? club.nation}</span></div>
         <div className="rating-comparison"><div><small>BASE RATING</small><strong>{club.baseRating}</strong></div><div><small>CURRENT</small><strong>{club.currentRating}</strong></div><div><small>SQUAD AVG.</small><strong>{average}</strong></div></div>
         <div className="rating-track"><span style={{ width: `${club.currentRating}%` }} /></div>
         <div className="club-card-foot"><span>{club.stadium || "Stadium not supplied"}</span><span>{players.length} players</span></div>
-      </article>;
+        <span className="club-open-hint">OPEN CLUB PROFILE ↗</span>
+      </button>;
     })}</div>
     {clubs.length === 0 && <Empty text="No real clubs have been loaded for this search. Import a sourced 2026/27 club pack." />}
+  </>;
+}
+
+function ClubProfile({ world, club, onBack, onSelectPlayer }: {
+  world: WorldState; club: Club; onBack: () => void; onSelectPlayer: (id: string) => void;
+}) {
+  const league = world.leagues.find((item) => item.id === club.leagueId);
+  const table = league ? getLeagueTable(world, league.id) : [];
+  const position = table.find((row) => row.clubId === club.id)?.position ?? 0;
+  const squad = world.players.filter((player) => player.clubId === club.id && !player.retired).sort((a,b) => b.overall-a.overall);
+  const average = squad.length ? Math.round(squad.reduce((sum, player) => sum + player.overall, 0) / squad.length) : 0;
+  const playedMatches = world.fixtures.filter((fixture) => fixture.status === "played" && (fixture.homeClubId === club.id || fixture.awayClubId === club.id))
+    .sort((a,b) => b.date.localeCompare(a.date)).slice(0,8);
+  const history = [...club.history].sort((a,b) => b.season.localeCompare(a.season)).slice(0,6);
+  return <>
+    <PageHeading eyebrow="CLUB PROFILE" title={club.name} subtitle={`${ASSOCIATION_BY_ID[club.nation]?.name ?? club.nation} · ${club.city || "City not supplied"} · ${league?.name ?? "League not assigned"}`} right={<button className="secondary-button small-button" onClick={onBack}>← Back to clubs</button>} />
+    <div className="player-hero club-profile-hero"><div className="club-crest large-crest">{club.shortName.slice(0,2).toUpperCase()}</div><div><div className="eyebrow">REAL CLUB · TIER {club.tier}</div><h2>{club.name}</h2><p>{club.stadium || "Stadium not supplied"}{club.foundedYear ? ` · Founded ${club.foundedYear}` : ""}</p><div className="player-tags"><span>{league?.name ?? "No league"}</span><span>{squad.length} PLAYERS</span><span>{club.reputation} REPUTATION</span></div></div><div className="overall-display"><small>CURRENT</small><strong>{club.currentRating}</strong><span>BASE {club.baseRating}</span></div></div>
+    <div className="metric-grid"><Metric label="BASE RATING" value={String(club.baseRating)} sub="Fixed when world was created" icon="◆" /><Metric label="CURRENT RATING" value={String(club.currentRating)} sub="Changes with results" icon="↗" /><Metric label="SQUAD AVERAGE" value={String(average)} sub="Generated player overalls" icon="♙" /><Metric label="LEAGUE POSITION" value={position ? `#${position}` : "—"} sub={league?.name ?? "No league loaded"} icon="▤" /></div>
+    <div className="two-column">
+      <section className="panel"><div className="panel-head"><div><div className="eyebrow">FIRST TEAM</div><h2>Squad overview</h2></div><span className="count-badge">{squad.length} players</span></div>
+        {squad.length === 0 ? <Empty text="The generated squad will be created when this real club is included in a world." /> : <div className="table-wrap"><table className="league-table player-table"><thead><tr><th>PLAYER</th><th>POS</th><th>AGE</th><th>OVR</th><th>POT</th></tr></thead><tbody>
+          {squad.map((player) => <tr key={player.id} className="click-row" onClick={() => onSelectPlayer(player.id)}><td className="club-cell">{player.fullName}</td><td>{player.position}</td><td>{player.age}</td><td className="points">{player.overall}</td><td>{player.potential}</td></tr>)}
+        </tbody></table></div>}
+      </section>
+      <section className="panel"><div className="panel-head"><div><div className="eyebrow">RECENT RESULTS</div><h2>Match history</h2></div></div>
+        {playedMatches.length === 0 ? <Empty text="No matches have been played by this club in the current world." /> : <div className="fixture-list">{playedMatches.map((fixture) => {
+          const isHome = fixture.homeClubId === club.id;
+          const opponent = world.clubs.find((item) => item.id === (isHome ? fixture.awayClubId : fixture.homeClubId));
+          const goalsFor = isHome ? fixture.homeGoals : fixture.awayGoals;
+          const goalsAgainst = isHome ? fixture.awayGoals : fixture.homeGoals;
+          const result = Number(goalsFor) > Number(goalsAgainst) ? "W" : Number(goalsFor) < Number(goalsAgainst) ? "L" : "D";
+          return <div className="fixture-row" key={fixture.id}><div className="fixture-date">{fixture.date}<small>{fixture.stage}</small></div><div className="fixture-teams"><strong>{isHome ? "vs" : "@"} {opponent?.shortName ?? "Unknown club"}</strong><span>{goalsFor}–{goalsAgainst}</span></div><span className={`result-pill result-${result.toLowerCase()}`}>{result}</span></div>;
+        })}</div>}
+      </section>
+    </div>
+    <section className="panel club-history-panel"><div className="panel-head"><div><div className="eyebrow">HONOURS & HISTORY</div><h2>Season record</h2></div></div>
+      {history.length === 0 ? <Empty text="Historical league finishes will appear at the end of each simulated season." /> : <div className="table-wrap"><table className="league-table"><thead><tr><th>SEASON</th><th>DIVISION</th><th>POSITION</th><th>POINTS</th></tr></thead><tbody>{history.map((item) => <tr key={`${item.season}-${item.leagueId}`}><td>{item.season}</td><td>{world.leagues.find((entry) => entry.id === item.leagueId)?.name ?? item.leagueId}</td><td>#{item.position}</td><td className="points">{item.points}</td></tr>)}</tbody></table></div>}
+    </section>
   </>;
 }
 function PlayersPage({ players, search, setSearch, selectedPlayer, onSelect, world }: {
