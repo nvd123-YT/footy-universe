@@ -1,4 +1,4 @@
-import snapshot from "./data/catalog/uefa-association-coefficients-2026-27.json";
+import snapshot from "../data/catalog/uefa-association-coefficients-2026-27.json";
 import { ASSOCIATION_BY_ID } from "./data/associations";
 
 type SnapshotAssociation = {
