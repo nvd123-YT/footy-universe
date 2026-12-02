@@ -171,7 +171,7 @@ export default function DatabasePage() {
     </section>
 
     <div className="data-disclaimer">
-      Catalogue data is not automatically treated as a playable season. Aggregator-derived and provisional rosters remain labelled as such. The next engine milestone is to activate the different competition calendars and multi-phase league formats without scheduling incorrect fixtures.
+      Catalogue data remains distinct from verified competition rules. The World Builder can turn selected rosters into a playable provisional draft with separate season calendars, but does not claim to reproduce country-specific formats, splits, cups or promotion/relegation until those rules are sourced and implemented.
     </div>
     <p className="source-note">Roster discovery source: <a href="https://rankings.citizenofnowhere.org/football/world-leagues" target="_blank" rel="noreferrer">Football Leagues of the World ↗</a>. Independent verification links are shown per division where available.</p>
   </>;
