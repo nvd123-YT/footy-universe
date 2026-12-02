@@ -157,9 +157,9 @@ export default function DatabasePage() {
                 <span className={statusClass(entry.status)}>{statusLabel(entry.status)}</span>
                 <span className="tier-tag">{entry.clubs.length} clubs</span>
               </summary>
-              {showFullRosters && <div className="database-roster">
+              <div className="database-roster">
                 {clubsToShow.map((club) => <span className="database-club" key={club.id}>{club.name}</span>)}
-              </div>}
+              </div>
               <div className="database-source">
                 <a href={entry.sourceUrl} target="_blank" rel="noreferrer">Roster source ↗</a>
                 {entry.verificationSourceUrl && entry.verificationSourceUrl !== entry.sourceUrl && <> · <a href={entry.verificationSourceUrl} target="_blank" rel="noreferrer">Independent cross-check ↗</a></>}
