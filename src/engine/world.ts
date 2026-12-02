@@ -250,9 +250,14 @@ export function beginNewSeason(world: WorldState, startDate: string): void {
   const advancingLeagues = world.leagues.filter((league) => leagueCalendarType(league) === "split-season");
   if (!advancingLeagues.length || advancingLeagues.every((league) => (league.season ?? world.season) === nextSeason)) return;
   storeSeasonHistoryAndApplyMovement(world, advancingLeagues);
-  const lifecycle = advanceSeasonLifecycle(world.players, world.clubs, nextSeason, world.seed + world.dayNumber, startDate);
+  const advancingClubIds = new Set(advancingLeagues.flatMap((league) => league.clubIds));
+  const advancingClubs = world.clubs.filter((club) => advancingClubIds.has(club.id));
+  const advancingPlayers = world.players.filter((player) => advancingClubIds.has(player.clubId));
+  const unaffectedPlayers = world.players.filter((player) => !advancingClubIds.has(player.clubId));
+  const lifecycle = advanceSeasonLifecycle(advancingPlayers, advancingClubs, nextSeason, world.seed + world.dayNumber, startDate);
   const youthCount = lifecycle.activePlayers.filter((player) => player.isYouth).length;
-  world.players = lifecycle.activePlayers; world.retiredPlayers.push(...lifecycle.retiredPlayers);
+  world.players = [...lifecycle.activePlayers, ...unaffectedPlayers];
+  world.retiredPlayers.push(...lifecycle.retiredPlayers);
   advanceLeaguesIntoSeason(world, advancingLeagues, year, startDate);
   updateCompetitionSeasons(world, "split-season", nextSeason);
   world.season = nextSeason; world.date = startDate; world.watchedMatch = null;
@@ -270,12 +275,19 @@ export function beginCalendarYearSeason(world: WorldState, startDate: string): v
   const advancingLeagues = world.leagues.filter((league) => leagueCalendarType(league) === "calendar-year");
   if (!advancingLeagues.length) return;
   storeSeasonHistoryAndApplyMovement(world, advancingLeagues);
+  const advancingClubIds = new Set(advancingLeagues.flatMap((league) => league.clubIds));
+  const advancingClubs = world.clubs.filter((club) => advancingClubIds.has(club.id));
+  const advancingPlayers = world.players.filter((player) => advancingClubIds.has(player.clubId));
+  const unaffectedPlayers = world.players.filter((player) => !advancingClubIds.has(player.clubId));
+  const lifecycle = advanceSeasonLifecycle(advancingPlayers, advancingClubs, String(year), world.seed + world.dayNumber, startDate);
+  world.players = [...lifecycle.activePlayers, ...unaffectedPlayers];
+  world.retiredPlayers.push(...lifecycle.retiredPlayers);
   advanceLeaguesIntoSeason(world, advancingLeagues, year, startDate);
   updateCompetitionSeasons(world, "calendar-year", String(year));
-  world.news.unshift({
+  world.news.unshift(...lifecycle.news, {
     id: "calendar-season-start-" + year, date: startDate, category: "world",
     headline: year + " calendar-year league seasons begin",
-    body: "The new calendar-year schedules have been created for " + advancingLeagues.length + " domestic divisions. Autumn-to-spring competitions retain their separate season labels.",
+    body: "The new calendar-year schedules have been created for " + advancingLeagues.length + " domestic divisions. " + lifecycle.retiredPlayers.length + " players retired and " + lifecycle.activePlayers.filter((player) => player.isYouth).length + " academy players entered the senior squads. Autumn-to-spring competitions retain their separate season labels.",
     clubIds: [], playerIds: []
   });
   world.news = world.news.slice(0, 1000);
