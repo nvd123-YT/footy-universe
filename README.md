@@ -40,11 +40,11 @@ npm run build
 
 ## Data coverage and remaining work
 
-The 2026/27 data intake audit is in [docs/DATA_INTAKE.md](docs/DATA_INTAKE.md). The repository contains no bundled club list yet. A real club database must be imported before a playable world can be created.
+The 2026/27 data intake audit is in [docs/DATA_INTAKE.md](docs/DATA_INTAKE.md). Browseable research catalogues are included under `data/catalog/`: 54 top-flight association rosters (737 clubs), 30 selected lower-division rosters (566 clubs), the Liechtenstein Cup entrants and a 2026/27 UEFA coefficient snapshot. The Club database screen lets you inspect and search these lists. They are **not yet assembled into a complete, ready-to-play world data pack**, so the simulator still needs an imported season pack before a career can start.
 
-The current implementation establishes the 55-association registry, generated name pools, strict club/league data-pack validation, 0–99 club/player ratings, round-robin scheduling, league tables, a deterministic live match feed, generated player squads, season lifecycle, news, local save import/export and 2026/27 UEFA format templates.
+The current implementation includes the 55-association registry, generated name pools, strict club/league/cup data-pack validation, 0–99 club/player ratings, one-to-three-leg round robins, basic split-group league phases, independent calendar-year and autumn-to-spring season rollovers, league tables, a deterministic live match feed, generated player squads, player lifecycle, news, local save import/export, UEFA 2026/27 competition formats and association-coefficient calculations.
 
-Still to implement: association-by-association club and cup datasets; exact domestic format engines for split leagues, playoffs and multi-stage cups; the final UEFA coefficient/access-list calculation and constrained draws; cup round progression; transfers/contracts; deeper match laws and in-match substitutions; and historical world records.
+Still to implement: a complete playable season-data pack and one-click catalogue-to-world import; verified club and lower-tier coverage for every association; country-specific knockout/play-off and asymmetric fixture formats; domestic cup draws and round progression beyond the researched Liechtenstein Cup; fully constrained UEFA qualifying and league-phase draws; season-specific access-list integration and live coefficient updates; transfers/contracts; deeper match laws and substitutions; and historical world records. The new split/calendar engine is under active validation and is not yet release-ready.
 
 ## UEFA 2026/27 regulation sources
 
