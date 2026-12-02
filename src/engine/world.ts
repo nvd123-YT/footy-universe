@@ -158,6 +158,20 @@ export function validateDataPack(pack: WorldDataPack): void {
     assigned.add(clubId);
   }
   if (assigned.size !== clubs.size) throw new Error("Every club must belong to exactly one league division in the data pack.");
+
+  const competitionIds = new Set(leagueIds);
+  for (const competition of pack.domesticCompetitions ?? []) {
+    if (!competition.id || competitionIds.has(competition.id)) throw new Error("Missing or duplicate domestic competition ID: " + competition.id + ".");
+    if (!associationIds.has(competition.associationId)) throw new Error("Unknown association for domestic competition " + competition.name + ".");
+    if (competition.entrantClubIds.length < 2) throw new Error("Domestic competition " + competition.name + " needs at least two entrants.");
+    if (new Set(competition.entrantClubIds).size !== competition.entrantClubIds.length) {
+      throw new Error("Domestic competition " + competition.name + " contains duplicate entrants.");
+    }
+    for (const clubId of competition.entrantClubIds) {
+      if (!clubs.has(clubId)) throw new Error("Domestic competition " + competition.name + " references missing club " + clubId + ".");
+    }
+    competitionIds.add(competition.id);
+  }
 }
 
 export function getLeagueTable(world: WorldState, leagueId: string) {
