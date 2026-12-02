@@ -8,6 +8,7 @@ import { generateUefaLeaguePhase } from "../engine/uefaDraw";
 import { createEmptyWorld, createWorldFromDataPack, getLeagueTable, importWorld, startWatchingMatch, advanceWatchedMatch } from "../engine/world";
 import { simulateMatch } from "../engine/match";
 import { advanceSeasonLifecycle } from "../engine/lifecycle";
+import { calculateAssociationSeasonCoefficient, calculateFiveYearAssociationCoefficient, compareAssociationCoefficients, getUefaLeaguePhasePositionBonus, getUefaMatchPoints, getUefaProgressionBonus, rankAssociationCoefficients } from "../engine/coefficients";
 
 function makePack(): WorldDataPack {
   const clubIds = ["real-club-a", "real-club-b", "real-club-c", "real-club-d"];
@@ -166,5 +167,59 @@ describe("Footy Universe core", () => {
     expect(world.dataMode).toBe("real_data_pack");
     expect(world.clubs).toHaveLength(4);
     expect(world.dataCoverage.complete).toBe(false);
+  });
+});
+
+
+describe("UEFA association coefficients", () => {
+  it("awards UEFA-standard match points for league phase, knockout and qualifying", () => {
+    expect(getUefaMatchPoints("win", "league-phase")).toBe(2);
+    expect(getUefaMatchPoints("draw", "knockout")).toBe(1);
+    expect(getUefaMatchPoints("loss", "qualifying")).toBe(0);
+    expect(getUefaMatchPoints("win", "qualifying")).toBe(1);
+    expect(getUefaMatchPoints("draw", "playoff")).toBe(0.5);
+  });
+
+  it("applies the special single-leg adjustment but not to finals", () => {
+    expect(getUefaMatchPoints("win", "knockout", true)).toBe(3);
+    expect(getUefaMatchPoints("draw", "knockout", true)).toBe(2);
+    expect(getUefaMatchPoints("loss", "knockout", true)).toBe(1);
+    expect(getUefaMatchPoints("win", "qualifying", true)).toBe(1.5);
+    expect(getUefaMatchPoints("draw", "qualifying", true)).toBe(1);
+    expect(getUefaMatchPoints("win", "final", true)).toBe(2);
+  });
+
+  it("uses 2026/27 league-phase bonus tables", () => {
+    expect(getUefaLeaguePhasePositionBonus("ucl", 1)).toBe(12);
+    expect(getUefaLeaguePhasePositionBonus("ucl", 24)).toBe(6.25);
+    expect(getUefaLeaguePhasePositionBonus("ucl", 36)).toBe(6);
+    expect(getUefaLeaguePhasePositionBonus("uel", 1)).toBe(6);
+    expect(getUefaLeaguePhasePositionBonus("uel", 25)).toBe(0);
+    expect(getUefaLeaguePhasePositionBonus("uecl", 1)).toBe(4);
+    expect(getUefaLeaguePhasePositionBonus("uecl", 12)).toBe(1.625);
+    expect(getUefaLeaguePhasePositionBonus("uecl", 36)).toBe(0);
+    expect(getUefaLeaguePhasePositionBonus("ucl", 37)).toBe(0);
+  });
+
+  it("adds progression bonuses by competition", () => {
+    const rounds = ["round-of-16", "quarter-final", "semi-final"] as const;
+    expect(getUefaProgressionBonus("ucl", [...rounds])).toBe(4.5);
+    expect(getUefaProgressionBonus("uel", [...rounds])).toBe(3);
+    expect(getUefaProgressionBonus("uecl", [...rounds])).toBe(1.5);
+  });
+
+  it("calculates the association coefficient with correct denominator and truncation", () => {
+    expect(calculateAssociationSeasonCoefficient([12, 10, 8, 7])).toBe(9.25);
+    expect(calculateAssociationSeasonCoefficient([12, 10, 8], 4)).toBe(7.5);
+    expect(calculateAssociationSeasonCoefficient([1, 1, 1])).toBe(1);
+    expect(calculateAssociationSeasonCoefficient([1, 1, 0.001])).toBe(0.667);
+  });
+
+  it("sums five-year values and applies UEFA's latest-season tie-break", () => {
+    expect(calculateFiveYearAssociationCoefficient([10.1, 9, 8, 7, 6])).toBe(40.1);
+    const a = { associationId: "a", fiveYearCoefficient: 40, seasonCoefficients: [10, 8, 7, 8, 7] };
+    const b = { associationId: "b", fiveYearCoefficient: 40, seasonCoefficients: [9, 9, 7, 8, 7] };
+    expect(compareAssociationCoefficients(a, b)).toBeLessThan(0);
+    expect(rankAssociationCoefficients([b, a]).map((entry) => entry.associationId)).toEqual(["a", "b"]);
   });
 });
