@@ -272,7 +272,8 @@ export function scheduleUefaQualifyingDraws(world: WorldState, season = "2027/28
       date: world.date, category: "competition",
       headline: stage + " draw confirmed",
       body: "A provisional seeded draw has been generated for " + ranked.length +
-        " clubs" + (byeRecord ? "; " + world.clubs.find((club) => club.id === byeRecord.clubId)?.name + " receives a bye." : "") + "." Current club ratings are being used as a stand-in for the official UEFA club-coefficient seeding; the 2027/28 match-date window is provisional.",
+        " clubs" + (byeRecord ? "; " + world.clubs.find((club) => club.id === byeRecord.clubId)?.name + " receives a bye." : "") +
+        ". Current club ratings are being used as a stand-in for official UEFA club-coefficient seeding; the 2027/28 match-date window is provisional.",
       clubIds: group.map((record) => record.clubId), playerIds: []
     });
   }
