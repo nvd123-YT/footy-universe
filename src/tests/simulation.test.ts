@@ -89,13 +89,13 @@ describe("European catalogue world builder", () => {
     expect(summary.lowerDivisionCount).toBe(50);
     expect(summary.topFlightClubCount).toBe(737);
     expect(summary.lowerDivisionClubCount).toBe(916);
-    expect(summary.verifiedLeagues).toBe(50);
+    expect(summary.verifiedLeagues).toBe(52);
     expect(summary.multiTierAssociationCount).toBe(52);
     expect(summary.singleTierAssociationCount).toBe(2);
     expect(summary.cupOnlyAssociationCount).toBe(1);
     expect(summary.associationsWithLowerRosters).toBe(17);
     expect(summary.lowerAssociationsNotYetCatalogued).toBe(35);
-    expect(summary.provisionalLeagues).toBe(54);
+    expect(summary.provisionalLeagues).toBe(52);
     expect(summary.clubCount).toBe(1670);
     expect(summary.formatAuditRows).toHaveLength(104);
     expect(summary.verifiedFormatDivisions).toBe(33);
@@ -162,6 +162,14 @@ describe("European catalogue world builder", () => {
       "OFK Mladost Donja Gorica", "OFK Petrovac"
     ].sort());
     expect(() => validateDataPack(pack)).not.toThrow();
+  });
+
+  it("verifies the Czech and Swiss top-flight rosters from their league tables", () => {
+    const pack = createCatalogDataPack({ associationIds: ["czechia", "switzerland"], includeLowerDivisions: false, legs: 2 });
+    expect(pack.leagues.find((item) => item.associationId === "czechia")?.verification).toBe("verified");
+    expect(pack.leagues.find((item) => item.associationId === "czechia")?.clubIds).toHaveLength(16);
+    expect(pack.leagues.find((item) => item.associationId === "switzerland")?.verification).toBe("verified");
+    expect(pack.leagues.find((item) => item.associationId === "switzerland")?.clubIds).toHaveLength(12);
   });
 
   it("verifies the Scottish Premiership roster against SPFL's official table", () => {
