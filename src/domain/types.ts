@@ -74,6 +74,8 @@ export interface LeagueDataEntry {
   verification: "verified" | "provisional"; source: string; season?: string; calendarType?: SeasonCalendarType;
   splitAfterRounds?: number; splitGroups?: number; splitGroupSizes?: number[]; splitGroupLegs?: number[];
   splitGroupNames?: string[]; splitPointsPolicy?: SplitPointsPolicy; splitGoalDifferencePolicy?: SplitGoalDifferencePolicy;
+  splitGroupHomeTargets?: number[][]; placementPlayoff?: { groupIndex: number; semiFinalLegs: 2; finalLegs: 2; seededSemiFinals: true };
+  formatVerification?: "verified" | "provisional"; formatSource?: string; formatNotes?: string[];
 }
 export interface CompetitionDataEntry {
   id: string; name: string; shortName: string; kind: "cup" | "super_cup"; associationId: string;
