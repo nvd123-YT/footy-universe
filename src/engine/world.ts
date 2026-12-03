@@ -646,7 +646,7 @@ function advanceCupCompetitions(world: WorldState): void {
         fixture.competitionId === competition.id && fixture.stage === nextRound.name &&
         (!fixture.season || fixture.season === season)
       );
-      if (nextRoundAlreadyExists) break;
+      if (nextRoundAlreadyExists) continue;
       const directEntrants = competition.entrantClubIds.filter((clubId) =>
         rules.entryRoundByClub[clubId] === nextIndex
       );
