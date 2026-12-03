@@ -79,7 +79,7 @@ export interface CatalogBuildSummary {
   incompleteCupCount: number;
   provisionalCupCount: number;
   provisionalCupAssociationIds: string[];
-  cupResearchRows: Array<{ associationId: string; name: string; level: string; knownEntrants?: number; missingData: string[] }>;
+  cupResearchRows: Array<{ associationId: string; name: string; level: string; sourceUrl: string; sourceType: string; evidence: string; knownEntrants?: number; missingData: string[] }>;
 }
 
 function slug(value: string): string {
@@ -157,8 +157,10 @@ export function summarizeCatalogSelection(options: CatalogBuildOptions): Catalog
     provisionalCupAssociationIds: options.associationIds.filter((id) => NATIONAL_CUP_BY_ASSOCIATION[id]?.level !== "complete-format"),
     cupResearchRows: options.associationIds.map((associationId) => {
       const cup = NATIONAL_CUP_BY_ASSOCIATION[associationId];
-      return cup ? { associationId, name: cup.name, level: cup.level, knownEntrants: cup.knownEntrants, missingData: nationalCupDataGaps(cup) } : {
-        associationId, name: "UNREGISTERED", level: "missing", missingData: ["No national cup research record is registered."]
+      return cup ? { associationId, name: cup.name, level: cup.level, sourceUrl: cup.sourceUrl, sourceType: cup.sourceType,
+        evidence: cup.evidence, knownEntrants: cup.knownEntrants, missingData: nationalCupDataGaps(cup) } : {
+        associationId, name: "UNREGISTERED", level: "missing", sourceUrl: "", sourceType: "missing",
+        evidence: "No cup record is registered.", missingData: ["No national cup research record is registered."]
       };
     })
   };
@@ -737,13 +739,10 @@ export function createCatalogDataPack(options: CatalogBuildOptions): WorldDataPa
     } else {
       for (const competition of existingCupCompetitions) {
         competition.researchLevel = record.level;
-        competition.knownEntrantCount = record.knownEntrants ?? competition.entrantClubIds.length;
-        competition.missingData = [
-          ...nationalCupDataGaps(record),
-          ...(competition.id === "england-carabao-cup-2026-27"
-            ? ["The later EFL draw is not yet restricted to the official northern/southern geographic sections."]
-            : [])
-        ];
+        competition.knownEntrantCount = competition.entrantClubIds.length || record.knownEntrants;
+        competition.missingData = competition.id === "england-carabao-cup-2026-27"
+          ? ["The later EFL draw is not yet restricted to the official northern/southern geographic sections."]
+          : nationalCupDataGaps(record);
       }
     }
     if (record.level !== "complete-format" || record.missingData.length > 0) {
