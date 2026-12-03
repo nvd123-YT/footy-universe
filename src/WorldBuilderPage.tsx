@@ -181,7 +181,7 @@ export default function WorldBuilderPage({ onCreateWorld }: WorldBuilderPageProp
       </div>}
       <div className="builder-warning">
         <strong>This is a playable draft, not a verified replica of every league.</strong>
-        <span>Club identities come from the available catalogues. Eight associations have structured cup data in this build, covering nine competitions because England has both the FA Cup and EFL Cup. The other 47 national cups remain research-only with no fabricated entrants or fixtures. The lower-tier catalogue covers 15 associations; 37 multi-tier systems still need lower-tier rosters. Gibraltar and San Marino are single-tier; Liechtenstein is cup-only. League formats, dates, promotion/relegation and upstream cup qualifying rounds still need research.</span>
+        <span>Club identities come from the available catalogues. Nine associations have structured cup data in this build, covering ten competitions because England has both the FA Cup and EFL Cup. The other 46 national cups remain research-only with no fabricated entrants or fixtures. The lower-tier catalogue covers 15 associations; 37 multi-tier systems still need lower-tier rosters. Gibraltar and San Marino are single-tier; Liechtenstein is cup-only. League formats, dates, promotion/relegation and upstream cup qualifying rounds still need research.</span>
       </div>
       <label className="builder-accept">
         <input type="checkbox" checked={acceptedAssumptions} onChange={(event) => setAcceptedAssumptions(event.target.checked)} />
@@ -211,6 +211,12 @@ export default function WorldBuilderPage({ onCreateWorld }: WorldBuilderPageProp
       <h2>EFL Carabao Cup · 92 entrants</h2>
       <p>Automatically included when England's Premier League, Championship, League One and League Two are all selected. All 92 real entrants are included, with the official Tranmere–Rochdale and York–Crawley preliminary ties, late entry for the 11 non-European Premier League clubs in Round Two, and the nine European Premier League clubs in Round Three. The EFL's North/South regionalised draw is not yet geo-modelled; later ties use deterministic simulated draws. The Carabao Cup winner is assigned England's Conference League play-off route.</p>
       <p className="source-note">England's FA Cup is also loaded as a separate cup; its cup-winner Europa League route is assigned independently of the Carabao Cup Conference League route.</p>
+    </section>
+
+    <section className="panel builder-cup-note">
+      <div className="eyebrow">SINGLE-TIER LEAGUE · SAN MARINO</div>
+      <h2>Coppa Titano · 15 entrants</h2>
+      <p>All seven two-legged Round-of-16 ties and all four two-legged quarter-final ties are loaded, with holders La Fiorita entering in the quarter-finals. The semi-final and final draw/calendar are not yet imported, so the current playable bracket stops after the quarter-finals.</p>
     </section>
 
     <section className="panel builder-cup-note">
