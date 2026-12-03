@@ -324,7 +324,13 @@ export function createCatalogDataPack(options: CatalogBuildOptions): WorldDataPa
     "NK ČELIK Zenica": "NK Čelik Zenica",
     "NK ŠIROKI BRIJEG": "NK Široki Brijeg",
     "HŠK ZRINJSKI Mostar": "HŠK Zrinjski Mostar",
-    "FK ŽELJEZNIČAR Sarajevo": "NK Željezničar"
+    "FK ŽELJEZNIČAR Sarajevo": "NK Željezničar",
+    "FK FAMOS": "FK FAMOS Istočna Ilidža",
+    "HŠK POSUŠJE Posušje": "HŠK Posušje",
+    "NK ZVIJEZDA Gradačac": "NK Zvijezda Gradačac",
+    "HNK ČAPLJINA Čapljina": "HNK Čapljina",
+    "HNK TOMISLAV Tomislavgrad": "HNK Tomislav Tomislavgrad",
+    "NK TRAVNIK Travnik": "NK Travnik"
   };
 
   function addCupEntrant(associationId: string, requestedName: string): string {
