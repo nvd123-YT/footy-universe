@@ -415,7 +415,7 @@ The register contains a named national cup record for all **55 UEFA associations
 - Research level: `complete-format`
 - Source type: federation
 - Known entrant count: 116
-- Outstanding data: The official 28 second-round pairings are published but not yet imported as fixed draw pairings; the simulator will generate a provisional draw for a new save. The round-of-32 draw is scheduled after the second round and must be imported when published; later match dates are provisional in the game. The first and second eliminations use geographic proximity groups; these draw constraints are not yet enforced in the simulator.
+- Outstanding data: The official 28 second-round pairings and their 1–3 December 2026 match dates are imported as fixed draw pairings. They are used only when the simulated first-round results produce the real-world 56 qualifiers; alternate timelines receive a generated second-round draw. The round-of-32 draw is scheduled for 4 December 2026 and was not yet published at this 3 December 2026 data snapshot. The round-of-32 and later match dates remain provisional, and future generated draws do not yet enforce all category-based pairing restrictions.
 - Source: https://rfef.es/es/noticias/56-eliminatorias-emplazadas-para-vivir-la-fiesta-de-la-copa
 
 ### Svenska Cupen (sweden)
