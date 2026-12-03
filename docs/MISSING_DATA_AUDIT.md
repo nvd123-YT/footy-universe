@@ -382,11 +382,14 @@ The register contains a named national cup record for all **55 UEFA associations
 - Season: 2026/27
 - Research level: `draw-and-dates`
 - Source type: federation
-- Known entrant count: 15 (14 clubs in seven two-legged Round-of-16 ties plus defending champions La Fiorita entering in the quarter-finals)
-- Structured research: FSGC publishes the seven Round-of-16 ties, both legs in September/October, four quarter-final first-leg pairings and the 9 December return-leg window. The Domagnano–Tre Fiori quarter-final first leg was abandoned in fog and is scheduled to resume on 9 December from minute 29.
-- Outstanding data: Named entrants/pairings are not yet imported into a structured simulator bracket; the semi-final/final draws, dates and results are still missing.
-- Source: https://www.uefa.com/nationalassociations/smr/
-
+- Known entrant count: 15 (14 clubs in seven two-legged Round-of-16 ties plus holders La Fiorita entering directly in the quarter-finals)
+- Structured simulator data: all seven Round-of-16 ties and both legs (8–9 September; 27–28 October), plus all four quarter-final pairings and both legs (25 November; 9 December) are loaded. The winner's base route is Conference League Q1 in 2027/28.
+- Outstanding data: historical match scores are not preloaded; the Domagnano–Tre Fiori quarter-final first leg was suspended in fog and ordered to resume from the 29th minute on 9 December, but the simulator currently models a normal two-leg tie rather than recreating that in-progress historical match. The semi-final/final pairings and dates were not published in the 3 December 2026 snapshot.
+- Source: https://www.fsgc.sm/en/single-news/coppa-titano-2026-2027-ci-siamo-/2318
+- Round-of-16 return legs and quarter-finalists: https://www.fsgc.sm/en/single-news/coppa-titano-no-surprises-domagnano-tre-fiori-and-folgore-into-quarters/2440
+- Quarter-final draw and first legs: https://www.fsgc.sm/en/single-news/coppa-titano-eve-of-the-quarter-finals/2494
+- Suspended tie notice: https://www.fsgc.sm/en/single-news/titano-cup-domagnano-tre-fiori-to-be-completed-on-9-december/2499
+- UEFA base route: Conference League Q1.
 ### Scottish Gas Men's Scottish Cup (scotland)
 - Season: 2026/27
 - Research level: `complete-format`
