@@ -67,6 +67,16 @@ describe("European catalogue world builder", () => {
     expect(pack.coverage?.missingDivisions?.some((item) => item.includes("gibraltar, san-marino"))).toBe(true);
   });
 
+  it("records the Finnish Cup's sourced scale without inventing its 417 entrants", () => {
+    const pack = createCatalogDataPack({ associationIds: ["finland"], includeLowerDivisions: false, legs: 2 });
+    const cup = pack.domesticCompetitions?.find((item) => item.associationId === "finland");
+    expect(cup?.name).toBe("Suomen Cup");
+    expect(cup?.researchLevel).toBe("draw-and-dates");
+    expect(cup?.knownEntrantCount).toBe(417);
+    expect(cup?.entrantClubIds).toEqual([]);
+    expect(cup?.missingData?.some((gap) => gap.includes("417-team"))).toBe(true);
+  });
+
   it("summarizes the published catalogue coverage without fabricating clubs", () => {
     const summary = summarizeCatalogSelection({
       associationIds: [...CATALOG_ASSOCIATION_IDS, "liechtenstein"],
