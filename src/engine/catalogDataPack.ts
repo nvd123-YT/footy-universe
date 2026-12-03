@@ -398,7 +398,7 @@ export function createCatalogDataPack(options: CatalogBuildOptions): WorldDataPa
   ];
   const missingDivisions = [
     "Verified country-specific league calendars and formats are still required for every generated division.",
-    "Domestic cups outside the researched Liechtenstein Cup and national promotion/relegation routes are not yet included in this generated pack.",
+    "Domestic cups outside the researched Liechtenstein Cup and 2026/27 English Carabao Cup, plus national promotion/relegation routes, are not yet included in this generated pack.",
     "Lower-division coverage is limited to the selected 30 catalogued divisions and is not a complete European pyramid.",
     includeLiechtensteinCup ? "The Liechtenstein Cup is playable through its published preliminary rounds; the final remains unscheduled because the federation has not published its date." : "The Liechtenstein Cup can be included by selecting Liechtenstein.",
     "National cup catalogues other than Liechtenstein and England's 2026/27 Carabao Cup are still missing; in particular, the FA Cup is not yet imported."
