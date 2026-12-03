@@ -61,6 +61,12 @@ describe("European catalogue world builder", () => {
     expect(summary.topFlightClubCount).toBe(737);
     expect(summary.lowerDivisionClubCount).toBe(838);
     expect(summary.clubCount).toBe(1575);
+    expect(summary.formatAuditRows).toHaveLength(99);
+    expect(summary.verifiedFormatDivisions).toBe(22);
+    expect(summary.provisionalFormatDivisions).toBe(5);
+    expect(summary.unprofiledFormatDivisions).toBe(72);
+    expect(summary.formatAuditRows.filter((row) => row.status === "unprofiled")).toHaveLength(72);
+
   });
 
   it("has a real national cup identity recorded for every UEFA association", () => {
