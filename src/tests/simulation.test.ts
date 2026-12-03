@@ -62,10 +62,11 @@ describe("European catalogue world builder", () => {
     expect(summary.lowerDivisionClubCount).toBe(838);
     expect(summary.clubCount).toBe(1592);
     expect(summary.formatAuditRows).toHaveLength(99);
-    expect(summary.verifiedFormatDivisions).toBe(31);
-    expect(summary.provisionalFormatDivisions).toBe(6);
+    expect(summary.verifiedFormatDivisions).toBe(32);
+    expect(summary.provisionalFormatDivisions).toBe(5);
     expect(summary.unprofiledFormatDivisions).toBe(62);
     expect(summary.formatAuditRows.filter((row) => row.status === "unprofiled")).toHaveLength(62);
+    expect(summary.formatAuditRows.find((row) => row.associationId === "bulgaria" && row.tier === 1)?.status).toBe("verified");
     for (const associationId of ["belgium", "croatia", "netherlands", "poland"]) {
       expect(summary.formatAuditRows.find((row) => row.associationId === associationId && row.tier === 1)?.status).toBe("verified");
     }
