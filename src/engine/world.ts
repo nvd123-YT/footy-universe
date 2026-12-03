@@ -1,7 +1,7 @@
 import type { Club, CompetitionDefinition, CupRulesDefinition, Fixture, LeagueDefinition, NewsItem, UefaQualification, WorldDataPack, WorldState } from "../domain/types";
 import { ASSOCIATIONS, ASSOCIATION_BY_ID } from "../data/associations";
 import { buildUefaCompetitionDefinitions } from "../data/uefaFormats";
-import { getUefaAssociationAccess, UEFA_ACCESS_LIST_SEASON, UEFA_ACCESS_LIST_SOURCE } from "../data/uefaAccessList2027_28";
+import { getUefaAssociationRoutes, UEFA_ACCESS_LIST_SEASON } from "../data/uefaAccessList2027_28";
 import { generateSquad } from "./playerGenerator";
 import { generateRoundRobinFixtures, generateKnockoutRound, generateSeededKnockoutRound } from "./fixtures";
 import { calculateLeagueTable } from "./competition";
@@ -264,14 +264,14 @@ export function resolveDomesticUefaQualifications(
   } as const;
 
   for (const associationId of requested) {
-    const access = getUefaAssociationAccess(associationId);
-    if (!access) continue;
+    const routes = getUefaAssociationRoutes(associationId);
+    if (!routes.length) continue;
     const league = world.leagues.find((item) => item.associationId === associationId && item.tier === 1);
     const table = league ? getLeagueTable(world, league.id) : [];
     if (league) {
-      const season = league.season ?? world.season;
+      const leagueSeason = league.season ?? world.season;
       const leagueFixtures = world.fixtures.filter((fixture) =>
-        fixture.competitionId === league.id && (!fixture.season || fixture.season === season)
+        fixture.competitionId === league.id && (!fixture.season || fixture.season === leagueSeason)
       );
       if (!leagueFixtures.length || leagueFixtures.some((fixture) => fixture.status !== "played")) continue;
     }
@@ -282,90 +282,45 @@ export function resolveDomesticUefaQualifications(
     );
     const cupWinnerId = cup?.winnerClubId;
     const selectedClubIds = new Set<string>();
-    let nextLeaguePosition = 1;
 
     const addQualification = (
       clubId: string,
-      competition: "ucl" | "uel" | "uecl",
-      entryStage: "league-phase" | "play-offs" | "qualifying",
-      path: "champions" | "league" | "main",
+      route: typeof routes[number],
       sourceSelector: "league-position" | "cup-winner" | "cup-winner-replacement",
-      domesticPosition?: number,
-      entryRound?: "Q1" | "Q2" | "Q3"
+      domesticPosition?: number
     ) => {
-      if (selectedClubIds.has(clubId)) return false;
-      if (!world.clubs.some((club) => club.id === clubId)) return false;
+      if (selectedClubIds.has(clubId) || !world.clubs.some((club) => club.id === clubId)) return false;
       selectedClubIds.add(clubId);
       resolved.push({
-        id: targetSeason + "-" + associationId + "-" + competition + "-" + clubId,
-        season: targetSeason, associationId, associationRank: access.rank, clubId,
-        competition, entryStage, entryRound, path, sourceSelector, domesticPosition,
+        id: targetSeason + "-" + associationId + "-" + route.competition + "-" + clubId,
+        season: targetSeason, associationId, associationRank: league
+          ? getUefaAssociationAccessRank(associationId) : getUefaAssociationAccessRank(associationId),
+        clubId, competition: route.competition, entryStage: route.entryStage,
+        entryRound: route.entryRound, path: route.path, sourceSelector, domesticPosition,
         accessListSeason: targetSeason, status: "provisional"
       });
       return true;
     };
 
-    const addNextLeagueClub = (
-      competition: "ucl" | "uel" | "uecl",
-      entryStage: "league-phase" | "play-offs" | "qualifying",
-      path: "champions" | "league" | "main",
-      sourceSelector: "league-position" | "cup-winner-replacement" = "league-position",
-      entryRound?: "Q1" | "Q2" | "Q3"
-    ) => {
-      while (nextLeaguePosition <= table.length) {
-        const row = table[nextLeaguePosition - 1];
-        const position = nextLeaguePosition++;
-        if (selectedClubIds.has(row.clubId)) continue;
-        if (addQualification(row.clubId, competition, entryStage, path, sourceSelector, position, entryRound)) return;
+    const nextEligibleLeagueClub = (fromPosition: number, route: typeof routes[number], selector: "league-position" | "cup-winner-replacement") => {
+      for (let position = Math.max(1, fromPosition); position <= table.length; position++) {
+        const clubId = table[position - 1]?.clubId;
+        if (!clubId || selectedClubIds.has(clubId)) continue;
+        if (addQualification(clubId, route, selector, position)) return true;
       }
+      return false;
     };
 
-    const uclTotal = access.uclLeaguePhase + access.uclQualifying;
-    for (let slot = 0; slot < uclTotal; slot++) {
-      const entryStage = slot < access.uclLeaguePhase ? "league-phase" : "qualifying";
-      const path = slot === 0 ? "champions" : "league";
-      addNextLeagueClub("ucl", entryStage, path, "league-position",
-        entryStage === "qualifying" ? access.uclQualifyingRound : undefined);
-    }
-
-    const uelTotal = access.uelLeaguePhase + access.uelQualifying;
-    if (uelTotal > 0) {
-      if (cupWinnerId) {
-        const cupStage = access.uelLeaguePhase > 0 ? "league-phase" : "qualifying";
+    for (const route of routes) {
+      if (route.sourceSelector === "cup-winner") {
+        if (!cupWinnerId) continue;
         if (selectedClubIds.has(cupWinnerId)) {
-          addNextLeagueClub("uel", cupStage, "main", "cup-winner-replacement",
-            cupStage === "qualifying" ? access.uelQualifyingRound : undefined);
+          nextEligibleLeagueClub(1, route, "cup-winner-replacement");
         } else {
-          addQualification(cupWinnerId, "uel", cupStage, "main", "cup-winner");
+          addQualification(cupWinnerId, route, "cup-winner");
         }
-      }
-      const leagueUelSlots = uelTotal - 1;
-      const directUelLeagueSlots = Math.max(0, access.uelLeaguePhase - (access.uelLeaguePhase > 0 ? 1 : 0));
-      for (let slot = 0; slot < leagueUelSlots; slot++) {
-        addNextLeagueClub("uel", slot < directUelLeagueSlots ? "league-phase" : "qualifying", "main",
-          "league-position", slot < directUelLeagueSlots ? undefined : access.uelQualifyingRound);
-      }
-    }
-
-    const ueclTotal = access.ueclPlayOffs + access.ueclQualifying;
-    if (ueclTotal > 0) {
-      const ueclCupSlot = uelTotal === 0;
-      if (ueclCupSlot && cupWinnerId) {
-        const cupStage = associationId === "liechtenstein" ? "qualifying" :
-          access.ueclPlayOffs > 0 ? "play-offs" : "qualifying";
-        const cupRound = associationId === "liechtenstein" ? "Q1" as const :
-          cupStage === "qualifying" ? access.ueclQualifyingRound : undefined;
-        if (selectedClubIds.has(cupWinnerId)) {
-          addNextLeagueClub("uecl", cupStage, "main", "cup-winner-replacement", cupRound);
-        } else {
-          addQualification(cupWinnerId, "uecl", cupStage, "main", "cup-winner", undefined, cupRound);
-        }
-      }
-      const leagueUeclSlots = ueclTotal - (ueclCupSlot ? 1 : 0);
-      for (let slot = 0; slot < leagueUeclSlots; slot++) {
-        const entryStage = slot < access.ueclPlayOffs ? "play-offs" : "qualifying";
-        addNextLeagueClub("uecl", entryStage, "main", "league-position",
-          entryStage === "qualifying" ? access.ueclQualifyingRound : undefined);
+      } else if (route.leaguePosition !== undefined) {
+        nextEligibleLeagueClub(route.leaguePosition, route, "league-position");
       }
     }
   }
