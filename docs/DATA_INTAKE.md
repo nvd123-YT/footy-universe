@@ -135,7 +135,7 @@ The user's pasted lists will be treated as a project data source and kept distin
 
 ## Catalogue world builder (implemented 2 December 2026)
 
-The application now includes a **World Builder** screen that converts selected catalogue entries into a schema-version-1 `footy-universe-data-pack`. It can load any subset of the 54 top-flight association rosters and optionally all 40 lower-division rosters currently catalogued (737 top-flight club identities and 748 lower-division identities in total). It does not create placeholder league clubs.
+The application includes a **World Builder** that converts selected catalogue entries into a schema-version-1 `footy-universe-data-pack`. It can load any subset of the 54 top-flight association rosters and optionally all 45 lower-division rosters currently catalogued (737 top-flight club identities and 838 lower-division identities, 1,575 total). It does not create placeholder league clubs.
 
 The builder offers one-, two- or three-meeting round-robin schedules. Calendar-year top flights use a separate 2026 season clock from the 2026/27 autumn-to-spring leagues. Lower divisions inherit their association's top-flight calendar where their roster entry has no calendar field. The builder requires explicit acceptance of the following draft assumptions:
 
@@ -159,9 +159,10 @@ The World Builder creates named competition records for every selected associati
 - **English Carabao Cup 2026/27:** 92 entrants across the Premier League and all three EFL divisions. The official Tranmere Rovers–Rochdale and York City–Crawley Town preliminary pairings are fixed. The remaining entry structure is 70 clubs in Round One, 46 in Round Two and 32 in Round Three; 11 non-European Premier League clubs enter in Round Two and the nine European entrants join in Round Three. Semi-finals are two-legged and the final is 21 March 2027. The EFL's regionalised North/South draw is not yet geo-modelled.
 - **FA Cup 2026/27 (partial):** the current playable slice contains the published 40 First Round Proper ties plus the 20 Premier League and 24 Championship clubs joining in the Third Round. This is only 124 of a competition field of more than 700; the earlier six qualifying rounds, the full non-league entrant list and later official draws/results are still absent.
 - **DFB-Pokal 2026/27:** all 32 published first-round ties (64 clubs) are represented. Entrant eligibility outside the imported draw and later round-by-round results/draws need continuing verification.
+- **Copa del Rey 2026/27:** the published 56 first-round ties (112 clubs) and four Supercopa entrants (116 club identities) are represented. The second-round draw published in November 2026 is not yet imported; simulated later draws do not reproduce all geographic constraints.
 - **Coppa Italia 2026/27:** a 44-club ranking-based entry ladder with four preliminary ties, the top eight seeds entering in the round of 16 and two-legged semi-finals. The current club ranking and actual remaining pairings/results still need cross-checking against the official bracket.
 
-The Carabao Cup winner receives England's 2027/28 Conference League play-off base place; the FA Cup winner receives England's Europa League route. The FA Cup field is partial, and the 50 remaining national cups are research records only until their entrant data and round structures have been imported. Additional league/regional cups (for example England's FA Vase/Trophy, Scotland's League Cup, and national lower-tier cup systems) are separate competitions and are not all catalogued yet.
+The six structured cup competitions cover five associations (England has both the FA Cup and EFL Cup). The other 50 national cup identities are research-only records with zero entrants and no fixtures until the official participants and rules are imported. The Carabao Cup winner receives England's 2027/28 Conference League play-off base place; the FA Cup winner receives England's Europa League route. The FA Cup field is partial, and the 50 remaining national cups are research records only until their entrant data and round structures have been imported. Additional league/regional cups (for example England's FA Vase/Trophy, Scotland's League Cup, and national lower-tier cup systems) are separate competitions and are not all catalogued yet.
 
 ### Current country-by-country cup research gaps
 
@@ -194,3 +195,13 @@ Sources:
 - UEFA Champions League 2026/27 Article 3: https://documents.uefa.com/r/Regulations-of-the-UEFA-Champions-League-2026/27/Article-3-Entries-for-the-competition-Online
 - UEFA Europa League 2026/27 Article 3: https://documents.uefa.com/r/Regulations-of-the-UEFA-Europa-League-2026/27/Article-3-Entries-for-the-competition-Online
 - UEFA Conference League 2026/27 Article 3: https://documents.uefa.com/r/Regulations-of-the-UEFA-Conference-League-2026/27/Article-3-Entries-for-the-competition-Online
+
+## League-format and lower-division coverage audit (3 December 2026)
+
+The catalogue now contains 54 top flights/737 club identities and 45 selected lower divisions/838 club identities (99 divisions, 1,575 clubs total). The added lower-division datasets include both Primera Federación groups, all nine Italian Serie D groups, and all five Spanish Segunda Federación 2026/27 groups.
+
+The World Builder checks each division against 19 country format profiles by association and expected team count. Across the full catalogue, 22 divisions match a verified profile, five match a provisional profile, and 72 have no matching profile and use the user-selected generic round-robin baseline. This is a format-profile audit, not a claim that all 99 divisions have accurate fixture lists. The exact names and countries are in `docs/MISSING_DATA_AUDIT.md`; the live World Builder exposes the same list and source links.
+
+For Spain's five Segunda Federación groups, the RFEF has published group calendars and a 34-round competition structure. Club names are drawn from a secondary post-August group list cross-referenced to the official RFEF PDFs. The simulator currently uses the verified membership/season structure but generates its own round-robin pairings rather than importing every RFEF fixture exactly.
+
+The World Builder also surfaces separate gap categories for national cups, league formats, lower-division coverage and UEFA. Those warnings are persisted with a created world/save and should be read before treating a generated career as a faithful reproduction of the 2026/27 real season.
