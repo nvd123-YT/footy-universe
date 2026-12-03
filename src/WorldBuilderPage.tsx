@@ -30,6 +30,9 @@ export default function WorldBuilderPage({ onCreateWorld }: WorldBuilderPageProp
   }), [selectedIds, includeLower, legs]);
   const summary = useMemo(() => summarizeCatalogSelection(options), [options]);
   const pack = useMemo(() => summary.clubCount > 0 ? createCatalogDataPack(options) : null, [options, summary.clubCount]);
+  const worldClubCount = pack?.clubs.length ?? summary.clubCount;
+  const cupOnlyCount = pack?.clubs.filter((club) => club.cupOnly).length ?? summary.cupOnlyClubCount;
+  const countryName = (id: string) => ASSOCIATIONS.find((association) => association.id === id)?.name ?? id;
 
   function toggleAssociation(id: string, checked: boolean) {
     setSelectedIds((current) => checked ? [...current, id] : current.filter((item) => item !== id));
@@ -62,8 +65,8 @@ export default function WorldBuilderPage({ onCreateWorld }: WorldBuilderPageProp
     <div className="metric-grid">
       <div className="metric-card"><div className="metric-top"><span>SELECTED ASSOCIATIONS</span><i>◎</i></div><strong>{summary.associationCount}</strong><small>54 league systems · 1 cup-only association</small></div>
       <div className="metric-card"><div className="metric-top"><span>LEAGUE DIVISIONS</span><i>▤</i></div><strong>{summary.topFlightCount + summary.lowerDivisionCount}</strong><small>{summary.topFlightCount} top flight · {summary.lowerDivisionCount} lower</small></div>
-      <div className="metric-card"><div className="metric-top"><span>REAL CLUB IDENTITIES</span><i>♜</i></div><strong>{summary.clubCount.toLocaleString("en-GB")}</strong><small>{summary.topFlightClubCount} top flight · {summary.lowerDivisionClubCount} lower · {summary.cupOnlyClubCount} cup-only</small></div>
-      <div className="metric-card"><div className="metric-top"><span>COUNTRY FORMATS</span><i>⚑</i></div><strong>{summary.profiledLeagues} / {summary.topFlightCount}</strong><small>Top-flight leagues with researched phase rules</small></div>
+      <div className="metric-card"><div className="metric-top"><span>REAL CLUB IDENTITIES</span><i>♜</i></div><strong>{worldClubCount.toLocaleString("en-GB")}</strong><small>{summary.topFlightClubCount} top flight · {summary.lowerDivisionClubCount} lower · {cupOnlyCount} cup-only</small></div>
+      <div className="metric-card"><div className="metric-top"><span>NATIONAL CUPS</span><i>🏆</i></div><strong>{summary.nationalCupCount} / {summary.associationCount}</strong><small>{summary.provisionalCupCount} have provisional formats · {pack?.domesticCompetitions?.length ?? 0} cup competitions loaded</small></div>
     </div>
 
     <section className="panel builder-panel">
@@ -113,6 +116,15 @@ export default function WorldBuilderPage({ onCreateWorld }: WorldBuilderPageProp
         <div><strong>Autumn–spring divisions</strong><span>1 August 2026 – 31 May 2027. Lower divisions inherit the calendar of their association's top flight.</span></div>
         <div><strong>Promotion and relegation</strong><span>Disabled in this generated draft. No promotion, relegation, or playoff places are invented.</span></div>
       </div>
+      <div className="builder-cup-coverage">
+        <div className="eyebrow">NATIONAL CUP COVERAGE · EVERY ASSOCIATION</div>
+        <strong>{summary.nationalCupCount} of {summary.associationCount} selected associations have a national cup record.</strong>
+        <span>England, Germany, Italy and Liechtenstein have individually researched primary cup structures. The other {summary.provisionalCupCount} are playable provisional brackets drawn from the actual clubs in the currently loaded league catalogues. Their official entrants, preliminary qualifying rounds, eligibility rules, regional sections and dates have not been verified.</span>
+        {summary.provisionalCupAssociationIds.length > 0 && <div className="builder-cup-country-list">
+          {summary.provisionalCupAssociationIds.map((id) => <span key={id}>{countryName(id)}</span>)}
+        </div>}
+        <small>{pack?.domesticCompetitions?.length ?? 0} cup competitions are in this draft, including additional league cups where catalogued. Missing lower tiers mean some clubs are not yet eligible entrants.</small>
+      </div>
       {formatProfiles.length > 0 && <div className="builder-format-list">
         <div className="eyebrow">RESEARCHED COUNTRY FORMATS APPLIED</div>
         {formatProfiles.map((profile) => <div className="builder-format-row" key={profile.associationId}>
@@ -125,11 +137,11 @@ export default function WorldBuilderPage({ onCreateWorld }: WorldBuilderPageProp
       </div>}
       <div className="builder-warning">
         <strong>This is a playable draft, not a verified replica of every league.</strong>
-        <span>Roster sources provide real club names, but most do not independently verify those lists. League formats are applied from the cited research profiles where available; some are still provisional. Season date windows, lower-division formats and promotion/relegation rules remain assumptions or missing data.</span>
+        <span>Club identities come from the available catalogues. Four associations currently have specific researched primary cup structures; the other selected national cups are playable provisional brackets, not verified replicas. League formats and dates are still provisional where no sourced country profile exists. Lower-tier entrants, promotion/relegation and national cup qualifying rounds still need research.</span>
       </div>
       <label className="builder-accept">
         <input type="checkbox" checked={acceptedAssumptions} onChange={(event) => setAcceptedAssumptions(event.target.checked)} />
-        <span>I understand that unprofiled leagues use a provisional round-robin baseline and that season dates, cups, promotion/relegation and some researched rules still require verification.</span>
+        <span>I understand that the 51 currently unprofiled national cup systems use provisional brackets and that league rules, season dates, complete lower-tier entrants, cup qualifying rounds and promotion/relegation still require verification.</span>
       </label>
     </section>
 
@@ -154,7 +166,7 @@ export default function WorldBuilderPage({ onCreateWorld }: WorldBuilderPageProp
       <div className="eyebrow">ENGLISH DOMESTIC CUP · 2026/27</div>
       <h2>EFL Carabao Cup · 92 entrants</h2>
       <p>Automatically included when England's Premier League, Championship, League One and League Two are all selected. All 92 real entrants are included, with the official Tranmere–Rochdale and York–Crawley preliminary ties, late entry for the 11 non-European Premier League clubs in Round Two, and the nine European Premier League clubs in Round Three. The EFL's North/South regionalised draw is not yet geo-modelled; later ties use deterministic simulated draws. The Carabao Cup winner is assigned England's Conference League play-off route.</p>
-      <p className="source-note">The FA Cup is not included yet, so England's FA Cup-based Europa League place remains unassigned until that competition is added.</p>
+      <p className="source-note">England's FA Cup is also loaded as a separate cup; its cup-winner Europa League route is assigned independently of the Carabao Cup Conference League route.</p>
     </section>
 
     <section className="panel builder-cup-note">
