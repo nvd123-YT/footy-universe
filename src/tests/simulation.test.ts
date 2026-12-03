@@ -396,7 +396,10 @@ describe("European catalogue world builder", () => {
     expect(pack.leagues).toHaveLength(9);
     expect(pack.leagues.every((league) => league.calendarType === "split-season")).toBe(true);
     expect(pack.leagues.every((league) => league.season === "2026/27")).toBe(true);
-    expect(pack.leagues.every((league) => league.seasonStart === "2026-08-01")).toBe(true);
+    const sourcedSegundaGroups = pack.leagues.filter((league) => league.name.startsWith("Segunda Federación Group "));
+    expect(sourcedSegundaGroups).toHaveLength(5);
+    expect(sourcedSegundaGroups.every((league) => league.seasonStart === "2026-09-06" && league.seasonEnd === "2027-05-09")).toBe(true);
+    expect(pack.leagues.filter((league) => !league.name.startsWith("Segunda Federación Group ")).every((league) => league.seasonStart === "2026-08-01")).toBe(true);
     expect(pack.leagues.every((league) => league.verification === "provisional")).toBe(true);
     expect(pack.assumptions?.length).toBeGreaterThan(0);
     expect(pack.coverage?.complete).toBe(false);
