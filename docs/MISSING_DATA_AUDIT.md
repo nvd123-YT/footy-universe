@@ -514,7 +514,7 @@ There are **30 league-format profiles** in `src/data/domesticLeagueFormats.ts`. 
 | No matching country profile; generic round robin is used | 62 |
 | **Total** | **100** |
 
-**The 62 unprofiled divisions are not using fully researched season formats.** Their schedule shape is a generic one-, two-, three- or four-meeting round robin chosen in the builder. Dates are broad baseline windows, not official club-by-club fixture lists.
+**The 65 unprofiled divisions are not using fully researched season formats.** Their schedule shape is a generic one-, two-, three- or four-meeting round robin chosen in the builder. Dates are broad baseline windows, not official club-by-club fixture lists.
 
 ### Verified-format divisions (33)
 
