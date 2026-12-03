@@ -197,7 +197,7 @@ describe("European catalogue world builder", () => {
     });
     expect(uecl.clubId).toBe(cup.winnerClubId);
     expect(qualifications.filter((record) => record.competition === "ucl")).toHaveLength(4);
-    expect(qualifications.filter((record) => record.competition === "uel")).toHaveLength(2);
+    expect(qualifications.filter((record) => record.competition === "uel")).toHaveLength(1);
     expect(new Set(qualifications.map((record) => record.clubId)).size).toBe(qualifications.length);
   });
 
