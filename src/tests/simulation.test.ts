@@ -272,6 +272,8 @@ describe("Footy Universe core", () => {
     league.splitPointsPolicy = "halve-floor";
     league.splitGoalDifferencePolicy = "reset";
     const world = createWorldFromDataPack(pack);
+    expect(world.leagues[0].splitPointsPolicy).toBe("halve-floor");
+    expect(world.leagues[0].splitGoalDifferencePolicy).toBe("reset");
     const regular = world.fixtures.filter((fixture) => fixture.competitionId === league.id);
     expect(regular).toHaveLength(6);
     expect(regular.every((fixture) => fixture.stage === "Regular season")).toBe(true);
