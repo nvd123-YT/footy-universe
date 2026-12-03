@@ -1,6 +1,7 @@
 import topFlightCatalog from "../../data/catalog/top-flight-rosters-2026.json";
 import lowerDivisionCatalog from "../../data/catalog/lower-division-rosters-2026.json";
-import type { ClubDataEntry, LeagueDataEntry, WorldDataPack } from "../domain/types";
+import liechtensteinCupCatalog from "../../data/catalog/liechtenstein-cup-2026-27.json";
+import type { ClubDataEntry, CompetitionDataEntry, CupRulesDefinition, LeagueDataEntry, WorldDataPack } from "../domain/types";
 import { getDomesticLeagueFormat } from "../data/domesticLeagueFormats";
 
 type CatalogClub = { id: string; name: string };
@@ -20,14 +21,34 @@ type CatalogDivision = {
 };
 type CatalogSource = { title: string; url: string; accessed: string };
 type CatalogFile = { generatedAt: string; sources: CatalogSource[]; entries: CatalogDivision[] };
+type LiechtensteinCup = {
+  associationId: string;
+  season: string;
+  name: string;
+  entrantCount: number;
+  sourceVerification: string;
+  sourceUrl: string;
+  winnerQualification: { competition: "uecl" | "ucl" | "uel"; stage: string; season: string; sourceUrl: string };
+  stages: Array<{
+    stage: string;
+    dates?: string[];
+    byeTeams?: string[];
+    entrants?: string[];
+    directEntrants?: string[];
+    currentPairings?: string[][];
+  }>;
+  entrants: string[];
+};
 
 const top = topFlightCatalog as CatalogFile;
 const lower = lowerDivisionCatalog as CatalogFile;
+const liechtensteinCup = liechtensteinCupCatalog as LiechtensteinCup;
 const topEntries = top.entries;
 const lowerEntries = lower.entries;
 const topByAssociation = new Map(topEntries.map((entry) => [entry.associationId, entry]));
 
 export const CATALOG_ASSOCIATION_IDS = topEntries.map((entry) => entry.associationId).sort();
+export const CATALOG_CUP_ONLY_ASSOCIATION_IDS = ["liechtenstein"];
 
 export interface CatalogBuildOptions {
   associationIds: string[];
@@ -48,6 +69,8 @@ export interface CatalogBuildSummary {
   profiledLeagues: number;
   unprofiledLeagues: number;
   profiledAssociations: string[];
+  cupEntrantCount: number;
+  cupOnlyClubCount: number;
 }
 
 function slug(value: string): string {
@@ -91,7 +114,7 @@ export function summarizeCatalogSelection(options: CatalogBuildOptions): Catalog
   const topSelected = divisions.filter((division) => !division.isLower);
   const lowerSelected = divisions.filter((division) => division.isLower);
   return {
-    associationCount: new Set(divisions.map(({ entry }) => entry.associationId)).size,
+    associationCount: new Set([...divisions.map(({ entry }) => entry.associationId), ...(options.associationIds.includes("liechtenstein") ? ["liechtenstein"] : [])]).size,
     topFlightCount: topSelected.length,
     lowerDivisionCount: lowerSelected.length,
     clubCount: divisions.reduce((sum, { entry }) => sum + entry.clubs.length, 0),
@@ -102,16 +125,23 @@ export function summarizeCatalogSelection(options: CatalogBuildOptions): Catalog
     provisionalLeagues: divisions.length,
     profiledLeagues: divisions.filter(({ entry }) => Boolean(getDomesticLeagueFormat(entry.associationId, entry.clubs.length))).length,
     unprofiledLeagues: divisions.filter(({ entry }) => !getDomesticLeagueFormat(entry.associationId, entry.clubs.length)).length,
-    profiledAssociations: [...new Set(divisions.filter(({ entry }) => getDomesticLeagueFormat(entry.associationId, entry.clubs.length)).map(({ entry }) => entry.associationId))]
+    profiledAssociations: [...new Set(divisions.filter(({ entry }) => getDomesticLeagueFormat(entry.associationId, entry.clubs.length)).map(({ entry }) => entry.associationId))],
+    cupEntrantCount: options.associationIds.includes("liechtenstein") ? liechtensteinCup.entrants.length : 0,
+    cupOnlyClubCount: options.associationIds.includes("liechtenstein")
+      ? liechtensteinCup.entrants.filter((name) => !divisions.some(({ entry }) => entry.clubs.some((club) =>
+        club.id === "switzerland-fc-vaduz" && name === "FC Vaduz 1"))).length
+      : 0
   };
 }
 
 export function createCatalogDataPack(options: CatalogBuildOptions): WorldDataPack {
   if (![1, 2, 3].includes(options.legs)) throw new Error("Choose one, two or three meetings per opponent.");
   const divisions = selectedDivisions(options);
-  if (!divisions.length) throw new Error("Select at least one association with a catalogued league.");
+  const includeLiechtensteinCup = options.associationIds.includes("liechtenstein");
+  if (!divisions.length && !includeLiechtensteinCup) throw new Error("Select at least one association with a catalogued league or cup.");
   const clubs: ClubDataEntry[] = [];
   const leagues: LeagueDataEntry[] = [];
+  const domesticCompetitions: CompetitionDataEntry[] = [];
   const sourceByUrl = new Map<string, CatalogSource>();
 
   for (const source of [...top.sources, ...lower.sources]) sourceByUrl.set(source.url, source);
@@ -129,6 +159,80 @@ export function createCatalogDataPack(options: CatalogBuildOptions): WorldDataPa
       title: `Independent roster cross-check — ${divisionName(entry)}`,
       url: entry.verificationSourceUrl,
       accessed: top.generatedAt
+    });
+  }
+
+  if (includeLiechtensteinCup) {
+    sourceByUrl.set(liechtensteinCup.sourceUrl, {
+      title: "Liechtenstein Cup 2026/27 — official entrant list and schedule",
+      url: liechtensteinCup.sourceUrl,
+      accessed: top.generatedAt
+    });
+    sourceByUrl.set(liechtensteinCup.winnerQualification.sourceUrl, {
+      title: "Liechtenstein Cup winner UEFA qualification route",
+      url: liechtensteinCup.winnerQualification.sourceUrl,
+      accessed: top.generatedAt
+    });
+
+    const selectedVaduz = divisions.some(({ entry }) =>
+      entry.clubs.some((club) => club.id === "switzerland-fc-vaduz")
+    );
+    const entrantIdByName = new Map<string, string>();
+    for (const name of liechtensteinCup.entrants) {
+      const id = name === "FC Vaduz 1" ? "switzerland-fc-vaduz" : "liechtenstein-" + slug(name);
+      entrantIdByName.set(name, id);
+      const existing = clubs.find((club) => club.id === id);
+      if (existing) {
+        if (name === "FC Vaduz 1") existing.nation = "liechtenstein";
+        continue;
+      }
+      clubs.push({
+        id,
+        name: name === "FC Vaduz 1" ? "FC Vaduz" : name,
+        nation: "liechtenstein",
+        leagueId: "",
+        cupOnly: true
+      });
+    }
+
+    const firstRound = liechtensteinCup.stages[0];
+    const byeTeams = new Set(firstRound.byeTeams ?? []);
+    const quarterFinalDirectEntrants = new Set(
+      liechtensteinCup.stages.find((stage) => stage.directEntrants)?.directEntrants ?? []
+    );
+    const entryRoundByClub: Record<string, number> = {};
+    for (const name of liechtensteinCup.entrants) {
+      const roundIndex = quarterFinalDirectEntrants.has(name) ? 2 : byeTeams.has(name) ? 1 : 0;
+      entryRoundByClub[entrantIdByName.get(name)!] = roundIndex;
+    }
+    const cupRules: CupRulesDefinition = {
+      rounds: liechtensteinCup.stages.map((stage) => ({
+        name: stage.stage,
+        dates: stage.dates?.length ? stage.dates : undefined,
+        twoLegged: false
+      })),
+      entryRoundByClub,
+      source: liechtensteinCup.sourceUrl,
+      winnerQualification: {
+        competition: liechtensteinCup.winnerQualification.competition,
+        stage: liechtensteinCup.winnerQualification.stage,
+        season: liechtensteinCup.winnerQualification.season,
+        source: liechtensteinCup.winnerQualification.sourceUrl
+      }
+    };
+    domesticCompetitions.push({
+      id: "liechtenstein-cup-2026-27",
+      name: liechtensteinCup.name,
+      shortName: "LFV Cup",
+      kind: "cup",
+      associationId: "liechtenstein",
+      season: liechtensteinCup.season,
+      calendarType: "split-season",
+      format: "18 entrants · single-match knockout · staggered entry rounds",
+      entrantClubIds: liechtensteinCup.entrants.map((name) => entrantIdByName.get(name)!),
+      source: liechtensteinCup.sourceUrl,
+      verification: "verified",
+      cupRules
     });
   }
 
@@ -182,20 +286,20 @@ export function createCatalogDataPack(options: CatalogBuildOptions): WorldDataPa
     }
   }
 
-  const hasSplitSeason = leagues.some((league) => league.calendarType === "split-season");
+  const hasSplitSeason = leagues.some((league) => league.calendarType === "split-season") || domesticCompetitions.some((competition) => competition.calendarType === "split-season");
   const assumptions = [
     `${leagues.filter((league) => !league.splitGroups).length} unprofiled divisions use the selected ${options.legs}-meeting round-robin baseline; ${leagues.filter((league) => league.splitGroups).length} top flights use a researched country-specific phase profile where one is available.`,
     "Every generated league roster remains provisional. Where a country-specific format profile exists, its sourced split and points policy is applied, but lower-division formats and national promotion/relegation remain unverified.",
     "Calendar-year divisions use a provisional 1 March 2026 to 30 November 2026 season window; split-season divisions use 1 August 2026 to 31 May 2027.",
     "Lower divisions inherit their association's top-flight calendar and season label where the lower-division catalogue does not specify one.",
     "Promotion, relegation, domestic cups, mid-season splits and country-specific play-offs are not activated by this first-pass builder.",
-    "Liechtenstein remains cup-only. Its 18-entry cup is retained in the Club database catalogue but is not imported as a playable cup until reserve-team entrants can be mapped without inventing league affiliations."
+    includeLiechtensteinCup ? "Liechtenstein remains cup-only. Its 18 official cup entrants, including reserve sides, are loaded as distinct tournament entrants; sides without selected Swiss league rosters remain cup-only rather than receiving invented league affiliations." : "Liechtenstein remains cup-only; its official cup is included only when the Liechtenstein association is selected."
   ];
   const missingDivisions = [
     "Verified country-specific league calendars and formats are still required for every generated division.",
-    "Domestic cups and promotion/relegation routes are not yet included in this generated pack.",
+    "Domestic cups outside the researched Liechtenstein Cup and national promotion/relegation routes are not yet included in this generated pack.",
     "Lower-division coverage is limited to the selected 30 catalogued divisions and is not a complete European pyramid.",
-    "Liechtenstein Cup is catalogued separately and is not yet part of the playable world."
+    includeLiechtensteinCup ? "The Liechtenstein Cup is playable through its published preliminary rounds; the final remains unscheduled because the federation has not published its date." : "The Liechtenstein Cup can be included by selecting Liechtenstein."
   ];
 
   return {
@@ -206,6 +310,7 @@ export function createCatalogDataPack(options: CatalogBuildOptions): WorldDataPa
     sourceManifest: [...sourceByUrl.values()].sort((a, b) => a.title.localeCompare(b.title)),
     clubs,
     leagues,
+    domesticCompetitions,
     coverage: { complete: false, missingDivisions },
     assumptions
   };
