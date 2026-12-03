@@ -12,6 +12,7 @@ import { advanceSeasonLifecycle } from "../engine/lifecycle";
 import { calculateAssociationSeasonCoefficient, calculateFiveYearAssociationCoefficient, compareAssociationCoefficients, getUefaLeaguePhasePositionBonus, getUefaMatchPoints, getUefaProgressionBonus, rankAssociationCoefficients } from "../engine/coefficients";
 import { CATALOG_ASSOCIATION_IDS, createCatalogDataPack, summarizeCatalogSelection } from "../engine/catalogDataPack";
 import { getUefaAssociationRoutes, UEFA_ACCESS_LIST_2027_28 } from "../data/uefaAccessList2027_28";
+import { NATIONAL_CUP_BY_ASSOCIATION, NATIONAL_CUP_RESEARCH, assertEveryAssociationHasACup } from "../data/nationalCupResearch";
 
 function europeanPremierLeagueClubNames(world: ReturnType<typeof createWorldFromDataPack>, clubs: Set<string>): boolean {
   const names = new Set([...clubs].map((id) => world.clubs.find((club) => club.id === id)?.name));
@@ -59,6 +60,46 @@ describe("European catalogue world builder", () => {
     expect(summary.topFlightClubCount).toBe(737);
     expect(summary.lowerDivisionClubCount).toBe(748);
     expect(summary.clubCount).toBe(1485);
+  });
+
+  it("has a real national cup identity recorded for every UEFA association", () => {
+    expect(ASSOCIATIONS).toHaveLength(55);
+    expect(NATIONAL_CUP_RESEARCH).toHaveLength(55);
+    expect(new Set(NATIONAL_CUP_RESEARCH.map((cup) => cup.associationId)).size).toBe(55);
+    expect(() => assertEveryAssociationHasACup(ASSOCIATIONS)).not.toThrow();
+    for (const association of ASSOCIATIONS) {
+      const cup = NATIONAL_CUP_BY_ASSOCIATION[association.id];
+      expect(cup, association.name + " must have its actual national cup name").toBeDefined();
+      expect(cup.name).not.toBe(association.name + " National Cup");
+      expect(cup.sourceUrl).toMatch(/^https:\/\//);
+      expect(cup.missingData.length).toBeGreaterThan(0);
+    }
+  });
+
+  it("does not invent clubs or fixtures for national cups whose entrant data has not been imported", () => {
+    const pack = createCatalogDataPack({
+      associationIds: [...CATALOG_ASSOCIATION_IDS, "liechtenstein"],
+      includeLowerDivisions: true,
+      legs: 2
+    });
+    const cups = (pack.domesticCompetitions ?? []).filter((competition) => competition.kind === "cup");
+    expect(new Set(cups.map((cup) => cup.associationId)).size).toBe(55);
+    const albania = cups.find((cup) => cup.associationId === "albania")!;
+    expect(albania.name).toBe("Kupa e Shqipërisë");
+    expect(albania.knownEntrantCount).toBe(32);
+    expect(albania.entrantClubIds).toHaveLength(0);
+    expect(albania.cupRules).toBeUndefined();
+    const finland = cups.find((cup) => cup.associationId === "finland")!;
+    expect(finland.name).toBe("Suomen Cup");
+    expect(finland.researchLevel).toBe("name-only");
+    expect(finland.entrantClubIds).toHaveLength(0);
+    const carabao = cups.find((cup) => cup.id === "england-carabao-cup-2026-27")!;
+    expect(carabao.knownEntrantCount).toBe(92);
+    expect(carabao.missingData).toEqual([
+      "The later EFL draw is not yet restricted to the official northern/southern geographic sections."
+    ]);
+    expect(pack.coverage?.missingCups?.some((gap) => gap.includes("Suomen Cup"))).toBe(true);
+    expect(() => validateDataPack(pack)).not.toThrow();
   });
 
   it("validates the full catalogue draft with all currently listed clubs and divisions", () => {
