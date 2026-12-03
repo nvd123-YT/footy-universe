@@ -246,6 +246,13 @@ export const DOMESTIC_LEAGUE_FORMATS: DomesticLeagueFormatProfile[] = [
     notes: ["22-round home-and-away regular phase", "Six-team groups play a further ten matches each", "Points are no longer halved from 2026/27", "European play-off route is not yet simulated"]
   },
   {
+    associationId: "bulgaria", expectedTeams: 18, tier: 2, regularLegs: 2,
+    splitGroupSizes: [], splitGroupNames: [], splitGroupLegs: [],
+    splitPointsPolicy: "carry", splitGoalDifferencePolicy: "carry",
+    formatVerification: "verified", formatSource: sources.bulgaria,
+    notes: ["The BFU 2026/27 regulation lists 18 clubs in the Second Professional League", "Article 2(2) applies the default home-and-away round-robin system in an autumn–spring season to leagues without a separately specified split; this yields 34 matches per club", "The 18 club identities in the current roster are sourced from an API-Football-powered secondary listing and remain explicitly provisional pending a full BFU entrant list"]
+  },
+  {
     associationId: "bulgaria", expectedTeams: 14, regularLegs: 2,
     splitGroupSizes: [4, 4, 6], splitGroupNames: ["Championship group", "European play-off group", "Relegation group"],
     splitGroupLegs: [2, 2, 1], splitPointsPolicy: "carry", splitGoalDifferencePolicy: "carry",
