@@ -469,7 +469,9 @@ describe("European catalogue world builder", () => {
     const sourcedSegundaGroups = pack.leagues.filter((league) => league.name.startsWith("Segunda Federación Group "));
     expect(sourcedSegundaGroups).toHaveLength(5);
     expect(sourcedSegundaGroups.every((league) => league.seasonStart === "2026-09-06" && league.seasonEnd === "2027-05-09")).toBe(true);
-    expect(pack.leagues.filter((league) => !league.name.startsWith("Segunda Federación Group ")).every((league) => league.seasonStart === "2026-08-01")).toBe(true);
+    expect(pack.leagues.find((league) => league.associationId === "spain" && league.tier === 1)?.seasonStart).toBe("2026-08-15");
+    expect(pack.leagues.find((league) => league.associationId === "spain" && league.tier === 2)?.seasonStart).toBe("2026-08-16");
+    expect(pack.leagues.filter((league) => league.tier === 3).every((league) => league.seasonStart === "2026-08-01")).toBe(true);
     expect(pack.leagues.every((league) => league.verification === "provisional")).toBe(true);
     expect(pack.assumptions?.length).toBeGreaterThan(0);
     expect(pack.coverage?.complete).toBe(false);
@@ -493,7 +495,8 @@ describe("European catalogue world builder", () => {
     expect(leagueFor("lithuania").seasonStart).toBe("2026-03-01");
     expect(leagueFor("england").calendarType).toBe("split-season");
     expect(leagueFor("england").season).toBe("2026/27");
-    expect(leagueFor("england").seasonStart).toBe("2026-08-01");
+    expect(leagueFor("england").seasonStart).toBe("2026-08-21");
+    expect(leagueFor("england").seasonEnd).toBe("2027-05-30");
   });
 
   it("creates an importable world and persists the assumptions used by the builder", () => {
