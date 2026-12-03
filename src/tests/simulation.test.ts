@@ -57,15 +57,15 @@ describe("European catalogue world builder", () => {
     expect(CATALOG_ASSOCIATION_IDS).toHaveLength(54);
     expect(summary.associationCount).toBe(55);
     expect(summary.topFlightCount).toBe(54);
-    expect(summary.lowerDivisionCount).toBe(46);
+    expect(summary.lowerDivisionCount).toBe(49);
     expect(summary.topFlightClubCount).toBe(737);
-    expect(summary.lowerDivisionClubCount).toBe(856);
-    expect(summary.clubCount).toBe(1610);
-    expect(summary.formatAuditRows).toHaveLength(100);
+    expect(summary.lowerDivisionClubCount).toBe(900);
+    expect(summary.clubCount).toBe(1654);
+    expect(summary.formatAuditRows).toHaveLength(103);
     expect(summary.verifiedFormatDivisions).toBe(33);
     expect(summary.provisionalFormatDivisions).toBe(5);
-    expect(summary.unprofiledFormatDivisions).toBe(62);
-    expect(summary.formatAuditRows.filter((row) => row.status === "unprofiled")).toHaveLength(62);
+    expect(summary.unprofiledFormatDivisions).toBe(65);
+    expect(summary.formatAuditRows.filter((row) => row.status === "unprofiled")).toHaveLength(65);
     expect(summary.formatAuditRows.find((row) => row.associationId === "bulgaria" && row.tier === 1)?.status).toBe("verified");
     expect(summary.formatAuditRows.find((row) => row.associationId === "bulgaria" && row.tier === 2)?.status).toBe("verified");
     expect(summary.formatAuditRows.find((row) => row.associationId === "bulgaria" && row.tier === 2)?.clubCount).toBe(18);
@@ -84,6 +84,62 @@ describe("European catalogue world builder", () => {
     expect(summary.nameOnlyCupCount).toBe(1);
     expect(summary.incompleteCupCount).toBe(55);
 
+  });
+
+  it("uses first-party 2026/27 participant lists for Montenegro, North Macedonia, Slovenia and Slovakia", () => {
+    const pack = createCatalogDataPack({
+      associationIds: ["montenegro", "north-macedonia", "slovenia", "slovakia"],
+      includeLowerDivisions: false,
+      legs: 2
+    });
+    const namesFor = (associationId: string) => pack.clubs
+      .filter((club) => club.nation === associationId)
+      .map((club) => club.name)
+      .sort();
+    expect(pack.clubs).toHaveLength(42);
+    expect(new Set(pack.clubs.map((club) => club.id)).size).toBe(42);
+    expect(namesFor("north-macedonia")).toEqual([
+      "FC Aresimi 1973", "FC Bregalnica 2008", "FC Shkendija",
+      "FC Shkendija Arachinovo 77", "FC Sileks", "FC Skopje",
+      "FC Struga-Trim-Lum", "FC Vardar", "FK Bashkimi 1947 Kumanovo",
+      "GFC Tikvesh 1930 Kavadarci"
+    ].sort());
+    expect(namesFor("slovenia")).toEqual([
+      "DNŠ Mura", "FC Koper", "ND Lendava 1903", "NK Aluminij Kidričevo",
+      "NK Bravo", "NK Brinje-Grosuplje", "NK Celje", "NK Maribor Branik",
+      "NK Radomlje", "ŠD NK Olimpija Ljubljana"
+    ].sort());
+    expect(namesFor("slovakia")).toEqual([
+      "AS Trenčín", "FC DAC 1904 Dunajská Streda", "FC Košice",
+      "FC Spartak Trnava", "FK Železiarne Podbrezová", "KFC Komárno",
+      "MFK Dukla Banská Bystrica", "MFK Ružomberok", "MFK Skalica",
+      "MFK Zemplín Michalovce", "MŠK Žilina", "ŠK Slovan Bratislava"
+    ].sort());
+    expect(namesFor("montenegro")).toEqual([
+      "FK Arsenal Tivat", "FK Bokelj", "FK Budućnost", "FK Dečić",
+      "FK Jezero", "FK Mornar", "FK Otrant-Olympic", "FK Sutjeska Nikšić",
+      "OFK Mladost Donja Gorica", "OFK Petrovac"
+    ].sort());
+    expect(() => validateDataPack(pack)).not.toThrow();
+  });
+
+  it("includes Slovenia's official 2026/27 2. SNL and both regional 3. SNL rosters", () => {
+    const pack = createCatalogDataPack({
+      associationIds: ["slovenia"],
+      includeLowerDivisions: true,
+      legs: 2
+    });
+    expect(pack.leagues).toHaveLength(4);
+    const lower = pack.leagues.filter((league) => league.tier > 1);
+    expect(lower.map((league) => [league.name, league.tier, league.clubIds.length])).toEqual([
+      ["2. SNL", 2, 16],
+      ["3. SNL East", 3, 14],
+      ["3. SNL West", 3, 14]
+    ]);
+    expect(pack.clubs).toHaveLength(54);
+    expect(new Set(pack.clubs.map((club) => club.id)).size).toBe(54);
+    expect(pack.leagues.every((league) => league.season === "2026/27")).toBe(true);
+    expect(() => validateDataPack(pack)).not.toThrow();
   });
 
   it("has a real national cup identity recorded for every UEFA association", () => {
