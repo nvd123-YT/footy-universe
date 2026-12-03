@@ -88,7 +88,7 @@ The register contains a named national cup record for all **55 UEFA associations
 - Source type: secondary (BNT draw notice and detailed competition schedule)
 - Known entrant count: 32 First Round clubs (not the full 50-club cup field)
 - Structured simulator data: 16 First Round ties (16–19 October 2026), eight Round-of-16 ties (11–15 December 2026), the published quarter-final winner path (3 March 2027), two-leg semi-final windows (13–14 and 21–22 April 2027), and the final date (19 May 2027).
-- Outstanding data: The 36-team preliminary phase and its 18 winners are not imported; First Round historical scores are not imported; the simulator only reuses later published draws when simulated qualifiers recreate the published path; the cup-winner's exact 2027/28 UEFA entry stage still needs access-list reconciliation.
+- Outstanding data: The 36-team preliminary phase and its 18 winners are not imported; First Round historical scores are not imported; the simulator only reuses later published draws when simulated qualifiers recreate the published path; the current 2027/28 base access list maps the cup winner to Europa League Q1 (rank 30), but final titleholder/EPS rebalancing remains provisional.
 - Source: https://bntnews.bg/news/zhrebiyat-za-sledvashtite-dve-fazi-ot-turnira-za-kupata-na-balgariya-v-kraya-na-oktomvri-1417742news.html
 - Detailed draw and date cross-check: https://en.bulgarian-football.com/season-2026-2027/kupa-na-bulgaria.html
 - General competition eligibility regulation: https://bfunion.bg/uploads/2026-06-24/naredba-za-parvenstavata-26-27.pdf
