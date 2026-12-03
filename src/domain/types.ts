@@ -35,6 +35,8 @@ export interface CupRulesDefinition {
   rounds: CupRoundDefinition[];
   entryRoundByClub: Record<string, number>;
   fixedPairingsByRound?: Record<number, Array<[string, string]>>;
+  /** Pairs winners by zero-based fixture index from the immediately preceding round. */
+  fixedWinnerPairingsByRound?: Record<number, Array<[number, number]>>;
   source?: string;
   winnerQualification?: { competition: "uecl" | "uel" | "ucl"; stage: string; season: string; source: string };
 }
