@@ -377,7 +377,7 @@ describe("European catalogue world builder", () => {
       legs: 2
     });
     expect(pack.kind).toBe("footy-universe-data-pack");
-    expect(pack.clubs.length).toBe(82);
+    expect(pack.clubs.length).toBe(146);
     expect(pack.leagues).toHaveLength(4);
     expect(pack.leagues.every((league) => league.calendarType === "split-season")).toBe(true);
     expect(pack.leagues.every((league) => league.season === "2026/27")).toBe(true);
@@ -412,9 +412,9 @@ describe("European catalogue world builder", () => {
     });
     const world = createWorldFromDataPack(pack, 500);
     expect(world.dataMode).toBe("real_data_pack");
-    expect(world.clubs).toHaveLength(20);
+    expect(world.clubs).toHaveLength(121);
     expect(world.leagues).toHaveLength(1);
-    expect(world.fixtures).toHaveLength(380);
+    expect(world.fixtures).toHaveLength(436);
     expect(world.dataAssumptions).toEqual(pack.assumptions);
     expect(world.leagues[0].calendarType).toBe("split-season");
   });
@@ -458,9 +458,13 @@ describe("UEFA domestic access-list qualification", () => {
       fixture.homeGoals = 1;
       fixture.awayGoals = 0;
     }
+    const copaDelRey = world.competitions.find((competition) => competition.id === "spain-copa-del-rey-2026-27")!;
+    copaDelRey.status = "completed";
+    copaDelRey.winnerClubId = copaDelRey.entrantClubIds[0];
     const qualifiers = resolveDomesticUefaQualifications(world, "2027/28", ["spain"]);
     expect(qualifiers.filter((record) => record.competition === "ucl")).toHaveLength(4);
-    expect(qualifiers.filter((record) => record.competition === "uel")).toHaveLength(1);
+    expect(qualifiers.filter((record) => record.competition === "uel")).toHaveLength(2);
+    expect(qualifiers.some((record) => record.sourceSelector === "cup-winner" && record.competition === "uel")).toBe(true);
     expect(qualifiers.filter((record) => record.competition === "uecl")).toHaveLength(1);
     expect(qualifiers.filter((record) => record.competition === "ucl").every((record) => record.entryStage === "league-phase")).toBe(true);
     expect(qualifiers.find((record) => record.competition === "uel")?.domesticPosition).toBe(5);
@@ -481,14 +485,9 @@ describe("UEFA domestic access-list qualification", () => {
       fixture.awayGoals = 0;
     }
     const leagueWinner = getLeagueTable(world, league.id)[0].clubId;
-    world.competitions.push({
-      id: "spain-cup-test", name: "Spanish Cup Test", shortName: "Cup", kind: "cup",
-      associationId: "spain", season: "2026/27", format: "Knockout", entrantClubIds: [leagueWinner],
-      status: "completed", verification: "provisional", source: "https://example.invalid/cup",
-      cupRules: { rounds: [{ name: "Final" }], entryRoundByClub: { [leagueWinner]: 0 },
-        winnerQualification: { competition: "uel", stage: "League phase", season: "2027/28", source: "https://example.invalid/cup" } },
-      winnerClubId: leagueWinner
-    });
+    const copaDelRey = world.competitions.find((competition) => competition.id === "spain-copa-del-rey-2026-27")!;
+    copaDelRey.status = "completed";
+    copaDelRey.winnerClubId = leagueWinner;
     const qualifiers = resolveDomesticUefaQualifications(world, "2027/28", ["spain"]);
     const uelQualifiers = qualifiers.filter((record) => record.competition === "uel");
     const ueclQualifier = qualifiers.find((record) => record.competition === "uecl");
