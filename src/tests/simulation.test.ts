@@ -66,6 +66,10 @@ describe("European catalogue world builder", () => {
     expect(summary.provisionalFormatDivisions).toBe(5);
     expect(summary.unprofiledFormatDivisions).toBe(67);
     expect(summary.formatAuditRows.filter((row) => row.status === "unprofiled")).toHaveLength(67);
+    expect(summary.formatAuditRows.find((row) => row.associationId === "england" && row.tier === 1)?.status).toBe("verified");
+    expect(summary.formatAuditRows.find((row) => row.associationId === "germany" && row.tier === 1)?.status).toBe("verified");
+    expect(summary.formatAuditRows.find((row) => row.associationId === "germany" && row.tier === 2)?.status).toBe("unprofiled");
+    expect(summary.formatAuditRows.find((row) => row.associationId === "spain" && row.tier === 2)?.status).toBe("verified");
     expect(summary.researchedCupCount).toBe(20);
     expect(summary.drawAndDatesCupCount).toBe(14);
     expect(summary.partialFormatCupCount).toBe(9);
