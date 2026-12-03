@@ -48,6 +48,15 @@ const sources = {
 
 export const DOMESTIC_LEAGUE_FORMATS: DomesticLeagueFormatProfile[] = [
   {
+    associationId: "spain", expectedTeams: 18, regularLegs: 2,
+    splitGroupSizes: [], splitGroupNames: [], splitGroupLegs: [],
+    splitPointsPolicy: "carry", splitGoalDifferencePolicy: "carry",
+    seasonStart: "2026-09-06", seasonEnd: "2027-05-09",
+    formatVerification: "verified", formatSource: "https://rfef.es/sites/default/files/segunda_federacion_grupo_i.pdf",
+    notes: ["The five 2026/27 Segunda Federación groups are each 18 clubs and 34 matchdays", "The RFEF group calendars were published on 14 August 2026; matchday 1 is 6 September 2026 and matchday 34 is 9 May 2027", "Each group is a separate geographic 18-team double round robin; the current data pack stores each group as its own tier-four league", "The multi-stage promotion play-offs and lower-tier N3 access/relegation routes are not yet modelled"]
+  },
+
+  {
     associationId: "france", expectedTeams: 18, regularLegs: 2,
     splitGroupSizes: [], splitGroupNames: [], splitGroupLegs: [],
     splitPointsPolicy: "carry", splitGoalDifferencePolicy: "carry",
