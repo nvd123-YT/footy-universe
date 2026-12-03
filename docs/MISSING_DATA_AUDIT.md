@@ -77,10 +77,15 @@ The register contains a named national cup record for all **55 UEFA associations
 ### Kup Bosne i Hercegovine (bosnia-herzegovina)
 - Season: 2026/27
 - Research level: `draw-and-dates`
-- Source type: federation
-- Known entrant count: not established
-- Outstanding data: Need the full entry-round list and the remaining semi-final/final calendar and results.
-- Source: https://www.nfsbih.ba/en/news/football-m/cup-bih-m/bih-cup-round-of-16-and-quarterfinal-pairings-confirmed/
+- Source type: federation (pairings) plus secondary calendar/rule summary
+- Known entrant count: 32 clubs in the national final phase (10 WWin League, 13 Federation of BiH, 9 Republika Srpska)
+- Structured simulator data: all 16 Round-of-32 ties (27–28 October 2026), eight Round-of-16 ties (30–31 January 2027), the published quarter-final winner path, two-leg quarter-finals (24 February/17 March), semi-finals (7/21 April) and final (5/12 May).
+- Tie rules: Round of 32 and Round of 16 are single-match ties decided directly by penalties if level after 90 minutes. Quarter-finals, semi-finals and final are two-legged; the published decision method is points from both matches (3 for a win, 1 for a draw), then total goal difference, then penalties. The simulator applies this rule explicitly.
+- Outstanding data: the municipal/cantonal/entity qualifying competitions feeding the 32-club national stage are not imported; historical results are not preloaded (including the awarded Igman–BSK 0:3); the semi-final/final pairings are generated from simulated winners; exact Round-of-16 date assignment is alternated across the official two-day window; the current-season full federation rulebook for the 3/1/0 tie-break was not found in the source package.
+- Source: https://www.nfsbih.ba/en/news/football-m/cup-bih-m/bih-cup-round-of-32-pairings/
+- Round-of-16 and quarter-final draw: https://www.nfsbih.ba/en/news/football-m/cup-bih-m/bih-cup-round-of-16-and-quarterfinal-pairings-confirmed/
+- Season calendar and tie-break summary (secondary): https://onlinekladionice.ba/gdje-gledati-kup-bih/
+- UEFA base route: rank 38, Conference League Q2.
 
 ### Купа на България (bulgaria)
 - Season: 2026/27
