@@ -100,7 +100,7 @@ export default function WorldBuilderPage({ onCreateWorld }: WorldBuilderPageProp
       <div className="builder-option-row">
         <label className="database-check builder-toggle">
           <input type="checkbox" checked={includeLower} onChange={(event) => { setIncludeLower(event.target.checked); setAcceptedAssumptions(false); }} />
-          Include all 40 currently catalogued lower divisions (748 clubs)
+          Include all 45 currently catalogued lower divisions (838 clubs)
         </label>
         <label className="builder-leg-setting">
           <span>Meetings per opponent</span>
@@ -118,10 +118,33 @@ export default function WorldBuilderPage({ onCreateWorld }: WorldBuilderPageProp
         <div><div className="eyebrow">STEP 2 · FORMAT AND CALENDAR</div><h2>Review the draft rules</h2></div>
         <span className="database-status provisional">Provisional schedule</span>
       </div>
+      <div className="builder-format-coverage">
+        <div className="eyebrow">FORMAT COVERAGE · EACH SELECTED DIVISION</div>
+        <div className="builder-format-coverage-stats">
+          <span><strong>{summary.verifiedFormatDivisions}</strong> verified</span>
+          <span><strong>{summary.provisionalFormatDivisions}</strong> provisional</span>
+          <span><strong>{summary.unprofiledFormatDivisions}</strong> generic baseline</span>
+          <span><strong>{summary.formatAuditRows.length}</strong> total</span>
+        </div>
+        <details className="cup-research-details">
+          <summary>Show all {summary.formatAuditRows.length} divisions and their format status</summary>
+          <div className="cup-research-list">
+            {summary.formatAuditRows.map((row) => <article className="cup-research-row" key={row.associationId + ":" + row.divisionName}>
+              <div className="cup-research-row-head">
+                <strong>{row.associationName} — {row.divisionName}</strong>
+                <span className={"cup-research-level " + row.status}>{row.status === "unprofiled" ? "Generic baseline" : row.status === "verified" ? "Verified format" : "Provisional format"}</span>
+              </div>
+              <small>Tier {row.tier} · {row.clubCount} clubs</small>
+              {row.sourceUrl && <a href={row.sourceUrl} target="_blank" rel="noreferrer">Format source ↗</a>}
+              <ul>{row.notes.map((note, index) => <li key={index}>{note}</li>)}</ul>
+            </article>)}
+          </div>
+        </details>
+      </div>
       <div className="builder-assumptions">
-        <div><strong>League format</strong><span>{summary.profiledLeagues} selected top-flight divisions use researched country-specific rules. Other divisions use the selected {legs}-meeting round-robin baseline. The selector only changes unprofiled divisions.</span></div>
-        <div><strong>Calendar-year divisions</strong><span>1 March 2026 – 30 November 2026. Norway, Finland, Sweden, Lithuania and other calendar-year leagues retain their separate season clock.</span></div>
-        <div><strong>Autumn–spring divisions</strong><span>1 August 2026 – 31 May 2027. Lower divisions inherit the calendar of their association's top flight.</span></div>
+        <div><strong>League format</strong><span>{summary.verifiedFormatDivisions} divisions have verified profiles, {summary.provisionalFormatDivisions} have provisional profiles, and {summary.unprofiledFormatDivisions} use the selected {legs}-meeting round-robin baseline. The selector only changes unprofiled divisions.</span></div>
+        <div><strong>Calendar-year divisions</strong><span>Verified calendar-year league profiles use their published dates (for example Norway 14 March–6 December, Finland 4 April–8 November and Sweden 4 April–29 November 2026). Only unprofiled calendar-year leagues use the provisional 1 March–30 November window.</span></div>
+        <div><strong>Autumn–spring divisions</strong><span>Verified profiles use their published dates (for example Ligue 1 21 August 2026–29 May 2027 and Primeira Liga 9 August 2026–16 May 2027). Only unprofiled autumn–spring divisions use the provisional 1 August 2026–31 May 2027 window; lower divisions inherit their association's calendar where no separate one is sourced.</span></div>
         <div><strong>Promotion and relegation</strong><span>Disabled in this generated draft. No promotion, relegation, or playoff places are invented.</span></div>
       </div>
       <div className="builder-cup-coverage">
@@ -157,7 +180,7 @@ export default function WorldBuilderPage({ onCreateWorld }: WorldBuilderPageProp
       </div>}
       <div className="builder-warning">
         <strong>This is a playable draft, not a verified replica of every league.</strong>
-        <span>Club identities come from the available catalogues. Four associations currently have specific researched primary cup structures; the other selected national cups are playable provisional brackets, not verified replicas. League formats and dates are still provisional where no sourced country profile exists. Lower-tier entrants, promotion/relegation and national cup qualifying rounds still need research.</span>
+        <span>Club identities come from the available catalogues. Five associations have structured cup data in this build (Liechtenstein, England, Germany, Italy and Spain), covering six competitions because England has both the FA Cup and EFL Cup. The other 50 national cups are research-only with zero fabricated entrants or fixtures. League formats and dates are still provisional where no sourced country profile exists. Lower-tier entrants, promotion/relegation and national cup qualifying rounds still need research.</span>
       </div>
       <label className="builder-accept">
         <input type="checkbox" checked={acceptedAssumptions} onChange={(event) => setAcceptedAssumptions(event.target.checked)} />
