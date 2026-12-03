@@ -133,6 +133,15 @@ for (let rank = 1; rank <= 4; rank++) routesByRank.set(rank, [
   LP("uel", 5, "league-phase"),
   LP("uecl", 6, "play-offs")
 ]);
+routesByRank.set(1, [
+  LP("ucl", 1, "league-phase", undefined, "champions"),
+  LP("ucl", 2, "league-phase", undefined, "league"),
+  LP("ucl", 3, "league-phase", undefined, "league"),
+  LP("ucl", 4, "league-phase", undefined, "league"),
+  CW("uel", "league-phase"),
+  LP("uel", 5, "league-phase"),
+  CW("uecl", "play-offs")
+]);
 routesByRank.set(5, [
   LP("ucl", 1, "league-phase", undefined, "champions"),
   LP("ucl", 2, "league-phase", undefined, "league"),
