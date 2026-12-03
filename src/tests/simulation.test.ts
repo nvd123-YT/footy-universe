@@ -62,10 +62,10 @@ describe("European catalogue world builder", () => {
     expect(summary.lowerDivisionClubCount).toBe(838);
     expect(summary.clubCount).toBe(1592);
     expect(summary.formatAuditRows).toHaveLength(99);
-    expect(summary.verifiedFormatDivisions).toBe(22);
+    expect(summary.verifiedFormatDivisions).toBe(27);
     expect(summary.provisionalFormatDivisions).toBe(5);
-    expect(summary.unprofiledFormatDivisions).toBe(72);
-    expect(summary.formatAuditRows.filter((row) => row.status === "unprofiled")).toHaveLength(72);
+    expect(summary.unprofiledFormatDivisions).toBe(67);
+    expect(summary.formatAuditRows.filter((row) => row.status === "unprofiled")).toHaveLength(67);
     expect(summary.researchedCupCount).toBe(20);
     expect(summary.drawAndDatesCupCount).toBe(14);
     expect(summary.partialFormatCupCount).toBe(9);
