@@ -71,8 +71,8 @@ export default function WorldBuilderPage({ onCreateWorld }: WorldBuilderPageProp
     </div>
 
     <div className="metric-grid">
-      <div className="metric-card"><div className="metric-top"><span>SELECTED ASSOCIATIONS</span><i>◎</i></div><strong>{summary.associationCount}</strong><small>54 league systems · 52 with lower tiers · 2 single-tier · 1 cup-only</small></div>
-      <div className="metric-card"><div className="metric-top"><span>LEAGUE DIVISIONS</span><i>▤</i></div><strong>{summary.topFlightCount + summary.lowerDivisionCount}</strong><small>{summary.topFlightCount} top flight · {summary.lowerDivisionCount} lower</small></div>
+      <div className="metric-card"><div className="metric-top"><span>SELECTED ASSOCIATIONS</span><i>◎</i></div><strong>{summary.associationCount}</strong><small>{summary.multiTierAssociationCount} multi-tier · {summary.singleTierAssociationCount} single-tier · {summary.cupOnlyAssociationCount} cup-only · {summary.associationsWithLowerRosters}/{summary.multiTierAssociationCount} have lower rosters</small></div>
+      <div className="metric-card"><div className="metric-top"><span>LEAGUE DIVISIONS</span><i>▤</i></div><strong>{summary.topFlightCount + summary.lowerDivisionCount}</strong><small>{summary.topFlightCount} top flight · {summary.lowerDivisionCount} lower · {summary.verifiedLeagues} official rosters · {summary.provisionalLeagues} provisional rosters</small></div>
       <div className="metric-card"><div className="metric-top"><span>REAL CLUB IDENTITIES</span><i>♜</i></div><strong>{worldClubCount.toLocaleString("en-GB")}</strong><small>{summary.topFlightClubCount} top flight · {summary.lowerDivisionClubCount} lower · {cupOnlyCount} cup-only</small></div>
       <div className="metric-card"><div className="metric-top"><span>NATIONAL CUPS</span><i>🏆</i></div><strong>{summary.nationalCupCount} / {summary.associationCount}</strong><small>{summary.researchedCupCount} have format research · {summary.incompleteCupCount} still have data gaps</small></div>
     </div>
