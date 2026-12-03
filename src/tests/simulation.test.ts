@@ -55,10 +55,10 @@ describe("European catalogue world builder", () => {
     expect(CATALOG_ASSOCIATION_IDS).toHaveLength(54);
     expect(summary.associationCount).toBe(54);
     expect(summary.topFlightCount).toBe(54);
-    expect(summary.lowerDivisionCount).toBe(30);
+    expect(summary.lowerDivisionCount).toBe(40);
     expect(summary.topFlightClubCount).toBe(737);
-    expect(summary.lowerDivisionClubCount).toBe(566);
-    expect(summary.clubCount).toBe(1303);
+    expect(summary.lowerDivisionClubCount).toBe(748);
+    expect(summary.clubCount).toBe(1485);
   });
 
   it("validates the full catalogue draft with all currently listed clubs and divisions", () => {
@@ -68,8 +68,13 @@ describe("European catalogue world builder", () => {
       legs: 2
     });
     expect(() => validateDataPack(pack)).not.toThrow();
-    expect(pack.leagues).toHaveLength(84);
-    expect(pack.clubs).toHaveLength(1303);
+    expect(pack.leagues).toHaveLength(94);
+    expect(pack.clubs.length).toBeGreaterThanOrEqual(1485);
+    expect(new Set(pack.clubs.map((club) => club.id)).size).toBe(pack.clubs.length);
+    expect(pack.domesticCompetitions?.map((cup) => cup.id)).toEqual(expect.arrayContaining([
+      "england-fa-cup-2026-27", "england-carabao-cup-2026-27",
+      "germany-dfb-pokal-2026-27", "italy-coppa-italia-2026-27"
+    ]));
   });
 
   it("creates a playable Liechtenstein Cup-only data pack with 18 distinct entrants", () => {
@@ -190,6 +195,9 @@ describe("European catalogue world builder", () => {
     const cup = world.competitions.find((item) => item.id === "england-carabao-cup-2026-27")!;
     cup.status = "completed";
     cup.winnerClubId = cup.entrantClubIds.find((id) => world.clubs.find((club) => club.id === id)?.tier === 2)!;
+    const faCup = world.competitions.find((item) => item.id === "england-fa-cup-2026-27")!;
+    faCup.status = "completed";
+    faCup.winnerClubId = faCup.entrantClubIds.find((id) => world.clubs.find((club) => club.id === id)?.tier === 2)!;
     const qualifications = resolveDomesticUefaQualifications(world, "2027/28", ["england"]);
     const uecl = qualifications.find((record) => record.competition === "uecl")!;
     expect(uecl).toMatchObject({
@@ -201,6 +209,82 @@ describe("European catalogue world builder", () => {
     expect(new Set(qualifications.map((record) => record.clubId)).size).toBe(qualifications.length);
   });
 
+  it("adds the FA Cup from its 40 published first-round ties and enters 44 PL/Championship clubs in round three", () => {
+    const pack = createCatalogDataPack({ associationIds: ["england"], includeLowerDivisions: true, legs: 2 });
+    const cup = pack.domesticCompetitions?.find((entry) => entry.id === "england-fa-cup-2026-27")!;
+    expect(cup).toBeDefined();
+    expect(cup.entrantClubIds).toHaveLength(124);
+    expect(new Set(cup.entrantClubIds).size).toBe(124);
+    expect(cup.cupRules?.fixedPairingsByRound?.[0]).toHaveLength(40);
+    const entries = Object.values(cup.cupRules!.entryRoundByClub);
+    expect(entries.filter((round) => round === 0)).toHaveLength(80);
+    expect(entries.filter((round) => round === 2)).toHaveLength(44);
+    expect(cup.cupRules?.winnerQualification?.competition).toBe("uel");
+    expect(() => validateDataPack(pack)).not.toThrow();
+
+    const world = createWorldFromDataPack(pack, 1501);
+    const firstRound = world.fixtures.filter((fixture) => fixture.competitionId === cup.id);
+    expect(firstRound).toHaveLength(40);
+    expect(firstRound[0].stage).toBe("First Round Proper");
+    for (const fixture of firstRound) {
+      fixture.status = "played"; fixture.homeGoals = 1; fixture.awayGoals = 0;
+    }
+    advanceOneDay(world);
+    expect(world.fixtures.filter((fixture) => fixture.competitionId === cup.id && fixture.stage === "Second Round Proper")).toHaveLength(20);
+    for (const fixture of world.fixtures.filter((fixture) => fixture.competitionId === cup.id && fixture.stage === "Second Round Proper")) {
+      fixture.status = "played"; fixture.homeGoals = 1; fixture.awayGoals = 0;
+    }
+    advanceOneDay(world);
+    expect(world.fixtures.filter((fixture) => fixture.competitionId === cup.id && fixture.stage === "Third Round Proper")).toHaveLength(32);
+  });
+
+  it("adds the full 64-club 2026/27 DFB-Pokal field with the actual first-round draw", () => {
+    const pack = createCatalogDataPack({ associationIds: ["germany"], includeLowerDivisions: true, legs: 2 });
+    const cup = pack.domesticCompetitions?.find((entry) => entry.id === "germany-dfb-pokal-2026-27")!;
+    expect(cup).toBeDefined();
+    expect(cup.entrantClubIds).toHaveLength(64);
+    expect(new Set(cup.entrantClubIds).size).toBe(64);
+    expect(cup.cupRules?.fixedPairingsByRound?.[0]).toHaveLength(32);
+    expect(Object.values(cup.cupRules!.entryRoundByClub).every((round) => round === 0)).toBe(true);
+    expect(cup.cupRules?.winnerQualification?.competition).toBe("uel");
+    const world = createWorldFromDataPack(pack, 1502);
+    const firstRound = world.fixtures.filter((fixture) => fixture.competitionId === cup.id);
+    expect(firstRound).toHaveLength(32);
+    expect(firstRound.some((fixture) => fixture.date === "2026-09-01" || fixture.date === "2026-09-02")).toBe(true);
+    expect(() => validateDataPack(pack)).not.toThrow();
+  });
+
+  it("builds the 44-club Coppa Italia bracket with preliminary, delayed and seeded entries", () => {
+    const pack = createCatalogDataPack({ associationIds: ["italy"], includeLowerDivisions: true, legs: 2 });
+    const cup = pack.domesticCompetitions?.find((entry) => entry.id === "italy-coppa-italia-2026-27")!;
+    expect(cup).toBeDefined();
+    expect(cup.entrantClubIds).toHaveLength(44);
+    expect(new Set(cup.entrantClubIds).size).toBe(44);
+    const entries = Object.values(cup.cupRules!.entryRoundByClub);
+    expect(entries.filter((round) => round === 0)).toHaveLength(8);
+    expect(entries.filter((round) => round === 1)).toHaveLength(28);
+    expect(entries.filter((round) => round === 3)).toHaveLength(8);
+    expect(cup.cupRules?.fixedPairingsByRound?.[0]).toHaveLength(4);
+    const world = createWorldFromDataPack(pack, 1503);
+    const preliminary = world.fixtures.filter((fixture) => fixture.competitionId === cup.id);
+    expect(preliminary).toHaveLength(4);
+    expect(preliminary.map((fixture) => fixture.date)).toEqual(["2026-08-09","2026-08-09","2026-08-09","2026-08-09"]);
+    for (const fixture of preliminary) {
+      fixture.status = "played"; fixture.homeGoals = 1; fixture.awayGoals = 0;
+    }
+    advanceOneDay(world);
+    expect(world.fixtures.filter((fixture) => fixture.competitionId === cup.id && fixture.stage === "Trentaduesimi")).toHaveLength(16);
+    expect(() => validateDataPack(pack)).not.toThrow();
+  });
+
+  it("includes the new federation-listed Spanish and Italian lower divisions without duplicate clubs", () => {
+    const pack = createCatalogDataPack({ associationIds: ["spain", "italy"], includeLowerDivisions: true, legs: 2 });
+    expect(pack.leagues.some((league) => league.name === "Primera Federación Group 2" && league.tier === 3)).toBe(true);
+    expect(pack.leagues.filter((league) => league.name.startsWith("Serie D Girone "))).toHaveLength(9);
+    expect(pack.leagues.filter((league) => league.name.startsWith("Serie D Girone ")).reduce((sum, league) => sum + league.clubIds.length, 0)).toBe(162);
+    expect(new Set(pack.clubs.map((club) => club.id)).size).toBe(pack.clubs.length);
+  });
+
   it("builds a valid provisional data pack for a selected association and inherits its league calendar", () => {
     const pack = createCatalogDataPack({
       associationIds: ["spain"],
@@ -208,8 +292,8 @@ describe("European catalogue world builder", () => {
       legs: 2
     });
     expect(pack.kind).toBe("footy-universe-data-pack");
-    expect(pack.clubs.length).toBe(62);
-    expect(pack.leagues).toHaveLength(3);
+    expect(pack.clubs.length).toBe(82);
+    expect(pack.leagues).toHaveLength(4);
     expect(pack.leagues.every((league) => league.calendarType === "split-season")).toBe(true);
     expect(pack.leagues.every((league) => league.season === "2026/27")).toBe(true);
     expect(pack.leagues.every((league) => league.seasonStart === "2026-08-01")).toBe(true);
