@@ -398,9 +398,14 @@ The register contains a named national cup record for all **55 UEFA associations
 - Season: 2026/27
 - Research level: `complete-format`
 - Source type: federation
-- Known entrant count: not established
-- Outstanding data: Need complete round-of-32 and onward pairings/results ingested.
-- Source: https://fss.rs/parovi-pretkola-kupa-srbije/?script=lat
+- Known entrant count: 36 national-stage entrants (8 preliminary entrants; four winners advance, Teleoptik receives a direct Round-of-32 bye; 16 seeded previous-season SuperLiga clubs and 11 First League clubs complete the field)
+- Structured simulator data: four preliminary ties (2 September 2026), all 16 Round-of-32 pairings with official dates (27 October, 28 October, 4 November and 18 November), all eight Round-of-16 pairings (2 December), and the quarter-final, semi-final and final calendar (3 March, 2 April and 12 May 2027).
+- Outstanding data: earlier territorial/regional qualifying stages are not imported; past scores are not preloaded; only the Round-of-16 draw is fixed beyond the Round of 32, while later pairings are simulated; exact historical match results and any abandoned/awarded outcomes are not imported.
+- UEFA route: Serbia rank 24, Serbian Cup winner to Europa League Q2 in the 2027/28 base access list, subject to final titleholder/EPS rebalancing.
+- Preliminary draw: https://fss.rs/parovi-pretkola-kupa-srbije/?script=lat
+- Round-of-32 draw: https://fss.rs/poznatri-parovi-1-16-finala-kupa-srbije/?script=cir
+- Round-of-32 dates: https://fss.rs/poznati-termini-meceva-1-16-finala-kupa-srbije/?script=cir
+- Round-of-16 draw: https://fss.rs/mozzart-bet-kup-srbije-izvuceni-parovi-osmine-finala/?script=lat
 
 ### Slovnaft Cup (slovakia)
 - Season: 2026/27
