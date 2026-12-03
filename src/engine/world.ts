@@ -323,9 +323,8 @@ export function resolveDomesticUefaQualifications(
     for (const route of routes) {
       if (route.sourceSelector === "cup-winner") {
         const cupWinnerId = cupsByCompetition.get(route.competition);
-        if (!cupWinnerId) {
-          nextEligibleLeagueClub(1, route, "cup-winner-replacement");
-        } else if (selectedClubIds.has(cupWinnerId)) {
+        if (!cupWinnerId) continue;
+        if (selectedClubIds.has(cupWinnerId)) {
           nextEligibleLeagueClub(1, route, "cup-winner-replacement");
         } else {
           addQualification(cupWinnerId, route, "cup-winner");
