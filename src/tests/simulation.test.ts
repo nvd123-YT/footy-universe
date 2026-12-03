@@ -140,7 +140,7 @@ describe("European catalogue world builder", () => {
     expect(new Set(pack.clubs.map((club) => club.id)).size).toBe(pack.clubs.length);
     expect(pack.domesticCompetitions?.map((cup) => cup.id)).toEqual(expect.arrayContaining([
       "england-fa-cup-2026-27", "england-carabao-cup-2026-27",
-      "germany-dfb-pokal-2026-27", "italy-coppa-italia-2026-27"
+      "germany-dfb-pokal-2026-27", "italy-coppa-italia-2026-27", "bosnia-herzegovina-cup-2026-27"
     ]));
   });
 
