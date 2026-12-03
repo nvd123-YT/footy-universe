@@ -304,3 +304,23 @@ button{cursor:pointer}
 .builder-cup-coverage>small{font-size:8px;line-height:1.5;color:#778c9e}
 .builder-cup-country-list{display:flex;flex-wrap:wrap;gap:5px}
 .builder-cup-country-list span{padding:4px 7px;border:1px solid #4d493a;border-radius:4px;background:#242115;color:#d7c28b;font-size:8px}
+
+.cup-research-details{border-top:1px solid #34495b;padding-top:9px}
+.cup-research-details>summary{cursor:pointer;color:#d7c28b;font-size:9px;font-weight:700;list-style-position:inside}
+.cup-research-list{display:grid;gap:8px;margin-top:10px;max-height:560px;overflow:auto;padding-right:5px}
+.cup-research-row{display:grid;gap:5px;padding:10px;border:1px solid #2f4356;background:#101d29;border-radius:6px}
+.cup-research-row-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.cup-research-row-head strong{font-size:10px;color:#dce8e8}
+.cup-research-level{font-size:8px;padding:3px 6px;border-radius:4px;background:#283a4b;color:#cad8e1;text-transform:uppercase;letter-spacing:.3px}
+.cup-research-level.complete-format{background:#244337;color:#a5ddba}
+.cup-research-level.draw-and-dates{background:#344430;color:#d8dda4}
+.cup-research-level.format-partial{background:#463b2b;color:#e4c48c}
+.cup-research-level.competition-confirmed{background:#303a4b;color:#b7cce7}
+.cup-research-level.name-only,.cup-research-level.missing{background:#49312f;color:#e3a8a0}
+.cup-research-row>small{font-size:8px;color:#8fa2b1}
+.cup-research-row>p{font-size:9px;line-height:1.5;color:#aebdca;margin:0}
+.cup-research-row>a{font-size:8px;color:#a9d77a;text-decoration:none}
+.cup-research-row ul{margin:0;padding-left:17px;color:#c9b48b;font-size:8px;line-height:1.5}
+.coverage-details{margin-top:8px}
+.coverage-details summary{cursor:pointer;font-size:9px;color:#e0c98f}
+.coverage-details ul{max-height:280px;overflow:auto;padding-left:18px;font-size:8px;line-height:1.5;color:#c7d2dc}
