@@ -1047,7 +1047,7 @@
       "competition": "Meistaradeildin",
       "expectedTeams": 10,
       "actualTeams": 10,
-      "status": "aggregator-provisional",
+      "status": "official-federation-list",
       "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
       "clubs": [
         {
@@ -1091,7 +1091,7 @@
           "name": "Víkingur Gøta"
         }
       ],
-      "verificationSourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues"
+      "verificationSourceUrl": "https://www.fsf.fo/kappingar-og-urslit/menn/meistaradeildin-menn/"
     },
     {
       "associationId": "finland",
@@ -1587,7 +1587,7 @@
       "competition": "Besta deild karla",
       "expectedTeams": 12,
       "actualTeams": 12,
-      "status": "aggregator-provisional",
+      "status": "official-federation-list",
       "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
       "clubs": [
         {
@@ -1639,7 +1639,7 @@
           "name": "Víkingur Reykjavík"
         }
       ],
-      "verificationSourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues"
+      "verificationSourceUrl": "https://www.ksi.is/oll-mot/mot?banner-tab=overview&id=7025510&page=1"
     },
     {
       "associationId": "israel",
