@@ -309,7 +309,7 @@ export function createCatalogDataPack(options: CatalogBuildOptions): WorldDataPa
       fixedPairingsByRound: {
         0: preliminaryPairings.map(([home, away]) => [
           englishClubIdByName.get(home)!, englishClubIdByName.get(away)!
-        ])
+        ] as [string, string])
       },
       source: eflSource,
       winnerQualification: {
