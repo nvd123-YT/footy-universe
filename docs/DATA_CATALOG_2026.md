@@ -20,9 +20,9 @@ Every entry has an expected team count and an actual list count. All 54 candidat
 
 ## Lower divisions
 
-The catalog includes **30 named lower-division roster candidates with 566 team entries**. Coverage includes England down to regional level 7; Germany through 3. Liga; Spain through Primera Federación Group 1; Italy through all three Serie C groups; and selected second/third tiers in France, Portugal, Switzerland, the Netherlands, Denmark, Austria, Greece, Scotland and Czechia.
+The current roster catalogue includes **46 selected lower-division rosters with 856 club identities** across 15 associations. Coverage includes England down to regional level 7; Germany through 3. Liga; both Primera Federación groups and all five Segunda Federación groups in Spain; all nine Italian Serie D groups; and selected second/third tiers in France, Portugal, Switzerland, the Netherlands, Denmark, Austria, Greece, Scotland, Czechia, Bulgaria and Romania.
 
-Lower tiers are marked provisional and remain a coverage sample, not a complete pyramid. The Romanian Liga II list additionally needs source-level identity reconciliation. Any list that later fails team identity or expected-count validation must be removed from an active import rather than padded with invented clubs.
+Lower tiers are a coverage sample, not a complete pyramid. Fifteen associations have at least one lower-division roster represented; 37 multi-tier league systems still need lower-tier roster imports. Gibraltar and San Marino have single-tier men's league systems, and Liechtenstein is cup-only with no domestic league. The represented associations may themselves have additional missing tiers. The Romanian Liga II list additionally needs source-level identity reconciliation. Any list that later fails team identity or expected-count validation must be removed from an active import rather than padded with invented clubs.
 
 ## UEFA association coefficients
 
