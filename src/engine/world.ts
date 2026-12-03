@@ -606,6 +606,68 @@ function advanceLeaguePhases(world: WorldState): void {
       }
     }
   }
+  advanceCupCompetitions(world);
+}
+
+function advanceCupCompetitions(world: WorldState): void {
+  for (const competition of world.competitions) {
+    const rules: CupRulesDefinition | undefined = competition.cupRules;
+    if (competition.kind !== "cup" || !rules || competition.status === "completed") continue;
+    const season = competition.season;
+    for (let roundIndex = 0; roundIndex < rules.rounds.length; roundIndex++) {
+      const round = rules.rounds[roundIndex];
+      const roundFixtures = world.fixtures.filter((fixture) =>
+        fixture.competitionId === competition.id && fixture.stage === round.name &&
+        (!fixture.season || fixture.season === season)
+      );
+      if (!roundFixtures.length || !roundFixtures.every((fixture) => fixture.status === "played")) break;
+      const tieWinners = resolveKnockoutTieWinners(roundFixtures);
+      if (roundIndex === rules.rounds.length - 1) {
+        if (tieWinners.length === 1) {
+          competition.winnerClubId = tieWinners[0].winnerClubId;
+          competition.status = "completed";
+          const winner = world.clubs.find((club) => club.id === competition.winnerClubId);
+          world.news.unshift({
+            id: "cup-winner-" + competition.id + "-" + season, date: world.date, category: "competition",
+            headline: (winner?.shortName ?? "A club") + " win the " + competition.name,
+            body: competition.name + " has concluded. " + (winner?.name ?? "The winner") + " lift the trophy.",
+            clubIds: winner ? [winner.id] : [], playerIds: []
+          });
+          world.news = world.news.slice(0, 1000);
+        }
+        break;
+      }
+
+      const nextIndex = roundIndex + 1;
+      const nextRound = rules.rounds[nextIndex];
+      if (!nextRound.dates?.length) break;
+      const nextRoundAlreadyExists = world.fixtures.some((fixture) =>
+        fixture.competitionId === competition.id && fixture.stage === nextRound.name &&
+        (!fixture.season || fixture.season === season)
+      );
+      if (nextRoundAlreadyExists) break;
+      const directEntrants = competition.entrantClubIds.filter((clubId) =>
+        rules.entryRoundByClub[clubId] === nextIndex
+      );
+      const nextEntrants = [...tieWinners.map((tie) => tie.winnerClubId), ...directEntrants];
+      if (nextEntrants.length < 2 || nextEntrants.length % 2 !== 0 || new Set(nextEntrants).size !== nextEntrants.length) {
+        throw new Error("Cup " + competition.name + " cannot progress to " + nextRound.name + ": the next entrant list is invalid.");
+      }
+      world.fixtures.push(...generateKnockoutRound(
+        nextEntrants, competition.id, nextIndex + 1, nextRound.dates[0],
+        world.seed + world.dayNumber + nextIndex * 7919,
+        nextRound.twoLegged ?? false, season, nextRound.name, nextRound.dates
+      ));
+      world.news.unshift({
+        id: "cup-round-" + competition.id + "-" + season + "-" + nextIndex, date: world.date, category: "competition",
+        headline: nextRound.name + " draw confirmed in the " + competition.name,
+        body: tieWinners.length + " teams advanced from " + round.name + (directEntrants.length ? "; " + directEntrants.length + " teams enter at this stage." : "") + ".",
+        clubIds: nextEntrants, playerIds: []
+      });
+      world.news = world.news.slice(0, 1000);
+      break;
+    }
+  }
 }
 
 function storeSeasonHistoryAndApplyMovement(world: WorldState, advancingLeagues: LeagueDefinition[]): void {
