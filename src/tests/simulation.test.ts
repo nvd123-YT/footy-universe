@@ -6,7 +6,7 @@ import { UEFA_FORMATS, UEFA_QUALIFYING_TRANSFERS } from "../data/uefaFormats";
 import { generateRoundRobinFixtures, generateSeededKnockoutRound } from "../engine/fixtures";
 import { DOMESTIC_LEAGUE_FORMATS } from "../data/domesticLeagueFormats";
 import { generateUefaLeaguePhase } from "../engine/uefaDraw";
-import { advanceOneDay, createEmptyWorld, createWorldFromDataPack, getLeagueTable, importWorld, startWatchingMatch, advanceWatchedMatch, validateDataPack, resolveDomesticUefaQualifications } from "../engine/world";
+import { advanceOneDay, beginCalendarYearSeason, createEmptyWorld, createWorldFromDataPack, getLeagueTable, importWorld, startWatchingMatch, advanceWatchedMatch, validateDataPack, resolveDomesticUefaQualifications } from "../engine/world";
 import { simulateMatch } from "../engine/match";
 import { advanceSeasonLifecycle } from "../engine/lifecycle";
 import { calculateAssociationSeasonCoefficient, calculateFiveYearAssociationCoefficient, compareAssociationCoefficients, getUefaLeaguePhasePositionBonus, getUefaMatchPoints, getUefaProgressionBonus, rankAssociationCoefficients } from "../engine/coefficients";
@@ -234,6 +234,27 @@ describe("UEFA domestic access-list qualification", () => {
     expect(ueclQualifier?.domesticPosition).toBe(7);
     expect(uelQualifiers.some((record) => record.sourceSelector === "cup-winner-replacement")).toBe(true);
     expect(new Set(qualifiers.map((record) => record.clubId)).size).toBe(qualifiers.length);
+  });
+
+  it("assigns calendar-year association places when Norway's season rolls over in January", () => {
+    const pack = createCatalogDataPack({ associationIds: ["norway"], includeLowerDivisions: false, legs: 1 });
+    const world = createWorldFromDataPack(pack, 913);
+    const league = world.leagues[0];
+    const fixtures = world.fixtures.filter((fixture) => fixture.competitionId === league.id);
+    for (const fixture of fixtures) {
+      fixture.status = "played";
+      fixture.homeGoals = 1;
+      fixture.awayGoals = 0;
+    }
+    beginCalendarYearSeason(world, "2027-01-01");
+    const qualifiers = world.uefaQualifications?.filter((record) =>
+      record.associationId === "norway" && record.season === "2027/28"
+    ) ?? [];
+    expect(qualifiers).toHaveLength(4);
+    expect(qualifiers.filter((record) => record.competition === "ucl").map((record) => record.entryRound)).toEqual([undefined, "Q2"]);
+    expect(qualifiers.filter((record) => record.competition === "uecl").every((record) => record.entryRound === "Q2")).toBe(true);
+    expect(world.leagues[0].season).toBe("2027");
+    expect(world.competitions.find((competition) => competition.id === "uefa-champions-league")?.season).toBe("2027/28");
   });
 
   it("uses the Liechtenstein Cup winner for its only 2027/28 European place", () => {
