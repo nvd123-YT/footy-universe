@@ -93,8 +93,8 @@ describe("European catalogue world builder", () => {
     expect(summary.multiTierAssociationCount).toBe(52);
     expect(summary.singleTierAssociationCount).toBe(2);
     expect(summary.cupOnlyAssociationCount).toBe(1);
-    expect(summary.associationsWithLowerRosters).toBe(16);
-    expect(summary.lowerAssociationsNotYetCatalogued).toBe(36);
+    expect(summary.associationsWithLowerRosters).toBe(17);
+    expect(summary.lowerAssociationsNotYetCatalogued).toBe(35);
     expect(summary.provisionalLeagues).toBe(57);
     expect(summary.multiTierAssociationCount).toBe(52);
     expect(summary.singleTierAssociationCount).toBe(2);
@@ -104,7 +104,7 @@ describe("European catalogue world builder", () => {
     expect(summary.clubCount).toBe(1670);
     expect(summary.formatAuditRows).toHaveLength(104);
     expect(summary.verifiedFormatDivisions).toBe(33);
-    expect(summary.provisionalFormatDivisions).toBe(5);
+    expect(summary.provisionalFormatDivisions).toBe(6);
     expect(summary.unprofiledFormatDivisions).toBe(65);
     expect(summary.formatAuditRows.filter((row) => row.status === "unprofiled")).toHaveLength(65);
     expect(summary.formatAuditRows.find((row) => row.associationId === "bulgaria" && row.tier === 1)?.status).toBe("verified");
@@ -198,6 +198,23 @@ describe("European catalogue world builder", () => {
     expect(second?.splitGroupLegs).toEqual([1, 1]);
     expect(second?.formatVerification).toBe("provisional");
     expect(() => validateDataPack(pack)).not.toThrow();
+  });
+
+  it("reuses Prva Liga club identities in the Serbian Cup when lower divisions are loaded", () => {
+    const pack = createCatalogDataPack({ associationIds: ["serbia"], includeLowerDivisions: true, legs: 2 });
+    const cup = pack.domesticCompetitions?.find((competition) => competition.id === "serbia-cup-2026-27");
+    const lower = pack.leagues.find((league) => league.associationId === "serbia" && league.tier === 2);
+    const lowerIds = new Set(lower?.clubIds ?? []);
+    for (const id of [
+      "serbia-fk-tsc", "serbia-gfk-dubocica-1923", "serbia-fk-teleoptik-zemun",
+      "serbia-fk-vozdovac", "serbia-ofk-vrsac", "serbia-fk-smederevo-1924",
+      "serbia-fk-napredak-krusevac", "serbia-rfk-graficar", "serbia-fk-borac-1926",
+      "serbia-fk-javor-matis", "serbia-fk-jedinstvo-ub"
+    ]) {
+      expect(lowerIds.has(id)).toBe(true);
+      expect(cup?.entrantClubIds).toContain(id);
+    }
+    expect(new Set(pack.clubs.map((club) => club.id)).size).toBe(pack.clubs.length);
   });
 
   it("uses the complete RFEF 2026/27 Primera Federación Group 1 roster", () => {
@@ -343,7 +360,7 @@ describe("European catalogue world builder", () => {
       legs: 2
     });
     expect(() => validateDataPack(pack)).not.toThrow();
-    expect(pack.leagues).toHaveLength(103);
+    expect(pack.leagues).toHaveLength(104);
     expect(pack.clubs.length).toBeGreaterThanOrEqual(1485);
     expect(new Set(pack.clubs.map((club) => club.id)).size).toBe(pack.clubs.length);
     expect(pack.domesticCompetitions?.map((cup) => cup.id)).toEqual(expect.arrayContaining([
