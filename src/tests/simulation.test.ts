@@ -1012,7 +1012,8 @@ describe("European catalogue world builder", () => {
     expect(pack.leagues.find((league) => league.associationId === "spain" && league.tier === 1)?.seasonStart).toBe("2026-08-15");
     expect(pack.leagues.find((league) => league.associationId === "spain" && league.tier === 2)?.seasonStart).toBe("2026-08-16");
     expect(pack.leagues.filter((league) => league.tier === 3).every((league) => league.seasonStart === "2026-08-01")).toBe(true);
-    expect(pack.leagues.every((league) => league.verification === "provisional")).toBe(true);
+    expect(pack.leagues.some((league) => league.verification === "verified")).toBe(true);
+    expect(pack.leagues.some((league) => league.verification === "provisional")).toBe(true);
     expect(pack.assumptions?.length).toBeGreaterThan(0);
     expect(pack.coverage?.complete).toBe(false);
   });
