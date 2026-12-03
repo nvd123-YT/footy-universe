@@ -147,6 +147,7 @@ export function summarizeCatalogSelection(options: CatalogBuildOptions): Catalog
         club.id === "switzerland-fc-vaduz" && name === "FC Vaduz 1"))).length
       : 0,
     nationalCupCount: options.associationIds.length,
+    provisionalCupCount: options.associationIds.filter((id) => !["england", "germany", "italy", "liechtenstein"].includes(id)).length,
     provisionalCupAssociationIds: options.associationIds.filter((id) => !["england", "germany", "italy", "liechtenstein"].includes(id))
   };
 }
@@ -724,8 +725,9 @@ export function createCatalogDataPack(options: CatalogBuildOptions): WorldDataPa
     const roundCount = Math.log2(bracketSize);
     const initialActiveCount = roundCount === 1 ? associationClubs.length : 2 * (associationClubs.length - bracketSize / 2);
     const entryRoundByClub: Record<string, number> = {};
+    const byeCount = associationClubs.length - initialActiveCount;
     associationClubs.forEach((club, index) => {
-      entryRoundByClub[club.id] = index < initialActiveCount ? 0 : 1;
+      entryRoundByClub[club.id] = index < byeCount ? 1 : 0;
     });
     const rounds = Array.from({ length: roundCount }, (_, index) => {
       const clubsRemaining = bracketSize / (2 ** index);
