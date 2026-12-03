@@ -318,10 +318,12 @@ The register contains a named national cup record for all **55 UEFA associations
 - Season: 2026/27
 - Research level: `complete-format`
 - Source type: federation
-- Known entrant count: 32
-- Outstanding data: Need all round-of-32 and round-of-16 draw data imported; quarter-final onward dates and results remain.
-- Source: https://www.ffm.mk/en/utvrden-rasporedot-i-parovite-za-1-16-finaleto-vo-kupot-na-makedonija/
-
+- Known entrant count: 31 (15 Round-of-32 ties, plus holders Sileks entering directly in the Round of 16)
+- Structured simulator data: all 15 Round-of-32 pairings and exact match dates are loaded (2–3 September, 9 September, 24 September, 6 October and 14 October 2026). All eight Round-of-16 pairings and dates are loaded (seven matches on 28 October and AP Brera–Aresimi on 25 November). Every round is single-match knockout with penalties after 90 minutes if level.
+- Outstanding data: the quarter-final draw and later dates/pairings were not published in the 3 December 2026 source snapshot. Historical scores shown in the FFM match centre are not preloaded into a new save; the simulator replays the earlier fixtures. The specific cup-winner UEFA route is not hard-coded without an independently verified selector.
+- Round-of-32 draw and single-match rules: https://www.ffm.mk/en/utvrden-rasporedot-i-parovite-za-1-16-finaleto-vo-kupot-na-makedonija/
+- Round-of-16 draw and dates: https://www.ffm.mk/en/izvleceni-osminafinalnite-dvojki-vo-kupot-na-makedonija/
+- Official match centre and exact dates/results: https://www.ffm.mk/en/natprevaruvanje/kup-na-rm-26-27/
 ### Clearer Water Irish Cup (northern-ireland)
 - Season: 2026/27
 - Research level: `complete-format`
