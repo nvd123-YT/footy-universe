@@ -242,7 +242,25 @@ export function createCatalogDataPack(options: CatalogBuildOptions): WorldDataPa
     "Modena": "Modena",
     "Juve Stabia": "Juve Stabia",
     "Virtus Entella": "Virtus Entella",
-    "Catania": "Catania"
+    "Catania": "Catania",
+    "RCD Espanyol de Barcelona": "RCD Espanyol",
+    "Cultural y Deportiva Leonesa": "Cultural Leonesa",
+    "CD Extremadura": "Extremadura",
+    "Rayo Vallecano de Madrid": "Rayo Vallecano",
+    "Real Sporting de Gijón": "Sporting Gijón",
+    "Antequera CF": "Antequera CCF",
+    "Getafe CF": "Getafe",
+    "RC Celta": "Celta de Vigo",
+    "Athletic Club": "Athletic Bilbao",
+    "Real Betis Balompié": "Real Betis",
+    "Valencia CF": "Valencia",
+    "R. Racing Club de Santander": "Racing Santander",
+    "CD Numancia de Soria": "CD Numancia",
+    "CD Atlético Baleares": "Atlético Baleares",
+    "CD Atlético Paso": "Atlético Paso",
+    "RC Deportivo": "Deportivo de la Coruña",
+    "CyD Leonesa": "Cultural Leonesa",
+    "RCD Mallorca": "RCD Mallorca"
   };
 
   function addCupEntrant(associationId: string, requestedName: string): string {
