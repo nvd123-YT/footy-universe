@@ -385,9 +385,9 @@ export function createCatalogDataPack(options: CatalogBuildOptions): WorldDataPa
     "Napredak": "FK Napredak Kruševac",
     "Mačva": "FK Mačva Šabac",
     "Voždovac": "FK Voždovac",
-    "Dubočica": "FK Dubočica",
+    "Dubočica": "GFK Dubočica 1923",
     "Loznica": "FK Loznica",
-    "Vršac": "FK Vršac",
+    "Vršac": "OFK Vršac",
     "Jedinstvo (Ub)": "FK Jedinstvo Ub",
     "Smederevo 1924": "FK Smederevo 1924",
     "Borac 1926": "FK Borac 1926",
@@ -1199,7 +1199,7 @@ export function createCatalogDataPack(options: CatalogBuildOptions): WorldDataPa
         "The earlier district/regional cup qualification stages that feed the four national preliminaries and the First League entrants are not represented.",
         "Historical scores are not preloaded for the 2 September preliminary round, 1/16-final or 1/8-final; the simulation replays those matches.",
         "The four preliminary ties and the round-of-32 draw are loaded; the published round-of-16 draw is loaded, while quarter-final, semi-final and final pairings are generated from simulated winners.",
-        "The current 2027/28 base access list assigns the Serbian Cup winner to UEFA Europa League Q1 (Serbia rank 24); final titleholder and European Performance Spot rebalancing remains provisional."
+        "The current 2027/28 base access list assigns the Serbian Cup winner to UEFA Europa League Q2 (Serbia rank 24); final titleholder and European Performance Spot rebalancing remains provisional."
       ],
       cupRules: {
         rounds: [
