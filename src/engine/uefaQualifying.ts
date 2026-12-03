@@ -54,14 +54,14 @@ function nextRoundForWinner(
     if (path === "champions") return round === "Q3" ? "PO" : null;
     return round === "Q1" ? "Q2" : round === "Q2" ? "Q3" : "PO";
   }
-  if (path === "champions") return round === "Q2" ? "Q3" : round === "Q3" ? "PO" : null;
+  if (path === "champions") return round === "Q1" ? "Q2" : round === "Q2" ? "Q3" : round === "Q3" ? "PO" : null;
   return round === "Q1" ? "Q2" : round === "Q2" ? "Q3" : "PO";
 }
 
 function transferPath(value: string): UefaPath | undefined {
   if (value === "Champions Path") return "champions";
   if (value === "League Path") return "league";
-  if (value === "Main Path") return "main";
+  if (value === "Main Path" || value === "League Phase") return "main";
   return undefined;
 }
 
@@ -118,7 +118,8 @@ function updateCompetitionEntrants(world: WorldState, season: string): void {
   for (const code of ["ucl", "uel", "uecl"] as const) {
     const competition = ensureCompetition(world, code, season);
     competition.entrantClubIds = [...new Set((world.uefaQualifications ?? [])
-      .filter((record) => record.season === season && record.competition === code)
+      .filter((record) => record.season === season && record.competition === code &&
+        record.status !== "eliminated" && record.currentRound !== "ELIMINATED")
       .map((record) => record.clubId))];
     if (competition.entrantClubIds.length) competition.status = "scheduled";
   }
@@ -214,12 +215,29 @@ export function scheduleUefaQualifyingDraws(world: WorldState, season = "2027/28
     const stage = fixtureStage(path, round);
     const existing = existingFixturesForStage(world, competitionId, stage, season);
     if (existing.length) continue;
-    if (group.length < 2 || group.length % 2 !== 0) continue;
+    const previousRound: Record<QualifyingRound, QualifyingRound | undefined> = {
+      Q1: undefined, Q2: "Q1", Q3: "Q2", PO: "Q3"
+    };
+    const prior = previousRound[round];
+    if (prior && (world.uefaQualifications ?? []).some((record) =>
+      record.season === season && record.competition === code && record.path === path &&
+      record.currentRound === prior && record.status !== "eliminated" && record.status !== "qualified"
+    )) continue;
     const ranked = [...group].sort((a, b) => {
       const left = world.clubs.find((club) => club.id === a.clubId)?.currentRating ?? 0;
       const right = world.clubs.find((club) => club.id === b.clubId)?.currentRating ?? 0;
       return right - left || a.clubId.localeCompare(b.clubId);
     });
+    const byeRecord = ranked.length % 2 === 1 ? ranked.shift() : undefined;
+    if (byeRecord) {
+      const next = nextRoundForWinner(code, path, round);
+      if (next) updateToNextStage(byeRecord, next);
+      else {
+        byeRecord.currentRound = "LP";
+        byeRecord.status = "qualified";
+      }
+    }
+    if (ranked.length < 2) continue;
     const half = ranked.length / 2;
     const seeded = ranked.slice(0, half);
     const unseeded = ranked.slice(half);
@@ -253,8 +271,8 @@ export function scheduleUefaQualifyingDraws(world: WorldState, season = "2027/28
       id: "uefa-qualifying-draw-" + season + "-" + code + "-" + path + "-" + round,
       date: world.date, category: "competition",
       headline: stage + " draw confirmed",
-      body: "A provisional seeded draw has been generated for " + group.length +
-        " clubs. Current club ratings are being used as a stand-in for the official UEFA club-coefficient seeding; the 2027/28 match-date window is provisional.",
+      body: "A provisional seeded draw has been generated for " + ranked.length +
+        " clubs" + (byeRecord ? "; " + world.clubs.find((club) => club.id === byeRecord.clubId)?.name + " receives a bye." : "") + "." Current club ratings are being used as a stand-in for the official UEFA club-coefficient seeding; the 2027/28 match-date window is provisional.",
       clubIds: group.map((record) => record.clubId), playerIds: []
     });
   }
