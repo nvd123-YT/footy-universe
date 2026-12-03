@@ -399,6 +399,92 @@ describe("European catalogue world builder", () => {
     );
   });
 
+  it("builds San Marino's 15-team Coppa Titano bracket through the quarter-finals", () => {
+    const pack = createCatalogDataPack({ associationIds: ["san-marino"], includeLowerDivisions: false, legs: 2 });
+    const cup = pack.domesticCompetitions?.find((entry) =>
+      entry.id === "san-marino-coppa-titano-2026-27"
+    )!;
+    expect(cup).toBeDefined();
+    expect(pack.leagues).toHaveLength(1);
+    expect(pack.clubs).toHaveLength(16);
+    expect(cup.entrantClubIds).toHaveLength(15);
+    expect(new Set(cup.entrantClubIds).size).toBe(15);
+    expect(cup.knownEntrantCount).toBe(15);
+    expect(cup.researchLevel).toBe("draw-and-dates");
+    expect(cup.cupRules?.fixedPairingsByRound?.[0]).toHaveLength(7);
+    expect(cup.cupRules?.fixedPairingsByRound?.[1]).toHaveLength(4);
+    expect(cup.cupRules?.winnerQualification).toMatchObject({
+      competition: "uecl", stage: "Q1", season: "2027/28"
+    });
+    expect(cup.cupRules?.rounds[0]).toMatchObject({
+      name: "Round of 16",
+      dates: ["2026-09-08", "2026-09-08", "2026-09-08", "2026-09-08", "2026-09-09", "2026-09-09", "2026-09-09"],
+      secondLegDates: ["2026-10-27", "2026-10-28", "2026-10-28", "2026-10-27", "2026-10-27", "2026-10-28", "2026-10-28"],
+      twoLegged: true
+    });
+    expect(cup.cupRules?.rounds[1]).toMatchObject({
+      name: "Quarter-finals",
+      dates: Array(4).fill("2026-11-25"),
+      secondLegDates: Array(4).fill("2026-12-09"),
+      twoLegged: true
+    });
+    expect(() => validateDataPack(pack)).not.toThrow();
+
+    const world = createWorldFromDataPack(pack, 229);
+    const firstRound = world.fixtures.filter((fixture) =>
+      fixture.competitionId === cup.id && fixture.stage === "Round of 16"
+    );
+    expect(firstRound).toHaveLength(14);
+    expect(firstRound.filter((fixture) => fixture.leg === 1).map((fixture) => fixture.date)).toEqual([
+      "2026-09-08", "2026-09-08", "2026-09-08", "2026-09-08",
+      "2026-09-09", "2026-09-09", "2026-09-09"
+    ]);
+    expect(firstRound.filter((fixture) => fixture.leg === 2).map((fixture) => fixture.date)).toEqual([
+      "2026-10-27", "2026-10-28", "2026-10-28", "2026-10-27",
+      "2026-10-27", "2026-10-28", "2026-10-28"
+    ]);
+
+    const actualWinners = new Set([
+      "SS Cosmos", "FC Domagnano", "SP Tre Fiori", "SP Tre Penne",
+      "SS Pennarossa", "SS Folgore", "SS Virtus"
+    ]);
+    for (const fixture of firstRound) {
+      fixture.status = "played";
+      if (fixture.leg === 1) {
+        const homeName = world.clubs.find((club) => club.id === fixture.homeClubId)?.name;
+        const homeWins = homeName ? actualWinners.has(homeName) : false;
+        fixture.homeGoals = homeWins ? 1 : 0;
+        fixture.awayGoals = homeWins ? 0 : 1;
+      } else {
+        fixture.homeGoals = 0;
+        fixture.awayGoals = 0;
+      }
+    }
+    advanceOneDay(world);
+    const quarterFinals = world.fixtures.filter((fixture) =>
+      fixture.competitionId === cup.id && fixture.stage === "Quarter-finals"
+    );
+    expect(quarterFinals).toHaveLength(8);
+    expect(quarterFinals.filter((fixture) => fixture.leg === 1).map((fixture) => [
+      world.clubs.find((club) => club.id === fixture.homeClubId)?.name,
+      world.clubs.find((club) => club.id === fixture.awayClubId)?.name
+    ])).toEqual([
+      ["FC Domagnano", "SP Tre Fiori"],
+      ["SP La Fiorita", "SS Cosmos"],
+      ["SP Tre Penne", "SS Pennarossa"],
+      ["SS Folgore", "SS Virtus"]
+    ]);
+    expect(quarterFinals.filter((fixture) => fixture.leg === 1).every((fixture) =>
+      fixture.date === "2026-11-25"
+    )).toBe(true);
+    expect(quarterFinals.filter((fixture) => fixture.leg === 2).every((fixture) =>
+      fixture.date === "2026-12-09"
+    )).toBe(true);
+    expect(world.fixtures.some((fixture) =>
+      fixture.competitionId === cup.id && fixture.stage === "Semi-finals"
+    )).toBe(false);
+  });
+
   it("creates a playable Liechtenstein Cup-only data pack with 18 distinct entrants", () => {
     const pack = createCatalogDataPack({
       associationIds: ["liechtenstein"],
