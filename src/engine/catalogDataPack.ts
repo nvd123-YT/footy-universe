@@ -809,7 +809,7 @@ export function createCatalogDataPack(options: CatalogBuildOptions): WorldDataPa
       missingData: [
         "The preliminary phase has 36 entrants and 18 winners; its complete club list, qualifying rounds and results are not yet imported.",
         "The 16 October 2026–19 October 2026 First Round results are not loaded as historical results; simulated results may differ, so the published later draws are reused only when the simulated winners match the published qualifiers.",
-        "The 2027/28 UEFA Europa League cup-winner entry stage has not yet been reconciled against the final UEFA access-list adjustments."
+        "The Bulgarian Cup winner is assigned to the UEFA Europa League Q1 base route for 2027/28 under the current rank-30 access list; final titleholder and European Performance Spot rebalancing can still alter the allocation."
       ],
       cupRules: {
         rounds: [
@@ -830,6 +830,10 @@ export function createCatalogDataPack(options: CatalogBuildOptions): WorldDataPa
         },
         fixedWinnerPairingsByRound: {
           2: [[2, 6], [5, 7], [4, 0], [3, 1]]
+        },
+        winnerQualification: {
+          competition: "uel", stage: "Q1", season: "2027/28",
+          source: "https://fortheleague.com/rankings/places"
         },
         source: bulgarianCupSource
       }
