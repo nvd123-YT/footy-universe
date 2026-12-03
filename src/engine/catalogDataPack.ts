@@ -4,7 +4,7 @@ import liechtensteinCupCatalog from "../../data/catalog/liechtenstein-cup-2026-2
 import type { ClubDataEntry, CompetitionDataEntry, CupRulesDefinition, LeagueDataEntry, WorldDataPack } from "../domain/types";
 import { getDomesticLeagueFormat } from "../data/domesticLeagueFormats";
 import { ASSOCIATIONS } from "../data/associations";
-import { NATIONAL_CUP_BY_ASSOCIATION, NATIONAL_CUP_RESEARCH, nationalCupDataGaps, assertEveryAssociationHasACup } from "../data/nationalCupResearch";
+import { NATIONAL_CUP_BY_ASSOCIATION, nationalCupDataGaps, assertEveryAssociationHasACup } from "../data/nationalCupResearch";
 import { getUefaAssociationRoutes, UEFA_REGULATION_SOURCES } from "../data/uefaAccessList2027_28";
 
 type CatalogClub = { id: string; name: string };
@@ -153,7 +153,7 @@ export function summarizeCatalogSelection(options: CatalogBuildOptions): Catalog
     nationalCupCount: options.associationIds.length,
     researchedCupCount: options.associationIds.filter((id) => NATIONAL_CUP_BY_ASSOCIATION[id]?.level === "complete-format").length,
     incompleteCupCount: options.associationIds.filter((id) => (NATIONAL_CUP_BY_ASSOCIATION[id]?.missingData.length ?? 1) > 0).length,
-    provisionalCupCount: options.associationIds.filter((id) => !["england", "germany", "italy", "liechtenstein"].includes(id)).length,
+    provisionalCupCount: options.associationIds.filter((id) => NATIONAL_CUP_BY_ASSOCIATION[id]?.level !== "complete-format").length,
     provisionalCupAssociationIds: options.associationIds.filter((id) => NATIONAL_CUP_BY_ASSOCIATION[id]?.level !== "complete-format"),
     cupResearchRows: options.associationIds.map((associationId) => {
       const cup = NATIONAL_CUP_BY_ASSOCIATION[associationId];
