@@ -37,6 +37,8 @@ export interface CupRulesDefinition {
   fixedPairingsByRound?: Record<number, Array<[string, string]>>;
   /** Pairs winners by zero-based fixture index from the immediately preceding round. */
   fixedWinnerPairingsByRound?: Record<number, Array<[number, number]>>;
+  /** For two-leg ties, choose by match points, then total goal difference, then penalties. */
+  twoLeggedDecision?: "aggregate-goals" | "match-points-then-goal-difference";
   source?: string;
   winnerQualification?: { competition: "uecl" | "uel" | "ucl"; stage: string; season: string; source: string };
 }
