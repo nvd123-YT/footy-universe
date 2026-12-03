@@ -371,7 +371,22 @@ export function createCatalogDataPack(options: CatalogBuildOptions): WorldDataPa
     "TSC Bačka Topola": "FK TSC",
     "Crvena zvezda": "Red Star Belgrade",
     "Javor": "FK Javor Matis",
-    "Javor Matis": "FK Javor Matis"
+    "Javor Matis": "FK Javor Matis",
+    "Silex": "FC Sileks",
+    "Vardar": "FC Vardar",
+    "Struga Trim Lum": "FC Struga-Trim-Lum",
+    "Struga TL": "FC Struga-Trim-Lum",
+    "Tikvesh 1930": "GFC Tikvesh 1930 Kavadarci",
+    "Tikvesh": "GFC Tikvesh 1930 Kavadarci",
+    "Aresimi 1973": "FC Aresimi 1973",
+    "Arsimi": "FC Aresimi 1973",
+    "Bashkimi 1947": "FK Bashkimi 1947 Kumanovo",
+    "Bashkimi": "FK Bashkimi 1947 Kumanovo",
+    "Bregalnitsa 2008": "FC Bregalnica 2008",
+    "Bregalnica": "FC Bregalnica 2008",
+    "Skopje": "FC Skopje",
+    "Shkendija 77 Arachinovo": "FC Shkendija Arachinovo 77",
+    "Shkëndija Aračinovo": "FC Shkendija Arachinovo 77"
   };
 
   function addCupEntrant(associationId: string, requestedName: string): string {
@@ -1179,6 +1194,113 @@ export function createCatalogDataPack(options: CatalogBuildOptions): WorldDataPa
       }
     });
   }
+
+  // Macedonia Cup 2026/27: 15 Round-of-32 ties plus defending holders Sileks
+  // advancing directly to the Round of 16. FFM later confirmed the precise
+  // dates/results through the Round of 16; future quarter-final details remain open.
+  const macedoniaCupRound32Pairs: Array<[string, string]> = [
+    ["Ovche Pole Sveti Nikole", "Vardar"],
+    ["Pobeda Valandovo", "Struga Trim Lum"],
+    ["Kroshu Sport Bitola", "Tikvesh 1930"],
+    ["Mogila 2023", "Aresimi 1973"],
+    ["BVK Konjari", "Bashkimi 1947"],
+    ["Studenichani", "Pelister"],
+    ["Venets Negotino", "AP Brera Strumica"],
+    ["Vllaznimi Junior", "Makedonija GP 1932"],
+    ["Vardar Negotino", "Rabotnicki"],
+    ["Kamenica Sasa", "Shkupi 1927"],
+    ["Teteks 1953", "Bregalnitsa 2008"],
+    ["Kozhuf Gevgelija", "Skopje"],
+    ["Detonit Plachkovica", "Shkendija 77 Arachinovo"],
+    ["Novaci 2005", "Ohrid Lychnidos"],
+    ["Osogovo", "Belasica"]
+  ];
+  const macedoniaCupRound16Pairs: Array<[string, string]> = [
+    ["Skopje", "Novaci 2005"],
+    ["Struga Trim Lum", "Belasica"],
+    ["AP Brera Strumica", "Aresimi 1973"],
+    ["Vardar", "Tikvesh 1930"],
+    ["Pelister", "Silex"],
+    ["Rabotnicki", "Kamenica Sasa"],
+    ["Makedonija GP 1932", "Bregalnitsa 2008"],
+    ["Bashkimi 1947", "Shkendija 77 Arachinovo"]
+  ];
+  const macedoniaCupEntrants = [...new Set([
+    ...macedoniaCupRound32Pairs.flat(),
+    "Silex"
+  ])];
+  if (macedoniaCupEntrants.length !== 31 ||
+    macedoniaCupRound32Pairs.length !== 15 ||
+    macedoniaCupRound16Pairs.length !== 8) {
+    throw new Error("The 2026/27 Macedonia Cup must have 15 Round-of-32 ties and the 2025/26 cup holder entering the Round of 16.");
+  }
+  const macedoniaCupClubIds = new Map(macedoniaCupEntrants.map((name) =>
+    [name, addCupEntrant("north-macedonia", name)]
+  ));
+  const macedoniaRound32Dates = [
+    "2026-09-03", "2026-09-02", "2026-10-06", "2026-09-24",
+    "2026-09-09", "2026-09-02", "2026-09-02", "2026-09-02",
+    "2026-10-14", "2026-09-09", "2026-09-09", "2026-09-09",
+    "2026-09-09", "2026-09-09", "2026-09-09"
+  ];
+  const macedoniaRound16Dates = [
+    "2026-10-28", "2026-10-28", "2026-11-25", "2026-10-28",
+    "2026-10-28", "2026-10-28", "2026-10-28", "2026-10-28"
+  ];
+  const macedoniaRound32Source = "https://www.ffm.mk/en/utvrden-rasporedot-i-parovite-za-1-16-finaleto-vo-kupot-na-makedonija/";
+  const macedoniaRound16Source = "https://www.ffm.mk/en/izvleceni-osminafinalnite-dvojki-vo-kupot-na-makedonija/";
+  const macedoniaMatchCentreSource = "https://www.ffm.mk/en/natprevaruvanje/kup-na-rm-26-27/";
+  for (const [url, title] of [
+    [macedoniaRound32Source, "FFM — 2026/27 Macedonia Cup Round-of-32 draw, dates and one-match rules"],
+    [macedoniaRound16Source, "FFM — 2026/27 Macedonia Cup Round-of-16 draw and dates"],
+    [macedoniaMatchCentreSource, "FFM — official 2026/27 Macedonia Cup match centre and match dates"]
+  ]) {
+    sourceByUrl.set(url, { title, url, accessed: top.generatedAt });
+  }
+  domesticCompetitions.push({
+    id: "north-macedonia-cup-2026-27",
+    name: "Macedonia Cup",
+    shortName: "Macedonia Cup",
+    kind: "cup",
+    associationId: "north-macedonia",
+    season: "2026/27",
+    calendarType: "split-season",
+    format: "31 entrants · 15 single-match Round-of-32 ties · holders Sileks enter directly in the Round of 16 · all ties decided by penalties if level after 90 minutes",
+    entrantClubIds: macedoniaCupEntrants.map((name) => macedoniaCupClubIds.get(name)!),
+    source: macedoniaRound32Source,
+    verification: "verified",
+    researchLevel: "complete-format",
+    knownEntrantCount: 31,
+    missingData: [
+      "The federation's published 31-club national field, all 15 Round-of-32 ties and all eight Round-of-16 pairings/date assignments are loaded. Quarter-final draw, later round dates and pairings had not been published in the 3 December 2026 source snapshot.",
+      "Historical 2026/27 scores, including the Round-of-32 and Round-of-16 results and the 5–4 penalties outcome in Makedonija GP–Bregalnica, are visible in the FFM match centre but are not preloaded into a new save; matches are replayed by the simulator.",
+      "The cup-winner UEFA route is not hard-coded because the available access-list row gives the association's aggregate 2027/28 qualifying allocation but does not independently identify which qualifying slot is allocated specifically to the cup winner."
+    ],
+    cupRules: {
+      rounds: [
+        {
+          name: "Round of 32",
+          dates: macedoniaRound32Dates
+        },
+        {
+          name: "Round of 16",
+          dates: macedoniaRound16Dates
+        }
+      ],
+      entryRoundByClub: Object.fromEntries(macedoniaCupEntrants.map((name) => [
+        macedoniaCupClubIds.get(name)!, name === "Silex" ? 1 : 0
+      ])),
+      fixedPairingsByRound: {
+        0: macedoniaCupRound32Pairs.map(([home, away]) =>
+          [macedoniaCupClubIds.get(home)!, macedoniaCupClubIds.get(away)!] as [string, string]
+        ),
+        1: macedoniaCupRound16Pairs.map(([home, away]) =>
+          [macedoniaCupClubIds.get(home)!, macedoniaCupClubIds.get(away)!] as [string, string]
+        )
+      },
+      source: macedoniaRound32Source
+    }
+  });
 
     // Coppa Titano 2026/27: 14 clubs play a two-legged Round of 16;
   // holders La Fiorita enter directly in the two-legged quarter-finals.
