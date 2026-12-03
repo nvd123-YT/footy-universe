@@ -155,7 +155,7 @@ The world can be created directly from the builder, or the data pack can be expo
 
 ### National cup identities for all 55 associations
 
-The repository now includes `src/data/nationalCupResearch.ts`, with the real men's national-cup name, season/calendar basis, source type and URL, a research level, known entrant totals where found, evidence notes, and explicit missing-data items for every UEFA association. Current register levels: 20 entries have format-level research; 16 have draw/calendar evidence; 8 have partial-format evidence; 10 are confirmed as active competitions but lack full rules; 1 (Finland) currently has only a name-level record and needs primary-source research. "Format-level research" does not mean the entrant names, exact draw and result archive have all been imported.
+The repository now includes `src/data/nationalCupResearch.ts`, with the real men's national-cup name, season/calendar basis, source type and URL, a research level, known entrant totals where found, evidence notes, and explicit missing-data items for every UEFA association. Current register levels: 20 entries have format-level research; 17 have draw/calendar evidence; 8 have partial-format evidence; 10 are confirmed as active competitions but lack full rules; none are name-only. "Format-level research" does not mean the entrant names, exact draw and result archive have all been imported.
 
 The World Builder creates named competition records for every selected association. Where the real entrant list and round rules are not imported, the record remains research-only with zero entrants and no fixtures. It does **not** generate arbitrary "National Cup" brackets, pick league clubs as fake entrants, or give a synthetic winner a UEFA place.
 
