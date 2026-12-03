@@ -3234,6 +3234,221 @@
       ]
     },
     {
+      "associationId": "slovenia",
+      "name": "2. SNL",
+      "tier": 2,
+      "season": "2026/27",
+      "expectedTeams": 16,
+      "actualTeams": 16,
+      "status": "official-federation",
+      "sourceUrl": "https://www.nzs.si/podrocja/novinarji/novice/io-nzs-potrdil-sestavo-clanskih-lig-za-sezono-202627-377793",
+      "verificationSourceUrl": "https://www.nzs.si/podrocja/novinarji/novice/io-nzs-potrdil-sestavo-clanskih-lig-za-sezono-202627-377793",
+      "clubs": [
+        {
+          "id": "slovenia-nd-primorje",
+          "name": "ND Primorje"
+        },
+        {
+          "id": "slovenia-nk-triglav-kranj",
+          "name": "NK Triglav Kranj"
+        },
+        {
+          "id": "slovenia-nd-beltinci",
+          "name": "ND Beltinci"
+        },
+        {
+          "id": "slovenia-nk-tabor-sezana",
+          "name": "NK Tabor Sežana"
+        },
+        {
+          "id": "slovenia-nk-bistrica-iz-slovenske-bistrice",
+          "name": "NK Bistrica iz Slovenske Bistrice"
+        },
+        {
+          "id": "slovenia-nd-dravinja",
+          "name": "ND Dravinja"
+        },
+        {
+          "id": "slovenia-nk-rudar-velenje",
+          "name": "NK Rudar Velenje"
+        },
+        {
+          "id": "slovenia-nd-bilje",
+          "name": "ND Bilje"
+        },
+        {
+          "id": "slovenia-nk-jadran-dekani",
+          "name": "NK Jadran Dekani"
+        },
+        {
+          "id": "slovenia-nd-slovan",
+          "name": "ND Slovan"
+        },
+        {
+          "id": "slovenia-nk-krka",
+          "name": "NK Krka"
+        },
+        {
+          "id": "slovenia-nd-ilirija-1911",
+          "name": "ND Ilirija 1911"
+        },
+        {
+          "id": "slovenia-nk-krsko",
+          "name": "NK Krško"
+        },
+        {
+          "id": "slovenia-sd-jesenice",
+          "name": "ŠD Jesenice"
+        },
+        {
+          "id": "slovenia-nk-brezice-1919",
+          "name": "NK Brežice 1919"
+        },
+        {
+          "id": "slovenia-nk-vrhnika",
+          "name": "NK Vrhnika"
+        }
+      ]
+    },
+    {
+      "associationId": "slovenia",
+      "name": "3. SNL East",
+      "tier": 3,
+      "season": "2026/27",
+      "expectedTeams": 14,
+      "actualTeams": 14,
+      "status": "official-federation",
+      "sourceUrl": "https://www.nzs.si/podrocja/novinarji/novice/io-nzs-potrdil-sestavo-clanskih-lig-za-sezono-202627-377793",
+      "verificationSourceUrl": "https://www.nzs.si/podrocja/novinarji/novice/io-nzs-potrdil-sestavo-clanskih-lig-za-sezono-202627-377793",
+      "clubs": [
+        {
+          "id": "slovenia-sd-videm-pri-ptuju",
+          "name": "ŠD Videm pri Ptuju"
+        },
+        {
+          "id": "slovenia-dns-prevalje",
+          "name": "DNŠ Prevalje"
+        },
+        {
+          "id": "slovenia-nk-carda-martjanci",
+          "name": "NK Čarda Martjanci"
+        },
+        {
+          "id": "slovenia-knk-fuzinar-socialno-podjetje",
+          "name": "KNK Fužinar, socialno podjetje"
+        },
+        {
+          "id": "slovenia-sd-hajdina",
+          "name": "ŠD Hajdina"
+        },
+        {
+          "id": "slovenia-sd-ns-zavrc",
+          "name": "ŠD NŠ Zavrč"
+        },
+        {
+          "id": "slovenia-sd-smartno-ob-paki",
+          "name": "ŠD Šmartno ob Paki"
+        },
+        {
+          "id": "slovenia-nk-podvinci",
+          "name": "NK Podvinci"
+        },
+        {
+          "id": "slovenia-nk-race",
+          "name": "NK Rače"
+        },
+        {
+          "id": "slovenia-nk-ljutomer",
+          "name": "NK Ljutomer"
+        },
+        {
+          "id": "slovenia-nk-dobrovce",
+          "name": "NK Dobrovce"
+        },
+        {
+          "id": "slovenia-nk-sampion",
+          "name": "NK Šampion"
+        },
+        {
+          "id": "slovenia-nk-odranci",
+          "name": "NK Odranci"
+        },
+        {
+          "id": "slovenia-nk-ormoz",
+          "name": "NK Ormož"
+        }
+      ]
+    },
+    {
+      "associationId": "slovenia",
+      "name": "3. SNL West",
+      "tier": 3,
+      "season": "2026/27",
+      "expectedTeams": 14,
+      "actualTeams": 14,
+      "status": "official-federation",
+      "sourceUrl": "https://www.nzs.si/podrocja/novinarji/novice/io-nzs-potrdil-sestavo-clanskih-lig-za-sezono-202627-377793",
+      "verificationSourceUrl": "https://www.nzs.si/podrocja/novinarji/novice/io-nzs-potrdil-sestavo-clanskih-lig-za-sezono-202627-377793",
+      "clubs": [
+        {
+          "id": "slovenia-sd-sencur",
+          "name": "ŠD Šenčur"
+        },
+        {
+          "id": "slovenia-sd-dob",
+          "name": "ŠD Dob"
+        },
+        {
+          "id": "slovenia-nk-tolmin",
+          "name": "NK Tolmin"
+        },
+        {
+          "id": "slovenia-nk-izola",
+          "name": "NK Izola"
+        },
+        {
+          "id": "slovenia-nk-rudar-trbovlje",
+          "name": "NK Rudar Trbovlje"
+        },
+        {
+          "id": "slovenia-nk-lesce",
+          "name": "NK Lesce"
+        },
+        {
+          "id": "slovenia-nk-ib-1975-ljubljana",
+          "name": "NK IB 1975 Ljubljana"
+        },
+        {
+          "id": "slovenia-nk-skofja-loka",
+          "name": "NK Škofja Loka"
+        },
+        {
+          "id": "slovenia-nk-ziri",
+          "name": "NK Žiri"
+        },
+        {
+          "id": "slovenia-nk-vipava",
+          "name": "NK Vipava"
+        },
+        {
+          "id": "slovenia-nk-svoboda-ljubljana",
+          "name": "NK Svoboda Ljubljana"
+        },
+        {
+          "id": "slovenia-nd-idrija",
+          "name": "ND Idrija"
+        },
+        {
+          "id": "slovenia-nk-litija",
+          "name": "NK Litija"
+        },
+        {
+          "id": "slovenia-nd-adria",
+          "name": "ND Adria"
+        }
+      ]
+    },
+    {
       "associationId": "spain",
       "name": "Segunda División",
       "tier": 2,
@@ -4056,6 +4271,11 @@
       "title": "Yalla Sport — Bulgaria Second Professional League 2026/27 club list (API-Football data)",
       "url": "https://yallasport.com/en/league/second-league-173?season=2026",
       "accessed": "2026-12-03"
+    },
+    {
+      "title": "NZS — Official 2026/27 Slovenian senior league composition (1. SNL, 2. SNL, 3. SNL East and West)",
+      "url": "https://www.nzs.si/podrocja/novinarji/novice/io-nzs-potrdil-sestavo-clanskih-lig-za-sezono-202627-377793",
+      "accessed": "2026-12-03"
     }
   ],
   "coverage": {
@@ -4068,10 +4288,10 @@
       "gibraltar",
       "san-marino"
     ],
-    "associationsWithAtLeastOneLowerDivisionRoster": 15,
-    "associationsWithLowerTierStructuresNotYetCatalogued": 37,
-    "lowerDivisionRosters": 46,
-    "lowerDivisionClubIdentities": 856,
+    "associationsWithAtLeastOneLowerDivisionRoster": 16,
+    "associationsWithLowerTierStructuresNotYetCatalogued": 36,
+    "lowerDivisionRosters": 49,
+    "lowerDivisionClubIdentities": 900,
     "rosteredAssociations": [
       "austria",
       "bulgaria",
@@ -4086,9 +4306,10 @@
       "portugal",
       "romania",
       "scotland",
+      "slovenia",
       "spain",
       "switzerland"
     ],
-    "methodNote": "Gibraltar and San Marino are single-tier men's league systems and are not missing lower divisions. Liechtenstein is cup-only and has no domestic league. Of the remaining 52 league systems with lower tiers, 15 have at least one lower-division roster represented here and 37 still need lower-tier roster imports. The 15 represented systems may still have additional tiers missing."
+    "methodNote": "Gibraltar and San Marino are single-tier men's league systems and are not missing lower divisions. Liechtenstein is cup-only and has no domestic league. Of the 52 multi-tier league systems, 16 have at least one lower-division roster represented here and 36 still need lower-tier roster imports. The represented systems may still have additional tiers missing."
   }
 }
