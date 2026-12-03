@@ -133,10 +133,10 @@ function calendarFor(entry: CatalogDivision, isLower: boolean): "calendar-year" 
   if (isLower) {
     const topEntry = topByAssociation.get(entry.associationId);
     return topEntry?.calendarType ??
-      getDomesticLeagueFormat(entry.associationId, topEntry?.clubs.length ?? -1)?.calendarType ??
+      getDomesticLeagueFormat(entry.associationId, topEntry?.clubs.length ?? -1, topEntry?.tier)?.calendarType ??
       "split-season";
   }
-  return getDomesticLeagueFormat(entry.associationId, entry.clubs.length)?.calendarType ?? "split-season";
+  return getDomesticLeagueFormat(entry.associationId, entry.clubs.length, entry.tier)?.calendarType ?? "split-season";
 }
 
 export function summarizeCatalogSelection(options: CatalogBuildOptions): CatalogBuildSummary {
@@ -155,13 +155,13 @@ export function summarizeCatalogSelection(options: CatalogBuildOptions): Catalog
     calendarYearLeagues: divisions.filter(({ entry, isLower }) => calendarFor(entry, isLower) === "calendar-year").length,
     splitSeasonLeagues: divisions.filter(({ entry, isLower }) => calendarFor(entry, isLower) === "split-season").length,
     provisionalLeagues: divisions.length,
-    profiledLeagues: divisions.filter(({ entry }) => Boolean(getDomesticLeagueFormat(entry.associationId, entry.clubs.length))).length,
-    unprofiledLeagues: divisions.filter(({ entry }) => !getDomesticLeagueFormat(entry.associationId, entry.clubs.length)).length,
-    verifiedFormatDivisions: divisions.filter(({ entry }) => getDomesticLeagueFormat(entry.associationId, entry.clubs.length)?.formatVerification === "verified").length,
-    provisionalFormatDivisions: divisions.filter(({ entry }) => getDomesticLeagueFormat(entry.associationId, entry.clubs.length)?.formatVerification === "provisional").length,
-    unprofiledFormatDivisions: divisions.filter(({ entry }) => !getDomesticLeagueFormat(entry.associationId, entry.clubs.length)).length,
+    profiledLeagues: divisions.filter(({ entry }) => Boolean(getDomesticLeagueFormat(entry.associationId, entry.clubs.length, entry.tier))).length,
+    unprofiledLeagues: divisions.filter(({ entry }) => !getDomesticLeagueFormat(entry.associationId, entry.clubs.length, entry.tier)).length,
+    verifiedFormatDivisions: divisions.filter(({ entry }) => getDomesticLeagueFormat(entry.associationId, entry.clubs.length, entry.tier)?.formatVerification === "verified").length,
+    provisionalFormatDivisions: divisions.filter(({ entry }) => getDomesticLeagueFormat(entry.associationId, entry.clubs.length, entry.tier)?.formatVerification === "provisional").length,
+    unprofiledFormatDivisions: divisions.filter(({ entry }) => !getDomesticLeagueFormat(entry.associationId, entry.clubs.length, entry.tier)).length,
     formatAuditRows: divisions.map(({ entry }) => {
-      const profile = getDomesticLeagueFormat(entry.associationId, entry.clubs.length);
+      const profile = getDomesticLeagueFormat(entry.associationId, entry.clubs.length, entry.tier);
       return {
         associationId: entry.associationId,
         associationName: ASSOCIATIONS.find((association) => association.id === entry.associationId)?.name ?? entry.associationId,
@@ -173,7 +173,7 @@ export function summarizeCatalogSelection(options: CatalogBuildOptions): Catalog
         notes: profile?.notes ?? ["No matching sourced format profile; this division currently uses the generic selected round-robin assumption."]
       };
     }),
-    profiledAssociations: [...new Set(divisions.filter(({ entry }) => getDomesticLeagueFormat(entry.associationId, entry.clubs.length)).map(({ entry }) => entry.associationId))],
+    profiledAssociations: [...new Set(divisions.filter(({ entry }) => getDomesticLeagueFormat(entry.associationId, entry.clubs.length, entry.tier)).map(({ entry }) => entry.associationId))],
     cupEntrantCount: options.associationIds.includes("liechtenstein") ? liechtensteinCup.entrants.length : 0,
     cupOnlyClubCount: options.associationIds.includes("liechtenstein")
       ? liechtensteinCup.entrants.filter((name) => !divisions.some(({ entry }) => entry.clubs.some((club) =>
@@ -322,8 +322,8 @@ export function createCatalogDataPack(options: CatalogBuildOptions): WorldDataPa
       url: entry.sourceUrl,
       accessed: top.generatedAt
     });
-    if (getDomesticLeagueFormat(entry.associationId, entry.clubs.length)) {
-      const profile = getDomesticLeagueFormat(entry.associationId, entry.clubs.length)!;
+    if (getDomesticLeagueFormat(entry.associationId, entry.clubs.length, entry.tier)) {
+      const profile = getDomesticLeagueFormat(entry.associationId, entry.clubs.length, entry.tier)!;
       sourceByUrl.set(profile.formatSource, { title: `Competition format — ${divisionName(entry)}`, url: profile.formatSource, accessed: top.generatedAt });
     }
     if (entry.verificationSourceUrl) sourceByUrl.set(entry.verificationSourceUrl, {
@@ -877,7 +877,7 @@ export function createCatalogDataPack(options: CatalogBuildOptions): WorldDataPa
     const calendarType = calendarFor(entry, isLower);
     const season = seasonFor(calendarType);
     const dates = datesFor(calendarType);
-    const formatProfile = getDomesticLeagueFormat(entry.associationId, entry.clubs.length);
+    const formatProfile = getDomesticLeagueFormat(entry.associationId, entry.clubs.length, entry.tier);
     const legs = formatProfile?.regularLegs ?? options.legs;
     const hasSplitFormat = Boolean(formatProfile && formatProfile.splitGroupSizes.length > 0);
     const leagueId = `${entry.associationId}-tier-${entry.tier}-${slug(divisionName(entry))}`;
