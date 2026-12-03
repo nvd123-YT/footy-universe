@@ -268,6 +268,7 @@ export function createCatalogDataPack(options: CatalogBuildOptions): WorldDataPa
       splitGroupNames: formatProfile?.splitGroupNames,
       splitGroupLegs: formatProfile?.splitGroupLegs,
       splitPointsPolicy: formatProfile?.splitPointsPolicy,
+      splitGroupPointsPolicies: formatProfile?.splitGroupPointsPolicies,
       splitGoalDifferencePolicy: formatProfile?.splitGoalDifferencePolicy,
       splitGroupHomeTargets: formatProfile?.splitGroupHomeTargets,
       placementPlayoff: formatProfile?.placementPlayoff,
@@ -278,8 +279,8 @@ export function createCatalogDataPack(options: CatalogBuildOptions): WorldDataPa
       promotionPlaces: 0,
       relegationPlaces: 0,
       playoffPlaces: 0,
-      seasonStart: dates.start,
-      seasonEnd: dates.end,
+      seasonStart: formatProfile?.seasonStart ?? dates.start,
+      seasonEnd: formatProfile?.seasonEnd ?? dates.end,
       verification: "provisional",
       source: entry.sourceUrl,
       season,
@@ -299,7 +300,7 @@ export function createCatalogDataPack(options: CatalogBuildOptions): WorldDataPa
   const hasSplitSeason = leagues.some((league) => league.calendarType === "split-season") || domesticCompetitions.some((competition) => competition.calendarType === "split-season");
   const assumptions = [
     `${leagues.filter((league) => !league.splitGroups).length} unprofiled divisions use the selected ${options.legs}-meeting round-robin baseline; ${leagues.filter((league) => league.splitGroups).length} top flights use a researched country-specific phase profile where one is available.`,
-    "Every generated league roster remains provisional. Where a country-specific format profile exists, its sourced split and points policy is applied, but lower-division formats and national promotion/relegation remain unverified.",
+    "Every generated league roster remains provisional. Where a country-specific format profile exists, its sourced split, per-group points policy and home allocation are applied; only profiles explicitly marked verified are presented as verified format rules. Lower-division formats and national promotion/relegation remain unverified.",
     "Calendar-year divisions use a provisional 1 March 2026 to 30 November 2026 season window; split-season divisions use 1 August 2026 to 31 May 2027.",
     "Lower divisions inherit their association's top-flight calendar and season label where the lower-division catalogue does not specify one.",
     "Promotion, relegation, domestic cups, mid-season splits and country-specific play-offs are not activated by this first-pass builder.",
