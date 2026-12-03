@@ -150,7 +150,7 @@ export default function WorldBuilderPage({ onCreateWorld }: WorldBuilderPageProp
       <div className="builder-cup-coverage">
         <div className="eyebrow">NATIONAL CUP RESEARCH · ALL UEFA ASSOCIATIONS</div>
         <strong>{summary.nationalCupCount} of {summary.associationCount} selected associations have a named national cup record.</strong>
-        <span>{summary.researchedCupCount} cup entries have a researched competition format or official draw/calendar evidence. This does not mean all entrants or rounds are loaded: the explicit gaps below are still outstanding. Where the actual club list is unavailable, the cup appears as a research-only record with no invented teams or fixtures.</span>
+        <span>Cup research levels: 20 have complete-format research, 14 have draw/date evidence, 9 have partial-format evidence, 11 have a confirmed competition identity but incomplete regulations, and 1 (Finland) is name-only. All 55 still have outstanding data gaps; those labels do not mean all entrants or rounds are loaded. Where the actual club list is unavailable, the cup appears as a research-only record with no invented teams or fixtures.</span>
         <small>{pack?.domesticCompetitions?.length ?? 0} cup competitions/records in this draft. England has both the FA Cup and EFL Cup; other additional league cups and regional cups still need separate cataloguing.</small>
         <details className="cup-research-details">
           <summary>Show all {summary.cupResearchRows.length} national cups, sources and missing data</summary>
@@ -169,7 +169,7 @@ export default function WorldBuilderPage({ onCreateWorld }: WorldBuilderPageProp
         </details>
       </div>
       {formatProfiles.length > 0 && <div className="builder-format-list">
-        <div className="eyebrow">RESEARCHED COUNTRY FORMATS APPLIED</div>
+        <div className="eyebrow">COUNTRY FORMAT PROFILES · APPLIED WHEN CLUB COUNT MATCHES</div>
         {formatProfiles.map((profile) => <div className="builder-format-row" key={profile.associationId}>
           <strong>{ASSOCIATIONS.find((association) => association.id === profile.associationId)?.name ?? profile.associationId}</strong>
           <span>{profile.expectedTeams} clubs · {profile.regularLegs} regular meetings · {profile.splitGroupSizes.length ? profile.splitGroupSizes.map((size, index) => `${profile.splitGroupNames[index]}: ${size} clubs / ${profile.splitGroupLegs[index] === 0 ? "seeded knockout play-off" : profile.splitGroupLegs[index] + " further meetings"}`).join(" · ") : "single-table format · no league split"}</span>
