@@ -475,10 +475,12 @@ Update this document whenever the research register changes.
 | Catalogue | Divisions | Club identities |
 |---|---:|---:|
 | UEFA top flights | 54 | 737 |
-| Selected lower divisions | 45 | 838 |
-| **Total currently catalogued** | **99** | **1575** |
+| Selected lower divisions | 46 | 856 |
+| **Total currently catalogued** | **100** | **1593**
 
-This is not a complete European pyramid. The 45 lower divisions cover only a selected set of systems, with heavy coverage in England and Italy and recent additions in Spain.
+This is not a complete European pyramid. The 46 lower divisions cover only a selected set of systems, with heavy coverage in England and Italy and recent additions in Spain and Bulgaria. Bulgaria's second-tier club list is still provisional because the roster source is secondary.
+
+Bulgaria's Second Professional Football League is now included as a tier-two division with 18 named clubs. BFU regulations confirm the 18-club structure and standard home-and-away autumn–spring round robin; the club-name snapshot is sourced from an API-Football-powered secondary listing and remains provisional until a full federation entrant list is found.
 
 ### Format verification totals
 
@@ -493,12 +495,13 @@ There are **29 league-format profiles** in `src/data/domesticLeagueFormats.ts`. 
 
 **The 62 unprofiled divisions are not using fully researched season formats.** Their schedule shape is a generic one-, two- or three-meeting round robin chosen in the builder. Dates are broad baseline windows, not official club-by-club fixture lists.
 
-### Verified-format divisions (32)
+### Verified-format divisions (33)
 
 - albania · Abissnet Superiore — tier 1, 10 clubs
 - austria · Austrian Bundesliga — tier 1, 12 clubs
 - belgium · Jupiler Pro League — tier 1, 18 clubs
 - bulgaria · First Professional Football League — tier 1, 14 clubs
+- bulgaria · Second Professional Football League — tier 2, 18 clubs
 - croatia · HNL — tier 1, 10 clubs
 - cyprus · Cyprus First Division — tier 1, 14 clubs
 - czechia · Chance Liga — tier 1, 16 clubs
