@@ -88,8 +88,10 @@ The current state is now:
 - Named 2026/27 rosters can be independently cross-checked in FootballDatabase for leagues with active season pages.
 - Several 2026/27 lists and formats are independently confirmed by official federation/league pages, including Albania, Austria, Cyprus, Czechia, Scotland, Serbia and Switzerland.
 - The previous 45-country paste list should not be used as the current to-do list.
-- Lower divisions are still far from complete. The catalog has 46 selected lower divisions/856 club identities across 15 associations. Gibraltar and San Marino are single-tier men's league systems, while Liechtenstein is cup-only. Of the 52 multi-tier league systems, 15 have at least one lower-tier roster represented and 37 still need lower-tier roster imports; even some represented systems remain incomplete below their top flight.
+- Lower divisions are still far from complete. The catalog has 49 selected lower divisions/900 club identities across 16 associations. Gibraltar and San Marino are single-tier men's league systems, while Liechtenstein is cup-only. Of the 52 multi-tier league systems, 16 have at least one lower-tier roster represented and 36 still need lower-tier roster imports; even some represented systems remain incomplete below their top flight.
 - All 55 national cup identities are now named and sourced; the remaining work is verifying eligible entrants, preliminary stages, draws, historical results and season-specific progression for most associations.
+
+Roster verification and league-format verification are deliberately separate. `aggregator-provisional` means that a club list is still derived from an aggregated roster feed and has not been independently checked against the first-party participant list; it does not mean the league or its existence is provisional. `formatVerification: provisional` means the league's actual rules or split/tiebreak mechanics are not yet fully confirmed. A verified club list does not mean the simulator has imported the official match-by-match fixture list.
 
 ### Remaining user-supplied data request
 
@@ -107,7 +109,7 @@ A named national cup record is now present for all 55 UEFA associations. The res
 
 ## Split-phase formats
 
-The 2026/27 league-format audit is recorded separately in [COMPETITION_FORMATS.md](COMPETITION_FORMATS.md). The simulator now has 30 tier-aware country/division format profiles: 33 of 100 divisions match verified profiles, five are provisional and 62 still use a generic selected round-robin baseline. Selected splits, points-carry rules and asymmetric home allocations are implemented, but not every promotion/relegation route or custom play-off.
+The 2026/27 league-format audit is recorded separately in [COMPETITION_FORMATS.md](COMPETITION_FORMATS.md). The simulator now has 30 tier-aware country/division format profiles: 33 of 103 divisions match verified profiles, five are provisional and 65 still use a generic selected round-robin baseline. Selected splits, points-carry rules and asymmetric home allocations are implemented, but not every promotion/relegation route or custom play-off.
 
 Verified format profiles determine the declared schedule shape and supported split phases, but do not imply that every official club-by-club fixture list has been imported. The implementation gaps and provisional profiles are itemized at the end of [COMPETITION_FORMATS.md](COMPETITION_FORMATS.md).
 
@@ -139,7 +141,7 @@ The user's pasted lists will be treated as a project data source and kept distin
 
 ## Catalogue world builder (implemented 2 December 2026)
 
-The application includes a **World Builder** that converts selected catalogue entries into a schema-version-1 `footy-universe-data-pack`. It can load any subset of the 54 top-flight association rosters and optionally all 46 lower-division rosters currently catalogued (737 top-flight club identities and 856 lower-division identities, 1,593 total). Lower-tier coverage is 15 associations populated, 37 multi-tier systems still awaiting lower-tier roster imports, two single-tier systems (Gibraltar and San Marino), and one cup-only association (Liechtenstein). It does not create placeholder league clubs.
+The application includes a **World Builder** that converts selected catalogue entries into a schema-version-1 `footy-universe-data-pack`. It can load any subset of the 54 top-flight association rosters and optionally all 49 lower-division rosters currently catalogued (737 top-flight club identities and 900 lower-division identities, 1,637 total). Lower-tier coverage is 16 associations populated, 36 multi-tier systems still awaiting lower-tier roster imports, two single-tier systems (Gibraltar and San Marino), and one cup-only association (Liechtenstein). It does not create placeholder league clubs.
 
 The builder offers one-, two-, three- or four-meeting round-robin schedules. Calendar-year top flights use a separate 2026 season clock from the 2026/27 autumn-to-spring leagues. Lower divisions inherit their association's top-flight calendar where their roster entry has no calendar field. The builder requires explicit acceptance of the following draft assumptions:
 
@@ -205,9 +207,9 @@ Sources:
 
 ## League-format and lower-division coverage audit (3 December 2026)
 
-The catalogue now contains 54 top flights/737 club identities and 46 selected lower divisions/856 club identities (100 divisions, 1,593 club identities total). The added lower-division datasets include both Primera Federación groups, all nine Italian Serie D groups, and all five Spanish Segunda Federación 2026/27 groups.
+The catalogue now contains 54 top flights/737 club identities and 49 selected lower divisions/900 club identities (103 divisions, 1,637 club identities total). The added lower-division datasets include both Primera Federación groups, all nine Italian Serie D groups, and all five Spanish Segunda Federación 2026/27 groups, and Slovenia's official 2. SNL plus 3. SNL East/West groups.
 
-The World Builder checks each division against 30 tier-aware league-format profiles by association, expected team count and (where required) tier. Across the full catalogue, 33 divisions match a verified profile, five match a provisional profile, and 62 have no matching profile and use the user-selected generic round-robin baseline. This is a format-profile audit, not a claim that all 100 divisions have accurate fixture lists. The exact names and countries are in `docs/MISSING_DATA_AUDIT.md`; the live World Builder exposes the same list and source links.
+The World Builder checks each division against 30 tier-aware league-format profiles by association, expected team count and (where required) tier. Across the full catalogue, 33 divisions match a verified profile, five match a provisional profile, and 65 have no matching profile and use the user-selected generic round-robin baseline. This is a format-profile audit, not a claim that all 103 divisions have accurate fixture lists. The exact names and countries are in `docs/MISSING_DATA_AUDIT.md`; the live World Builder exposes the same list and source links.
 
 New verified 2026/27 profiles now cover the English Premier League, German Bundesliga, Italian Serie A, Spanish La Liga and Spanish Segunda División. The league engine still generates its own round-robin pairings rather than loading each official matchday list; the Spanish second division's promotion play-off and lower-level routes are not yet simulated.
 
