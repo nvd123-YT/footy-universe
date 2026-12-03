@@ -390,7 +390,9 @@ describe("European catalogue world builder", () => {
       legs: 2
     });
     expect(pack.kind).toBe("footy-universe-data-pack");
-    expect(pack.clubs.length).toBe(138);
+    expect(pack.clubs.length).toBe(203);
+    expect(new Set(pack.clubs.map((club) => club.id)).size).toBe(pack.clubs.length);
+    expect(pack.clubs.filter((club) => club.cupOnly).length).toBe(31);
     expect(pack.leagues).toHaveLength(9);
     expect(pack.leagues.every((league) => league.calendarType === "split-season")).toBe(true);
     expect(pack.leagues.every((league) => league.season === "2026/27")).toBe(true);
