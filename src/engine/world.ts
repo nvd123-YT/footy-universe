@@ -150,8 +150,20 @@ export function validateDataPack(pack: WorldDataPack): void {
       if (league.placementPlayoff && (!Number.isInteger(league.placementPlayoff.groupIndex) || league.placementPlayoff.groupIndex < 0 || league.placementPlayoff.groupIndex >= league.splitGroups || sizes[league.placementPlayoff.groupIndex] !== 4)) {
         throw new Error("League placement play-off requires a four-club split group in " + league.name + ".");
       }
-      if (league.splitGroupHomeTargets && (league.splitGroupHomeTargets.length !== league.splitGroups || league.splitGroupHomeTargets.some((targets, index) => targets.length > 0 && (targets.length !== sizes[index] || targets.some((value) => !Number.isInteger(value) || value < 0) || targets.reduce((sum, value) => sum + value, 0) !== sizes[index] * (sizes[index] - 1) / 2))) {
-        throw new Error("Invalid split-group home allocations for " + league.name + ".");
+      if (league.splitGroupHomeTargets) {
+        if (league.splitGroupHomeTargets.length !== league.splitGroups) {
+          throw new Error("Invalid split-group home allocations for " + league.name + ".");
+        }
+        for (let index = 0; index < league.splitGroupHomeTargets.length; index++) {
+          const targets = league.splitGroupHomeTargets[index];
+          if (targets.length > 0 && (
+            targets.length !== sizes[index] ||
+            targets.some((value) => !Number.isInteger(value) || value < 0) ||
+            targets.reduce((sum, value) => sum + value, 0) !== sizes[index] * (sizes[index] - 1) / 2
+          )) {
+            throw new Error("Invalid split-group home allocations for " + league.name + ".");
+          }
+        }
       }
       if (league.splitGroupNames && (league.splitGroupNames.length !== league.splitGroups || new Set(league.splitGroupNames).size !== league.splitGroupNames.length)) {
         throw new Error("Split group names must be unique and match the groups in " + league.name + ".");
