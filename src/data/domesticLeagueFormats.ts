@@ -3,6 +3,7 @@ import type { SplitGoalDifferencePolicy, SplitPointsPolicy } from "../domain/typ
 export interface DomesticLeagueFormatProfile {
   associationId: string;
   expectedTeams: number;
+  calendarType?: "calendar-year" | "split-season";
   regularLegs: number;
   splitGroupSizes: number[];
   splitGroupNames: string[];
@@ -34,10 +35,54 @@ const sources = {
   scotland: "https://spfl.co.uk/league/premiership/table",
   switzerland: "https://www.sfl-org.ch/fileadmin/user_upload/www.sfl.ch/Downloads/Reglemente_de/statuten_spielbetrieb/SFL_Reglement_Spielbetrieb_01-07-2024.pdf",
   cyprus: "https://www.cfa.com.cy/images/DownloadsGr/%CE%A0%CF%81%CE%BF%CE%BA%CE%AE%CF%81%CF%85%CE%BE%CE%B7%20Cyprus%20League%20by%20Stoiximan.pdf",
-  greece: "https://www.foxbet.gr/338995/protathlima-elladas-stoiximan-super-league-2026-27"
+  greece: "https://www.foxbet.gr/338995/protathlima-elladas-stoiximan-super-league-2026-27",
+  wales: "https://faw.cymru/cymru-leagues/news/the-new-structure-how-the-novira-cymru-premier-will-work/",
+  finland: "https://www.veikkausliiga.com/veikkausliiga/sarjajarjestelma",
+  northernIreland: "https://www.nifootballleague.com/media/21845/nifl-premiership-rules-regulations-2026-27.pdf",
+  sweden: "https://www.svenskfotboll.se/nyheter/serier/2025/12/spelordning-allsvenskan-2026/",
+  norway: "https://www.fotball.no/turneringer/eliteserien/2025/slik-spilles-eliteserien-2026/"
 };
 
 export const DOMESTIC_LEAGUE_FORMATS: DomesticLeagueFormatProfile[] = [
+  {
+    associationId: "wales", expectedTeams: 16, regularLegs: 2,
+    splitGroupSizes: [6, 4, 6], splitGroupNames: ["Championship Conference", "Play-Off Conference", "Relegation Conference"],
+    splitGroupLegs: [1, 1, 1], splitPointsPolicy: "carry", splitGoalDifferencePolicy: "carry",
+    formatVerification: "verified", formatSource: sources.wales,
+    notes: ["The 16 clubs play a 30-match double round robin before the split", "The top six play five further matches, places 7–10 play three, and the bottom six play five", "All first-phase points carry into the final groups", "The two bottom clubs are relegated and 14th enters a relegation play-off; the separate end-of-season European play-off is not yet implemented"]
+  },
+  {
+    associationId: "finland", expectedTeams: 12, calendarType: "calendar-year", regularLegs: 2,
+    splitGroupSizes: [6, 6], splitGroupNames: ["Championship Series", "Qualification Series"],
+    splitGroupLegs: [2, 1], splitPointsPolicy: "carry", splitGoalDifferencePolicy: "carry",
+    seasonStart: "2026-04-04", seasonEnd: "2026-11-08",
+    formatVerification: "verified", formatSource: sources.finland,
+    notes: ["The 12 clubs play a 22-match double round robin", "The top six play a further double round robin (10 matches); the bottom six play a single round robin (five matches)", "Regular-season points and goals carry into the continuation groups unchanged", "The 11th-placed club enters a promotion/relegation tie and 12th is relegated; those lower-division routes are not yet simulated"]
+  },
+  {
+    associationId: "northern-ireland", expectedTeams: 12, regularLegs: 3,
+    splitGroupSizes: [6, 6], splitGroupNames: ["Section A", "Section B"],
+    splitGroupLegs: [1, 1], splitPointsPolicy: "carry", splitGoalDifferencePolicy: "carry",
+    formatVerification: "verified", formatSource: sources.northernIreland,
+    notes: ["The 12 clubs play each opponent three times (33 matches)", "After matchday 33 the table splits into positions 1–6 and 7–12; each section plays every opponent once more (five matches)", "All first-phase points carry forward", "The NIFL rules also include a post-season European play-off involving 3rd–7th and the League Cup winner; that separate competition and its conditional bracket are not yet modelled"]
+  },
+  {
+    associationId: "sweden", expectedTeams: 16, calendarType: "calendar-year", regularLegs: 2,
+    splitGroupSizes: [], splitGroupNames: [], splitGroupLegs: [],
+    splitPointsPolicy: "carry", splitGoalDifferencePolicy: "carry",
+    seasonStart: "2026-04-04", seasonEnd: "2026-11-29",
+    formatVerification: "verified", formatSource: sources.sweden,
+    notes: ["Allsvenskan is a single 16-team table", "Each club plays every opponent home and away (30 rounds)", "The 2026 season starts 4–6 April and finishes 29 November", "Promotion/relegation places are determined in the national pyramid; they are not yet simulated"]
+  },
+  {
+    associationId: "norway", expectedTeams: 16, calendarType: "calendar-year", regularLegs: 2,
+    splitGroupSizes: [], splitGroupNames: [], splitGroupLegs: [],
+    splitPointsPolicy: "carry", splitGoalDifferencePolicy: "carry",
+    seasonStart: "2026-03-14", seasonEnd: "2026-12-06",
+    formatVerification: "verified", formatSource: sources.norway,
+    notes: ["Eliteserien is a single 16-team table", "Each club plays every opponent home and away (30 rounds)", "The published 2026 schedule opens 14–15 March and its final round is 6 December", "The 2026 season calendar is independent of autumn-to-spring leagues; promotion/relegation routes are not yet simulated"]
+  },
+
   {
     associationId: "cyprus", expectedTeams: 14, regularLegs: 2,
     splitGroupSizes: [6, 8], splitGroupNames: ["Championship group", "Relegation group"],
