@@ -934,17 +934,22 @@ export function createCatalogDataPack(options: CatalogBuildOptions): WorldDataPa
   const missingCupNames = options.associationIds.filter((id) => !NATIONAL_CUP_BY_ASSOCIATION[id]);
   for (const id of missingCupNames) missingCupData.push(id + ": no national cup identity is registered.");
   const missingFormatData = leagues
-    .filter((league) => !league.splitGroups)
-    .map((league) => league.name + " (" + (ASSOCIATIONS.find((association) => association.id === league.associationId)?.name ?? league.associationId) + "): country-specific season dates, format and promotion/relegation are not fully verified.");
+    .filter((league) => !league.formatSource || league.formatVerification !== "verified")
+    .map((league) => league.name + " (" + (ASSOCIATIONS.find((association) => association.id === league.associationId)?.name ?? league.associationId) + "): country-specific season dates, fixture pattern, split/tie-break rules and promotion/relegation are not all verified.");
+  if (includeLiechtensteinCup) missingCupData.push("Liechtensteiner Cup: the 2026/27 final date is not yet published in the sourced catalogue.");
+  else missingCupData.push("Liechtensteiner Cup: omitted because Liechtenstein was not selected (Liechtenstein has no domestic league).");
   const missingDivisionData = [
     "Lower divisions are incomplete in most associations; the optional catalogue currently contains 40 selected divisions and is not a complete European pyramid.",
     "Promotion/relegation, reserve-team and regional-pyramid membership need further federation-verified data."
   ];
-  const missingDivisions = [
-    ...missingDivisionData,
-    ...missingFormatData,
-    ...missingCupData,
-    ...(includeLiechtensteinCup ? ["Liechtenstein Cup final date is not yet published in the sourced catalogue."] : ["Liechtenstein Cup is included only when Liechtenstein is selected."])
+  const missingDivisions = [...missingDivisionData];
+  const missingUefaData = [
+    "The 2027/28 access allocation is the base access list only. Three titleholder places and two European Performance Spots, plus their rebalancing, are not yet resolved for the unfinished 2026/27 season.",
+    "The 2027/28 qualifying date windows in src/engine/uefaQualifying.ts are provisional planning dates, not confirmed UEFA match dates.",
+    "UEFA qualifying draws use current simulator club ratings as a stand-in for official UEFA club coefficients; complete historical club coefficients and seeding pots are not loaded.",
+    "The 36-club league-phase opponent schedule is a generated eight-match skeleton. Official pot allocation, association restrictions and the UEFA same-country draw constraints are not fully reproduced.",
+    "League-phase standings, the 9–24 knockout play-off draw, round-of-16 through final bracket progression and all cross-competition elimination routes are not fully simulated.",
+    "Aggregate ties use a deterministic shoot-out placeholder when level; extra time and event-by-event penalty shoot-outs are not simulated."
   ];
 
   return {
@@ -960,7 +965,8 @@ export function createCatalogDataPack(options: CatalogBuildOptions): WorldDataPa
       complete: false,
       missingDivisions,
       missingCups: missingCupData,
-      missingFormats: missingFormatData
+      missingFormats: missingFormatData,
+      missingUefa: missingUefaData
     },
     assumptions
   };
