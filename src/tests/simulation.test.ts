@@ -64,6 +64,54 @@ describe("European catalogue world builder", () => {
     expect(pack.clubs).toHaveLength(1303);
   });
 
+  it("creates a playable Liechtenstein Cup-only data pack with 18 distinct entrants", () => {
+    const pack = createCatalogDataPack({
+      associationIds: ["liechtenstein"],
+      includeLowerDivisions: false,
+      legs: 2
+    });
+    expect(pack.leagues).toHaveLength(0);
+    expect(pack.clubs).toHaveLength(18);
+    expect(pack.clubs.every((club) => club.cupOnly && club.leagueId === "")).toBe(true);
+    expect(pack.domesticCompetitions).toHaveLength(1);
+    expect(pack.domesticCompetitions?.[0].entrantClubIds).toHaveLength(18);
+    expect(pack.domesticCompetitions?.[0].cupRules?.winnerQualification?.competition).toBe("uecl");
+    expect(() => validateDataPack(pack)).not.toThrow();
+
+    const world = createWorldFromDataPack(pack, 413);
+    expect(world.clubs).toHaveLength(18);
+    expect(world.leagues).toHaveLength(0);
+    expect(world.clubs.every((club) => club.cupOnly)).toBe(true);
+    const cup = world.competitions.find((competition) => competition.id === "liechtenstein-cup-2026-27")!;
+    expect(cup.kind).toBe("cup");
+    expect(cup.cupRules?.entryRoundByClub).toBeDefined();
+    const firstRound = world.fixtures.filter((fixture) => fixture.competitionId === cup.id && fixture.stage === "Preliminary round 1");
+    expect(firstRound).toHaveLength(6);
+  });
+
+  it("progresses the Liechtenstein Cup through published entry rounds without inventing a final date", () => {
+    const pack = createCatalogDataPack({ associationIds: ["liechtenstein"], includeLowerDivisions: false, legs: 2 });
+    const world = createWorldFromDataPack(pack, 414);
+    const cupId = "liechtenstein-cup-2026-27";
+    function finishStage(stage: string) {
+      for (const fixture of world.fixtures.filter((item) => item.competitionId === cupId && item.stage === stage)) {
+        fixture.status = "played";
+        fixture.homeGoals = 1;
+        fixture.awayGoals = 0;
+      }
+      advanceOneDay(world);
+    }
+    finishStage("Preliminary round 1");
+    expect(world.fixtures.filter((fixture) => fixture.competitionId === cupId && fixture.stage === "Preliminary round 2")).toHaveLength(4);
+    finishStage("Preliminary round 2");
+    expect(world.fixtures.filter((fixture) => fixture.competitionId === cupId && fixture.stage === "Quarter-finals")).toHaveLength(4);
+    finishStage("Quarter-finals");
+    expect(world.fixtures.filter((fixture) => fixture.competitionId === cupId && fixture.stage === "Semi-finals")).toHaveLength(2);
+    finishStage("Semi-finals");
+    expect(world.fixtures.some((fixture) => fixture.competitionId === cupId && fixture.stage === "Final")).toBe(false);
+    expect(world.competitions.find((competition) => competition.id === cupId)?.status).toBe("scheduled");
+  });
+
   it("builds a valid provisional data pack for a selected association and inherits its league calendar", () => {
     const pack = createCatalogDataPack({
       associationIds: ["spain"],
