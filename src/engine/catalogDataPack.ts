@@ -293,7 +293,28 @@ export function createCatalogDataPack(options: CatalogBuildOptions): WorldDataPa
     "CD Atlético Paso": "Atlético Paso",
     "RC Deportivo": "Deportivo de la Coruña",
     "CyD Leonesa": "Cultural Leonesa",
-    "RCD Mallorca": "RCD Mallorca"
+    "RCD Mallorca": "RCD Mallorca",
+    "FK CSKA 1948": "FC CSKA 1948 Sofia",
+    "Lokomotiv 1926": "Lokomotiv Plovdiv",
+    "Lokomotiv Sofia 1929": "Lokomotiv Sofia",
+    "Septemvri (Sofia)": "PFC Septemvri Sofia",
+    "Slavia 1913": "PFC Slavia Sofia",
+    "Dunav ot Ruse": "Dunav Rousse",
+    "Cherno more (Varna)": "PFC Cherno More Varna",
+    "Lokomotiv (Gorna Oryahovitsa)": "Lokomotiv G. Oryahovitsa",
+    "Marek 1915": "Marek",
+    "Ludogorets 1945": "PFC Ludogorets Razgrad",
+    "Chernomorets 1919": "Chernomorets 1919 Burgas",
+    "Botev (Plovdiv)": "Botev Plovdiv",
+    "Arda 1924": "FC Arda Kardzhali",
+    "Botev (Vratsa)": "Botev Vratsa",
+    "CSKA (Sofia)": "CSKA Sofia",
+    "Levski (Sofia)": "PFC Levski Sofia",
+    "Spartak 1918 (Varna)": "PFC Spartak Varna",
+    "Spartak (Pleven)": "Spartak Pleven",
+    "Dobrudzha 1919": "Dobrudzha",
+    "Montana 1921": "Montana",
+    "Etar VT": "Etar Veliko Tarnovo"
   };
 
   function addCupEntrant(associationId: string, requestedName: string): string {
@@ -702,6 +723,118 @@ export function createCatalogDataPack(options: CatalogBuildOptions): WorldDataPa
     });
   }
 
+
+  // Bulgarian Cup 2026/27: first-round draw, round-of-16 draw and published quarter-final path.
+  // The qualifying/preliminary phase (18 winners from 36 participants) is intentionally omitted.
+  const bulgariaTop = divisions.find(({ entry }) => entry.associationId === "bulgaria" && entry.tier === 1)?.entry;
+  if (bulgariaTop) {
+    const bulgarianRound32Pairs: Array<[string, string]> = [
+      ["Neftohimik 1962", "FK CSKA 1948"],
+      ["Yantra 2019", "Lokomotiv 1926"],
+      ["Vihren", "Lokomotiv Sofia 1929"],
+      ["Lokomotiv (Gorna Oryahovitsa)", "Septemvri (Sofia)"],
+      ["Akademik (Svishtov)", "Slavia 1913"],
+      ["Rilski sportist 2011", "Dunav ot Ruse"],
+      ["Marek 1915", "Cherno more (Varna)"],
+      ["Pirin 22", "Hebar 1918"],
+      ["Beroe", "Ludogorets 1945"],
+      ["Chernomorets 1919", "Botev (Plovdiv)"],
+      ["Spartak 1947", "Arda 1924"],
+      ["Fratria", "Botev (Vratsa)"],
+      ["Nesebar", "CSKA (Sofia)"],
+      ["Spartak (Pleven)", "Levski (Sofia)"],
+      ["Dobrudzha 1919", "Montana 1921"],
+      ["Etar VT", "Spartak 1918 (Varna)"]
+    ];
+    const bulgarianRound16Pairs: Array<[string, string]> = [
+      ["Arda 1924", "Hebar 1918"],
+      ["Dunav ot Ruse", "Lokomotiv Sofia 1929"],
+      ["Cherno more (Varna)", "Lokomotiv 1926"],
+      ["Spartak 1918 (Varna)", "Dobrudzha 1919"],
+      ["FK CSKA 1948", "Botev (Vratsa)"],
+      ["Lokomotiv (Gorna Oryahovitsa)", "Botev (Plovdiv)"],
+      ["Slavia 1913", "CSKA (Sofia)"],
+      ["Levski (Sofia)", "Ludogorets 1945"]
+    ];
+    const bulgarianEntrants = [...new Set([
+      ...bulgarianRound32Pairs.flat(),
+      ...bulgarianRound16Pairs.flat()
+    ])];
+    if (bulgarianEntrants.length !== 32 || bulgarianRound32Pairs.length !== 16 ||
+      bulgarianRound16Pairs.length !== 8 || bulgarianRound32Pairs.some((pair) =>
+        pair.filter((club) => bulgarianRound16Pairs.flat().includes(club)).length !== 1
+      )) {
+      throw new Error("The published Bulgarian Cup first-round draw must contain 32 unique clubs and exactly one round-of-16 qualifier per tie.");
+    }
+    const bulgarianClubIds = new Map(bulgarianEntrants.map((name) =>
+      [name, addCupEntrant("bulgaria", name)]
+    ));
+    const bulgarianFirstRoundDates = [
+      "2026-10-16", "2026-10-16",
+      "2026-10-17", "2026-10-17", "2026-10-17", "2026-10-17",
+      "2026-10-17", "2026-10-17", "2026-10-17",
+      "2026-10-18", "2026-10-18", "2026-10-18", "2026-10-18", "2026-10-18",
+      "2026-10-19", "2026-10-19"
+    ];
+    const bulgarianRound16Dates = [
+      "2026-12-11", "2026-12-12", "2026-12-12", "2026-12-13",
+      "2026-12-13", "2026-12-13", "2026-12-14", "2026-12-15"
+    ];
+    const bulgarianCupSource = "https://en.bulgarian-football.com/season-2026-2027/kupa-na-bulgaria.html";
+    const bulgarianCupDrawSource = "https://bntnews.bg/news/zhrebiyat-za-sledvashtite-dve-fazi-ot-turnira-za-kupata-na-balgariya-v-kraya-na-oktomvri-1417742news.html";
+    sourceByUrl.set(bulgarianCupSource, {
+      title: "Bulgarian Cup 2026/27 — first-round draw, round-of-16 draw and bracket dates",
+      url: bulgarianCupSource,
+      accessed: top.generatedAt
+    });
+    sourceByUrl.set(bulgarianCupDrawSource, {
+      title: "Bulgarian National Television — Bulgarian Cup round-of-16 draw and quarter-final bracket notice",
+      url: bulgarianCupDrawSource,
+      accessed: top.generatedAt
+    });
+    domesticCompetitions.push({
+      id: "bulgaria-cup-2026-27",
+      name: "Купа на България",
+      shortName: "Bulgarian Cup",
+      kind: "cup",
+      associationId: "bulgaria",
+      season: "2026/27",
+      calendarType: "split-season",
+      format: "32 known First Round clubs · single-match knockout · preliminary phase and its 18 winners omitted from the data pack",
+      entrantClubIds: bulgarianEntrants.map((name) => bulgarianClubIds.get(name)!),
+      source: bulgarianCupSource,
+      verification: "provisional",
+      researchLevel: "draw-and-dates",
+      knownEntrantCount: 32,
+      missingData: [
+        "The preliminary phase has 36 entrants and 18 winners; its complete club list, qualifying rounds and results are not yet imported.",
+        "The 16 October 2026–19 October 2026 First Round results are not loaded as historical results; simulated results may differ, so the published later draws are reused only when the simulated winners match the published qualifiers.",
+        "The 2027/28 UEFA Europa League cup-winner entry stage has not yet been reconciled against the final UEFA access-list adjustments."
+      ],
+      cupRules: {
+        rounds: [
+          { name: "First Round (Round of 32)", dates: bulgarianFirstRoundDates },
+          { name: "Second Round (Round of 16)", dates: bulgarianRound16Dates },
+          { name: "Third Round (Quarter-finals)", dates: ["2027-03-03"] },
+          { name: "Fourth Round (Semi-finals)", dates: ["2027-04-13", "2027-04-14"], secondLegDates: ["2027-04-21", "2027-04-22"], twoLegged: true },
+          { name: "Fifth Round (Final)", dates: ["2027-05-19"] }
+        ],
+        entryRoundByClub: Object.fromEntries(bulgarianEntrants.map((name) => [bulgarianClubIds.get(name)!, 0])),
+        fixedPairingsByRound: {
+          0: bulgarianRound32Pairs.map(([home, away]) =>
+            [bulgarianClubIds.get(home)!, bulgarianClubIds.get(away)!] as [string, string]
+          ),
+          1: bulgarianRound16Pairs.map(([home, away]) =>
+            [bulgarianClubIds.get(home)!, bulgarianClubIds.get(away)!] as [string, string]
+          )
+        },
+        fixedWinnerPairingsByRound: {
+          2: [[2, 6], [5, 7], [4, 0], [3, 1]]
+        },
+        source: bulgarianCupSource
+      }
+    });
+  }
 
   // Copa del Rey Mapfre 2026/27: the RFEF-published 56 first-round ties
   // (112 clubs); four Supercopa clubs enter at the 32-team dieciseisavos.
