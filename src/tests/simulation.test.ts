@@ -314,7 +314,7 @@ describe("European catalogue world builder", () => {
 
     const expectedSecondRound: Array<[string, string]> = [
       ["Reus FC Reddis", "Racing Santander"],
-      ["Antequera CF", "Levante UD"],
+      ["Antequera CCF", "Levante UD"],
       ["SD Huesca", "Girona FC"],
       ["SD Ponferradina", "FC Andorra"],
       ["Albacete Balompié", "UD Las Palmas"],
