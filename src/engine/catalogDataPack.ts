@@ -246,6 +246,95 @@ export function createCatalogDataPack(options: CatalogBuildOptions): WorldDataPa
     });
   }
 
+  const englandTop = divisions.find(({ entry }) => entry.associationId === "england" && entry.tier === 1)?.entry;
+  const englandEflDivisions = divisions.filter(({ entry }) =>
+    entry.associationId === "england" && entry.tier >= 2 && entry.tier <= 4
+  ).map(({ entry }) => entry);
+  if (englandTop?.clubs.length === 20 && englandEflDivisions.length === 3 &&
+    englandEflDivisions.every((division) => division.clubs.length === 24)) {
+    const englishClubs = [...englandTop.clubs, ...englandEflDivisions.flatMap((division) => division.clubs)];
+    const englishClubIdByName = new Map(englishClubs.map((club) => [club.name, club.id]));
+    const preliminaryPairings: Array<[string, string]> = [
+      ["Tranmere Rovers", "Rochdale"],
+      ["York City", "Crawley Town"]
+    ];
+    const europeanPremierLeagueClubs = [
+      "Arsenal", "Manchester City", "Manchester United", "Aston Villa", "Liverpool",
+      "AFC Bournemouth", "Sunderland", "Crystal Palace", "Brighton & Hove Albion"
+    ];
+    const nonEuropeanPremierLeagueClubs = englandTop.clubs
+      .map((club) => club.name)
+      .filter((name) => !europeanPremierLeagueClubs.includes(name));
+    const allRequiredCupClubs = [
+      ...preliminaryPairings.flat(),
+      ...europeanPremierLeagueClubs,
+      ...nonEuropeanPremierLeagueClubs,
+      ...englandEflDivisions.flatMap((division) => division.clubs.map((club) => club.name))
+    ];
+    const missingCupClubs = [...new Set(allRequiredCupClubs)].filter((name) => !englishClubIdByName.has(name));
+    if (missingCupClubs.length) throw new Error("Carabao Cup catalogue is missing EFL entrants: " + missingCupClubs.join(", "));
+    const entrantClubIds = englishClubs.map((club) => club.id);
+    if (entrantClubIds.length !== 92 || new Set(entrantClubIds).size !== 92) {
+      throw new Error("The 2026/27 Carabao Cup needs 92 unique Premier League and EFL club entrants.");
+    }
+    const entryRoundByClub: Record<string, number> = {};
+    for (const club of englishClubs) {
+      entryRoundByClub[club.id] = europeanPremierLeagueClubs.includes(club.name) ? 3
+        : englandTop.clubs.some((item) => item.id === club.id) ? 2 : 1;
+    }
+    for (const [home, away] of preliminaryPairings) entryRoundByClub[englishClubIdByName.get(home)!] = 0, entryRoundByClub[englishClubIdByName.get(away)!] = 0;
+    const eflSource = "https://www.efl.com/news/2026/august/06/carabao-cup-2026-27---key-information-/";
+    const preliminarySource = "https://www.efl.com/news/2026/july/29/carabao-cup-preliminary-round--all-you-need-to-know/";
+    const drawSource = "https://www.efl.com/news/2026/june/23/carabao-cup-round-one-draw-details-confirmed/";
+    const qualificationSource = "https://www.premierleague.com/en/news/4580801";
+    for (const [url, title] of [
+      [eflSource, "EFL Carabao Cup 2026/27 schedule and format"],
+      [preliminarySource, "EFL Carabao Cup 2026/27 official preliminary round"],
+      [drawSource, "EFL Carabao Cup 2026/27 round-one draw and entry structure"],
+      [qualificationSource, "Premier League confirmation of EFL Cup winner Conference League route"]
+    ] as Array<[string, string]>) sourceByUrl.set(url, { title, url, accessed: top.generatedAt });
+
+    const cupRules: CupRulesDefinition = {
+      rounds: [
+        { name: "Preliminary Round", dates: ["2026-08-01", "2026-08-03"] },
+        { name: "Round One", dates: ["2026-08-07", "2026-08-08", "2026-08-09", "2026-08-10"] },
+        { name: "Round Two", dates: ["2026-08-25", "2026-08-26", "2026-08-27"] },
+        { name: "Round Three", dates: ["2026-09-08", "2026-09-09", "2026-09-15", "2026-09-16"] },
+        { name: "Round Four", dates: ["2026-10-27", "2026-10-28"] },
+        { name: "Round Five", dates: ["2026-12-15", "2026-12-16"] },
+        { name: "Semi-Finals", dates: ["2027-01-12", "2027-01-13"], secondLegDates: ["2027-02-02", "2027-02-03"], twoLegged: true },
+        { name: "Final", dates: ["2027-03-21"] }
+      ],
+      entryRoundByClub,
+      fixedPairingsByRound: {
+        0: preliminaryPairings.map(([home, away]) => [
+          englishClubIdByName.get(home)!, englishClubIdByName.get(away)!
+        ])
+      },
+      source: eflSource,
+      winnerQualification: {
+        competition: "uecl",
+        stage: "Play-off round",
+        season: "2027/28",
+        source: qualificationSource
+      }
+    };
+    domesticCompetitions.push({
+      id: "england-carabao-cup-2026-27",
+      name: "EFL Carabao Cup",
+      shortName: "Carabao Cup",
+      kind: "cup",
+      associationId: "england",
+      season: "2026/27",
+      calendarType: "split-season",
+      format: "92 clubs · single-match knockout · preliminary round · European entrants join in Round Three · two-leg semi-finals",
+      entrantClubIds,
+      source: eflSource,
+      verification: "verified",
+      cupRules
+    });
+  }
+
   for (const { entry, isLower } of divisions) {
     const calendarType = calendarFor(entry, isLower);
     const season = seasonFor(calendarType);
@@ -303,14 +392,16 @@ export function createCatalogDataPack(options: CatalogBuildOptions): WorldDataPa
     "Every generated league roster remains provisional. Where a country-specific format profile exists, its sourced split, per-group points policy and home allocation are applied; only profiles explicitly marked verified are presented as verified format rules. Lower-division formats and national promotion/relegation remain unverified.",
     "Calendar-year divisions use a provisional 1 March 2026 to 30 November 2026 season window; split-season divisions use 1 August 2026 to 31 May 2027.",
     "Lower divisions inherit their association's top-flight calendar and season label where the lower-division catalogue does not specify one.",
-    "Promotion, relegation, domestic cups, mid-season splits and country-specific play-offs are not activated by this first-pass builder.",
-    includeLiechtensteinCup ? "Liechtenstein remains cup-only. Its 18 official cup entrants, including reserve sides, are loaded as distinct tournament entrants; sides without selected Swiss league rosters remain cup-only rather than receiving invented league affiliations." : "Liechtenstein remains cup-only; its official cup is included only when the Liechtenstein association is selected."
+    "Promotion and relegation remain unactivated in the initial catalogue draft. The Liechtenstein Cup is included when Liechtenstein is selected, and the English Carabao Cup is included when England and its three EFL tiers are loaded. Other national domestic cups are not yet catalogued.",
+    includeLiechtensteinCup ? "Liechtenstein remains cup-only. Its 18 official cup entrants, including reserve sides, are loaded as distinct tournament entrants; sides without selected Swiss league rosters remain cup-only rather than receiving invented league affiliations." : "Liechtenstein remains cup-only; its official cup is included only when the Liechtenstein association is selected.",
+    domesticCompetitions.some((competition) => competition.id === "england-carabao-cup-2026-27") ? "The 2026/27 Carabao Cup uses all 20 Premier League and 72 EFL clubs. The two published preliminary pairings are fixed; later draws are seeded generated draws. Regionalisation is approximated by the current general knockout draw and is not yet modelled in geographic North/South sections." : "The 2026/27 Carabao Cup is added only when England's Premier League, Championship, League One and League Two rosters are all selected."
   ];
   const missingDivisions = [
     "Verified country-specific league calendars and formats are still required for every generated division.",
     "Domestic cups outside the researched Liechtenstein Cup and national promotion/relegation routes are not yet included in this generated pack.",
     "Lower-division coverage is limited to the selected 30 catalogued divisions and is not a complete European pyramid.",
-    includeLiechtensteinCup ? "The Liechtenstein Cup is playable through its published preliminary rounds; the final remains unscheduled because the federation has not published its date." : "The Liechtenstein Cup can be included by selecting Liechtenstein."
+    includeLiechtensteinCup ? "The Liechtenstein Cup is playable through its published preliminary rounds; the final remains unscheduled because the federation has not published its date." : "The Liechtenstein Cup can be included by selecting Liechtenstein.",
+    "National cup catalogues other than Liechtenstein and England's 2026/27 Carabao Cup are still missing; in particular, the FA Cup is not yet imported."
   ];
 
   return {
