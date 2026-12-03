@@ -4057,5 +4057,38 @@
       "url": "https://yallasport.com/en/league/second-league-173?season=2026",
       "accessed": "2026-12-03"
     }
-  ]
+  ],
+  "coverage": {
+    "uefaAssociations": 55,
+    "leagueSystemAssociations": 54,
+    "cupOnlyAssociations": [
+      "liechtenstein"
+    ],
+    "singleTierAssociations": [
+      "gibraltar",
+      "san-marino"
+    ],
+    "associationsWithAtLeastOneLowerDivisionRoster": 15,
+    "associationsWithLowerTierStructuresNotYetCatalogued": 37,
+    "lowerDivisionRosters": 46,
+    "lowerDivisionClubIdentities": 856,
+    "rosteredAssociations": [
+      "austria",
+      "bulgaria",
+      "czechia",
+      "denmark",
+      "england",
+      "france",
+      "germany",
+      "greece",
+      "italy",
+      "netherlands",
+      "portugal",
+      "romania",
+      "scotland",
+      "spain",
+      "switzerland"
+    ],
+    "methodNote": "Gibraltar and San Marino are single-tier men's league systems and are not missing lower divisions. Liechtenstein is cup-only and has no domestic league. Of the remaining 52 league systems with lower tiers, 15 have at least one lower-division roster represented here and 37 still need lower-tier roster imports. The 15 represented systems may still have additional tiers missing."
+  }
 }
