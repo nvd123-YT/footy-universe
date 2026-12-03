@@ -57,16 +57,18 @@ describe("European catalogue world builder", () => {
     expect(CATALOG_ASSOCIATION_IDS).toHaveLength(54);
     expect(summary.associationCount).toBe(55);
     expect(summary.topFlightCount).toBe(54);
-    expect(summary.lowerDivisionCount).toBe(45);
+    expect(summary.lowerDivisionCount).toBe(46);
     expect(summary.topFlightClubCount).toBe(737);
-    expect(summary.lowerDivisionClubCount).toBe(838);
-    expect(summary.clubCount).toBe(1592);
-    expect(summary.formatAuditRows).toHaveLength(99);
-    expect(summary.verifiedFormatDivisions).toBe(32);
+    expect(summary.lowerDivisionClubCount).toBe(856);
+    expect(summary.clubCount).toBe(1610);
+    expect(summary.formatAuditRows).toHaveLength(100);
+    expect(summary.verifiedFormatDivisions).toBe(33);
     expect(summary.provisionalFormatDivisions).toBe(5);
     expect(summary.unprofiledFormatDivisions).toBe(62);
     expect(summary.formatAuditRows.filter((row) => row.status === "unprofiled")).toHaveLength(62);
     expect(summary.formatAuditRows.find((row) => row.associationId === "bulgaria" && row.tier === 1)?.status).toBe("verified");
+    expect(summary.formatAuditRows.find((row) => row.associationId === "bulgaria" && row.tier === 2)?.status).toBe("verified");
+    expect(summary.formatAuditRows.find((row) => row.associationId === "bulgaria" && row.tier === 2)?.clubCount).toBe(18);
     for (const associationId of ["belgium", "croatia", "netherlands", "poland"]) {
       expect(summary.formatAuditRows.find((row) => row.associationId === associationId && row.tier === 1)?.status).toBe("verified");
     }
