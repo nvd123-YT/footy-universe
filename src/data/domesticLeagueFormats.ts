@@ -3,6 +3,7 @@ import type { SplitGoalDifferencePolicy, SplitPointsPolicy } from "../domain/typ
 export interface DomesticLeagueFormatProfile {
   associationId: string;
   expectedTeams: number;
+  tier?: number;
   calendarType?: "calendar-year" | "split-season";
   regularLegs: number;
   splitGroupSizes: number[];
@@ -43,10 +44,55 @@ const sources = {
   finland: "https://www.veikkausliiga.com/veikkausliiga/sarjajarjestelma",
   northernIreland: "https://www.nifootballleague.com/media/21845/nifl-premiership-rules-regulations-2026-27.pdf",
   sweden: "https://www.svenskfotboll.se/nyheter/serier/2025/12/spelordning-allsvenskan-2026/",
-  norway: "https://www.fotball.no/turneringer/eliteserien/2025/slik-spilles-eliteserien-2026/"
+  norway: "https://www.fotball.no/turneringer/eliteserien/2025/slik-spilles-eliteserien-2026/",
+  england: "https://www.premierleague.com/en/news/4675097",
+  germany: "https://www.bundesliga.com/en/bundesliga/news/2026-27-season-fixture-schedules-37671",
+  italy: "https://en.legaseriea.it/serie-a/news/looking-forward-to-the-2026-27-serie-a-fixture-list",
+  spainLaLiga: "https://www.laliga.com/calendar-2026-2027/laliga-easports",
+  spainSegunda: "https://www.laliga.com/calendar-2026-2027/laliga-hypermotion"
 };
 
 export const DOMESTIC_LEAGUE_FORMATS: DomesticLeagueFormatProfile[] = [
+  {
+    associationId: "england", expectedTeams: 20, tier: 1, regularLegs: 2,
+    splitGroupSizes: [], splitGroupNames: [], splitGroupLegs: [],
+    splitPointsPolicy: "carry", splitGoalDifferencePolicy: "carry",
+    seasonStart: "2026-08-21", seasonEnd: "2027-05-30",
+    formatVerification: "verified", formatSource: sources.england,
+    notes: ["The Premier League has 20 clubs, 38 matchdays and 380 fixtures", "The official 2026/27 fixture release begins on 21 August 2026 and schedules the final matchday for 30 May 2027", "The published fixture list contains all pairings; exact kick-off dates remain subject to broadcaster and competition changes"]
+  },
+  {
+    associationId: "germany", expectedTeams: 18, tier: 1, regularLegs: 2,
+    splitGroupSizes: [], splitGroupNames: [], splitGroupLegs: [],
+    splitPointsPolicy: "carry", splitGoalDifferencePolicy: "carry",
+    seasonStart: "2026-08-28", seasonEnd: "2027-05-22",
+    formatVerification: "verified", formatSource: sources.germany,
+    notes: ["The Bundesliga has 18 clubs and 34 matchdays (double round robin)", "The official 2026/27 schedule starts on 28 August 2026 and ends on 22 May 2027", "The DFL publishes the full opponent schedule and confirms exact kick-off times progressively"]
+  },
+  {
+    associationId: "italy", expectedTeams: 20, tier: 1, regularLegs: 2,
+    splitGroupSizes: [], splitGroupNames: [], splitGroupLegs: [],
+    splitPointsPolicy: "carry", splitGoalDifferencePolicy: "carry",
+    seasonStart: "2026-08-22", seasonEnd: "2027-05-30",
+    formatVerification: "verified", formatSource: sources.italy,
+    notes: ["Serie A has 20 clubs, 38 matchdays and 380 fixtures", "The official 2026/27 calendar starts on the weekend of 22–23 August 2026 and ends on 29–30 May 2027", "The league uses a home-and-away double round robin; the published calendar has specific midweek rounds and scheduling breaks"]
+  },
+  {
+    associationId: "spain", expectedTeams: 20, tier: 1, regularLegs: 2,
+    splitGroupSizes: [], splitGroupNames: [], splitGroupLegs: [],
+    splitPointsPolicy: "carry", splitGoalDifferencePolicy: "carry",
+    seasonStart: "2026-08-15", seasonEnd: "2027-05-30",
+    formatVerification: "verified", formatSource: sources.spainLaLiga,
+    notes: ["LALIGA EA SPORTS has 20 clubs, 38 matchdays and 380 fixtures", "The official 2026/27 calendar begins on 15 August 2026 and schedules matchday 38 for 30 May 2027", "The imported schedule is currently represented by the league engine's double round-robin generator; exact published home/away pairings are not yet loaded into league fixtures"]
+  },
+  {
+    associationId: "spain", expectedTeams: 22, tier: 2, regularLegs: 2,
+    splitGroupSizes: [], splitGroupNames: [], splitGroupLegs: [],
+    splitPointsPolicy: "carry", splitGoalDifferencePolicy: "carry",
+    seasonStart: "2026-08-16", seasonEnd: "2027-06-20",
+    formatVerification: "verified", formatSource: sources.spainSegunda,
+    notes: ["LALIGA HYPERMOTION has 22 clubs and a 42-match double round robin", "The official 2026/27 calendar begins on 16 August 2026; matchday 42 is scheduled for 6 June 2027", "The calendar reserves matchdays 43–46 for the promotion play-off, but that multi-leg promotion bracket is not yet implemented in the simulator"]
+  },
   {
     associationId: "spain", expectedTeams: 18, regularLegs: 2,
     splitGroupSizes: [], splitGroupNames: [], splitGroupLegs: [],
@@ -198,6 +244,9 @@ export const DOMESTIC_LEAGUE_FORMATS: DomesticLeagueFormatProfile[] = [
   }
 ];
 
-export function getDomesticLeagueFormat(associationId: string, teamCount: number): DomesticLeagueFormatProfile | undefined {
-  return DOMESTIC_LEAGUE_FORMATS.find((profile) => profile.associationId === associationId && profile.expectedTeams === teamCount);
+export function getDomesticLeagueFormat(associationId: string, teamCount: number, tier?: number): DomesticLeagueFormatProfile | undefined {
+  return DOMESTIC_LEAGUE_FORMATS.find((profile) =>
+    profile.associationId === associationId && profile.expectedTeams === teamCount &&
+    (profile.tier === undefined || profile.tier === tier)
+  );
 }
