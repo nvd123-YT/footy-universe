@@ -478,20 +478,22 @@ Update this document whenever the research register changes.
 | Selected lower divisions | 46 | 856 |
 | **Total currently catalogued** | **100** | **1593**
 
+The lower-division catalogue now covers 15 of the 55 UEFA associations. **40 associations still have no lower-division club list at all**, and several of the 15 covered associations remain incomplete below their top flight.
+
 This is not a complete European pyramid. The 46 lower divisions cover only a selected set of systems, with heavy coverage in England and Italy and recent additions in Spain and Bulgaria. Bulgaria's second-tier club list is still provisional because the roster source is secondary.
 
 Bulgaria's Second Professional Football League is now included as a tier-two division with 18 named clubs. BFU regulations confirm the 18-club structure and standard home-and-away autumn–spring round robin; the club-name snapshot is sourced from an API-Football-powered secondary listing and remains provisional until a full federation entrant list is found.
 
 ### Format verification totals
 
-There are **29 league-format profiles** in `src/data/domesticLeagueFormats.ts`. Matching uses association, club count and an explicit tier where the same association has same-sized divisions at different levels.
+There are **30 league-format profiles** in `src/data/domesticLeagueFormats.ts`. Matching uses association, club count and an explicit tier where the same association has same-sized divisions at different levels.
 
 | Status | Divisions |
 |---|---:|
 | Verified format profile | 32 |
 | Provisional format profile | 5 |
 | No matching country profile; generic round robin is used | 62 |
-| **Total** | **99** |
+| **Total** | **100** |
 
 **The 62 unprofiled divisions are not using fully researched season formats.** Their schedule shape is a generic one-, two- or three-meeting round robin chosen in the builder. Dates are broad baseline windows, not official club-by-club fixture lists.
 
@@ -612,9 +614,10 @@ Primary sources: [Belgian Pro League 2026/27 calendar and format](https://www.pr
 
 ### Lower-tier roster additions since the 30-division snapshot
 
-The current lower catalogue has 45 divisions/838 clubs. The latest Spain addition is five separate 2026/27 Segunda Federación groups (18 clubs each, 90 club identities in total). The RFEF has official fixtures/calendar PDFs for all five groups. The club-name snapshot used to populate the group rosters is a secondary listing updated after August competition movements, cross-referenced to those RFEF calendars; it is not a full federation API export. Exact round-by-round fixture pairings are not yet imported into the match engine: the simulator currently generates its own round robin from the group memberships.
+The current lower catalogue has 46 divisions/856 clubs. The latest Spain addition is five separate 2026/27 Segunda Federación groups (18 clubs each, 90 club identities in total). The RFEF has official fixtures/calendar PDFs for all five groups. The club-name snapshot used to populate the group rosters is a secondary listing updated after August competition movements, cross-referenced to those RFEF calendars; it is not a full federation API export. Exact round-by-round fixture pairings are not yet imported into the match engine: the simulator currently generates its own round robin from the group memberships.
 
 Additional sourced divisions already present:
+- Bulgaria: Second Professional Football League — 18 clubs; club identities remain provisional from a secondary API-Football-powered listing.
 - Spain: Primera Federación Group 2.
 - Italy: all nine Serie D Girone groups (162 clubs).
 - Spain: Segunda Federación Groups 1–5 (90 clubs).
