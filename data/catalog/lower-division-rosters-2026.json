@@ -4210,6 +4210,83 @@
           "name": "Yverdon-Sport FC"
         }
       ]
+    },
+    {
+      "associationId": "serbia",
+      "name": "Prva Liga Srbije",
+      "tier": 2,
+      "season": "2026/27",
+      "expectedTeams": 16,
+      "actualTeams": 16,
+      "status": "official-federation",
+      "sourceUrl": "https://fss.rs/takmicenje/mozzart-bet-prva-liga-srbije-26-27/",
+      "verificationSourceUrl": "https://fss.rs/takmicenje/mozzart-bet-prva-liga-srbije-26-27/",
+      "clubs": [
+        {
+          "id": "serbia-fk-tsc",
+          "name": "FK TSC"
+        },
+        {
+          "id": "serbia-fk-borac-1926",
+          "name": "FK Borac 1926"
+        },
+        {
+          "id": "serbia-fk-javor-matis",
+          "name": "FK Javor Matis"
+        },
+        {
+          "id": "serbia-ofk-vrsac",
+          "name": "OFK Vršac"
+        },
+        {
+          "id": "serbia-fk-smederevo-1924",
+          "name": "FK Smederevo 1924"
+        },
+        {
+          "id": "serbia-fk-napredak-krusevac",
+          "name": "FK Napredak Kruševac"
+        },
+        {
+          "id": "serbia-gfk-dubocica-1923",
+          "name": "GFK Dubočica 1923"
+        },
+        {
+          "id": "serbia-proleter-023",
+          "name": "Proleter 023"
+        },
+        {
+          "id": "serbia-fk-vozdovac",
+          "name": "FK Voždovac"
+        },
+        {
+          "id": "serbia-fk-loznica",
+          "name": "FK Loznica"
+        },
+        {
+          "id": "serbia-fk-metalac-gornji-milanovac",
+          "name": "FK Metalac Gornji Milanovac"
+        },
+        {
+          "id": "serbia-spartak-zk-subotica",
+          "name": "Spartak ŽK Subotica"
+        },
+        {
+          "id": "serbia-fk-jedinstvo-ub",
+          "name": "FK Jedinstvo Ub"
+        },
+        {
+          "id": "serbia-rfk-graficar",
+          "name": "RFK Grafičar"
+        },
+        {
+          "id": "serbia-fk-teleoptik-zemun",
+          "name": "FK Teleoptik Zemun"
+        },
+        {
+          "id": "serbia-bor-1919",
+          "name": "Bor 1919"
+        }
+      ]
     }
   ],
   "sources": [
@@ -4277,6 +4354,11 @@
       "title": "NZS — Official 2026/27 Slovenian senior league composition (1. SNL, 2. SNL, 3. SNL East and West)",
       "url": "https://www.nzs.si/podrocja/novinarji/novice/io-nzs-potrdil-sestavo-clanskih-lig-za-sezono-202627-377793",
       "accessed": "2026-12-03"
+    },
+    {
+      "title": "FSS — Mozzart Bet Prva Liga Srbije 2026/27 official table and fixtures",
+      "url": "https://fss.rs/takmicenje/mozzart-bet-prva-liga-srbije-26-27/",
+      "accessed": "2026-12-03"
     }
   ],
   "coverage": {
@@ -4289,10 +4371,10 @@
       "gibraltar",
       "san-marino"
     ],
-    "associationsWithAtLeastOneLowerDivisionRoster": 16,
-    "associationsWithLowerTierStructuresNotYetCatalogued": 36,
-    "lowerDivisionRosters": 49,
-    "lowerDivisionClubIdentities": 900,
+    "associationsWithAtLeastOneLowerDivisionRoster": 17,
+    "associationsWithLowerTierStructuresNotYetCatalogued": 35,
+    "lowerDivisionRosters": 50,
+    "lowerDivisionClubIdentities": 916,
     "rosteredAssociations": [
       "austria",
       "bulgaria",
@@ -4307,10 +4389,11 @@
       "portugal",
       "romania",
       "scotland",
+      "serbia",
       "slovenia",
       "spain",
       "switzerland"
     ],
-    "methodNote": "Gibraltar and San Marino are single-tier men's league systems and are not missing lower divisions. Liechtenstein is cup-only and has no domestic league. Of the 52 multi-tier league systems, 16 have at least one lower-division roster represented here and 36 still need lower-tier roster imports. The represented systems may still have additional tiers missing."
+    "methodNote": "Gibraltar and San Marino are single-tier men's league systems and are not missing lower divisions. Liechtenstein is cup-only and has no domestic league. Of the 52 multi-tier league systems, 17 have at least one lower-division roster represented here and 35 still need their first lower-tier roster imports. Serbia's 2026/27 Prva Liga (tier 2) is now included; represented systems may still have additional tiers missing."
   }
 }
