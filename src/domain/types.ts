@@ -49,8 +49,10 @@ export interface UefaQualification {
   entryStage: "league-phase" | "play-offs" | "qualifying";
   entryRound?: "Q1" | "Q2" | "Q3";
   path: "champions" | "league" | "main";
-  sourceSelector: "league-position" | "cup-winner" | "cup-winner-replacement";
-  domesticPosition?: number; accessListSeason: string; status: "provisional";
+  sourceSelector: "league-position" | "cup-winner" | "cup-winner-replacement" | "uefa-transfer";
+  domesticPosition?: number; accessListSeason: string;
+  currentRound?: "Q1" | "Q2" | "Q3" | "PO" | "LP" | "ELIMINATED";
+  status: "provisional" | "scheduled" | "qualified" | "eliminated";
 }
 export interface Fixture {
   id: string; date: string; season?: string; competitionId: string; stage: string; round: number;
