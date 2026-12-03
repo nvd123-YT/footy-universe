@@ -142,6 +142,67 @@ describe("European catalogue world builder", () => {
     expect(() => validateDataPack(pack)).not.toThrow();
   });
 
+  it("builds North Macedonia's 31-club Cup draw through the Round of 16", () => {
+    const pack = createCatalogDataPack({
+      associationIds: ["north-macedonia"],
+      includeLowerDivisions: false,
+      legs: 2
+    });
+    const cup = pack.domesticCompetitions?.find((entry) =>
+      entry.id === "north-macedonia-cup-2026-27"
+    )!;
+    expect(cup).toBeDefined();
+    expect(pack.leagues).toHaveLength(1);
+    expect(cup.entrantClubIds).toHaveLength(31);
+    expect(new Set(cup.entrantClubIds).size).toBe(31);
+    expect(pack.clubs).toHaveLength(32);
+    expect(cup.knownEntrantCount).toBe(31);
+    expect(cup.researchLevel).toBe("complete-format");
+    expect(cup.cupRules?.fixedPairingsByRound?.[0]).toHaveLength(15);
+    expect(cup.cupRules?.fixedPairingsByRound?.[1]).toHaveLength(8);
+    expect(cup.cupRules?.rounds.map((round) => round.dates)).toEqual([
+      [
+        "2026-09-03", "2026-09-02", "2026-10-06", "2026-09-24",
+        "2026-09-09", "2026-09-02", "2026-09-02", "2026-09-02",
+        "2026-10-14", "2026-09-09", "2026-09-09", "2026-09-09",
+        "2026-09-09", "2026-09-09", "2026-09-09"
+      ],
+      [
+        "2026-10-28", "2026-10-28", "2026-11-25", "2026-10-28",
+        "2026-10-28", "2026-10-28", "2026-10-28", "2026-10-28"
+      ]
+    ]);
+    expect(() => validateDataPack(pack)).not.toThrow();
+
+    const world = createWorldFromDataPack(pack, 2281);
+    const round32 = world.fixtures.filter((fixture) =>
+      fixture.competitionId === cup.id && fixture.stage === "Round of 32"
+    );
+    expect(round32).toHaveLength(15);
+    expect(round32.map((fixture) => fixture.date)).toEqual(cup.cupRules!.rounds[0].dates);
+    const round16Entrants = new Set(cup.cupRules!.fixedPairingsByRound![1].flat());
+    for (const fixture of round32) {
+      const winner = [fixture.homeClubId, fixture.awayClubId]
+        .find((clubId) => round16Entrants.has(clubId));
+      expect(winner).toBeDefined();
+      fixture.status = "played";
+      fixture.homeGoals = winner === fixture.homeClubId ? 1 : 0;
+      fixture.awayGoals = winner === fixture.awayClubId ? 1 : 0;
+    }
+    advanceOneDay(world);
+    const round16 = world.fixtures.filter((fixture) =>
+      fixture.competitionId === cup.id && fixture.stage === "Round of 16"
+    );
+    expect(round16).toHaveLength(8);
+    expect(round16.map((fixture) => [fixture.homeClubId, fixture.awayClubId])).toEqual(
+      cup.cupRules!.fixedPairingsByRound![1]
+    );
+    expect(round16.map((fixture) => fixture.date)).toEqual(cup.cupRules!.rounds[1].dates);
+    expect(world.fixtures.some((fixture) =>
+      fixture.competitionId === cup.id && fixture.stage === "Quarter-finals"
+    )).toBe(false);
+  });
+
   it("has a real national cup identity recorded for every UEFA association", () => {
     expect(ASSOCIATIONS).toHaveLength(55);
     expect(NATIONAL_CUP_RESEARCH).toHaveLength(55);
