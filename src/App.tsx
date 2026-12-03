@@ -186,6 +186,7 @@ function FixtureRow({ fixture, world, onWatch }: { fixture: Fixture; world: Worl
     <div className="fixture-teams"><strong>{clubName(world, fixture.homeClubId)}</strong><span>vs</span><strong>{clubName(world, fixture.awayClubId)}</strong></div><button className="watch-mini" onClick={() => onWatch(fixture)}>WATCH</button></div>;
 }
 function Competitions({ world, onViewLeague }: { world: WorldState; onViewLeague: (id: string) => void }) {
+  const domesticCups = world.competitions.filter((competition) => competition.kind === "cup");
   return <>
     <PageHeading eyebrow="THE COMPETITION NETWORK" title="Every route matters." subtitle="Domestic pyramids, cup paths and the three UEFA club competitions are connected through one calendar." />
     <div className="section-heading"><div><div className="eyebrow">CONTINENTAL COMPETITIONS</div><h2>UEFA club football · 2026/27 rules</h2></div><span className="verified-label">Official format templates</span></div>
@@ -208,6 +209,20 @@ function Competitions({ world, onViewLeague }: { world: WorldState; onViewLeague
             <div className="domestic-league-main"><strong>{league.name}</strong><small>{association?.name ?? league.associationId} · Tier {league.tier} · {league.teams} clubs</small></div>
             <div className="domestic-league-format">{league.legs} {league.legs === 1 ? "leg" : "legs"} · {league.verification}</div>
             <button className="watch-mini" onClick={() => onViewLeague(league.id)}>OPEN TABLE</button>
+          </div>;
+        })}
+      </div>}
+    </section>
+    <section className="panel domestic-league-panel"><div className="panel-head"><div><div className="eyebrow">DOMESTIC CUP FOOTBALL</div><h2>{domesticCups.length} playable cup competitions</h2></div><span className="count-badge">{domesticCups.reduce((sum, cup) => sum + cup.entrantClubIds.length, 0)} cup entries</span></div>
+      {domesticCups.length === 0 ? <Empty text="No domestic cups have been loaded. Select Liechtenstein for the LFV Cup, or England with all three EFL tiers for the Carabao Cup." /> : <div className="domestic-league-list">
+        {domesticCups.map((cup) => {
+          const association = ASSOCIATION_BY_ID[cup.associationId ?? ""];
+          const winner = world.clubs.find((club) => club.id === cup.winnerClubId);
+          const fixtureCount = world.fixtures.filter((fixture) => fixture.competitionId === cup.id).length;
+          return <div className="domestic-league-row" key={cup.id}>
+            <div className="domestic-league-main"><strong>{cup.name}</strong><small>{association?.name ?? cup.associationId} · {cup.season} · {cup.entrantClubIds.length} entrants · {fixtureCount} scheduled ties</small></div>
+            <div className="domestic-league-format">{cup.status === "completed" ? "Winner: " + (winner?.name ?? "recorded") : cup.verification}</div>
+            <span className="tier-tag">{cup.status.toUpperCase()}</span>
           </div>;
         })}
       </div>}
