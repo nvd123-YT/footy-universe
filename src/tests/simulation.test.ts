@@ -50,17 +50,17 @@ function makeClub(id: string, rating: number, nation = "england"): Club {
 describe("European catalogue world builder", () => {
   it("summarizes the published catalogue coverage without fabricating clubs", () => {
     const summary = summarizeCatalogSelection({
-      associationIds: CATALOG_ASSOCIATION_IDS,
+      associationIds: [...CATALOG_ASSOCIATION_IDS, "liechtenstein"],
       includeLowerDivisions: true,
       legs: 2
     });
     expect(CATALOG_ASSOCIATION_IDS).toHaveLength(54);
-    expect(summary.associationCount).toBe(54);
+    expect(summary.associationCount).toBe(55);
     expect(summary.topFlightCount).toBe(54);
     expect(summary.lowerDivisionCount).toBe(45);
     expect(summary.topFlightClubCount).toBe(737);
     expect(summary.lowerDivisionClubCount).toBe(838);
-    expect(summary.clubCount).toBe(1575);
+    expect(summary.clubCount).toBe(1592);
     expect(summary.formatAuditRows).toHaveLength(99);
     expect(summary.verifiedFormatDivisions).toBe(22);
     expect(summary.provisionalFormatDivisions).toBe(5);
