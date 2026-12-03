@@ -176,7 +176,7 @@ export function summarizeCatalogSelection(options: CatalogBuildOptions): Catalog
   const lowerSelected = divisions.filter((division) => division.isLower);
   return {
     associationCount: new Set([...divisions.map(({ entry }) => entry.associationId), ...(options.associationIds.includes("liechtenstein") ? ["liechtenstein"] : [])]).size,
-    multiTierAssociationCount: lower.coverage?.leagueSystemAssociations ?? 52,
+    multiTierAssociationCount: Math.max(0, (lower.coverage?.leagueSystemAssociations ?? 54) - (lower.coverage?.singleTierAssociations?.length ?? 2)),
     singleTierAssociationCount: lower.coverage?.singleTierAssociations?.length ?? 2,
     cupOnlyAssociationCount: lower.coverage?.cupOnlyAssociations?.length ?? 1,
     associationsWithLowerRosters: lower.coverage?.associationsWithAtLeastOneLowerDivisionRoster ??
@@ -1759,8 +1759,8 @@ export function createCatalogDataPack(options: CatalogBuildOptions): WorldDataPa
   const lowerCoverage = lower.coverage;
   const singleTierAssociations = lowerCoverage?.singleTierAssociations ?? ["gibraltar", "san-marino"];
   const cupOnlyAssociations = lowerCoverage?.cupOnlyAssociations ?? ["liechtenstein"];
-  const multiTierAssociationCount = lowerCoverage?.leagueSystemAssociations ??
-    Math.max(0, ASSOCIATIONS.length - cupOnlyAssociations.length - singleTierAssociations.length);
+  const multiTierAssociationCount = Math.max(0,
+    (lowerCoverage?.leagueSystemAssociations ?? ASSOCIATIONS.length - cupOnlyAssociations.length) - singleTierAssociations.length);
   const associationsWithLowerRosters = lowerCoverage?.associationsWithAtLeastOneLowerDivisionRoster ??
     new Set(lowerEntries.map((entry) => entry.associationId)).size;
   const lowerAssociationsNotYetCatalogued = lowerCoverage?.associationsWithLowerTierStructuresNotYetCatalogued ??
