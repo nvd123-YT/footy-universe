@@ -314,7 +314,8 @@ export function createCatalogDataPack(options: CatalogBuildOptions): WorldDataPa
     "Spartak (Pleven)": "Spartak Pleven",
     "Dobrudzha 1919": "Dobrudzha",
     "Montana 1921": "Montana",
-    "Etar VT": "Etar Veliko Tarnovo"
+    "Etar VT": "Etar Veliko Tarnovo",
+    "Sportist 2009 (Svoge)": "Sportist Svoge"
   };
 
   function addCupEntrant(associationId: string, requestedName: string): string {
@@ -756,15 +757,45 @@ export function createCatalogDataPack(options: CatalogBuildOptions): WorldDataPa
       ["Slavia 1913", "CSKA (Sofia)"],
       ["Levski (Sofia)", "Ludogorets 1945"]
     ];
+    const bulgarianPreliminaryPairs: Array<[string, string]> = [
+      ["Chernomorets (Balchik)", "Etar VT"],
+      ["Botev (Novi Pazar)", "Vihren"],
+      ["Krumovgrad", "Spartak (Pleven)"],
+      ["Balkan 1929", "Fratria"],
+      ["Belasitsa", "Dobrudzha 1919"],
+      ["Minyor (Pernik)", "Beroe"],
+      ["Oborishte", "Yantra 2019"],
+      ["Volov Shumen 2007", "Chernomorets 1919"],
+      ["OFK Lokomotiv (Mezdra)", "Pirin 22"],
+      ["Bdin 1923", "Montana 1921"],
+      ["Natsional (Sofia)", "Lokomotiv (Gorna Oryahovitsa)"],
+      ["Rodopa Smolyan", "Nesebar"],
+      ["Zagorets", "Rilski sportist 2011"],
+      ["Neftohimik 1962", "Sportist 2009 (Svoge)"],
+      ["FK Yambol 1915", "Hebar 1918"],
+      ["Chavdar (Troyan)", "Marek 1915"],
+      ["Spartak 1947", "Botev 1937 (Ihtiman)"],
+      ["Benkovski (Isperih)", "Akademik (Svishtov)"]
+    ];
+    const bulgarianPreliminaryEntrants = bulgarianPreliminaryPairs.flat();
+    const bulgarianRound32Entrants = bulgarianRound32Pairs.flat();
+    const bulgarianTopFlightEntrants = bulgarianRound32Entrants.filter((club) =>
+      !bulgarianPreliminaryEntrants.includes(club)
+    );
     const bulgarianEntrants = [...new Set([
-      ...bulgarianRound32Pairs.flat(),
-      ...bulgarianRound16Pairs.flat()
+      ...bulgarianPreliminaryEntrants,
+      ...bulgarianTopFlightEntrants
     ])];
-    if (bulgarianEntrants.length !== 32 || bulgarianRound32Pairs.length !== 16 ||
-      bulgarianRound16Pairs.length !== 8 || bulgarianRound32Pairs.some((pair) =>
+    if (bulgarianEntrants.length !== 50 || bulgarianPreliminaryPairs.length !== 18 ||
+      bulgarianRound32Pairs.length !== 16 || bulgarianRound16Pairs.length !== 8 ||
+      bulgarianTopFlightEntrants.length !== 14 ||
+      bulgarianRound32Pairs.some((pair) =>
+        pair.filter((club) => bulgarianPreliminaryEntrants.includes(club)).length !== 1
+      ) ||
+      bulgarianRound32Pairs.some((pair) =>
         pair.filter((club) => bulgarianRound16Pairs.flat().includes(club)).length !== 1
       )) {
-      throw new Error("The published Bulgarian Cup first-round draw must contain 32 unique clubs and exactly one round-of-16 qualifier per tie.");
+      throw new Error("The Bulgarian Cup data must contain 36 preliminary entrants, 14 top-flight byes, 32 first-round clubs and the exact published downstream bracket.");
     }
     const bulgarianClubIds = new Map(bulgarianEntrants.map((name) =>
       [name, addCupEntrant("bulgaria", name)]
@@ -775,6 +806,13 @@ export function createCatalogDataPack(options: CatalogBuildOptions): WorldDataPa
       "2026-10-17", "2026-10-17", "2026-10-17",
       "2026-10-18", "2026-10-18", "2026-10-18", "2026-10-18", "2026-10-18",
       "2026-10-19", "2026-10-19"
+    ];
+    const bulgarianPreliminaryDates = [
+      "2026-10-03", "2026-10-03", "2026-10-03", "2026-10-03",
+      "2026-10-04", "2026-10-04", "2026-10-04", "2026-10-04",
+      "2026-10-04", "2026-10-04", "2026-10-04", "2026-10-04",
+      "2026-10-04", "2026-10-04", "2026-10-04", "2026-10-04",
+      "2026-10-04", "2026-10-04"
     ];
     const bulgarianRound16Dates = [
       "2026-12-11", "2026-12-12", "2026-12-12", "2026-12-13",
@@ -800,36 +838,42 @@ export function createCatalogDataPack(options: CatalogBuildOptions): WorldDataPa
       associationId: "bulgaria",
       season: "2026/27",
       calendarType: "split-season",
-      format: "32 known First Round clubs · single-match knockout · preliminary phase and its 18 winners omitted from the data pack",
+      format: "50 known entrants · 36-club preliminary round, 32-club First Round, then knockout rounds; the earlier regional qualifying phase is omitted",
       entrantClubIds: bulgarianEntrants.map((name) => bulgarianClubIds.get(name)!),
       source: bulgarianCupSource,
       verification: "provisional",
       researchLevel: "draw-and-dates",
-      knownEntrantCount: 32,
+      knownEntrantCount: 50,
       missingData: [
-        "The preliminary phase has 36 entrants and 18 winners; its complete club list, qualifying rounds and results are not yet imported.",
-        "The 16 October 2026–19 October 2026 First Round results are not loaded as historical results; simulated results may differ, so the published later draws are reused only when the simulated winners match the published qualifiers.",
+        "The preceding regional qualifying phase that supplies 20 clubs to the 36-team preliminary round is not imported; the data pack starts with the named 36-team preliminary field.",
+        "The 3–4 October preliminary-round and 16–19 October 2026 First Round scores are not loaded as historical results; simulated results may differ, so published later pairings are reused only when the simulated winners recreate the published bracket path.",
         "The Bulgarian Cup winner is assigned to the UEFA Europa League Q1 base route for 2027/28 under the current rank-30 access list; final titleholder and European Performance Spot rebalancing can still alter the allocation."
       ],
       cupRules: {
         rounds: [
+          { name: "Preliminary Round (36 clubs)", dates: bulgarianPreliminaryDates },
           { name: "First Round (Round of 32)", dates: bulgarianFirstRoundDates },
           { name: "Second Round (Round of 16)", dates: bulgarianRound16Dates },
           { name: "Third Round (Quarter-finals)", dates: ["2027-03-03"] },
           { name: "Fourth Round (Semi-finals)", dates: ["2027-04-13", "2027-04-14"], secondLegDates: ["2027-04-21", "2027-04-22"], twoLegged: true },
           { name: "Fifth Round (Final)", dates: ["2027-05-19"] }
         ],
-        entryRoundByClub: Object.fromEntries(bulgarianEntrants.map((name) => [bulgarianClubIds.get(name)!, 0])),
+        entryRoundByClub: Object.fromEntries(bulgarianEntrants.map((name) => [
+          bulgarianClubIds.get(name)!, bulgarianPreliminaryEntrants.includes(name) ? 0 : 1
+        ])),
         fixedPairingsByRound: {
-          0: bulgarianRound32Pairs.map(([home, away]) =>
+          0: bulgarianPreliminaryPairs.map(([home, away]) =>
             [bulgarianClubIds.get(home)!, bulgarianClubIds.get(away)!] as [string, string]
           ),
-          1: bulgarianRound16Pairs.map(([home, away]) =>
+          1: bulgarianRound32Pairs.map(([home, away]) =>
+            [bulgarianClubIds.get(home)!, bulgarianClubIds.get(away)!] as [string, string]
+          ),
+          2: bulgarianRound16Pairs.map(([home, away]) =>
             [bulgarianClubIds.get(home)!, bulgarianClubIds.get(away)!] as [string, string]
           )
         },
         fixedWinnerPairingsByRound: {
-          2: [[2, 6], [5, 7], [4, 0], [3, 1]]
+          3: [[2, 6], [5, 7], [4, 0], [3, 1]]
         },
         winnerQualification: {
           competition: "uel", stage: "Q1", season: "2027/28",
