@@ -2,7 +2,7 @@ import type { Club, CompetitionDefinition, Fixture, LeagueDefinition, NewsItem, 
 import { ASSOCIATIONS, ASSOCIATION_BY_ID } from "../data/associations";
 import { buildUefaCompetitionDefinitions } from "../data/uefaFormats";
 import { generateSquad } from "./playerGenerator";
-import { generateRoundRobinFixtures, generateKnockoutRound } from "./fixtures";
+import { generateRoundRobinFixtures, generateKnockoutRound, generateSeededKnockoutRound } from "./fixtures";
 import { calculateLeagueTable } from "./competition";
 import { createLiveMatch, recordMatchForPlayers, simulateMatch, stepLiveMatch } from "./match";
 import { advanceSeasonLifecycle } from "./lifecycle";
@@ -32,7 +32,9 @@ export function createWorldFromDataPack(pack: WorldDataPack, seed = pack.seed ??
     splitAfterRounds: item.splitAfterRounds, splitGroups: item.splitGroups,
     splitGroupSizes: item.splitGroupSizes, splitGroupLegs: item.splitGroupLegs,
     splitGroupNames: item.splitGroupNames, splitPointsPolicy: item.splitPointsPolicy,
-    splitGoalDifferencePolicy: item.splitGoalDifferencePolicy,
+    splitGoalDifferencePolicy: item.splitGoalDifferencePolicy, splitGroupHomeTargets: item.splitGroupHomeTargets,
+    placementPlayoff: item.placementPlayoff, formatVerification: item.formatVerification,
+    formatSource: item.formatSource, formatNotes: item.formatNotes,
     seasonStart: item.seasonStart, seasonEnd: item.seasonEnd,
     verification: item.verification, source: item.source, season: item.season ?? pack.season
   }));
@@ -141,8 +143,15 @@ export function validateDataPack(pack: WorldDataPack): void {
       if (!league.splitPointsPolicy) throw new Error("Split league " + league.name + " needs an explicit points-carry policy; unresolved rules must not be guessed.");
       if (!league.splitGoalDifferencePolicy) throw new Error("Split league " + league.name + " needs an explicit goal-difference policy.");
       if (!league.splitGroupLegs || league.splitGroupLegs.length !== league.splitGroups ||
-        league.splitGroupLegs.some((legs) => !Number.isInteger(legs) || legs < 1 || legs > 3)) {
+        league.splitGroupLegs.some((legs, index) => !Number.isInteger(legs) || legs < 0 || legs > 3 ||
+          (legs === 0 && league.placementPlayoff?.groupIndex !== index))) {
         throw new Error("Split league " + league.name + " needs a valid meeting count for every final group.");
+      }
+      if (league.placementPlayoff && (!Number.isInteger(league.placementPlayoff.groupIndex) || league.placementPlayoff.groupIndex < 0 || league.placementPlayoff.groupIndex >= league.splitGroups || sizes[league.placementPlayoff.groupIndex] !== 4)) {
+        throw new Error("League placement play-off requires a four-club split group in " + league.name + ".");
+      }
+      if (league.splitGroupHomeTargets && (league.splitGroupHomeTargets.length !== league.splitGroups || league.splitGroupHomeTargets.some((targets, index) => targets.length > 0 && (targets.length !== sizes[index] || targets.some((value) => !Number.isInteger(value) || value < 0) || targets.reduce((sum, value) => sum + value, 0) !== sizes[index] * (sizes[index] - 1) / 2))) {
+        throw new Error("Invalid split-group home allocations for " + league.name + ".");
       }
       if (league.splitGroupNames && (league.splitGroupNames.length !== league.splitGroups || new Set(league.splitGroupNames).size !== league.splitGroupNames.length)) {
         throw new Error("Split group names must be unique and match the groups in " + league.name + ".");
