@@ -74,6 +74,11 @@ export interface CatalogBuildOptions {
 
 export interface CatalogBuildSummary {
   associationCount: number;
+  multiTierAssociationCount: number;
+  singleTierAssociationCount: number;
+  cupOnlyAssociationCount: number;
+  associationsWithLowerRosters: number;
+  lowerAssociationsNotYetCatalogued: number;
   topFlightCount: number;
   lowerDivisionCount: number;
   clubCount: number;
@@ -171,6 +176,12 @@ export function summarizeCatalogSelection(options: CatalogBuildOptions): Catalog
   const lowerSelected = divisions.filter((division) => division.isLower);
   return {
     associationCount: new Set([...divisions.map(({ entry }) => entry.associationId), ...(options.associationIds.includes("liechtenstein") ? ["liechtenstein"] : [])]).size,
+    multiTierAssociationCount: lower.coverage?.leagueSystemAssociations ?? 52,
+    singleTierAssociationCount: lower.coverage?.singleTierAssociations?.length ?? 2,
+    cupOnlyAssociationCount: lower.coverage?.cupOnlyAssociations?.length ?? 1,
+    associationsWithLowerRosters: lower.coverage?.associationsWithAtLeastOneLowerDivisionRoster ??
+      new Set(lowerEntries.map((entry) => entry.associationId)).size,
+    lowerAssociationsNotYetCatalogued: lower.coverage?.associationsWithLowerTierStructuresNotYetCatalogued ?? 36,
     topFlightCount: topSelected.length,
     lowerDivisionCount: lowerSelected.length,
     clubCount: divisions.reduce((sum, { entry }) => sum + entry.clubs.length, 0) + (options.associationIds.includes("liechtenstein")
