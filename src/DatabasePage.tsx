@@ -171,7 +171,7 @@ export default function DatabasePage() {
     </section>
 
     <div className="data-disclaimer">
-      Catalogue data remains distinct from verified competition rules. The World Builder can turn selected rosters into a playable provisional draft with separate season calendars, but does not claim to reproduce country-specific formats, splits, cups or promotion/relegation until those rules are sourced and implemented.
+      Catalogue data remains distinct from verified competition rules. The World Builder creates a playable provisional league draft; it also adds the Liechtenstein Cup and, when all four English tiers are selected, the 2026/27 Carabao Cup. Other domestic cups, including the FA Cup, remain to be researched and added.
     </div>
     <p className="source-note">Roster discovery source: <a href="https://rankings.citizenofnowhere.org/football/world-leagues" target="_blank" rel="noreferrer">Football Leagues of the World ↗</a>. Independent verification links are shown per division where available.</p>
   </>;
