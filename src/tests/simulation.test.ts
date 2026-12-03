@@ -89,13 +89,13 @@ describe("European catalogue world builder", () => {
     expect(summary.lowerDivisionCount).toBe(50);
     expect(summary.topFlightClubCount).toBe(737);
     expect(summary.lowerDivisionClubCount).toBe(916);
-    expect(summary.verifiedLeagues).toBe(47);
+    expect(summary.verifiedLeagues).toBe(49);
     expect(summary.multiTierAssociationCount).toBe(52);
     expect(summary.singleTierAssociationCount).toBe(2);
     expect(summary.cupOnlyAssociationCount).toBe(1);
     expect(summary.associationsWithLowerRosters).toBe(17);
     expect(summary.lowerAssociationsNotYetCatalogued).toBe(35);
-    expect(summary.provisionalLeagues).toBe(57);
+    expect(summary.provisionalLeagues).toBe(55);
     expect(summary.clubCount).toBe(1670);
     expect(summary.formatAuditRows).toHaveLength(104);
     expect(summary.verifiedFormatDivisions).toBe(33);
@@ -162,6 +162,20 @@ describe("European catalogue world builder", () => {
       "OFK Mladost Donja Gorica", "OFK Petrovac"
     ].sort());
     expect(() => validateDataPack(pack)).not.toThrow();
+  });
+
+  it("verifies Georgia and Portugal from their official 2026 tables", () => {
+    const pack = createCatalogDataPack({
+      associationIds: ["georgia", "portugal"],
+      includeLowerDivisions: false,
+      legs: 2
+    });
+    const georgia = pack.leagues.find((league) => league.associationId === "georgia");
+    const portugal = pack.leagues.find((league) => league.associationId === "portugal");
+    expect(georgia?.verification).toBe("verified");
+    expect(georgia?.clubIds).toHaveLength(10);
+    expect(portugal?.verification).toBe("verified");
+    expect(portugal?.clubIds).toHaveLength(18);
   });
 
   it("uses official current-season club lists for France, Greece, the Netherlands and Poland", () => {
