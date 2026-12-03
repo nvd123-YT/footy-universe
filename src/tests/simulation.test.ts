@@ -89,13 +89,13 @@ describe("European catalogue world builder", () => {
     expect(summary.lowerDivisionCount).toBe(50);
     expect(summary.topFlightClubCount).toBe(737);
     expect(summary.lowerDivisionClubCount).toBe(916);
-    expect(summary.verifiedLeagues).toBe(59);
+    expect(summary.verifiedLeagues).toBe(62);
     expect(summary.multiTierAssociationCount).toBe(52);
     expect(summary.singleTierAssociationCount).toBe(2);
     expect(summary.cupOnlyAssociationCount).toBe(1);
     expect(summary.associationsWithLowerRosters).toBe(17);
     expect(summary.lowerAssociationsNotYetCatalogued).toBe(35);
-    expect(summary.provisionalLeagues).toBe(45);
+    expect(summary.provisionalLeagues).toBe(42);
     expect(summary.clubCount).toBe(1670);
     expect(summary.formatAuditRows).toHaveLength(104);
     expect(summary.verifiedFormatDivisions).toBe(33);
@@ -162,6 +162,15 @@ describe("European catalogue world builder", () => {
       "OFK Mladost Donja Gorica", "OFK Petrovac"
     ].sort());
     expect(() => validateDataPack(pack)).not.toThrow();
+  });
+
+  it("verifies all three English EFL divisions against official tables", () => {
+    const pack = createCatalogDataPack({ associationIds: ["england"], includeLowerDivisions: true, legs: 2 });
+    for (const name of ["Championship", "League One", "League Two"]) {
+      const league = pack.leagues.find((item) => item.associationId === "england" && item.name === name);
+      expect(league?.verification).toBe("verified");
+      expect(league?.clubIds).toHaveLength(24);
+    }
   });
 
   it("verifies German, Italian and Scottish lower-tier rosters against official tables", () => {
