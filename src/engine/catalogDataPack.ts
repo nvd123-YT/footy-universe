@@ -1087,12 +1087,12 @@ export function createCatalogDataPack(options: CatalogBuildOptions): WorldDataPa
     const serbiaRound16Pairs: Array<[string, string]> = [
       ["Mačva", "Novi Pazar"],
       ["OFK Beograd", "Tekstilac"],
-      ["Zemun", "Radnički Niš"],
-      ["FAP Priboj", "TSC Bačka Topola"],
-      ["Radnik", "Grafičar"],
-      ["Sloven", "Crvena zvezda"],
+      ["Zemun", "Radnički (Niš)"],
+      ["FAP", "TSC"],
+      ["Radnik (Surdulica)", "Grafičar"],
+      ["Sloven (Ruma)", "Crvena Zvezda"],
       ["Teleoptik", "Partizan"],
-      ["Čukarički", "Javor"]
+      ["Čukarički", "Javor Matis"]
     ];
     const serbiaPreliminaryEntrants = serbiaPreliminaryPairs.flat();
     const serbiaRound32Entrants = serbiaRound32Pairs.flat();
@@ -1172,7 +1172,7 @@ export function createCatalogDataPack(options: CatalogBuildOptions): WorldDataPa
           )
         },
         winnerQualification: {
-          competition: "uel", stage: "Q1", season: "2027/28",
+          competition: "uel", stage: "Q2", season: "2027/28",
           source: "https://fortheleague.com/rankings/places"
         },
         source: serbiaRound32Source
