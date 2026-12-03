@@ -89,13 +89,13 @@ describe("European catalogue world builder", () => {
     expect(summary.lowerDivisionCount).toBe(49);
     expect(summary.topFlightClubCount).toBe(737);
     expect(summary.lowerDivisionClubCount).toBe(900);
-    expect(summary.verifiedLeagues).toBe(39);
+    expect(summary.verifiedLeagues).toBe(40);
     expect(summary.multiTierAssociationCount).toBe(52);
     expect(summary.singleTierAssociationCount).toBe(2);
     expect(summary.cupOnlyAssociationCount).toBe(1);
     expect(summary.associationsWithLowerRosters).toBe(16);
     expect(summary.lowerAssociationsNotYetCatalogued).toBe(36);
-    expect(summary.provisionalLeagues).toBe(64);
+    expect(summary.provisionalLeagues).toBe(63);
     expect(summary.multiTierAssociationCount).toBe(52);
     expect(summary.singleTierAssociationCount).toBe(2);
     expect(summary.cupOnlyAssociationCount).toBe(1);
@@ -167,6 +167,20 @@ describe("European catalogue world builder", () => {
       "OFK Mladost Donja Gorica", "OFK Petrovac"
     ].sort());
     expect(() => validateDataPack(pack)).not.toThrow();
+  });
+
+  it("uses the complete RFEF 2026/27 Primera Federación Group 1 roster", () => {
+    const pack = createCatalogDataPack({ associationIds: ["spain"], includeLowerDivisions: true, legs: 2 });
+    const group = pack.leagues.find((league) => league.name === "Primera Federación Group 1");
+    const names = group?.clubIds.map((id) => pack.clubs.find((club) => club.id === id)?.name).sort();
+    expect(group?.verification).toBe("verified");
+    expect(names).toEqual([
+      "AD Mérida", "Arenas Club", "Athletic Club B", "Barakaldo CF", "CD Coria",
+      "CD Extremadura", "CD Lugo", "CD Mirandés", "CP Cacereño",
+      "Cultural y Deportiva Leonesa", "Pontevedra CF", "RC Deportivo Fabril",
+      "Racing Club Ferrol", "Real Avilés", "Real Unión Club", "SD Ponferradina",
+      "UD Logroñés", "UD Ourense", "Unionistas de Salamanca CF", "Zamora CF"
+    ].sort());
   });
 
   it("includes Slovenia's official 2026/27 2. SNL and both regional 3. SNL rosters", () => {
