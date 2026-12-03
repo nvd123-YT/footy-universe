@@ -6,11 +6,12 @@ import { UEFA_FORMATS, UEFA_QUALIFYING_TRANSFERS } from "../data/uefaFormats";
 import { generateRoundRobinFixtures, generateSeededKnockoutRound } from "../engine/fixtures";
 import { DOMESTIC_LEAGUE_FORMATS } from "../data/domesticLeagueFormats";
 import { generateUefaLeaguePhase } from "../engine/uefaDraw";
-import { advanceOneDay, createEmptyWorld, createWorldFromDataPack, getLeagueTable, importWorld, startWatchingMatch, advanceWatchedMatch, validateDataPack } from "../engine/world";
+import { advanceOneDay, createEmptyWorld, createWorldFromDataPack, getLeagueTable, importWorld, startWatchingMatch, advanceWatchedMatch, validateDataPack, resolveDomesticUefaQualifications } from "../engine/world";
 import { simulateMatch } from "../engine/match";
 import { advanceSeasonLifecycle } from "../engine/lifecycle";
 import { calculateAssociationSeasonCoefficient, calculateFiveYearAssociationCoefficient, compareAssociationCoefficients, getUefaLeaguePhasePositionBonus, getUefaMatchPoints, getUefaProgressionBonus, rankAssociationCoefficients } from "../engine/coefficients";
 import { CATALOG_ASSOCIATION_IDS, createCatalogDataPack, summarizeCatalogSelection } from "../engine/catalogDataPack";
+import { UEFA_ACCESS_LIST_2027_28 } from "../data/uefaAccessList2027_28";
 
 function makePack(): WorldDataPack {
   const clubIds = ["real-club-a", "real-club-b", "real-club-c", "real-club-d"];
@@ -160,6 +161,58 @@ describe("European catalogue world builder", () => {
     expect(world.fixtures).toHaveLength(380);
     expect(world.dataAssumptions).toEqual(pack.assumptions);
     expect(world.leagues[0].calendarType).toBe("split-season");
+  });
+});
+
+describe("UEFA domestic access-list qualification", () => {
+  it("contains all 55 associations and preserves the Liechtenstein cup-only and Russia-suspended allocations", () => {
+    expect(UEFA_ACCESS_LIST_2027_28).toHaveLength(55);
+    expect(new Set(UEFA_ACCESS_LIST_2027_28.map((row) => row.rank)).size).toBe(55);
+    const liechtenstein = UEFA_ACCESS_LIST_2027_28.find((row) => row.associationId === "liechtenstein")!;
+    expect(liechtenstein.uclLeaguePhase + liechtenstein.uclQualifying + liechtenstein.uelLeaguePhase +
+      liechtenstein.uelQualifying + liechtenstein.ueclPlayOffs + liechtenstein.ueclQualifying).toBe(1);
+    expect(liechtenstein.ueclQualifyingRound).toBe("Q1");
+    const russia = UEFA_ACCESS_LIST_2027_28.find((row) => row.associationId === "russia")!;
+    expect(russia.uclLeaguePhase + russia.uclQualifying + russia.uelLeaguePhase +
+      russia.uelQualifying + russia.ueclPlayOffs + russia.ueclQualifying).toBe(0);
+  });
+
+  it("waits for the domestic season to finish and assigns the 2027/28 Spanish base places", () => {
+    const pack = createCatalogDataPack({ associationIds: ["spain"], includeLowerDivisions: false, legs: 2 });
+    const world = createWorldFromDataPack(pack, 910);
+    const league = world.leagues[0];
+    expect(resolveDomesticUefaQualifications(world, "2027/28", ["spain"])).toHaveLength(0);
+    const fixtures = world.fixtures.filter((fixture) => fixture.competitionId === league.id);
+    for (const fixture of fixtures) {
+      fixture.status = "played";
+      fixture.homeGoals = 1;
+      fixture.awayGoals = 0;
+    }
+    const qualifiers = resolveDomesticUefaQualifications(world, "2027/28", ["spain"]);
+    expect(qualifiers.filter((record) => record.competition === "ucl")).toHaveLength(4);
+    expect(qualifiers.filter((record) => record.competition === "uel")).toHaveLength(1);
+    expect(qualifiers.filter((record) => record.competition === "uecl")).toHaveLength(1);
+    expect(qualifiers.filter((record) => record.competition === "ucl").every((record) => record.entryStage === "league-phase")).toBe(true);
+    expect(qualifiers.find((record) => record.competition === "uel")?.domesticPosition).toBe(5);
+    expect(qualifiers.find((record) => record.competition === "uecl")?.domesticPosition).toBe(6);
+    expect(new Set(qualifiers.map((record) => record.clubId)).size).toBe(qualifiers.length);
+    expect(world.competitions.find((competition) => competition.id === "uefa-champions-league")?.entrantClubIds).toHaveLength(4);
+    expect(world.competitions.find((competition) => competition.id === "uefa-europa-league")?.entrantClubIds).toHaveLength(1);
+  });
+
+  it("uses the Liechtenstein Cup winner for its only 2027/28 European place", () => {
+    const pack = createCatalogDataPack({ associationIds: ["liechtenstein"], includeLowerDivisions: false, legs: 2 });
+    const world = createWorldFromDataPack(pack, 911);
+    const cup = world.competitions.find((competition) => competition.associationId === "liechtenstein")!;
+    cup.status = "completed";
+    cup.winnerClubId = cup.entrantClubIds[0];
+    const qualifiers = resolveDomesticUefaQualifications(world, "2027/28", ["liechtenstein"]);
+    expect(qualifiers).toHaveLength(1);
+    expect(qualifiers[0]).toMatchObject({
+      associationId: "liechtenstein", associationRank: 42,
+      competition: "uecl", sourceSelector: "cup-winner", entryRound: "Q1"
+    });
+    expect(qualifiers[0].clubId).toBe(cup.winnerClubId);
   });
 });
 
