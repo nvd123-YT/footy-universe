@@ -89,13 +89,13 @@ describe("European catalogue world builder", () => {
     expect(summary.lowerDivisionCount).toBe(50);
     expect(summary.topFlightClubCount).toBe(737);
     expect(summary.lowerDivisionClubCount).toBe(916);
-    expect(summary.verifiedLeagues).toBe(54);
+    expect(summary.verifiedLeagues).toBe(59);
     expect(summary.multiTierAssociationCount).toBe(52);
     expect(summary.singleTierAssociationCount).toBe(2);
     expect(summary.cupOnlyAssociationCount).toBe(1);
     expect(summary.associationsWithLowerRosters).toBe(17);
     expect(summary.lowerAssociationsNotYetCatalogued).toBe(35);
-    expect(summary.provisionalLeagues).toBe(50);
+    expect(summary.provisionalLeagues).toBe(45);
     expect(summary.clubCount).toBe(1670);
     expect(summary.formatAuditRows).toHaveLength(104);
     expect(summary.verifiedFormatDivisions).toBe(33);
@@ -161,6 +161,31 @@ describe("European catalogue world builder", () => {
       "FK Jezero", "FK Mornar", "FK Otrant-Olympic", "FK Sutjeska Nikšić",
       "OFK Mladost Donja Gorica", "OFK Petrovac"
     ].sort());
+    expect(() => validateDataPack(pack)).not.toThrow();
+  });
+
+  it("verifies German, Italian and Scottish lower-tier rosters against official tables", () => {
+    const pack = createCatalogDataPack({
+      associationIds: ["germany", "italy", "scotland"],
+      includeLowerDivisions: true,
+      legs: 2
+    });
+    const getLeague = (associationId: string, name: string) =>
+      pack.leagues.find((league) => league.associationId === associationId && league.name === name);
+    expect(getLeague("germany", "2. Bundesliga")?.verification).toBe("verified");
+    expect(getLeague("germany", "2. Bundesliga")?.clubIds).toHaveLength(18);
+    expect(getLeague("italy", "Serie B")?.verification).toBe("verified");
+    expect(getLeague("italy", "Serie B")?.clubIds).toHaveLength(20);
+    for (const name of ["Championship", "League One", "League Two"]) {
+      expect(getLeague("scotland", name)?.verification).toBe("verified");
+      expect(getLeague("scotland", name)?.clubIds).toHaveLength(10);
+    }
+    const scottishLeagueTwo = getLeague("scotland", "League Two")!;
+    const names = scottishLeagueTwo.clubIds.map((id) => pack.clubs.find((club) => club.id === id)?.name);
+    expect(names).toContain("Kelty Hearts");
+    expect(names).toContain("The Spartans");
+    expect(names).not.toContain("Albion Rovers");
+    expect(names).not.toContain("Bonnyrigg Rose");
     expect(() => validateDataPack(pack)).not.toThrow();
   });
 
