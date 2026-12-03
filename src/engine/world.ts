@@ -1,4 +1,4 @@
-import type { Club, CompetitionDefinition, Fixture, LeagueDefinition, NewsItem, WorldDataPack, WorldState } from "../domain/types";
+import type { Club, CompetitionDefinition, CupRulesDefinition, Fixture, LeagueDefinition, NewsItem, WorldDataPack, WorldState } from "../domain/types";
 import { ASSOCIATIONS, ASSOCIATION_BY_ID } from "../data/associations";
 import { buildUefaCompetitionDefinitions } from "../data/uefaFormats";
 import { generateSquad } from "./playerGenerator";
@@ -40,20 +40,20 @@ export function createWorldFromDataPack(pack: WorldDataPack, seed = pack.seed ??
   }));
   const leagueById = new Map(leagues.map((league) => [league.id, league]));
   const clubs: Club[] = pack.clubs.map((entry) => {
-    const league = leagueById.get(entry.leagueId)!;
-    const baseline = clamp(78 - (league.tier - 1) * 10 + random.int(-8, 8), 0, 99);
+    const league = entry.cupOnly ? undefined : leagueById.get(entry.leagueId);
+    const baseline = league ? clamp(78 - (league.tier - 1) * 10 + random.int(-8, 8), 0, 99) : clamp(34 + random.int(-7, 7), 0, 99);
     const baseRating = clamp(Math.round(entry.baseRating ?? baseline), 0, 99);
     return {
       id: entry.id, name: entry.name, shortName: entry.shortName ?? entry.name,
-      nation: entry.nation, city: entry.city ?? "", leagueId: entry.leagueId, tier: league.tier,
-      baseRating, currentRating: baseRating, reputation: entry.reputation ?? baseRating,
+      nation: entry.nation, city: entry.city ?? "", leagueId: league?.id ?? "", cupOnly: entry.cupOnly,
+      tier: league?.tier ?? 0, baseRating, currentRating: baseRating, reputation: entry.reputation ?? baseRating,
       stadium: entry.stadium ?? "", foundedYear: entry.foundedYear ?? 0,
       seasonStats: { played: 0, won: 0, drawn: 0, lost: 0, goalsFor: 0, goalsAgainst: 0, points: 0 }, history: []
     };
   });
   const players = clubs.flatMap((club, index) => {
-    const league = leagueById.get(club.leagueId)!;
-    return generateSquad(club, seed + index * 37, league.season ?? pack.season);
+    const league = leagueById.get(club.leagueId);
+    return generateSquad(club, seed + index * 37, league?.season ?? pack.season);
   });
   const fixtures: Fixture[] = leagues.flatMap((league, index) => {
     const initialStage = league.splitAfterRounds && league.splitGroups ? "Regular season" : "League";
@@ -71,9 +71,26 @@ export function createWorldFromDataPack(pack: WorldDataPack, seed = pack.seed ??
     ...(pack.domesticCompetitions ?? []).map((item): CompetitionDefinition => ({
       id: item.id, name: item.name, shortName: item.shortName, kind: item.kind,
       associationId: item.associationId, season: item.season ?? pack.season, calendarType: item.calendarType, format: item.format,
-      entrantClubIds: [...item.entrantClubIds], status: "scheduled", verification: item.verification, source: item.source
+      entrantClubIds: [...item.entrantClubIds], cupRules: item.cupRules, status: "scheduled", verification: item.verification, source: item.source
     }))
   ];
+  for (const competition of competitions) {
+    if (competition.kind !== "cup" || !competition.cupRules?.rounds.length) continue;
+    const firstRound = competition.cupRules.rounds[0];
+    if (!firstRound.dates?.length) continue;
+    const entryRoundByClub = competition.cupRules.entryRoundByClub;
+    const initialEntrants = competition.entrantClubIds.filter((clubId) =>
+      (entryRoundByClub[clubId] ?? 0) === 0
+    );
+    if (initialEntrants.length < 2 || initialEntrants.length % 2 !== 0) {
+      throw new Error("The initial entrant list for " + competition.name + " must contain an even number of teams.");
+    }
+    fixtures.push(...generateKnockoutRound(
+      initialEntrants, competition.id, 1, firstRound.dates[0],
+      seed + competition.id.length * 101, firstRound.twoLegged ?? false,
+      competition.season, firstRound.name, firstRound.dates
+    ));
+  }
   const world: WorldState = {
     schemaVersion: 1, worldId: `world-${seed}`, worldName: "European Football Universe",
     seed, date: pack.leagues.map((league) => league.seasonStart).sort()[0] ?? "2026-07-01",
