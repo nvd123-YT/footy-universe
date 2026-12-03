@@ -284,3 +284,16 @@ button{cursor:pointer}
 .builder-format-row small{font-size:8px;line-height:1.5;color:#8195a6}
 .builder-format-row a{width:max-content;color:#a8d77a;font-size:8px;text-decoration:none}
 .builder-format-row em{font-size:8px;color:#e2bd7a;font-style:normal}
+
+.uefa-access-notice{display:grid;gap:6px;margin-bottom:16px}
+.uefa-access-notice strong{font:700 9px "DM Mono",monospace;color:#ecd19b;letter-spacing:.7px}
+.uefa-access-notice span{font-size:9px;line-height:1.55;color:#b9ae98}
+.uefa-access-notice a{font-size:8px;color:#a9d77a;text-decoration:none}
+.uefa-qualification-panel,.uefa-base-panel{margin-bottom:16px}
+.uefa-filter select{background:#15263a;border:1px solid #2b4059;color:#d4e0e5;padding:7px 9px;border-radius:6px;font-size:9px}
+.uefa-qualification-table{min-width:850px}
+.uefa-qualification-table td{font-size:9px}
+.uefa-panel-foot{display:flex;justify-content:space-between;gap:15px;border-top:1px solid #23364a;margin-top:9px;padding-top:10px;font-size:8px;color:#7e92a4}
+.uefa-base-panel .league-table{min-width:670px}
+.uefa-base-panel .source-note{margin-bottom:0}
+@media(max-width:600px){.uefa-panel-foot{flex-direction:column;gap:5px}.uefa-access-notice{align-items:flex-start}}
