@@ -150,6 +150,14 @@ describe("European catalogue world builder", () => {
     expect(cupPack).toBeDefined();
     expect(cupPack.entrantClubIds).toHaveLength(50);
     expect(new Set(cupPack.entrantClubIds).size).toBe(50);
+    const preliminaryPairs = cupPack.cupRules!.fixedPairingsByRound![0];
+    const firstRoundPairs = cupPack.cupRules!.fixedPairingsByRound![1];
+    const preliminaryEntrantIds = new Set(preliminaryPairs.flat());
+    const firstRoundEntrants = new Set(firstRoundPairs.flat());
+    expect(preliminaryPairs).toHaveLength(18);
+    expect(preliminaryPairs.every((pair) => pair.filter((clubId) => firstRoundEntrants.has(clubId)).length === 1)).toBe(true);
+    expect([...firstRoundEntrants].filter((clubId) => preliminaryEntrantIds.has(clubId))).toHaveLength(18);
+    expect([...firstRoundEntrants].filter((clubId) => !preliminaryEntrantIds.has(clubId))).toHaveLength(14);
     expect(cupPack.researchLevel).toBe("draw-and-dates");
     expect(cupPack.knownEntrantCount).toBe(50);
     expect(cupPack.cupRules?.fixedPairingsByRound?.[0]).toHaveLength(18);
