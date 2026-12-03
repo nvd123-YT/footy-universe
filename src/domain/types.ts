@@ -99,14 +99,14 @@ export interface LeagueDataEntry {
 }
 export interface CompetitionDataEntry {
   id: string; name: string; shortName: string; kind: "cup" | "super_cup"; associationId: string;
-  season: string; format: string; entrantClubIds: string[]; source: string; verification: "verified" | "provisional"; calendarType?: SeasonCalendarType;
+  season: string; format: string; entrantClubIds: string[]; source?: string; verification: "verified" | "provisional"; calendarType?: SeasonCalendarType;
   cupRules?: CupRulesDefinition;
 }
 export interface WorldDataPack {
   kind: "footy-universe-data-pack"; schemaVersion: 1; season: string; seed?: number;
   sourceManifest: Array<{ title: string; url: string; accessed: string; license?: string }>;
   clubs: ClubDataEntry[]; leagues: LeagueDataEntry[]; domesticCompetitions?: CompetitionDataEntry[];
-  coverage?: { complete?: boolean; missingDivisions?: string[] };
+  coverage?: { complete?: boolean; missingDivisions?: string[]; missingCups?: string[]; missingFormats?: string[] };
   assumptions?: string[];
 }
 export interface WorldState {
@@ -114,7 +114,7 @@ export interface WorldState {
   season: string; dayNumber: number; associations: Association[]; clubs: Club[]; players: Player[];
   leagues: LeagueDefinition[]; competitions: CompetitionDefinition[]; fixtures: Fixture[];
   news: NewsItem[]; retiredPlayers: Player[]; watchedMatch: LiveMatch | null; dataMode: "empty" | "real_data_pack";
-  dataCoverage: { complete: boolean; loadedAssociations: string[]; missingAssociations: string[]; missingDivisions: string[] };
+  dataCoverage: { complete: boolean; loadedAssociations: string[]; missingAssociations: string[]; missingDivisions: string[]; missingCups: string[]; missingFormats: string[] };
   dataAssumptions?: string[];
   uefaQualifications?: UefaQualification[];
 }
