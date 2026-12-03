@@ -494,12 +494,12 @@ Update this document whenever the research register changes.
 | Catalogue | Divisions | Club identities |
 |---|---:|---:|
 | UEFA top flights | 54 | 737 |
-| Selected lower divisions | 49 | 900 |
-| **Total currently catalogued** | **103** | **1637**
+| Selected lower divisions | 50 | 916 |
+| **Total currently catalogued** | **104** | **1653**
 
-The lower-division catalogue contains 49 selected divisions/900 club identities across 16 associations. Of the 54 league-system associations, Gibraltar and San Marino are single-tier men's systems and have no lower-division competition to import; Liechtenstein is cup-only and has no domestic league. The remaining 52 multi-tier associations include 16 with at least one lower-division roster represented and **36 still awaiting lower-tier roster imports**. The 16 represented systems may themselves have additional unimported tiers.
+The lower-division catalogue contains 50 selected divisions/916 club identities across 17 associations, including the official 2026/27 Serbian Prva Liga. Of the 54 league-system associations, Gibraltar and San Marino are single-tier men's systems and have no lower-division competition to import; Liechtenstein is cup-only and has no domestic league. The remaining 52 multi-tier associations include 17 with at least one lower-division roster represented and **35 still awaiting their first lower-tier roster import**. The represented systems may themselves have additional unimported tiers.
 
-This is not a complete European pyramid. The 49 lower divisions cover only a selected set of systems, with heavy coverage in England and Italy and recent additions in Spain and Bulgaria. Bulgaria's second-tier club list is still provisional because the roster source is secondary.
+This is not a complete European pyramid. The 50 lower divisions cover only a selected set of systems, with heavy coverage in England and Italy and recent additions in Spain and Bulgaria. Bulgaria's second-tier club list is still provisional because the roster source is secondary.
 
 Bulgaria's Second Professional Football League is now included as a tier-two division with 18 named clubs. BFU regulations confirm the 18-club structure and standard home-and-away autumn–spring round robin; the club-name snapshot is sourced from an API-Football-powered secondary listing and remains provisional until a full federation entrant list is found.
 
@@ -633,7 +633,7 @@ Primary sources: [Belgian Pro League 2026/27 calendar and format](https://www.pr
 
 ### Lower-tier roster additions since the 30-division snapshot
 
-The current lower catalogue has 49 divisions/900 clubs. The latest Spain addition is five separate 2026/27 Segunda Federación groups (18 clubs each, 90 club identities in total). The RFEF has official fixtures/calendar PDFs for all five groups. The club-name snapshot used to populate the group rosters is a secondary listing updated after August competition movements, cross-referenced to those RFEF calendars; it is not a full federation API export. Exact round-by-round fixture pairings are not yet imported into the match engine: the simulator currently generates its own round robin from the group memberships.
+The current lower catalogue has 50 divisions/916 clubs. Serbia's official 16-team Prva Liga is now included, with its 30-match first phase and 6/10 split represented as a provisional format profile. The latest Spain addition is five separate 2026/27 Segunda Federación groups (18 clubs each, 90 club identities in total). The RFEF has official fixtures/calendar PDFs for all five groups. The club-name snapshot used to populate the group rosters is a secondary listing updated after August competition movements, cross-referenced to those RFEF calendars; it is not a full federation API export. Exact round-by-round fixture pairings are not yet imported into the match engine: the simulator currently generates its own round robin from the group memberships.
 
 Additional sourced divisions already present:
 - Bulgaria: Second Professional Football League — 18 clubs; club identities remain provisional from a secondary API-Football-powered listing.
@@ -652,6 +652,6 @@ Sources:
 
 - Most national second, third, fourth and regional tiers remain missing; the lists above are not a full pyramid.
 - Official club-by-club calendars and exact pairings are not imported for most leagues, including the newly added Segunda Federación groups.
-- Country-specific match format, split, tiebreak and home/away allocation remains missing for the 62 unprofiled divisions and provisional for the five provisional-format divisions.
+- Country-specific match format, split, tiebreak and home/away allocation remains missing for the 65 unprofiled divisions and provisional for the six provisional-format divisions.
 - Promotion/relegation places, playoff entrants, reserve-team affiliation and cross-border league membership need broader source-backed modelling. Liechtenstein is cup-only domestically; Vaduz and other sides' Swiss affiliation must remain correct.
 - Some roster sources remain aggregator or secondary snapshots and need independent federation confirmation. City, stadium, club identity changes and 2026/27 amendments may still be incomplete.
