@@ -237,6 +237,104 @@ describe("European catalogue world builder", () => {
     expect(quarterFinals.every((fixture) => fixture.date === "2027-03-03")).toBe(true);
   });
 
+  it("builds the Bosnia and Herzegovina Cup draw and applies its two-leg tie rules", () => {
+    const pack = createCatalogDataPack({ associationIds: ["bosnia-herzegovina"], includeLowerDivisions: false, legs: 2 });
+    const cupPack = pack.domesticCompetitions?.find((competition) =>
+      competition.id === "bosnia-herzegovina-cup-2026-27"
+    )!;
+    expect(cupPack).toBeDefined();
+    expect(cupPack.entrantClubIds).toHaveLength(32);
+    expect(new Set(cupPack.entrantClubIds).size).toBe(32);
+    expect(cupPack.researchLevel).toBe("draw-and-dates");
+    expect(cupPack.knownEntrantCount).toBe(32);
+    expect(cupPack.cupRules?.fixedPairingsByRound?.[0]).toHaveLength(16);
+    expect(cupPack.cupRules?.fixedPairingsByRound?.[1]).toHaveLength(8);
+    expect(cupPack.cupRules?.fixedWinnerPairingsByRound?.[2]).toEqual([
+      [2, 7], [4, 1], [5, 3], [0, 6]
+    ]);
+    expect(cupPack.cupRules?.twoLeggedDecision).toBe("match-points-then-goal-difference");
+    expect(cupPack.cupRules?.winnerQualification).toMatchObject({
+      competition: "uecl", stage: "Q2", season: "2027/28"
+    });
+    expect(cupPack.cupRules?.rounds.map((round) => round.dates?.[0])).toEqual([
+      "2026-10-28", "2027-01-30", "2027-02-24", "2027-04-07", "2027-05-05"
+    ]);
+    expect(cupPack.cupRules?.rounds[2].secondLegDates).toEqual(["2027-03-17"]);
+    expect(cupPack.cupRules?.rounds[3].secondLegDates).toEqual(["2027-04-21"]);
+    expect(cupPack.cupRules?.rounds[4].secondLegDates).toEqual(["2027-05-12"]);
+    expect(() => validateDataPack(pack)).not.toThrow();
+
+    const world = createWorldFromDataPack(pack, 1808);
+    const cupId = cupPack.id;
+    const round32 = world.fixtures.filter((fixture) => fixture.competitionId === cupId);
+    expect(round32).toHaveLength(16);
+    expect(new Set(round32.map((fixture) => fixture.date))).toEqual(new Set(["2026-10-27", "2026-10-28"]));
+    const round16Entrants = new Set(cupPack.cupRules!.fixedPairingsByRound![1].flat());
+    for (const fixture of round32) {
+      const winner = [fixture.homeClubId, fixture.awayClubId].find((clubId) => round16Entrants.has(clubId));
+      expect(winner).toBeDefined();
+      fixture.status = "played";
+      fixture.homeGoals = winner === fixture.homeClubId ? 1 : 0;
+      fixture.awayGoals = winner === fixture.awayClubId ? 1 : 0;
+    }
+    advanceOneDay(world);
+    const round16 = world.fixtures.filter((fixture) =>
+      fixture.competitionId === cupId && fixture.stage === "Round of 16"
+    );
+    expect(round16).toHaveLength(8);
+    expect(new Set(round16.map((fixture) => fixture.date))).toEqual(new Set(["2027-01-30", "2027-01-31"]));
+    for (const fixture of round16) {
+      fixture.status = "played";
+      fixture.homeGoals = 1;
+      fixture.awayGoals = 0;
+    }
+    advanceOneDay(world);
+    const quarterFinals = world.fixtures.filter((fixture) =>
+      fixture.competitionId === cupId && fixture.stage === "Quarter-finals"
+    );
+    expect(quarterFinals).toHaveLength(8);
+    expect(quarterFinals.filter((fixture) => fixture.leg === 1).map((fixture) => [
+      world.clubs.find((club) => club.id === fixture.homeClubId)?.name,
+      world.clubs.find((club) => club.id === fixture.awayClubId)?.name
+    ])).toEqual([
+      ["FK Sloga Doboj", "NK GOŠK Gabela"],
+      ["HŠK Zrinjski Mostar", "NK Zvijezda Gradačac"],
+      ["HNK Čapljina", "FK Radnik Bijeljina"],
+      ["FK FAMOS Istočna Ilidža", "HNK Tomislav Tomislavgrad"]
+    ]);
+    expect(quarterFinals.every((fixture) =>
+      fixture.date === (fixture.leg === 1 ? "2027-02-24" : "2027-03-17")
+    )).toBe(true);
+
+    // One win in each leg gives each club three match points; total goal difference breaks the tie.
+    for (const fixture of quarterFinals) {
+      fixture.status = "played";
+      fixture.homeGoals = fixture.leg === 1 ? 2 : 1;
+      fixture.awayGoals = 0;
+    }
+    advanceOneDay(world);
+    const semiFinals = world.fixtures.filter((fixture) =>
+      fixture.competitionId === cupId && fixture.stage === "Semi-finals"
+    );
+    expect(semiFinals).toHaveLength(4);
+    expect(semiFinals.every((fixture) =>
+      fixture.date === (fixture.leg === 1 ? "2027-04-07" : "2027-04-21")
+    )).toBe(true);
+    for (const fixture of semiFinals) {
+      fixture.status = "played";
+      fixture.homeGoals = fixture.leg === 1 ? 1 : 0;
+      fixture.awayGoals = fixture.leg === 1 ? 0 : 1;
+    }
+    advanceOneDay(world);
+    const final = world.fixtures.filter((fixture) =>
+      fixture.competitionId === cupId && fixture.stage === "Final"
+    );
+    expect(final).toHaveLength(2);
+    expect(final.every((fixture) =>
+      fixture.date === (fixture.leg === 1 ? "2027-05-05" : "2027-05-12")
+    )).toBe(true);
+  });
+
   it("creates a playable Liechtenstein Cup-only data pack with 18 distinct entrants", () => {
     const pack = createCatalogDataPack({
       associationIds: ["liechtenstein"],
