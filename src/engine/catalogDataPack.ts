@@ -71,6 +71,10 @@ export interface CatalogBuildSummary {
   provisionalLeagues: number;
   profiledLeagues: number;
   unprofiledLeagues: number;
+  verifiedFormatDivisions: number;
+  provisionalFormatDivisions: number;
+  unprofiledFormatDivisions: number;
+  formatAuditRows: Array<{ associationId: string; associationName: string; divisionName: string; tier: number; clubCount: number; status: "verified" | "provisional" | "unprofiled"; sourceUrl?: string; notes: string[] }>;
   profiledAssociations: string[];
   cupEntrantCount: number;
   cupOnlyClubCount: number;
@@ -149,6 +153,22 @@ export function summarizeCatalogSelection(options: CatalogBuildOptions): Catalog
     provisionalLeagues: divisions.length,
     profiledLeagues: divisions.filter(({ entry }) => Boolean(getDomesticLeagueFormat(entry.associationId, entry.clubs.length))).length,
     unprofiledLeagues: divisions.filter(({ entry }) => !getDomesticLeagueFormat(entry.associationId, entry.clubs.length)).length,
+    verifiedFormatDivisions: divisions.filter(({ entry }) => getDomesticLeagueFormat(entry.associationId, entry.clubs.length)?.formatVerification === "verified").length,
+    provisionalFormatDivisions: divisions.filter(({ entry }) => getDomesticLeagueFormat(entry.associationId, entry.clubs.length)?.formatVerification === "provisional").length,
+    unprofiledFormatDivisions: divisions.filter(({ entry }) => !getDomesticLeagueFormat(entry.associationId, entry.clubs.length)).length,
+    formatAuditRows: divisions.map(({ entry }) => {
+      const profile = getDomesticLeagueFormat(entry.associationId, entry.clubs.length);
+      return {
+        associationId: entry.associationId,
+        associationName: ASSOCIATIONS.find((association) => association.id === entry.associationId)?.name ?? entry.associationId,
+        divisionName: divisionName(entry),
+        tier: entry.tier,
+        clubCount: entry.clubs.length,
+        status: profile?.formatVerification ?? "unprofiled",
+        sourceUrl: profile?.formatSource,
+        notes: profile?.notes ?? ["No matching sourced format profile; this division currently uses the generic selected round-robin assumption."]
+      };
+    }),
     profiledAssociations: [...new Set(divisions.filter(({ entry }) => getDomesticLeagueFormat(entry.associationId, entry.clubs.length)).map(({ entry }) => entry.associationId))],
     cupEntrantCount: options.associationIds.includes("liechtenstein") ? liechtensteinCup.entrants.length : 0,
     cupOnlyClubCount: options.associationIds.includes("liechtenstein")
