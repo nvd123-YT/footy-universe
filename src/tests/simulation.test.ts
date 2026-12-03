@@ -12,6 +12,7 @@ import { advanceSeasonLifecycle } from "../engine/lifecycle";
 import { calculateAssociationSeasonCoefficient, calculateFiveYearAssociationCoefficient, compareAssociationCoefficients, getUefaLeaguePhasePositionBonus, getUefaMatchPoints, getUefaProgressionBonus, rankAssociationCoefficients } from "../engine/coefficients";
 import { CATALOG_ASSOCIATION_IDS, createCatalogDataPack, summarizeCatalogSelection } from "../engine/catalogDataPack";
 import { getUefaAssociationRoutes, UEFA_ACCESS_LIST_2027_28 } from "../data/uefaAccessList2027_28";
+import { scheduleUefaQualifyingDraws, progressUefaQualifying } from "../engine/uefaQualifying";
 import { NATIONAL_CUP_BY_ASSOCIATION, NATIONAL_CUP_RESEARCH, assertEveryAssociationHasACup } from "../data/nationalCupResearch";
 
 function europeanPremierLeagueClubNames(world: ReturnType<typeof createWorldFromDataPack>, clubs: Set<string>): boolean {
@@ -519,6 +520,53 @@ describe("UEFA domestic access-list qualification", () => {
     expect(world.competitions.find((competition) => competition.id === "uefa-champions-league")?.season).toBe("2027/28");
   });
 
+  it("schedules two-leg UEFA qualifying ties and transfers UCL Champions Path losers into the UECL Champions Path", () => {
+    const pack = createCatalogDataPack({ associationIds: ["norway"], includeLowerDivisions: false, legs: 2 });
+    const world = createWorldFromDataPack(pack, 1701);
+    const entrants = world.clubs.slice(0, 4);
+    world.uefaQualifications = entrants.map((club, index) => ({
+      id: "qualification-" + index, season: "2027/28", associationId: "norway", associationRank: 15,
+      clubId: club.id, competition: "ucl" as const, entryStage: "qualifying" as const, entryRound: "Q1" as const,
+      path: "champions" as const, sourceSelector: "league-position" as const, domesticPosition: index + 1,
+      accessListSeason: "2027/28", currentRound: "Q1" as const, status: "provisional" as const
+    }));
+    const created = scheduleUefaQualifyingDraws(world, "2027/28");
+    expect(created).toBe(4);
+    const firstLegs = world.fixtures.filter((fixture) => fixture.competitionId === "uefa-champions-league" &&
+      fixture.stage === "Qualifying · Champions Path · Q1" && fixture.leg === 1);
+    expect(firstLegs).toHaveLength(2);
+    const firstLegWinners = new Set(firstLegs.map((fixture) => fixture.homeClubId));
+    const firstStageFixtures = world.fixtures.filter((fixture) => fixture.competitionId === "uefa-champions-league" &&
+      fixture.stage === "Qualifying · Champions Path · Q1");
+    for (const fixture of firstStageFixtures) {
+      fixture.status = "played";
+      if (fixture.leg === 1) {
+        fixture.homeGoals = 2;
+        fixture.awayGoals = 0;
+      } else {
+        fixture.homeGoals = 0;
+        fixture.awayGoals = 1;
+      }
+    }
+    const resolvedTies = progressUefaQualifying(world, "2027/28");
+    expect(resolvedTies).toBe(2);
+    const championsWinners = world.uefaQualifications!.filter((record) =>
+      record.competition === "ucl" && record.path === "champions" && record.currentRound === "Q2"
+    );
+    const transferredLosers = world.uefaQualifications!.filter((record) =>
+      record.competition === "uecl" && record.path === "champions" && record.currentRound === "Q2"
+    );
+    expect(championsWinners).toHaveLength(2);
+    expect(transferredLosers).toHaveLength(2);
+    expect(transferredLosers.every((record) => record.sourceSelector === "uefa-transfer")).toBe(true);
+    expect(transferredLosers.every((record) => record.status === "scheduled")).toBe(true);
+    expect(transferredLosers.some((record) => firstLegWinners.has(record.clubId))).toBe(false);
+    expect(world.fixtures.filter((fixture) => fixture.competitionId === "uefa-champions-league" &&
+      fixture.stage === "Qualifying · Champions Path · Q2")).toHaveLength(2);
+    expect(world.fixtures.filter((fixture) => fixture.competitionId === "uefa-conference-league" &&
+      fixture.stage === "Qualifying · Champions Path · Q2")).toHaveLength(2);
+  });
+
   it("uses the Liechtenstein Cup winner for its only 2027/28 European place", () => {
     const pack = createCatalogDataPack({ associationIds: ["liechtenstein"], includeLowerDivisions: false, legs: 2 });
     const world = createWorldFromDataPack(pack, 911);
@@ -547,7 +595,10 @@ describe("Country-specific league formats", () => {
       { associationId: "denmark", legs: 2, rounds: 22, sizes: [6, 6], groupLegs: [2, 2] },
       { associationId: "romania", legs: 2, rounds: 30, sizes: [6, 10], groupLegs: [2, 1] },
       { associationId: "scotland", legs: 3, rounds: 33, sizes: [6, 6], groupLegs: [1, 1] },
-      { associationId: "switzerland", legs: 3, rounds: 33, sizes: [6, 6], groupLegs: [1, 1] }
+      { associationId: "switzerland", legs: 3, rounds: 33, sizes: [6, 6], groupLegs: [1, 1] },
+      { associationId: "wales", legs: 2, rounds: 30, sizes: [6, 4, 6], groupLegs: [1, 1, 1] },
+      { associationId: "finland", legs: 2, rounds: 22, sizes: [6, 6], groupLegs: [2, 1] },
+      { associationId: "northern-ireland", legs: 3, rounds: 33, sizes: [6, 6], groupLegs: [1, 1] }
     ];
     for (const item of expected) {
       const profile = DOMESTIC_LEAGUE_FORMATS.find((entry) => entry.associationId === item.associationId)!;
@@ -568,6 +619,68 @@ describe("Country-specific league formats", () => {
     const greece = DOMESTIC_LEAGUE_FORMATS.find((entry) => entry.associationId === "greece")!;
     expect(greece.formatVerification).toBe("provisional");
     expect(greece.splitGroupPointsPolicies).toEqual(["carry", "halve-nearest", "carry"]);
+  });
+
+  it("uses the 2026/27 Cymru Premier three-conference split and carries first-phase points", () => {
+    const pack = createCatalogDataPack({ associationIds: ["wales"], includeLowerDivisions: false, legs: 1 });
+    const league = pack.leagues[0];
+    expect(league.clubIds).toHaveLength(16);
+    expect(league.legs).toBe(2);
+    expect(league.splitAfterRounds).toBe(30);
+    expect(league.splitGroupSizes).toEqual([6, 4, 6]);
+    expect(league.splitGroupLegs).toEqual([1, 1, 1]);
+    expect(league.splitGroupNames).toEqual(["Championship Conference", "Play-Off Conference", "Relegation Conference"]);
+    expect(league.splitPointsPolicy).toBe("carry");
+    expect(league.splitGoalDifferencePolicy).toBe("carry");
+    expect(league.formatVerification).toBe("verified");
+    expect(league.formatSource).toContain("faw.cymru");
+  });
+
+  it("uses Finland's 2026 calendar-year league and the 22 + 10/5 continuation format", () => {
+    const pack = createCatalogDataPack({ associationIds: ["finland"], includeLowerDivisions: false, legs: 1 });
+    const league = pack.leagues[0];
+    expect(league.calendarType).toBe("calendar-year");
+    expect(league.season).toBe("2026");
+    expect(league.seasonStart).toBe("2026-04-04");
+    expect(league.seasonEnd).toBe("2026-11-08");
+    expect(league.legs).toBe(2);
+    expect(league.splitAfterRounds).toBe(22);
+    expect(league.splitGroupSizes).toEqual([6, 6]);
+    expect(league.splitGroupLegs).toEqual([2, 1]);
+    expect(league.splitPointsPolicy).toBe("carry");
+    expect(league.splitGoalDifferencePolicy).toBe("carry");
+  });
+
+  it("uses the 2026/27 NIFL Premiership 33-match phase plus five matches in each six-team section", () => {
+    const pack = createCatalogDataPack({ associationIds: ["northern-ireland"], includeLowerDivisions: false, legs: 1 });
+    const league = pack.leagues[0];
+    expect(league.clubIds).toHaveLength(12);
+    expect(league.legs).toBe(3);
+    expect(league.splitAfterRounds).toBe(33);
+    expect(league.splitGroupSizes).toEqual([6, 6]);
+    expect(league.splitGroupLegs).toEqual([1, 1]);
+    expect(league.splitPointsPolicy).toBe("carry");
+    expect(league.formatVerification).toBe("verified");
+    expect(league.formatSource).toContain("nifootballleague.com");
+    expect(league.formatNotes?.some((note) => note.includes("European play-off"))).toBe(true);
+  });
+
+  it("models Allsvenskan and Eliteserien as calendar-year single-table 16-club leagues", () => {
+    const sweden = createCatalogDataPack({ associationIds: ["sweden"], includeLowerDivisions: false, legs: 1 }).leagues[0];
+    const norway = createCatalogDataPack({ associationIds: ["norway"], includeLowerDivisions: false, legs: 1 }).leagues[0];
+    for (const league of [sweden, norway]) {
+      expect(league.clubIds).toHaveLength(16);
+      expect(league.calendarType).toBe("calendar-year");
+      expect(league.season).toBe("2026");
+      expect(league.legs).toBe(2);
+      expect(league.splitAfterRounds).toBeUndefined();
+      expect(league.splitGroups).toBeUndefined();
+      expect(league.splitGroupSizes).toBeUndefined();
+    }
+    expect(sweden.seasonStart).toBe("2026-04-04");
+    expect(sweden.seasonEnd).toBe("2026-11-29");
+    expect(norway.seasonStart).toBe("2026-03-14");
+    expect(norway.seasonEnd).toBe("2026-12-06");
   });
 
   it("uses country profiles instead of the generic round-robin selector", () => {
