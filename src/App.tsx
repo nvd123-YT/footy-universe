@@ -7,10 +7,11 @@ import { calculateLeagueTable, leagueProgress } from "./engine/competition";
 import CoefficientPage from "./CoefficientPage";
 import DatabasePage from "./DatabasePage";
 import WorldBuilderPage from "./WorldBuilderPage";
+import UefaQualificationPage from "./UefaQualificationPage";
 import { advanceOneDay, advanceWatchedMatch, createEmptyWorld, createWorldFromDataPack, exportWorld, fastForwardDays,
-  getLeagueTable, importWorld, nextScheduledFixtures, simulateNextMatchday, startWatchingMatch } from "./engine/world";
+  getLeagueTable, importWorld, nextScheduledFixtures, simulateNextMatchday, startWatchingMatch, resolveDomesticUefaQualifications } from "./engine/world";
 
-type Page = "overview" | "competitions" | "coefficients" | "database" | "builder" | "clubs" | "players" | "live" | "news" | "statistics";
+type Page = "overview" | "competitions" | "coefficients" | "qualification" | "database" | "builder" | "clubs" | "players" | "live" | "news" | "statistics";
 const SAVE_KEY = "footy-universe-world-v1";
 function loadWorld(): WorldState {
   try { const saved = localStorage.getItem(SAVE_KEY); if (saved) return importWorld(saved); }
@@ -68,6 +69,7 @@ export default function App() {
   const pages: Array<{ id: Page; label: string; icon: string }> = [
     { id: "overview", label: "World overview", icon: "◫" }, { id: "competitions", label: "Competitions", icon: "▤" },
     { id: "coefficients", label: "UEFA coefficients", icon: "∑" },
+    { id: "qualification", label: "UEFA qualification", icon: "♢" },
     { id: "database", label: "Club database", icon: "▦" },
     { id: "builder", label: "World builder", icon: "⚙" },
     { id: "clubs", label: "Clubs", icon: "♜" }, { id: "players", label: "Players", icon: "♙" },
@@ -103,6 +105,10 @@ export default function App() {
           onWatch={watch} onNavigate={setPage} />}
         {page === "competitions" && <Competitions world={world} onViewLeague={(id) => { setSelectedLeague(id); setPage("overview"); }} />}
         {page === "coefficients" && <CoefficientPage />}
+        {page === "qualification" && <UefaQualificationPage world={world} onRefresh={() => changeWorld((draft) => {
+          const records = resolveDomesticUefaQualifications(draft);
+          notify(`Refreshed domestic UEFA access places · ${records.length} assignments`);
+        })} />}
         {page === "database" && <DatabasePage />}
         {page === "builder" && <WorldBuilderPage onCreateWorld={(pack: WorldDataPack) => {
           setWorld(createWorldFromDataPack(pack)); setPage("overview");
