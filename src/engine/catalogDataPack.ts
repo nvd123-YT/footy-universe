@@ -23,7 +23,20 @@ type CatalogDivision = {
   clubs: CatalogClub[];
 };
 type CatalogSource = { title: string; url: string; accessed: string };
-type CatalogFile = { generatedAt: string; sources: CatalogSource[]; entries: CatalogDivision[] };
+type CatalogFile = {
+  generatedAt: string;
+  sources: CatalogSource[];
+  entries: CatalogDivision[];
+  coverage?: {
+    leagueSystemAssociations?: number;
+    singleTierAssociations?: string[];
+    cupOnlyAssociations?: string[];
+    associationsWithAtLeastOneLowerDivisionRoster?: number;
+    associationsWithLowerTierStructuresNotYetCatalogued?: number;
+    lowerDivisionRosters?: number;
+    lowerDivisionClubIdentities?: number;
+  };
+};
 type LiechtensteinCup = {
   associationId: string;
   season: string;
@@ -68,6 +81,7 @@ export interface CatalogBuildSummary {
   lowerDivisionClubCount: number;
   calendarYearLeagues: number;
   splitSeasonLeagues: number;
+  verifiedLeagues: number;
   provisionalLeagues: number;
   profiledLeagues: number;
   unprofiledLeagues: number;
@@ -97,6 +111,18 @@ function slug(value: string): string {
 
 function divisionName(entry: CatalogDivision): string {
   return entry.competition ?? entry.name ?? "Unnamed division";
+}
+
+const OFFICIALLY_VERIFIED_ROSTER_STATUSES = new Set([
+  "official-federation-entrants",
+  "official-federation-list",
+  "official-club-directory",
+  "official-federation-cross-checked",
+  "official-federation"
+]);
+
+function rosterIsVerified(entry: CatalogDivision): boolean {
+  return OFFICIALLY_VERIFIED_ROSTER_STATUSES.has(entry.status);
 }
 
 function normalizeUefaCompetition(value: string): "uecl" | "uel" | "ucl" {
@@ -154,7 +180,8 @@ export function summarizeCatalogSelection(options: CatalogBuildOptions): Catalog
     lowerDivisionClubCount: lowerSelected.reduce((sum, { entry }) => sum + entry.clubs.length, 0),
     calendarYearLeagues: divisions.filter(({ entry, isLower }) => calendarFor(entry, isLower) === "calendar-year").length,
     splitSeasonLeagues: divisions.filter(({ entry, isLower }) => calendarFor(entry, isLower) === "split-season").length,
-    provisionalLeagues: divisions.length,
+    verifiedLeagues: divisions.filter(({ entry }) => rosterIsVerified(entry)).length,
+    provisionalLeagues: divisions.filter(({ entry }) => !rosterIsVerified(entry)).length,
     profiledLeagues: divisions.filter(({ entry }) => Boolean(getDomesticLeagueFormat(entry.associationId, entry.clubs.length, entry.tier))).length,
     unprofiledLeagues: divisions.filter(({ entry }) => !getDomesticLeagueFormat(entry.associationId, entry.clubs.length, entry.tier)).length,
     verifiedFormatDivisions: divisions.filter(({ entry }) => getDomesticLeagueFormat(entry.associationId, entry.clubs.length, entry.tier)?.formatVerification === "verified").length,
@@ -1613,7 +1640,7 @@ export function createCatalogDataPack(options: CatalogBuildOptions): WorldDataPa
       playoffPlaces: 0,
       seasonStart: formatProfile?.seasonStart ?? dates.start,
       seasonEnd: formatProfile?.seasonEnd ?? dates.end,
-      verification: "provisional",
+      verification: rosterIsVerified(entry) ? "verified" : "provisional",
       source: entry.sourceUrl,
       season,
       calendarType
@@ -1702,7 +1729,7 @@ export function createCatalogDataPack(options: CatalogBuildOptions): WorldDataPa
   const hasSplitSeason = leagues.some((league) => league.calendarType === "split-season") || domesticCompetitions.some((competition) => competition.calendarType === "split-season");
   const assumptions = [
     `${leagues.filter((league) => !league.splitGroups).length} unprofiled divisions use the selected ${options.legs}-meeting round-robin baseline; ${leagues.filter((league) => league.splitGroups).length} top flights use a researched country-specific phase profile where one is available.`,
-    "Every generated league roster remains provisional. Where a country-specific format profile exists, its sourced split, per-group points policy and home allocation are applied; only profiles explicitly marked verified are presented as verified format rules. Lower-division formats and national promotion/relegation remain unverified.",
+    "Roster verification and league-format verification are separate. Only roster lists with official federation/league or official club-directory evidence are marked verified; aggregator-derived, secondary-only and calendar-with-secondary-roster lists remain provisional. Lower-division format rules and national promotion/relegation still need further verification.",
     "Divisions with a sourced country profile use its published season dates. Only unprofiled calendar-year divisions use the provisional 1 March 2026 to 30 November 2026 baseline, and only unprofiled split-season divisions use the provisional 1 August 2026 to 31 May 2027 baseline.",
     "Lower divisions inherit their association's top-flight calendar and season label where the lower-division catalogue does not specify one.",
     "Every one of the 55 UEFA associations has its real national cup identity represented. Where a fully sourced participant list and playable draw are not yet imported, the cup is represented as a named competition record with zero fabricated entrants rather than a synthetic bracket.",
@@ -1718,8 +1745,21 @@ export function createCatalogDataPack(options: CatalogBuildOptions): WorldDataPa
     .map((league) => league.name + " (" + (ASSOCIATIONS.find((association) => association.id === league.associationId)?.name ?? league.associationId) + "): country-specific season dates, fixture pattern, split/tie-break rules and promotion/relegation are not all verified.");
   if (includeLiechtensteinCup) missingCupData.push("Liechtensteiner Cup: the 2026/27 final date is not yet published in the sourced catalogue.");
   else missingCupData.push("Liechtensteiner Cup: omitted because Liechtenstein was not selected (Liechtenstein has no domestic league).");
+  const lowerCoverage = lower.coverage;
+  const singleTierAssociations = lowerCoverage?.singleTierAssociations ?? ["gibraltar", "san-marino"];
+  const cupOnlyAssociations = lowerCoverage?.cupOnlyAssociations ?? ["liechtenstein"];
+  const multiTierAssociationCount = lowerCoverage?.leagueSystemAssociations ??
+    Math.max(0, ASSOCIATIONS.length - cupOnlyAssociations.length - singleTierAssociations.length);
+  const associationsWithLowerRosters = lowerCoverage?.associationsWithAtLeastOneLowerDivisionRoster ??
+    new Set(lowerEntries.map((entry) => entry.associationId)).size;
+  const lowerAssociationsNotYetCatalogued = lowerCoverage?.associationsWithLowerTierStructuresNotYetCatalogued ??
+    Math.max(0, multiTierAssociationCount - associationsWithLowerRosters);
+  const lowerRosterCount = lowerCoverage?.lowerDivisionRosters ?? lowerEntries.length;
+  const lowerClubIdentityCount = lowerCoverage?.lowerDivisionClubIdentities ??
+    lowerEntries.reduce((sum, entry) => sum + entry.clubs.length, 0);
   const missingDivisionData = [
-    "Lower divisions are incomplete in most associations; the optional catalogue currently contains 46 selected divisions across 15 associations and is not a complete European pyramid.",
+    `Lower-tier coverage: ${lowerRosterCount} lower-division rosters containing ${lowerClubIdentityCount} club identities are represented across ${associationsWithLowerRosters} of ${multiTierAssociationCount} multi-tier association systems; ${lowerAssociationsNotYetCatalogued} multi-tier systems still need their first lower-division roster imported. Represented systems may still have additional tiers missing.`,
+    `The ${singleTierAssociations.length} single-tier men's league systems (${singleTierAssociations.join(", ")}) are intentionally excluded from missing-lower-tier counts. ${cupOnlyAssociations.join(", ")} is cup-only and has no domestic league.`,
     "Promotion/relegation, reserve-team and regional-pyramid membership need further federation-verified data."
   ];
   const missingDivisions = [...missingDivisionData];
