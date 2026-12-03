@@ -150,3 +150,17 @@ The world can be created directly from the builder, or the data pack can be expo
 ### Not yet included as playable competitions
 
 Liechtenstein remains a cup-only association. Its 18 entrants and UEFA Conference League qualifying route are displayed in the catalogue, but the cup is not auto-imported because reserve entrants need correct separate club records and real league affiliations. Wider lower-league pyramids, verified season dates, league split/play-off details and domestic cup progression still require sourced data and specific engine support.
+
+
+## UEFA 2027/28 base access list and domestic qualification (2 December 2026)
+
+The application includes the 2027/28 base access allocation for all 55 UEFA associations. UEFA Circular Letter No. 54/2026 (published 9 September 2026) establishes the base access list from the five-season association ranking at the end of 2025/26. The application models each published league-position and domestic-cup selector, entry stage, qualifying round and Champions/League/Main path. The resolver waits until the relevant national top-flight season is fully played, then assigns the domestic UEFA places to the next season. It understands calendar-year rollovers separately from autumn-to-spring rollovers and avoids duplicate entries when a cup winner has already qualified from the league.
+
+The current access screen and resolver are deliberately labelled **provisional base access**. The 2026/27 season still determines two European Performance Spots and the Champions League, Europa League and Conference League titleholder places for 2027/28; those additions and the corresponding UEFA rebalancing are not yet calculated. The engine assigns national places but does not yet run the full UEFA qualifying draws, two-leg ties, draw seeding or inter-competition elimination transfers.
+
+Sources:
+- UEFA Circular Letter No. 54/2026, “Men's international match calendar and access list for the 2027/28 season”: https://www.uefa.com/news-media/documents/circular-letters/
+- Detailed rendering of the provisional base places and their entry stages, based on the circular letter: https://fortheleague.com/rankings/places
+- UEFA Champions League 2026/27 Article 3: https://documents.uefa.com/r/Regulations-of-the-UEFA-Champions-League-2026/27/Article-3-Entries-for-the-competition-Online
+- UEFA Europa League 2026/27 Article 3: https://documents.uefa.com/r/Regulations-of-the-UEFA-Europa-League-2026/27/Article-3-Entries-for-the-competition-Online
+- UEFA Conference League 2026/27 Article 3: https://documents.uefa.com/r/Regulations-of-the-UEFA-Conference-League-2026/27/Article-3-Entries-for-the-competition-Online
