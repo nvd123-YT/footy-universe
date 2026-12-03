@@ -267,7 +267,8 @@ describe("Country-specific league formats", () => {
     for (const row of finalTable) {
       const pointsBefore = regularPoints.get(row.clubId)!;
       const expectedCarry = row.groupName === "European play-offs" ? Math.round(pointsBefore / 2) : pointsBefore;
-      expect(row.points).toBe(expectedCarry);
+      const phaseDrawPoints = row.groupName === "Relegation play-outs" ? 10 : 6;
+      expect(row.points).toBe(expectedCarry + phaseDrawPoints);
     }
   });
 
