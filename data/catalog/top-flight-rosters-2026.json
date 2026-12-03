@@ -10,13 +10,23 @@
     "url": "https://rankings.citizenofnowhere.org/football/world-leagues",
     "description": "Nightly API-Football league rosters matched to a club database; use as a discovery and roster candidate source, not as a definitive federation record.",
     "accessed": "2026-12-02",
-    "verificationNote": "A roster is marked official only when an association/federation/league source independently confirms the actual club identities for the named season. Aggregator-provisional means the club list is derived from an aggregated roster feed and has not been fully checked club-by-club against a first-party entrant/listing source. A separate official schedule, format regulation, or generic association page may corroborate the competition or team count without verifying every club name; the provisional label is about roster evidence quality, not a claim that the league itself is provisional. Two formerly provisional exceptions have now been upgraded using current first-party lists: Gibraltar and San Marino."
+    "verificationNote": "Where verificationSourceUrl points to an association, federation or league-organizer source, that source independently confirms the actual club identities for the named season. Remaining association lists are aggregator-derived and intentionally flagged provisional. Six formerly provisional records now have first-party roster confirmation: Gibraltar, San Marino, Montenegro, North Macedonia, Slovenia and Slovakia. A source that only confirms a league format or calendar is not treated as a full club-list cross-check."
   },
   "coverage": {
     "uefaAssociations": 55,
     "domesticLeagueAssociations": 54,
     "leagueCandidates": 54,
-    "liechtensteinIsCupOnly": true
+    "liechtensteinIsCupOnly": true,
+    "topFlightRosterStatusCounts": {
+      "aggregator-provisional": 34,
+      "secondary-cross-checked": 1,
+      "official-federation-entrants": 2,
+      "official-federation-list": 13,
+      "official-club-directory": 1,
+      "secondary-corrected-season-label": 1,
+      "official-federation-cross-checked": 1,
+      "aggregator-provisional-suspended-uefa": 1
+    }
   },
   "entries": [
     {
@@ -2236,10 +2246,10 @@
       "season": "2026/27",
       "calendarType": "split-season",
       "tier": 1,
-      "competition": "First League",
+      "competition": "Meridianbet 1. CFL",
       "expectedTeams": 10,
       "actualTeams": 10,
-      "status": "aggregator-provisional",
+      "status": "official-federation-list",
       "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
       "clubs": [
         {
@@ -2283,7 +2293,7 @@
           "name": "OFK Petrovac"
         }
       ],
-      "verificationSourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues"
+      "verificationSourceUrl": "https://fscg.me/takmicenja/meridianbet-1-cfl/"
     },
     {
       "associationId": "netherlands",
@@ -2378,54 +2388,54 @@
       "season": "2026/27",
       "calendarType": "split-season",
       "tier": 1,
-      "competition": "First League",
+      "competition": "First MFL",
       "expectedTeams": 10,
       "actualTeams": 10,
-      "status": "aggregator-provisional",
+      "status": "official-federation-list",
       "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
       "clubs": [
         {
           "id": "north-macedonia-fc-struga",
-          "name": "FC Struga"
+          "name": "FC Struga-Trim-Lum"
         },
         {
           "id": "north-macedonia-fk-bashkimi",
-          "name": "FK Bashkimi"
+          "name": "FK Bashkimi 1947 Kumanovo"
         },
         {
           "id": "north-macedonia-fk-bregalnica",
-          "name": "FK Bregalnica"
+          "name": "FC Bregalnica 2008"
         },
         {
           "id": "north-macedonia-fk-sileks",
-          "name": "FK Sileks"
+          "name": "FC Sileks"
         },
         {
           "id": "north-macedonia-fk-skendija-79",
-          "name": "FK Škendija 79"
+          "name": "FC Shkendija"
         },
         {
           "id": "north-macedonia-fk-skopje",
-          "name": "FK Skopje"
+          "name": "FC Skopje"
         },
         {
           "id": "north-macedonia-fk-tikves",
-          "name": "FK Tikveš"
+          "name": "GFC Tikvesh 1930 Kavadarci"
         },
         {
           "id": "north-macedonia-fk-vardar",
-          "name": "FK Vardar"
+          "name": "FC Vardar"
         },
         {
           "id": "north-macedonia-kf-arsimi",
-          "name": "KF Arsimi"
+          "name": "FC Aresimi 1973"
         },
         {
           "id": "north-macedonia-kf-shkendija-haracine",
-          "name": "KF Shkëndija Haraçinë"
+          "name": "FC Shkendija Arachinovo 77"
         }
       ],
-      "verificationSourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues"
+      "verificationSourceUrl": "https://www.ffm.mk/en/natprevaruvanje/prva-mfl27/"
     },
     {
       "associationId": "northern-ireland",
@@ -3187,7 +3197,7 @@
       "competition": "Niké Liga",
       "expectedTeams": 12,
       "actualTeams": 12,
-      "status": "aggregator-provisional",
+      "status": "official-federation-list",
       "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
       "clubs": [
         {
@@ -3196,7 +3206,7 @@
         },
         {
           "id": "slovakia-dac-dunajska-streda",
-          "name": "DAC Dunajská Streda"
+          "name": "FC DAC 1904 Dunajská Streda"
         },
         {
           "id": "slovakia-fc-kosice",
@@ -3208,7 +3218,7 @@
         },
         {
           "id": "slovakia-fk-dukla-banska-bystrica",
-          "name": "FK Dukla Banská Bystrica"
+          "name": "MFK Dukla Banská Bystrica"
         },
         {
           "id": "slovakia-kfc-komarno",
@@ -3239,7 +3249,7 @@
           "name": "FK Železiarne Podbrezová"
         }
       ],
-      "verificationSourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues"
+      "verificationSourceUrl": "https://www.nikeliga.sk/text/8-ulk"
     },
     {
       "associationId": "slovenia",
@@ -3250,12 +3260,12 @@
       "competition": "PrvaLiga",
       "expectedTeams": 10,
       "actualTeams": 10,
-      "status": "aggregator-provisional",
+      "status": "official-federation-list",
       "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
       "clubs": [
         {
           "id": "slovenia-brinje-grosuplje",
-          "name": "Brinje Grosuplje"
+          "name": "NK Brinje-Grosuplje"
         },
         {
           "id": "slovenia-fc-koper",
@@ -3263,7 +3273,7 @@
         },
         {
           "id": "slovenia-nk-aluminij",
-          "name": "NK Aluminij"
+          "name": "NK Aluminij Kidričevo"
         },
         {
           "id": "slovenia-nk-bravo",
@@ -3275,15 +3285,15 @@
         },
         {
           "id": "slovenia-nk-maribor",
-          "name": "NK Maribor"
+          "name": "NK Maribor Branik"
         },
         {
           "id": "slovenia-nk-nafta-1903",
-          "name": "NK Nafta 1903"
+          "name": "ND Lendava 1903"
         },
         {
           "id": "slovenia-nk-olimpija",
-          "name": "NK Olimpija"
+          "name": "ŠD NK Olimpija Ljubljana"
         },
         {
           "id": "slovenia-nk-radomlje",
@@ -3291,10 +3301,10 @@
         },
         {
           "id": "slovenia-ns-mura",
-          "name": "NŠ Mura"
+          "name": "DNŠ Mura"
         }
       ],
-      "verificationSourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues"
+      "verificationSourceUrl": "https://www.nzs.si/podrocja/novinarji/novice/io-nzs-potrdil-sestavo-clanskih-lig-za-sezono-202627-377793"
     },
     {
       "associationId": "spain",
@@ -3848,6 +3858,26 @@
     {
       "title": "Hrvatski nogometni savez — SuperSport HNL 2026/27 competition regulations and participants",
       "url": "https://hns.family/files/documents/33080/Propozicije%20natjecanja%20SuperSport%20HNL%2026-27.pdf",
+      "accessed": "2026-12-03"
+    },
+    {
+      "title": "Montenegro FSCG — Meridianbet 1. CFL 2026/27 official match centre",
+      "url": "https://fscg.me/takmicenja/meridianbet-1-cfl/",
+      "accessed": "2026-12-03"
+    },
+    {
+      "title": "North Macedonia FFM — First MFL 2026/27 official match centre and club fixtures",
+      "url": "https://www.ffm.mk/en/natprevaruvanje/prva-mfl27/",
+      "accessed": "2026-12-03"
+    },
+    {
+      "title": "Slovenia NZS — official 2026/27 senior league composition",
+      "url": "https://www.nzs.si/podrocja/novinarji/novice/io-nzs-potrdil-sestavo-clanskih-lig-za-sezono-202627-377793",
+      "accessed": "2026-12-03"
+    },
+    {
+      "title": "Slovakia ÚLK — official 2026/27 Niké Liga member clubs",
+      "url": "https://www.nikeliga.sk/text/8-ulk",
       "accessed": "2026-12-03"
     }
   ]
