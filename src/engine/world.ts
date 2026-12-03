@@ -121,8 +121,9 @@ export function createWorldFromDataPack(pack: WorldDataPack, seed = pack.seed ??
 
 export function validateDataPack(pack: WorldDataPack): void {
   if (pack.kind !== "footy-universe-data-pack" || pack.schemaVersion !== 1) throw new Error("Unsupported data pack format.");
-  if (!pack.season || !Array.isArray(pack.clubs) || !Array.isArray(pack.leagues) || pack.clubs.length === 0 || pack.leagues.length === 0) {
-    throw new Error("The data pack must include real club and league entries.");
+  if (!pack.season || !Array.isArray(pack.clubs) || !Array.isArray(pack.leagues) || pack.clubs.length === 0 ||
+    (pack.leagues.length === 0 && !(pack.domesticCompetitions?.length))) {
+    throw new Error("The data pack must include real clubs and at least one league or domestic cup competition.");
   }
   if (!pack.sourceManifest?.length) throw new Error("A source manifest is required for every imported data pack.");
   const associationIds = new Set(ASSOCIATIONS.map((association) => association.id));
