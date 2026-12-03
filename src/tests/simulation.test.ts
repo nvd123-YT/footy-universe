@@ -152,6 +152,9 @@ describe("European catalogue world builder", () => {
     expect(new Set(cupPack.entrantClubIds).size).toBe(32);
     expect(cupPack.researchLevel).toBe("draw-and-dates");
     expect(cupPack.knownEntrantCount).toBe(32);
+    expect(cupPack.cupRules?.winnerQualification).toMatchObject({
+      competition: "uel", stage: "Q1", season: "2027/28"
+    });
     expect(cupPack.cupRules?.fixedPairingsByRound?.[0]).toHaveLength(16);
     expect(cupPack.cupRules?.fixedPairingsByRound?.[1]).toHaveLength(8);
     expect(cupPack.cupRules?.fixedWinnerPairingsByRound?.[2]).toEqual([[2, 6], [5, 7], [4, 0], [3, 1]]);
