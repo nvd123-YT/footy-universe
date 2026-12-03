@@ -799,16 +799,24 @@ function advanceCupCompetitions(world: WorldState): void {
       if (nextEntrants.length < 2 || nextEntrants.length % 2 !== 0 || new Set(nextEntrants).size !== nextEntrants.length) {
         throw new Error("Cup " + competition.name + " cannot progress to " + nextRound.name + ": the next entrant list is invalid.");
       }
+      const publishedPairings = rules.fixedPairingsByRound?.[nextIndex];
+      const publishedDrawMatchesThisTimeline = Boolean(publishedPairings &&
+        publishedPairings.length * 2 === nextEntrants.length &&
+        new Set(publishedPairings.flat()).size === nextEntrants.length &&
+        publishedPairings.flat().every((clubId) => nextEntrants.includes(clubId)));
       world.fixtures.push(...generateKnockoutRound(
         nextEntrants, competition.id, nextIndex + 1, nextRound.dates[0],
         world.seed + world.dayNumber + nextIndex * 7919,
         nextRound.twoLegged ?? false, season, nextRound.name, nextRound.dates,
-        nextRound.secondLegDates, rules.fixedPairingsByRound?.[nextIndex]
+        nextRound.secondLegDates, publishedDrawMatchesThisTimeline ? publishedPairings : undefined
       ));
       world.news.unshift({
         id: "cup-round-" + competition.id + "-" + season + "-" + nextIndex, date: world.date, category: "competition",
         headline: nextRound.name + " draw confirmed in the " + competition.name,
-        body: tieWinners.length + " teams advanced from " + round.name + (directEntrants.length ? "; " + directEntrants.length + " teams enter at this stage." : "") + ".",
+        body: tieWinners.length + " teams advanced from " + round.name + (directEntrants.length ? "; " + directEntrants.length + " teams enter at this stage." : "") +
+          (publishedPairings && !publishedDrawMatchesThisTimeline
+            ? " The published real-world draw could not be reused because this save produced different qualifiers, so an alternate draw was generated."
+            : "") + ".",
         clubIds: nextEntrants, playerIds: []
       });
       world.news = world.news.slice(0, 1000);
