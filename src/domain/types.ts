@@ -29,10 +29,11 @@ export interface LeagueDefinition {
   verification: "verified" | "provisional"; source?: string; season?: string;
   seasonStart?: string; seasonEnd?: string; playoffFormat?: string; tieBreakers?: string[];
 }
-export interface CupRoundDefinition { name: string; dates?: string[]; twoLegged?: boolean; }
+export interface CupRoundDefinition { name: string; dates?: string[]; secondLegDates?: string[]; twoLegged?: boolean; }
 export interface CupRulesDefinition {
   rounds: CupRoundDefinition[];
   entryRoundByClub: Record<string, number>;
+  fixedPairingsByRound?: Record<number, Array<[string, string]>>;
   source?: string;
   winnerQualification?: { competition: "uecl" | "uel" | "ucl"; stage: string; season: string; source: string };
 }
