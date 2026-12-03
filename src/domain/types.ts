@@ -42,6 +42,15 @@ export interface CompetitionDefinition {
   cupRules?: CupRulesDefinition; winnerClubId?: string;
   status: "active" | "scheduled" | "completed"; verification: "verified" | "provisional"; source?: string;
 }
+export interface UefaQualification {
+  id: string; season: string; associationId: string; associationRank: number; clubId: string;
+  competition: "ucl" | "uel" | "uecl";
+  entryStage: "league-phase" | "play-offs" | "qualifying";
+  entryRound?: "Q1" | "Q2" | "Q3";
+  path: "champions" | "league" | "main";
+  sourceSelector: "league-position" | "cup-winner" | "cup-winner-replacement";
+  domesticPosition?: number; accessListSeason: string; status: "provisional";
+}
 export interface Fixture {
   id: string; date: string; season?: string; competitionId: string; stage: string; round: number;
   homeClubId: string; awayClubId: string; status: MatchStatus; homeGoals: number | null;
@@ -104,4 +113,5 @@ export interface WorldState {
   news: NewsItem[]; retiredPlayers: Player[]; watchedMatch: LiveMatch | null; dataMode: "empty" | "real_data_pack";
   dataCoverage: { complete: boolean; loadedAssociations: string[]; missingAssociations: string[]; missingDivisions: string[] };
   dataAssumptions?: string[];
+  uefaQualifications?: UefaQualification[];
 }
