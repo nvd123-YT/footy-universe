@@ -86,23 +86,23 @@ describe("European catalogue world builder", () => {
     expect(CATALOG_ASSOCIATION_IDS).toHaveLength(54);
     expect(summary.associationCount).toBe(55);
     expect(summary.topFlightCount).toBe(54);
-    expect(summary.lowerDivisionCount).toBe(49);
+    expect(summary.lowerDivisionCount).toBe(50);
     expect(summary.topFlightClubCount).toBe(737);
-    expect(summary.lowerDivisionClubCount).toBe(900);
-    expect(summary.verifiedLeagues).toBe(45);
+    expect(summary.lowerDivisionClubCount).toBe(916);
+    expect(summary.verifiedLeagues).toBe(47);
     expect(summary.multiTierAssociationCount).toBe(52);
     expect(summary.singleTierAssociationCount).toBe(2);
     expect(summary.cupOnlyAssociationCount).toBe(1);
     expect(summary.associationsWithLowerRosters).toBe(16);
     expect(summary.lowerAssociationsNotYetCatalogued).toBe(36);
-    expect(summary.provisionalLeagues).toBe(58);
+    expect(summary.provisionalLeagues).toBe(57);
     expect(summary.multiTierAssociationCount).toBe(52);
     expect(summary.singleTierAssociationCount).toBe(2);
     expect(summary.cupOnlyAssociationCount).toBe(1);
     expect(summary.associationsWithLowerRosters).toBe(16);
     expect(summary.lowerAssociationsNotYetCatalogued).toBe(36);
-    expect(summary.clubCount).toBe(1654);
-    expect(summary.formatAuditRows).toHaveLength(103);
+    expect(summary.clubCount).toBe(1670);
+    expect(summary.formatAuditRows).toHaveLength(104);
     expect(summary.verifiedFormatDivisions).toBe(33);
     expect(summary.provisionalFormatDivisions).toBe(5);
     expect(summary.unprofiledFormatDivisions).toBe(65);
@@ -182,6 +182,22 @@ describe("European catalogue world builder", () => {
     expect(pack.leagues.find((league) => league.associationId === "greece")?.clubIds).toHaveLength(14);
     expect(pack.leagues.find((league) => league.associationId === "netherlands")?.clubIds).toHaveLength(18);
     expect(pack.leagues.find((league) => league.associationId === "poland")?.clubIds).toHaveLength(18);
+  });
+
+  it("includes Serbia's official 16-club Prva Liga and its split-season structure", () => {
+    const pack = createCatalogDataPack({ associationIds: ["serbia"], includeLowerDivisions: true, legs: 2 });
+    const top = pack.leagues.find((league) => league.tier === 1);
+    const second = pack.leagues.find((league) => league.tier === 2);
+    expect(top?.verification).toBe("verified");
+    expect(second?.name).toBe("Prva Liga Srbije");
+    expect(second?.clubIds).toHaveLength(16);
+    expect(second?.verification).toBe("verified");
+    expect(second?.legs).toBe(2);
+    expect(second?.splitAfterRounds).toBe(30);
+    expect(second?.splitGroupSizes).toEqual([6, 10]);
+    expect(second?.splitGroupLegs).toEqual([1, 1]);
+    expect(second?.formatVerification).toBe("provisional");
+    expect(() => validateDataPack(pack)).not.toThrow();
   });
 
   it("uses the complete RFEF 2026/27 Primera Federación Group 1 roster", () => {
