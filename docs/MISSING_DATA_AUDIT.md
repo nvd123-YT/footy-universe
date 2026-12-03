@@ -9,8 +9,8 @@ The register contains a named national cup record for all **55 UEFA associations
 | Research level | Associations |
 |---|---:|
 | Complete format researched | 20 |
-| Draw and dates found | 14 |
-| Format partially sourced | 9 |
+| Draw and dates found | 15 |
+| Format partially sourced | 8 |
 | Competition confirmed, format missing | 11 |
 | Name only | 1 |
 
@@ -84,11 +84,14 @@ The register contains a named national cup record for all **55 UEFA associations
 
 ### Купа на България (bulgaria)
 - Season: 2026/27
-- Research level: `format-partial`
-- Source type: federation
-- Known entrant count: not established
-- Outstanding data: Need the complete two-phase structure, entrants, draws and 2026/27 dates extracted from the regulation and match centre.
-- Source: https://bfunion.bg/uploads/2026-06-24/naredba-za-parvenstavata-26-27.pdf
+- Research level: `draw-and-dates`
+- Source type: secondary (BNT draw notice and detailed competition schedule)
+- Known entrant count: 32 First Round clubs (not the full 50-club cup field)
+- Structured simulator data: 16 First Round ties (16–19 October 2026), eight Round-of-16 ties (11–15 December 2026), the published quarter-final winner path (3 March 2027), two-leg semi-final windows (13–14 and 21–22 April 2027), and the final date (19 May 2027).
+- Outstanding data: The 36-team preliminary phase and its 18 winners are not imported; First Round historical scores are not imported; the simulator only reuses later published draws when simulated qualifiers recreate the published path; the cup-winner's exact 2027/28 UEFA entry stage still needs access-list reconciliation.
+- Source: https://bntnews.bg/news/zhrebiyat-za-sledvashtite-dve-fazi-ot-turnira-za-kupata-na-balgariya-v-kraya-na-oktomvri-1417742news.html
+- Detailed draw and date cross-check: https://en.bulgarian-football.com/season-2026-2027/kupa-na-bulgaria.html
+- General competition eligibility regulation: https://bfunion.bg/uploads/2026-06-24/naredba-za-parvenstavata-26-27.pdf
 
 ### SuperSport Hrvatski nogometni kup (croatia)
 - Season: 2026/27
@@ -495,7 +498,7 @@ There are **30 league-format profiles** in `src/data/domesticLeagueFormats.ts`. 
 | No matching country profile; generic round robin is used | 62 |
 | **Total** | **100** |
 
-**The 62 unprofiled divisions are not using fully researched season formats.** Their schedule shape is a generic one-, two- or three-meeting round robin chosen in the builder. Dates are broad baseline windows, not official club-by-club fixture lists.
+**The 62 unprofiled divisions are not using fully researched season formats.** Their schedule shape is a generic one-, two-, three- or four-meeting round robin chosen in the builder. Dates are broad baseline windows, not official club-by-club fixture lists.
 
 ### Verified-format divisions (33)
 
