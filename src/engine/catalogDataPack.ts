@@ -1,7 +1,7 @@
 import topFlightCatalog from "../../data/catalog/top-flight-rosters-2026.json";
 import lowerDivisionCatalog from "../../data/catalog/lower-division-rosters-2026.json";
 import type { ClubDataEntry, LeagueDataEntry, WorldDataPack } from "../domain/types";
-import { ASSOCIATIONS } from "../data/associations";
+import { getDomesticLeagueFormat } from "../data/domesticLeagueFormats";
 
 type CatalogClub = { id: string; name: string };
 type CatalogDivision = {
@@ -126,6 +126,8 @@ export function createCatalogDataPack(options: CatalogBuildOptions): WorldDataPa
     const calendarType = calendarFor(entry, isLower);
     const season = seasonFor(calendarType);
     const dates = datesFor(calendarType);
+    const formatProfile = getDomesticLeagueFormat(entry.associationId, entry.clubs.length);
+    const legs = formatProfile?.regularLegs ?? options.legs;
     const leagueId = `${entry.associationId}-tier-${entry.tier}-${slug(divisionName(entry))}`;
     const clubIds = entry.clubs.map((club) => club.id);
 
@@ -135,7 +137,19 @@ export function createCatalogDataPack(options: CatalogBuildOptions): WorldDataPa
       name: divisionName(entry),
       tier: entry.tier,
       clubIds,
-      legs: options.legs,
+      legs,
+      splitAfterRounds: formatProfile ? ((clubIds.length % 2 === 0 ? clubIds.length - 1 : clubIds.length) * legs) : undefined,
+      splitGroups: formatProfile?.splitGroupSizes.length,
+      splitGroupSizes: formatProfile?.splitGroupSizes,
+      splitGroupNames: formatProfile?.splitGroupNames,
+      splitGroupLegs: formatProfile?.splitGroupLegs,
+      splitPointsPolicy: formatProfile?.splitPointsPolicy,
+      splitGoalDifferencePolicy: formatProfile?.splitGoalDifferencePolicy,
+      splitGroupHomeTargets: formatProfile?.splitGroupHomeTargets,
+      placementPlayoff: formatProfile?.placementPlayoff,
+      formatVerification: formatProfile?.formatVerification,
+      formatSource: formatProfile?.formatSource,
+      formatNotes: formatProfile?.notes,
       pointsForWin: 3,
       promotionPlaces: 0,
       relegationPlaces: 0,
@@ -161,7 +175,7 @@ export function createCatalogDataPack(options: CatalogBuildOptions): WorldDataPa
   const hasSplitSeason = leagues.some((league) => league.calendarType === "split-season");
   const assumptions = [
     `All ${leagues.length} included divisions are configured as a standard ${options.legs}-meeting round robin. This is a playable baseline, not confirmation of each country's actual competition format.`,
-    "Every generated league is marked provisional because roster verification does not verify match format, promotion/relegation rules, play-offs or fixture order.",
+    "Every generated league roster remains provisional. Where a country-specific format profile exists, its sourced split and points policy is applied, but lower-division formats and national promotion/relegation remain unverified.",
     "Calendar-year divisions use a provisional 1 March 2026 to 30 November 2026 season window; split-season divisions use 1 August 2026 to 31 May 2027.",
     "Lower divisions inherit their association's top-flight calendar and season label where the lower-division catalogue does not specify one.",
     "Promotion, relegation, domestic cups, mid-season splits and country-specific play-offs are not activated by this first-pass builder.",
