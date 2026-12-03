@@ -324,3 +324,8 @@ button{cursor:pointer}
 .coverage-details{margin-top:8px}
 .coverage-details summary{cursor:pointer;font-size:9px;color:#e0c98f}
 .coverage-details ul{max-height:280px;overflow:auto;padding-left:18px;font-size:8px;line-height:1.5;color:#c7d2dc}
+
+.coverage-details{margin-top:7px;padding:8px 10px;border:1px solid #3a4652;background:#121f2c;border-radius:6px}
+.coverage-details summary{cursor:pointer;color:#d5cda9;font-size:9px;font-weight:700}
+.coverage-details ul{margin:7px 0 0;padding-left:16px;display:grid;gap:6px}
+.coverage-details li{font-size:8px;line-height:1.5;color:#9aabb8}
