@@ -495,7 +495,7 @@ Update this document whenever the research register changes.
 |---|---:|---:|
 | UEFA top flights | 54 | 737 |
 | Selected lower divisions | 49 | 900 |
-| **Total currently catalogued** | **100** | **1593**
+| **Total currently catalogued** | **103** | **1637**
 
 The lower-division catalogue contains 49 selected divisions/900 club identities across 16 associations. Of the 54 league-system associations, Gibraltar and San Marino are single-tier men's systems and have no lower-division competition to import; Liechtenstein is cup-only and has no domestic league. The remaining 52 multi-tier associations include 16 with at least one lower-division roster represented and **36 still awaiting lower-tier roster imports**. The 15 represented systems may themselves have additional unimported tiers.
 
