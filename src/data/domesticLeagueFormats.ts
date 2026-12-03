@@ -29,7 +29,7 @@ export interface DomesticLeagueFormatProfile {
 const sources = {
   albania: "https://fshf.org/sq/komiteti-ekzekutiv-i-fshf-se-miraton-ndryshimin-e-formatit-te-kampionatit-abissnet-superiore-per-sezonet-2026-2027-2027-2028-dhe-2028-2029/",
   austria: "https://www.bundesliga.at/de/news/artikel/alles-wissenswerte-zur-saison-2026-27",
-  bulgaria: "https://bulgarian-football.com/reglament.html",
+  bulgaria: "https://bfunion.bg/uploads/2026-06-24/naredba-za-parvenstavata-26-27.pdf",
   czechia: "https://www.chanceliga.cz/text/122-",
   denmark: "https://www.superliga.dk/datoplaner",
   romania: "https://superbet.ro/wiki/ghid-complet-superliga",
@@ -249,9 +249,9 @@ export const DOMESTIC_LEAGUE_FORMATS: DomesticLeagueFormatProfile[] = [
     associationId: "bulgaria", expectedTeams: 14, regularLegs: 2,
     splitGroupSizes: [4, 4, 6], splitGroupNames: ["Championship group", "European play-off group", "Relegation group"],
     splitGroupLegs: [2, 2, 1], splitPointsPolicy: "carry", splitGoalDifferencePolicy: "carry",
-    formatVerification: "provisional", formatSource: sources.bulgaria,
+    formatVerification: "verified", formatSource: sources.bulgaria,
     splitGroupHomeTargets: [[], [], [3, 3, 3, 2, 2, 2]],
-    notes: ["26-round double round robin before the split", "Top four and next four play six more matches each", "Bottom six play five more matches", "For the lower group, original places 9–11 receive three home games and 12–14 receive two; secondary format source pending federation regulation cross-check"]
+    notes: ["The BFU 2026/27 Article 2 regulation confirms a 26-round home-and-away regular phase for all 14 clubs", "Places 1–4 and 5–8 each play a second home-and-away cycle (six matches); places 9–14 play one single round (five matches)", "Full first-phase points carry into all three continuation groups", "The official rule explicitly allocates three home games to original places 9–11 and two to places 12–14 in the bottom group", "The final standings within the bottom group map directly to final league places 9–14; 12th and 13th enter relegation play-offs"]
   },
   {
     associationId: "czechia", expectedTeams: 16, regularLegs: 2,
