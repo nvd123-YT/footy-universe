@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import type { WorldDataPack } from "./domain/types";
 import { ASSOCIATIONS } from "./data/associations";
+import { DOMESTIC_LEAGUE_FORMATS } from "./data/domesticLeagueFormats";
 import { CATALOG_ASSOCIATION_IDS, createCatalogDataPack, summarizeCatalogSelection } from "./engine/catalogDataPack";
 
 interface WorldBuilderPageProps {
@@ -18,6 +19,7 @@ export default function WorldBuilderPage({ onCreateWorld }: WorldBuilderPageProp
   const [acceptedAssumptions, setAcceptedAssumptions] = useState(false);
 
   const selected = useMemo(() => new Set(selectedIds), [selectedIds]);
+  const formatProfiles = useMemo(() => DOMESTIC_LEAGUE_FORMATS.filter((profile) => selected.has(profile.associationId)), [selected]);
   const visibleAssociations = useMemo(() => availableAssociations.filter((association) =>
     association.name.toLocaleLowerCase().includes(search.trim().toLocaleLowerCase())
   ), [search]);
@@ -61,7 +63,7 @@ export default function WorldBuilderPage({ onCreateWorld }: WorldBuilderPageProp
       <div className="metric-card"><div className="metric-top"><span>SELECTED ASSOCIATIONS</span><i>◎</i></div><strong>{summary.associationCount}</strong><small>Of 54 league catalogues</small></div>
       <div className="metric-card"><div className="metric-top"><span>LEAGUE DIVISIONS</span><i>▤</i></div><strong>{summary.topFlightCount + summary.lowerDivisionCount}</strong><small>{summary.topFlightCount} top flight · {summary.lowerDivisionCount} lower</small></div>
       <div className="metric-card"><div className="metric-top"><span>REAL CLUB IDENTITIES</span><i>♜</i></div><strong>{summary.clubCount.toLocaleString("en-GB")}</strong><small>{summary.topFlightClubCount} top flight · {summary.lowerDivisionClubCount} lower</small></div>
-      <div className="metric-card"><div className="metric-top"><span>SEASON CALENDARS</span><i>◷</i></div><strong>{summary.calendarYearLeagues} / {summary.splitSeasonLeagues}</strong><small>Calendar-year / autumn–spring</small></div>
+      <div className="metric-card"><div className="metric-top"><span>COUNTRY FORMATS</span><i>⚑</i></div><strong>{summary.profiledLeagues} / {summary.topFlightCount}</strong><small>Top-flight leagues with researched phase rules</small></div>
     </div>
 
     <section className="panel builder-panel">
@@ -106,18 +108,28 @@ export default function WorldBuilderPage({ onCreateWorld }: WorldBuilderPageProp
         <span className="database-status provisional">Provisional schedule</span>
       </div>
       <div className="builder-assumptions">
-        <div><strong>League format</strong><span>All selected leagues use a {legs}-meeting round robin. Country-specific splits, play-offs and special fixture sequences are not yet applied.</span></div>
+        <div><strong>League format</strong><span>{summary.profiledLeagues} selected top-flight divisions use researched country-specific rules. Other divisions use the selected {legs}-meeting round-robin baseline. The selector only changes unprofiled divisions.</span></div>
         <div><strong>Calendar-year divisions</strong><span>1 March 2026 – 30 November 2026. Norway, Finland, Sweden, Lithuania and other calendar-year leagues retain their separate season clock.</span></div>
         <div><strong>Autumn–spring divisions</strong><span>1 August 2026 – 31 May 2027. Lower divisions inherit the calendar of their association's top flight.</span></div>
         <div><strong>Promotion and relegation</strong><span>Disabled in this generated draft. No promotion, relegation, or playoff places are invented.</span></div>
       </div>
+      {formatProfiles.length > 0 && <div className="builder-format-list">
+        <div className="eyebrow">RESEARCHED COUNTRY FORMATS APPLIED</div>
+        {formatProfiles.map((profile) => <div className="builder-format-row" key={profile.associationId}>
+          <strong>{ASSOCIATIONS.find((association) => association.id === profile.associationId)?.name ?? profile.associationId}</strong>
+          <span>{profile.expectedTeams} clubs · {profile.regularLegs} regular meetings · {profile.splitGroupSizes.map((size, index) => `${profile.splitGroupNames[index]}: ${size} clubs / ${profile.splitGroupLegs[index] === 0 ? "seeded knockout play-off" : profile.splitGroupLegs[index] + " further meetings"}`).join(" · ")}</span>
+          <small>{profile.notes.join(" · ")}</small>
+          <a href={profile.formatSource} target="_blank" rel="noreferrer">Format source ↗</a>
+          {profile.formatVerification === "provisional" && <em>Format details remain provisional pending primary-regulation confirmation.</em>}
+        </div>)}
+      </div>}
       <div className="builder-warning">
         <strong>This is a playable draft, not a verified replica of every league.</strong>
-        <span>Roster sources provide real club names, but most do not confirm the precise 2026/27 competition format or dates. All generated league definitions are marked provisional. Review country-specific formats before treating results as historically accurate.</span>
+        <span>Roster sources provide real club names, but most do not independently verify those lists. League formats are applied from the cited research profiles where available; some are still provisional. Season date windows, lower-division formats and promotion/relegation rules remain assumptions or missing data.</span>
       </div>
       <label className="builder-accept">
         <input type="checkbox" checked={acceptedAssumptions} onChange={(event) => setAcceptedAssumptions(event.target.checked)} />
-        <span>I understand that the generated fixture calendars and simple round-robin formats are provisional assumptions.</span>
+        <span>I understand that unprofiled leagues use a provisional round-robin baseline and that season dates, cups, promotion/relegation and some researched rules still require verification.</span>
       </label>
     </section>
 
