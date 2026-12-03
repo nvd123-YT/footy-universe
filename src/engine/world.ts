@@ -90,7 +90,8 @@ export function createWorldFromDataPack(pack: WorldDataPack, seed = pack.seed ??
     fixtures.push(...generateKnockoutRound(
       initialEntrants, competition.id, 1, firstRound.dates[0],
       seed + competition.id.length * 101, firstRound.twoLegged ?? false,
-      competition.season, firstRound.name, firstRound.dates
+      competition.season, firstRound.name, firstRound.dates,
+      firstRound.secondLegDates, competition.cupRules.fixedPairingsByRound?.[0]
     ));
   }
   const world: WorldState = {
@@ -774,7 +775,8 @@ function advanceCupCompetitions(world: WorldState): void {
       world.fixtures.push(...generateKnockoutRound(
         nextEntrants, competition.id, nextIndex + 1, nextRound.dates[0],
         world.seed + world.dayNumber + nextIndex * 7919,
-        nextRound.twoLegged ?? false, season, nextRound.name, nextRound.dates
+        nextRound.twoLegged ?? false, season, nextRound.name, nextRound.dates,
+        nextRound.secondLegDates, rules.fixedPairingsByRound?.[nextIndex]
       ));
       world.news.unshift({
         id: "cup-round-" + competition.id + "-" + season + "-" + nextIndex, date: world.date, category: "competition",
