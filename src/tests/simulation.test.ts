@@ -140,7 +140,8 @@ describe("European catalogue world builder", () => {
     expect(new Set(pack.clubs.map((club) => club.id)).size).toBe(pack.clubs.length);
     expect(pack.domesticCompetitions?.map((cup) => cup.id)).toEqual(expect.arrayContaining([
       "england-fa-cup-2026-27", "england-carabao-cup-2026-27",
-      "germany-dfb-pokal-2026-27", "italy-coppa-italia-2026-27", "bosnia-herzegovina-cup-2026-27"
+      "germany-dfb-pokal-2026-27", "italy-coppa-italia-2026-27",
+      "bosnia-herzegovina-cup-2026-27", "serbia-cup-2026-27"
     ]));
   });
 
@@ -333,6 +334,69 @@ describe("European catalogue world builder", () => {
     expect(final.every((fixture) =>
       fixture.date === (fixture.leg === 1 ? "2027-05-05" : "2027-05-12")
     )).toBe(true);
+  });
+
+  it("builds Serbia's published Cup preliminary, Round-of-32 and Round-of-16 draws", () => {
+    const pack = createCatalogDataPack({ associationIds: ["serbia"], includeLowerDivisions: false, legs: 2 });
+    const cup = pack.domesticCompetitions?.find((entry) => entry.id === "serbia-cup-2026-27")!;
+    expect(cup).toBeDefined();
+    expect(cup.entrantClubIds).toHaveLength(36);
+    expect(new Set(cup.entrantClubIds).size).toBe(36);
+    expect(cup.knownEntrantCount).toBe(36);
+    expect(cup.researchLevel).toBe("complete-format");
+    expect(cup.cupRules?.fixedPairingsByRound?.[0]).toHaveLength(4);
+    expect(cup.cupRules?.fixedPairingsByRound?.[1]).toHaveLength(16);
+    expect(cup.cupRules?.fixedPairingsByRound?.[2]).toHaveLength(8);
+    expect(cup.cupRules?.winnerQualification).toMatchObject({
+      competition: "uel", stage: "Q2", season: "2027/28"
+    });
+    expect(cup.cupRules?.rounds.map((round) => round.dates?.[0])).toEqual([
+      "2026-09-02", "2026-10-28", "2026-12-02",
+      "2027-03-03", "2027-04-02", "2027-05-12"
+    ]);
+    expect(() => validateDataPack(pack)).not.toThrow();
+
+    const world = createWorldFromDataPack(pack, 1827);
+    const cupId = cup.id;
+    const round32Entrants = new Set(cup.cupRules!.fixedPairingsByRound![1].flat());
+    const preliminary = world.fixtures.filter((fixture) => fixture.competitionId === cupId);
+    expect(preliminary).toHaveLength(4);
+    expect(preliminary.every((fixture) => fixture.date === "2026-09-02")).toBe(true);
+    for (const fixture of preliminary) {
+      const winner = [fixture.homeClubId, fixture.awayClubId].find((clubId) => round32Entrants.has(clubId));
+      expect(winner).toBeDefined();
+      fixture.status = "played";
+      fixture.homeGoals = winner === fixture.homeClubId ? 1 : 0;
+      fixture.awayGoals = winner === fixture.awayClubId ? 1 : 0;
+    }
+    advanceOneDay(world);
+    const round32 = world.fixtures.filter((fixture) =>
+      fixture.competitionId === cupId && fixture.stage === "Round of 32 (1/16 final)"
+    );
+    expect(round32).toHaveLength(16);
+    expect(round32.map((fixture) => fixture.date)).toEqual([
+      "2026-10-28", "2026-11-18", "2026-10-28", "2026-10-28",
+      "2026-10-28", "2026-11-18", "2026-10-28", "2026-11-18",
+      "2026-10-28", "2026-10-27", "2026-10-28", "2026-10-28",
+      "2026-10-28", "2026-11-04", "2026-10-28", "2026-10-28"
+    ]);
+    const round16Entrants = new Set(cup.cupRules!.fixedPairingsByRound![2].flat());
+    for (const fixture of round32) {
+      const winner = [fixture.homeClubId, fixture.awayClubId].find((clubId) => round16Entrants.has(clubId));
+      expect(winner).toBeDefined();
+      fixture.status = "played";
+      fixture.homeGoals = winner === fixture.homeClubId ? 1 : 0;
+      fixture.awayGoals = winner === fixture.awayClubId ? 1 : 0;
+    }
+    advanceOneDay(world);
+    const round16 = world.fixtures.filter((fixture) =>
+      fixture.competitionId === cupId && fixture.stage === "Round of 16 (1/8 final)"
+    );
+    expect(round16).toHaveLength(8);
+    expect(round16.every((fixture) => fixture.date === "2026-12-02")).toBe(true);
+    expect(round16.map((fixture) => [fixture.homeClubId, fixture.awayClubId])).toEqual(
+      cup.cupRules!.fixedPairingsByRound![2]
+    );
   });
 
   it("creates a playable Liechtenstein Cup-only data pack with 18 distinct entrants", () => {
