@@ -153,8 +153,8 @@ export function validateDataPack(pack: WorldDataPack): void {
   for (const league of pack.leagues) {
     if (!league.id || leagueIds.has(league.id)) throw new Error(`Missing or duplicate league ID: ${league.id}.`);
     if (!associationIds.has(league.associationId)) throw new Error(`Unknown association for league ${league.name}.`);
-    if (!league.clubIds.length || !Number.isInteger(league.legs) || league.legs < 1 || league.legs > 3) {
-      throw new Error("Invalid league structure: " + league.name + ". Round-robin leagues must have one to three meetings per opponent.");
+    if (!league.clubIds.length || !Number.isInteger(league.legs) || league.legs < 1 || league.legs > 4) {
+      throw new Error("Invalid league structure: " + league.name + ". Round-robin leagues must have one to four meetings per opponent.");
     }
     if (!league.seasonStart || !league.seasonEnd || !league.source) throw new Error("League " + league.name + " is missing season dates or a source.");
     if ((league.splitAfterRounds !== undefined) !== (league.splitGroups !== undefined)) {
