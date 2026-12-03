@@ -3063,7 +3063,7 @@
       "competition": "Scottish Premiership",
       "expectedTeams": 12,
       "actualTeams": 12,
-      "status": "aggregator-provisional",
+      "status": "official-federation-list",
       "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
       "clubs": [
         {
@@ -3115,7 +3115,7 @@
           "name": "St. Mirren"
         }
       ],
-      "verificationSourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues"
+      "verificationSourceUrl": "https://spfl.co.uk/league/premiership/results"
     },
     {
       "associationId": "serbia",
