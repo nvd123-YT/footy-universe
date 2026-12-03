@@ -45,6 +45,9 @@ export interface CatalogBuildSummary {
   calendarYearLeagues: number;
   splitSeasonLeagues: number;
   provisionalLeagues: number;
+  profiledLeagues: number;
+  unprofiledLeagues: number;
+  profiledAssociations: string[];
 }
 
 function slug(value: string): string {
@@ -96,7 +99,10 @@ export function summarizeCatalogSelection(options: CatalogBuildOptions): Catalog
     lowerDivisionClubCount: lowerSelected.reduce((sum, { entry }) => sum + entry.clubs.length, 0),
     calendarYearLeagues: divisions.filter(({ entry, isLower }) => calendarFor(entry, isLower) === "calendar-year").length,
     splitSeasonLeagues: divisions.filter(({ entry, isLower }) => calendarFor(entry, isLower) === "split-season").length,
-    provisionalLeagues: divisions.length
+    provisionalLeagues: divisions.length,
+    profiledLeagues: divisions.filter(({ entry }) => Boolean(getDomesticLeagueFormat(entry.associationId, entry.clubs.length))).length,
+    unprofiledLeagues: divisions.filter(({ entry }) => !getDomesticLeagueFormat(entry.associationId, entry.clubs.length)).length,
+    profiledAssociations: [...new Set(divisions.filter(({ entry }) => getDomesticLeagueFormat(entry.associationId, entry.clubs.length)).map(({ entry }) => entry.associationId))]
   };
 }
 
@@ -115,6 +121,10 @@ export function createCatalogDataPack(options: CatalogBuildOptions): WorldDataPa
       url: entry.sourceUrl,
       accessed: top.generatedAt
     });
+    if (getDomesticLeagueFormat(entry.associationId, entry.clubs.length)) {
+      const profile = getDomesticLeagueFormat(entry.associationId, entry.clubs.length)!;
+      sourceByUrl.set(profile.formatSource, { title: `Competition format — ${divisionName(entry)}`, url: profile.formatSource, accessed: top.generatedAt });
+    }
     if (entry.verificationSourceUrl) sourceByUrl.set(entry.verificationSourceUrl, {
       title: `Independent roster cross-check — ${divisionName(entry)}`,
       url: entry.verificationSourceUrl,
@@ -174,7 +184,7 @@ export function createCatalogDataPack(options: CatalogBuildOptions): WorldDataPa
 
   const hasSplitSeason = leagues.some((league) => league.calendarType === "split-season");
   const assumptions = [
-    `All ${leagues.length} included divisions are configured as a standard ${options.legs}-meeting round robin. This is a playable baseline, not confirmation of each country's actual competition format.`,
+    `${leagues.filter((league) => !league.splitGroups).length} unprofiled divisions use the selected ${options.legs}-meeting round-robin baseline; ${leagues.filter((league) => league.splitGroups).length} top flights use a researched country-specific phase profile where one is available.`,
     "Every generated league roster remains provisional. Where a country-specific format profile exists, its sourced split and points policy is applied, but lower-division formats and national promotion/relegation remain unverified.",
     "Calendar-year divisions use a provisional 1 March 2026 to 30 November 2026 season window; split-season divisions use 1 August 2026 to 31 May 2027.",
     "Lower divisions inherit their association's top-flight calendar and season label where the lower-division catalogue does not specify one.",
