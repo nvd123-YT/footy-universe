@@ -12,7 +12,7 @@ export function generateRoundRobinFixtures(
   legs = 2, seed = 1, season?: string, stage = "League", homeTargets?: number[]
 ): Fixture[] {
   if (clubIds.length < 2) return [];
-  if (!Number.isInteger(legs) || legs < 1 || legs > 3) throw new Error("Round robins support one to three meetings per pair.");
+  if (!Number.isInteger(legs) || legs < 1 || legs > 4) throw new Error("Round robins support one to four meetings per pair.");
   const rotation: Array<string | null> = [...clubIds];
   if (rotation.length % 2 !== 0) rotation.push(null);
   const roundsPerLeg = rotation.length - 1;
@@ -96,7 +96,7 @@ export function generateRoundRobinFixtures(
           homeClubId: home, awayClubId: away, status: "scheduled",
           homeGoals: null, awayGoals: null,
           matchSeed: seed + round * 101 + leg * 1009 + gameIndex * 17,
-          leg: leg as 1 | 2 | 3
+          leg: leg as 1 | 2 | 3 | 4
         });
       }
     }
