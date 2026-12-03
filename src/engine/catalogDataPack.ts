@@ -765,6 +765,53 @@ export function createCatalogDataPack(options: CatalogBuildOptions): WorldDataPa
       ["Ribadesella CF", "Racing Santander"],
       ["Auriense CA", "Deportivo de La Coruña"]
     ];
+    const copaSecondRoundPairs: Array<[string, string]> = [
+      ["Reus FC Reddis", "Racing Santander"],
+      ["Antequera CF", "Levante UD"],
+      ["SD Huesca", "Girona FC"],
+      ["SD Ponferradina", "FC Andorra"],
+      ["Albacete Balompié", "UD Las Palmas"],
+      ["RS Gimnástica Torrelavega", "Deportivo Alavés"],
+      ["CE Europa", "Rayo Vallecano"],
+      ["FC Cartagena", "Elche CF"],
+      ["CD Extremadura", "Real Betis"],
+      ["CD Numancia", "Athletic Club"],
+      ["AD Ceuta FC", "Cádiz CF"],
+      ["Club Portugalete", "Deportivo de La Coruña"],
+      ["UE Sant Andreu", "SD Eibar"],
+      ["Cultural y Deportiva Leonesa", "CD Castellón"],
+      ["Zamora CF", "Real Valladolid"],
+      ["CD Mirandés", "CD Leganés"],
+      ["UD Almería", "Granada CF"],
+      ["CD Eldense", "CD Tenerife"],
+      ["CE Sabadell", "Real Sporting de Gijón"],
+      ["CF Rayo Majadahonda", "RCD Mallorca"],
+      ["Sestao River Club", "Villarreal CF"],
+      ["Arosa SC", "RC Celta"],
+      ["CD Atlético Paso", "Sevilla FC"],
+      ["Real Ávila CF", "Getafe CF"],
+      ["SD Amorebieta", "CA Osasuna"],
+      ["Real Zaragoza", "Burgos CF"],
+      ["CD Coria", "Málaga CF"],
+      ["Real Jaén CF", "Valencia CF"]
+    ];
+    const copaSecondRoundDates = [
+      "2026-12-01", "2026-12-01", "2026-12-01", "2026-12-01", "2026-12-01",
+      "2026-12-01", "2026-12-01", "2026-12-01", "2026-12-01", "2026-12-01",
+      "2026-12-02", "2026-12-02", "2026-12-02", "2026-12-02", "2026-12-02",
+      "2026-12-02", "2026-12-02", "2026-12-02", "2026-12-02", "2026-12-02",
+      "2026-12-02", "2026-12-02",
+      "2026-12-03", "2026-12-03", "2026-12-03", "2026-12-03", "2026-12-03", "2026-12-03"
+    ];
+    const officialSecondRoundEntrants = new Set(copaSecondRoundPairs.flat());
+    if (copaSecondRoundPairs.length !== 28 || officialSecondRoundEntrants.size !== 56 ||
+      copaDelReyPairs.some((pair) => pair.filter((club) => officialSecondRoundEntrants.has(club)).length !== 1) ||
+      [...officialSecondRoundEntrants].some((club) => !copaDelReyPairs.some((pair) => pair.includes(club)))) {
+      throw new Error("The official Copa del Rey second-round draw must use exactly one winner from each first-round tie.");
+    }
+    if (copaSecondRoundDates.length !== copaSecondRoundPairs.length) {
+      throw new Error("Every official Copa del Rey second-round tie needs its published match date.");
+    }
     const supercopaEntrants = [
       "FC Barcelona", "Real Sociedad", "Real Madrid", "Atlético de Madrid"
     ];
@@ -777,7 +824,7 @@ export function createCatalogDataPack(options: CatalogBuildOptions): WorldDataPa
     for (const name of copaDelReyPairs.flat()) entryRoundByClub[copaClubId.get(name)!] = 0;
     for (const name of supercopaEntrants) entryRoundByClub[copaClubId.get(name)!] = 2;
     const copaSource = "https://rfef.es/es/noticias/56-eliminatorias-emplazadas-para-vivir-la-fiesta-de-la-copa";
-    const copaStageSource = "https://rfef.es/es/noticias/establecidos-los-dias-horarios-y-canales-nacionales-de-la-segunda-eliminatoria-de-copa";
+    const copaStageSource = "https://rfef.es/es/noticias/establecidos-los-dias-horarios-y-canales-de-la-segunda-eliminatoria-de-copa";
     const copaQualificationSource = "https://documents.uefa.com/r/Regulations-of-the-UEFA-Europa-League-2026/27/Article-3-Entries-for-the-competition-Online";
     sourceByUrl.set(copaSource, { title: "RFEF — Copa del Rey 2026/27 official 56 first-round ties", url: copaSource, accessed: top.generatedAt });
     sourceByUrl.set(copaStageSource, { title: "RFEF — Copa del Rey 2026/27 second-round calendar and four Supercopa byes", url: copaStageSource, accessed: top.generatedAt });
@@ -796,14 +843,14 @@ export function createCatalogDataPack(options: CatalogBuildOptions): WorldDataPa
       researchLevel: "draw-and-dates",
       knownEntrantCount: 116,
       missingData: [
-        "Round-two pairings and subsequent draws are generated for a new simulation; the real 2026/27 second-round draw was published on 23 November 2026 and is not yet imported.",
-        "The first two eliminations use geographic proximity constraints; the current simulated draw does not yet enforce the RFEF's north/south groups.",
-        "Future round dates after the dieciseisavos are provisional pending the complete 2026/27 RFEF calendar import."
+        "The official 28 second-round pairings and match dates are imported. They are applied only when the simulated first-round winners match the 56 real-world qualifiers; otherwise this alternate timeline receives a generated draw.",
+        "The round-of-32 draw is scheduled for 4 December 2026; its pairings and exact match dates are not yet available in this 3 December 2026 data snapshot.",
+        "Later knockout-round dates remain provisional pending the complete 2026/27 RFEF calendar import."
       ],
       cupRules: {
         rounds: [
           { name: "Primera eliminatoria", dates: ["2026-10-27", "2026-10-28", "2026-10-29"] },
-          { name: "Segunda eliminatoria", dates: ["2026-12-01", "2026-12-02", "2026-12-03"] },
+          { name: "Segunda eliminatoria", dates: copaSecondRoundDates },
           { name: "Dieciseisavos de final", dates: ["2027-01-06"] },
           { name: "Octavos de final", dates: ["2027-01-27"] },
           { name: "Cuartos de final", dates: ["2027-02-10"] },
@@ -812,7 +859,8 @@ export function createCatalogDataPack(options: CatalogBuildOptions): WorldDataPa
         ],
         entryRoundByClub,
         fixedPairingsByRound: {
-          0: copaDelReyPairs.map(([home, away]) => [copaClubId.get(home)!, copaClubId.get(away)!] as [string, string])
+          0: copaDelReyPairs.map(([home, away]) => [copaClubId.get(home)!, copaClubId.get(away)!] as [string, string]),
+          1: copaSecondRoundPairs.map(([home, away]) => [copaClubId.get(home)!, copaClubId.get(away)!] as [string, string])
         },
         source: copaSource,
         winnerQualification: {
