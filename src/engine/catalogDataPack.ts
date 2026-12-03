@@ -330,7 +330,40 @@ export function createCatalogDataPack(options: CatalogBuildOptions): WorldDataPa
     "NK ZVIJEZDA Gradačac": "NK Zvijezda Gradačac",
     "HNK ČAPLJINA Čapljina": "HNK Čapljina",
     "HNK TOMISLAV Tomislavgrad": "HNK Tomislav Tomislavgrad",
-    "NK TRAVNIK Travnik": "NK Travnik"
+    "NK TRAVNIK Travnik": "NK Travnik",
+    "Crvena Zvezda": "Red Star Belgrade",
+    "Vojvodina": "FK Vojvodina",
+    "Partizan": "FK Partizan",
+    "Železničar (Pančevo)": "FK Železničar Pančevo",
+    "Novi Pazar": "FK Novi Pazar",
+    "Radnik (Surdulica)": "Radnik Surdulica",
+    "Čukarički": "FK Čukarički Stankom",
+    "IMT": "FK IMT",
+    "Radnički (Niš)": "FK Radnički Niš",
+    "Mladost (Lučani)": "FK Mladost Lučani",
+    "Radnički 1923 (Kragujevac)": "FK Radnički 1923",
+    "TSC": "FK TSC",
+    "Spartak ŽK": "Spartak ŽK Subotica",
+    "Napredak": "FK Napredak Kruševac",
+    "Mačva": "FK Mačva Šabac",
+    "Voždovac": "FK Voždovac",
+    "Dubočica": "FK Dubočica",
+    "Loznica": "FK Loznica",
+    "Vršac": "FK Vršac",
+    "Jedinstvo (Ub)": "FK Jedinstvo Ub",
+    "Smederevo 1924": "FK Smederevo 1924",
+    "Borac 1926": "FK Borac 1926",
+    "Grafičar": "RFK Grafičar",
+    "Tekstilac": "FK Tekstilac Odžaci",
+    "Teleoptik": "FK Teleoptik Zemun",
+    "Sloven (Ruma)": "GFK Sloven Ruma",
+    "Jedinstvo 1936": "FK Jedinstvo 1936 Kruševac",
+    "Budućnost Krušik": "FK Budućnost Krušik 2014",
+    "FAP": "FK FAP Priboj",
+    "Kabel": "FK Kabel Novi Sad",
+    "Trajal": "FK Trajal Kruševac",
+    "Ušće": "FK Ušće Novi Beograd",
+    "Mokra Gora": "FK Mokra Gora Zubin Potok"
   };
 
   function addCupEntrant(associationId: string, requestedName: string): string {
@@ -1012,6 +1045,126 @@ export function createCatalogDataPack(options: CatalogBuildOptions): WorldDataPa
           source: "https://fortheleague.com/rankings/places"
         },
         source: bosniaRound16Source
+      }
+    });
+  }
+
+  // Serbia 2026/27 Mozzart Bet Cup: four preliminaries feed the 32-team 1/16-final bracket.
+  const serbiaTop = divisions.find(({ entry }) => entry.associationId === "serbia" && entry.tier === 1)?.entry;
+  if (serbiaTop) {
+    const serbiaPreliminaryPairs: Array<[string, string]> = [
+      ["GFK Sloven Ruma", "FK Kabel Novi Sad"],
+      ["FK Jedinstvo 1936 Kruševac", "FK Trajal Kruševac"],
+      ["FK Budućnost Krušik 2014 Valjevo", "FK Ušće Novi Beograd"],
+      ["FK Mokra Gora Zubin Potok", "FK FAP Priboj"]
+    ];
+    const serbiaRound32Pairs: Array<[string, string]> = [
+      ["Jedinstvo 1936", "Javor Matis"],
+      ["Dubočica", "Radnički (Niš)"],
+      ["Teleoptik", "Mladost (Lučani)"],
+      ["Voždovac", "Novi Pazar"],
+      ["FAP", "Spartak ŽK"],
+      ["Zemun", "Radnički 1923 (Kragujevac)"],
+      ["Vršac", "OFK Beograd"],
+      ["Tekstilac", "Železničar (Pančevo)"],
+      ["Jedinstvo (Ub)", "Crvena Zvezda"],
+      ["Mačva", "Napredak"],
+      ["Grafičar", "IMT"],
+      ["Sloven (Ruma)", "Vojvodina"],
+      ["Borac 1926", "Radnik (Surdulica)"],
+      ["Budućnost Krušik", "Partizan"],
+      ["Smederevo 1924", "TSC"],
+      ["Loznica", "Čukarički"]
+    ];
+    const serbiaRound16Pairs: Array<[string, string]> = [
+      ["Mačva", "Novi Pazar"],
+      ["OFK Beograd", "Tekstilac"],
+      ["Zemun", "Radnički (Niš)"],
+      ["FAP", "TSC"],
+      ["Radnik (Surdulica)", "Grafičar"],
+      ["Sloven (Ruma)", "Crvena Zvezda"],
+      ["Teleoptik", "Partizan"],
+      ["Čukarički", "Javor Matis"]
+    ];
+    const serbiaPreliminaryEntrants = serbiaPreliminaryPairs.flat();
+    const serbiaRound32Entrants = serbiaRound32Pairs.flat();
+    const serbiaRound16Entrants = serbiaRound16Pairs.flat();
+    const serbiaEntrants = [...new Set([...serbiaPreliminaryEntrants, ...serbiaRound32Entrants])];
+    if (serbiaEntrants.length !== 36 || serbiaPreliminaryPairs.length !== 4 ||
+      serbiaRound32Pairs.length !== 16 || serbiaRound16Pairs.length !== 8 ||
+      serbiaPreliminaryPairs.some((pair) => pair.filter((club) => serbiaRound32Entrants.includes(club)).length !== 1) ||
+      serbiaRound32Pairs.some((pair) => pair.filter((club) => serbiaRound16Entrants.includes(club)).length !== 1)) {
+      throw new Error("Serbian Cup requires 36 named entrants, four preliminary ties, 16 fixed round-of-32 ties and eight valid round-of-16 ties.");
+    }
+    const serbiaClubIds = new Map(serbiaEntrants.map((name) =>
+      [name, addCupEntrant("serbia", name)]
+    ));
+    const serbiaRound32Dates = [
+      "2026-10-28", "2026-11-18", "2026-10-28", "2026-10-28",
+      "2026-10-28", "2026-11-18", "2026-10-28", "2026-11-18",
+      "2026-10-28", "2026-10-27", "2026-10-28", "2026-10-28",
+      "2026-10-28", "2026-11-04", "2026-10-28", "2026-10-28"
+    ];
+    const serbiaPreliminarySource = "https://fss.rs/parovi-pretkola-kupa-srbije/?script=lat";
+    const serbiaRound32Source = "https://fss.rs/poznatri-parovi-1-16-finala-kupa-srbije/?script=cir";
+    const serbiaRound32DatesSource = "https://fss.rs/poznati-termini-meceva-1-16-finala-kupa-srbije/?script=cir";
+    const serbiaRound16Source = "https://fss.rs/mozzart-bet-kup-srbije-izvuceni-parovi-osmine-finala/?script=cir";
+    for (const [url, title] of [
+      [serbiaPreliminarySource, "FSS — 2026/27 Serbian Cup preliminary round draw"],
+      [serbiaRound32Source, "FSS — 2026/27 Serbian Cup 1/16-final draw"],
+      [serbiaRound32DatesSource, "FSS — 2026/27 Serbian Cup 1/16-final match dates"],
+      [serbiaRound16Source, "FSS — 2026/27 Serbian Cup Round-of-16 draw and dates"]
+    ]) {
+      sourceByUrl.set(url, { title, url, accessed: top.generatedAt });
+    }
+    domesticCompetitions.push({
+      id: "serbia-cup-2026-27",
+      name: "Mozzart Bet Kup Srbije",
+      shortName: "Serbian Cup",
+      kind: "cup",
+      associationId: "serbia",
+      season: "2026/27",
+      calendarType: "split-season",
+      format: "36 named entrants · four preliminary ties plus Teleoptik bye · single-match 32-team national bracket",
+      entrantClubIds: serbiaEntrants.map((name) => serbiaClubIds.get(name)!),
+      source: serbiaRound32Source,
+      verification: "provisional",
+      researchLevel: "complete-format",
+      knownEntrantCount: 36,
+      missingData: [
+        "The earlier district/regional cup qualification stages that feed the four national preliminaries and the First League entrants are not represented.",
+        "Historical scores are not preloaded for the 2 September preliminary round, 1/16-final or 1/8-final; the simulation replays those matches.",
+        "The four preliminary ties and the round-of-32 draw are loaded; the published round-of-16 draw is loaded, while quarter-final, semi-final and final pairings are generated from simulated winners.",
+        "The current 2027/28 base access list assigns the Serbian Cup winner to UEFA Europa League Q1 (Serbia rank 24); final titleholder and European Performance Spot rebalancing remains provisional."
+      ],
+      cupRules: {
+        rounds: [
+          { name: "Preliminary round", dates: ["2026-09-02"] },
+          { name: "Round of 32 (1/16 final)", dates: serbiaRound32Dates },
+          { name: "Round of 16 (1/8 final)", dates: Array(8).fill("2026-12-02") },
+          { name: "Quarter-finals", dates: ["2027-03-03"] },
+          { name: "Semi-finals", dates: ["2027-04-02"] },
+          { name: "Final", dates: ["2027-05-12"] }
+        ],
+        entryRoundByClub: Object.fromEntries(serbiaEntrants.map((name) => [
+          serbiaClubIds.get(name)!, serbiaPreliminaryEntrants.includes(name) ? 0 : 1
+        ])),
+        fixedPairingsByRound: {
+          0: serbiaPreliminaryPairs.map(([home, away]) =>
+            [serbiaClubIds.get(home)!, serbiaClubIds.get(away)!] as [string, string]
+          ),
+          1: serbiaRound32Pairs.map(([home, away]) =>
+            [serbiaClubIds.get(home)!, serbiaClubIds.get(away)!] as [string, string]
+          ),
+          2: serbiaRound16Pairs.map(([home, away]) =>
+            [serbiaClubIds.get(home)!, serbiaClubIds.get(away)!] as [string, string]
+          )
+        },
+        winnerQualification: {
+          competition: "uel", stage: "Q1", season: "2027/28",
+          source: "https://fortheleague.com/rankings/places"
+        },
+        source: serbiaRound32Source
       }
     });
   }
