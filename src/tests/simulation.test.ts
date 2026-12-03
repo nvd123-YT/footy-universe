@@ -616,6 +616,20 @@ describe("Country-specific league formats", () => {
     expect(DOMESTIC_LEAGUE_FORMATS.find((entry) => entry.associationId === "albania")?.splitPointsPolicy).toBe("halve-floor");
     expect(DOMESTIC_LEAGUE_FORMATS.find((entry) => entry.associationId === "austria")?.splitPointsPolicy).toBe("carry");
     expect(DOMESTIC_LEAGUE_FORMATS.find((entry) => entry.associationId === "romania")?.splitGoalDifferencePolicy).toBe("reset");
+    for (const [associationId, sourceDomain, start, end] of [
+      ["france", "ligue1.com", "2026-08-21", "2027-05-29"],
+      ["portugal", "ligaportugal.pt", "2026-08-09", "2027-05-16"],
+      ["turkiye", "tff.org", "2026-08-14", "2027-05-23"]
+    ] as const) {
+      const profile = DOMESTIC_LEAGUE_FORMATS.find((entry) => entry.associationId === associationId)!;
+      expect(profile.expectedTeams).toBe(18);
+      expect(profile.regularLegs).toBe(2);
+      expect(profile.splitGroupSizes).toEqual([]);
+      expect(profile.formatVerification).toBe("verified");
+      expect(profile.seasonStart).toBe(start);
+      expect(profile.seasonEnd).toBe(end);
+      expect(profile.formatSource).toContain(sourceDomain);
+    }
     const cyprus = DOMESTIC_LEAGUE_FORMATS.find((entry) => entry.associationId === "cyprus")!;
     expect(cyprus.formatVerification).toBe("verified");
     expect(cyprus.splitPointsPolicy).toBe("carry");
