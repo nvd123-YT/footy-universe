@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-02",
+  "generatedAt": "2026-12-03",
   "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
   "entries": [
     {
@@ -76,6 +76,91 @@
         {
           "id": "austria-sv-austria-salzburg",
           "name": "SV Austria Salzburg"
+        }
+      ]
+    },
+    {
+      "associationId": "bulgaria",
+      "name": "Second Professional Football League",
+      "tier": 2,
+      "season": "2026/27",
+      "calendarType": "split-season",
+      "status": "aggregator-provisional",
+      "expectedTeams": 18,
+      "actualTeams": 18,
+      "sourceUrl": "https://yallasport.com/en/league/second-league-173?season=2026",
+      "clubs": [
+        {
+          "id": "bulgaria-beroe",
+          "name": "Beroe"
+        },
+        {
+          "id": "bulgaria-chernomorets-1919-burgas",
+          "name": "Chernomorets 1919 Burgas"
+        },
+        {
+          "id": "bulgaria-cska-sofia-ii",
+          "name": "CSKA Sofia II"
+        },
+        {
+          "id": "bulgaria-dobrudzha",
+          "name": "Dobrudzha"
+        },
+        {
+          "id": "bulgaria-etar-veliko-tarnovo",
+          "name": "Etar Veliko Tarnovo"
+        },
+        {
+          "id": "bulgaria-fratria",
+          "name": "Fratria"
+        },
+        {
+          "id": "bulgaria-hebar-1918",
+          "name": "Hebar 1918"
+        },
+        {
+          "id": "bulgaria-lokomotiv-g-oryahovitsa",
+          "name": "Lokomotiv G. Oryahovitsa"
+        },
+        {
+          "id": "bulgaria-ludogorets-ii",
+          "name": "Ludogorets II"
+        },
+        {
+          "id": "bulgaria-marek",
+          "name": "Marek"
+        },
+        {
+          "id": "bulgaria-montana",
+          "name": "Montana"
+        },
+        {
+          "id": "bulgaria-nesebar",
+          "name": "Nesebar"
+        },
+        {
+          "id": "bulgaria-pirin-blagoevgrad",
+          "name": "Pirin Blagoevgrad"
+        },
+        {
+          "id": "bulgaria-rilski-sportist",
+          "name": "Rilski Sportist"
+        },
+        {
+          "id": "bulgaria-spartak-pleven",
+          "name": "Spartak Pleven"
+        },
+        {
+          "id": "bulgaria-sportist-svoge",
+          "name": "Sportist Svoge"
+        },
+        {
+          "id": "bulgaria-vihren",
+          "name": "Vihren"
+        },
+        {
+          "id": "bulgaria-yantra-2019",
+          "name": "Yantra 2019"
         }
       ]
     },
@@ -3965,6 +4050,11 @@
     {
       "title": "Minuto Noventa — 2026/27 Segunda Federación club group composition after August adjustments",
       "url": "https://minutonoventa.com/segunda-federacion-2026-27-grupos-equipos-calendarios/",
+      "accessed": "2026-12-03"
+    },
+    {
+      "title": "Yalla Sport — Bulgaria Second Professional League 2026/27 club list (API-Football data)",
+      "url": "https://yallasport.com/en/league/second-league-173?season=2026",
       "accessed": "2026-12-03"
     }
   ]
