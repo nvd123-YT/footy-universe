@@ -275,9 +275,10 @@ export function resolveDomesticUefaQualifications(
       );
       if (!leagueFixtures.length || leagueFixtures.some((fixture) => fixture.status !== "played")) continue;
     }
+    const cupSeason = league?.season ?? world.season;
     const cup = world.competitions.find((competition) =>
       competition.kind === "cup" && competition.associationId === associationId &&
-      competition.status === "completed" && Boolean(competition.winnerClubId)
+      competition.season === cupSeason && competition.status === "completed" && Boolean(competition.winnerClubId)
     );
     const cupWinnerId = cup?.winnerClubId;
     const selectedClubIds = new Set<string>();
@@ -486,6 +487,11 @@ export function beginNewSeason(world: WorldState, startDate: string): void {
   const advancingLeagues = splitSeasonLeagues.filter((league) => (league.season ?? world.season) !== nextSeason);
   if (!splitSeasonLeagues.length) return;
   if (!advancingLeagues.length) { world.season = nextSeason; return; }
+  resolveDomesticUefaQualifications(world, UEFA_ACCESS_LIST_SEASON, [
+    ...advancingLeagues.map((league) => league.associationId),
+    ...world.competitions.filter((competition) => competition.kind === "cup" && competition.status === "completed" &&
+      competition.season === world.season && competition.associationId).map((competition) => competition.associationId!)
+  ]);
   storeSeasonHistoryAndApplyMovement(world, advancingLeagues);
   const advancingClubIds = new Set(advancingLeagues.flatMap((league) => league.clubIds));
   const advancingClubs = world.clubs.filter((club) => advancingClubIds.has(club.id));
@@ -866,6 +872,7 @@ export function importWorld(json: string): WorldState {
     throw new Error("Unsupported save or data pack. No real-world club data was found.");
   }
   const world = parsed as WorldState;
+  if (!world.uefaQualifications) world.uefaQualifications = [];
   if (world.dataMode !== "real_data_pack") throw new Error("Saves without a sourced club database are not supported.");
   if (!world.dataCoverage) {
     const loadedAssociations = [...new Set(world.leagues.map((league) => league.associationId))].sort();
