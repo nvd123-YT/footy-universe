@@ -281,6 +281,48 @@ describe("European catalogue world builder", () => {
     expect(world.fixtures.filter((fixture) => fixture.competitionId === cup.id && fixture.stage === "Third Round Proper")).toHaveLength(32);
   });
 
+  it("builds the 116-team Copa del Rey from the 56 official RFEF first-round ties", () => {
+    const pack = createCatalogDataPack({ associationIds: ["spain"], includeLowerDivisions: true, legs: 2 });
+    const cupPack = pack.domesticCompetitions?.find((competition) => competition.id === "spain-copa-del-rey-2026-27")!;
+    expect(cupPack).toBeDefined();
+    expect(cupPack.name).toBe("Copa del Rey Mapfre");
+    expect(cupPack.entrantClubIds).toHaveLength(116);
+    expect(new Set(cupPack.entrantClubIds).size).toBe(116);
+    expect(cupPack.cupRules?.fixedPairingsByRound?.[0]).toHaveLength(56);
+    const entries = cupPack.cupRules!.entryRoundByClub;
+    expect(Object.values(entries).filter((round) => round === 0)).toHaveLength(112);
+    expect(Object.values(entries).filter((round) => round === 2)).toHaveLength(4);
+    expect(cupPack.knownEntrantCount).toBe(116);
+    expect(cupPack.researchLevel).toBe("complete-format");
+    expect(() => validateDataPack(pack)).not.toThrow();
+
+    const world = createWorldFromDataPack(pack, 1601);
+    const firstRound = world.fixtures.filter((fixture) => fixture.competitionId === cupPack.id);
+    expect(firstRound).toHaveLength(56);
+    expect(new Set(firstRound.flatMap((fixture) => [fixture.homeClubId, fixture.awayClubId])).size).toBe(112);
+    expect(firstRound.every((fixture) => ["2026-10-27", "2026-10-28", "2026-10-29"].includes(fixture.date))).toBe(true);
+    for (const fixture of firstRound) {
+      fixture.status = "played";
+      fixture.homeGoals = 1;
+      fixture.awayGoals = 0;
+    }
+    advanceOneDay(world);
+    const secondRound = world.fixtures.filter((fixture) => fixture.competitionId === cupPack.id && fixture.stage === "Segunda eliminatoria");
+    expect(secondRound).toHaveLength(28);
+    for (const fixture of secondRound) {
+      fixture.status = "played";
+      fixture.homeGoals = 1;
+      fixture.awayGoals = 0;
+    }
+    advanceOneDay(world);
+    const roundOf32 = world.fixtures.filter((fixture) => fixture.competitionId === cupPack.id && fixture.stage === "Dieciseisavos de final");
+    expect(roundOf32).toHaveLength(16);
+    const entrantsAtRoundOf32 = new Set(roundOf32.flatMap((fixture) => [fixture.homeClubId, fixture.awayClubId]));
+    for (const name of ["FC Barcelona", "Real Sociedad", "Real Madrid", "Atlético de Madrid"]) {
+      expect([...entrantsAtRoundOf32].map((id) => world.clubs.find((club) => club.id === id)?.name)).toContain(name);
+    }
+  });
+
   it("adds the full 64-club 2026/27 DFB-Pokal field with the actual first-round draw", () => {
     const pack = createCatalogDataPack({ associationIds: ["germany"], includeLowerDivisions: true, legs: 2 });
     const cup = pack.domesticCompetitions?.find((entry) => entry.id === "germany-dfb-pokal-2026-27")!;
