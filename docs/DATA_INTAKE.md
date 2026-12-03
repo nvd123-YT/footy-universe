@@ -135,7 +135,7 @@ The user's pasted lists will be treated as a project data source and kept distin
 
 ## Catalogue world builder (implemented 2 December 2026)
 
-The application now includes a **World Builder** screen that converts selected catalogue entries into a schema-version-1 `footy-universe-data-pack`. It can load any subset of the 54 top-flight association rosters and optionally all 30 lower-division rosters currently catalogued (737 top-flight club identities and 566 lower-division identities in total). It does not create placeholder clubs.
+The application now includes a **World Builder** screen that converts selected catalogue entries into a schema-version-1 `footy-universe-data-pack`. It can load any subset of the 54 top-flight association rosters and optionally all 40 lower-division rosters currently catalogued (737 top-flight club identities and 748 lower-division identities in total). It does not create placeholder league clubs.
 
 The builder offers one-, two- or three-meeting round-robin schedules. Calendar-year top flights use a separate 2026 season clock from the 2026/27 autumn-to-spring leagues. Lower divisions inherit their association's top-flight calendar where their roster entry has no calendar field. The builder requires explicit acceptance of the following draft assumptions:
 
@@ -147,12 +147,32 @@ The builder offers one-, two- or three-meeting round-robin schedules. Calendar-y
 
 The world can be created directly from the builder, or the data pack can be exported and later imported through the existing data import control. The pack carries an `assumptions` list and an incomplete-coverage manifest so the caveats survive export and are stored with the created world.
 
-### Playable domestic cups
+### National cup identities for all 55 associations
+
+The repository now includes `src/data/nationalCupResearch.ts`, with the real men's national-cup name, season/calendar basis, source type and URL, a research level, known entrant totals where found, evidence notes, and explicit missing-data items for every UEFA association. Current register levels: 20 entries have format-level research; 14 have draw/calendar evidence; 9 have partial-format evidence; 11 are confirmed as active competitions but lack full rules; 1 (Finland) currently has only a name-level record and needs primary-source research. "Format-level research" does not mean the entrant names, exact draw and result archive have all been imported.
+
+The World Builder creates named competition records for every selected association. Where the real entrant list and round rules are not imported, the record remains research-only with zero entrants and no fixtures. It does **not** generate arbitrary "National Cup" brackets, pick league clubs as fake entrants, or give a synthetic winner a UEFA place.
+
+### Structured cup competitions currently in the data pack
 
 - **Liechtenstein Cup 2026/27:** 18 distinct senior/reserve entrants, staggered entry into preliminary rounds and quarter-finals, and a Conference League Q1 winner route. The final remains unscheduled because the federation has not published a date. Reserve entrants without a separately sourced Swiss league affiliation remain cup-only.
-- **English Carabao Cup 2026/27:** 92 entrants across the Premier League and all three EFL divisions. The official Tranmere Rovers–Rochdale and York City–Crawley Town preliminary pairings are fixed. The remaining entry structure is 70 clubs in Round One, 46 in Round Two and 32 in Round Three; 11 non-European Premier League clubs enter in Round Two and the nine European entrants join in Round Three. Semi-finals are two-legged and the final is 21 March 2027. The EFL's regionalised North/South draw is not yet geo-modelled; later round pairings are generated as seeded simulated draws rather than reproducing the real draw.
+- **English Carabao Cup 2026/27:** 92 entrants across the Premier League and all three EFL divisions. The official Tranmere Rovers–Rochdale and York City–Crawley Town preliminary pairings are fixed. The remaining entry structure is 70 clubs in Round One, 46 in Round Two and 32 in Round Three; 11 non-European Premier League clubs enter in Round Two and the nine European entrants join in Round Three. Semi-finals are two-legged and the final is 21 March 2027. The EFL's regionalised North/South draw is not yet geo-modelled.
+- **FA Cup 2026/27 (partial):** the current playable slice contains the published 40 First Round Proper ties plus the 20 Premier League and 24 Championship clubs joining in the Third Round. This is only 124 of a competition field of more than 700; the earlier six qualifying rounds, the full non-league entrant list and later official draws/results are still absent.
+- **DFB-Pokal 2026/27:** all 32 published first-round ties (64 clubs) are represented. Entrant eligibility outside the imported draw and later round-by-round results/draws need continuing verification.
+- **Coppa Italia 2026/27:** a 44-club ranking-based entry ladder with four preliminary ties, the top eight seeds entering in the round of 16 and two-legged semi-finals. The current club ranking and actual remaining pairings/results still need cross-checking against the official bracket.
 
-The EFL Cup winner is assigned the English Conference League play-off base place for 2027/28. England's FA Cup is not yet catalogued, so its separate Europa League cup-winner place remains unassigned rather than being invented. The same rule applies to any missing national cup: no cup winner or substitute is fabricated. Wider lower-league pyramids, verified season dates, more country-specific league formats, and all other domestic cups still need sourced data and specific engine support.
+The Carabao Cup winner receives England's 2027/28 Conference League play-off base place; the FA Cup winner receives England's Europa League route. The FA Cup field is partial, and the 50 remaining national cups are research records only until their entrant data and round structures have been imported. Additional league/regional cups (for example England's FA Vase/Trophy, Scotland's League Cup, and national lower-tier cup systems) are separate competitions and are not all catalogued yet.
+
+### Current country-by-country cup research gaps
+
+The World Builder's cup research panel shows every selected country's actual cup name, the source/evidence, known entrant count, and missing information. Source levels distinguish:
+- `complete-format`: official or well-supported format information is available, but the explicit missing-data list can still include entrants, draws and results;
+- `draw-and-dates`: at least one official draw or date calendar has been found;
+- `format-partial`: important format rules are known but the full rules/entry structure need more work;
+- `competition-confirmed`: the competition identity/activity is verified, but detailed rules/entrants are not;
+- `name-only`: primary-source research is still required.
+
+For the actual unresolved countries and tasks, see `src/data/nationalCupResearch.ts` and the World Builder's expandable country-by-country audit.
 
 Sources:
 - EFL, 23 June 2026, Round One draw details and confirmed preliminary pairings: https://www.efl.com/news/2026/june/23/carabao-cup-round-one-draw-details-confirmed/
