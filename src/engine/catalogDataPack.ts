@@ -155,6 +155,94 @@ export function createCatalogDataPack(options: CatalogBuildOptions): WorldDataPa
   const sourceByUrl = new Map<string, CatalogSource>();
 
   for (const source of [...top.sources, ...lower.sources]) sourceByUrl.set(source.url, source);
+
+  const selectedClubsByName = new Map<string, CatalogClub>();
+  const allClubsByName = new Map<string, CatalogClub>();
+  for (const division of divisions) {
+    for (const club of division.entry.clubs) selectedClubsByName.set(division.entry.associationId + ":" + club.name.toLocaleLowerCase(), club);
+  }
+  for (const entry of [...topEntries, ...lowerEntries]) {
+    for (const club of entry.clubs) allClubsByName.set(entry.associationId + ":" + club.name.toLocaleLowerCase(), club);
+  }
+  const cupAliases: Record<string, string> = {
+    "MK Dons": "Milton Keynes Dons",
+    "Altincham": "Altrincham",
+    "Salisbury": "Salisbury City",
+    "Union Berlin": "FC Union Berlin",
+    "1. FC Union Berlin": "FC Union Berlin",
+    "FC Energie Cottbus": "Energie Cottbus",
+    "Bayern Munich": "Bayern Munich",
+    "FC Bayern München": "Bayern Munich",
+    "Bayer 04 Leverkusen": "Bayer Leverkusen",
+    "Bayer Leverkusen": "Bayer Leverkusen",
+    "Arminia Bielefeld": "DSC Arminia Bielefeld",
+    "DSC Arminia Bielefeld": "DSC Arminia Bielefeld",
+    "FC Heidenheim": "FC Heidenheim",
+    "1. FC Heidenheim": "FC Heidenheim",
+    "1. FC Nürnberg": "1. FC Nürnberg",
+    "FC Viktoria Köln": "Viktoria Köln",
+    "Viktoria Köln": "Viktoria Köln",
+    "FC Erzgebirge Aue": "Erzgebirge Aue",
+    "SV Eintracht Trier": "Eintracht Trier",
+    "1. FC Saarbrücken": "FC Saarbrücken",
+    "Rot-Weiss Essen": "Rot-Weiß Essen",
+    "SC Preußen Münster": "SC Preußen Münster",
+    "Preußen Münster": "SC Preußen Münster",
+    "1. FSV Mainz 05": "Mainz 05",
+    "FC Carl Zeiss Jena": "Carl Zeiss Jena",
+    "TSV 1860 München": "1860 München",
+    "FC St. Tönis 1910": "SC St. Tönis 1910",
+    "SV Wehen Wiesbaden": "SV Wehen Wiesbaden",
+    "FC Hansa Rostock": "FC Hansa Rostock",
+    "TSV Schott Mainz": "TSV Schott Mainz",
+    "SV Waldhof Mannheim": "SV Waldhof Mannheim",
+    "SV Westfalia Rhynern": "SV Westfalia Rhynern",
+    "Inter": "Internazionale",
+    "Napoli": "SSC Napoli",
+    "Roma": "AS Roma",
+    "Milan": "AC Milan",
+    "Torino": "Torino FC",
+    "Cremonese": "US Cremonese",
+    "Südtirol": "Südtirol-Alto Adige",
+    "Potenza": "Potenza SC",
+    "LR Vicenza": "Vicenza",
+    "Union Brescia": "Union Brescia",
+    "Arezzo": "Arezzo",
+    "Benevento": "Benevento",
+    "Ascoli": "Ascoli",
+    "Sampdoria": "Sampdoria",
+    "Empoli": "Empoli",
+    "Avellino": "Avellino",
+    "Monza": "Monza",
+    "Pisa": "Pisa",
+    "Como": "Como",
+    "Palermo": "Palermo",
+    "Modena": "Modena",
+    "Juve Stabia": "Juve Stabia",
+    "Virtus Entella": "Virtus Entella",
+    "Catania": "Catania"
+  };
+
+  function addCupEntrant(associationId: string, requestedName: string): string {
+    const canonicalName = cupAliases[requestedName] ?? requestedName;
+    const key = associationId + ":" + canonicalName.toLocaleLowerCase();
+    const selected = selectedClubsByName.get(key);
+    if (selected) return selected.id;
+    const existing = clubs.find((club) => club.nation === associationId &&
+      (club.name.toLocaleLowerCase() === canonicalName.toLocaleLowerCase() ||
+        club.id === associationId + "-" + slug(canonicalName)));
+    if (existing) return existing.id;
+    const catalogueClub = allClubsByName.get(key);
+    const id = catalogueClub?.id ?? associationId + "-" + slug(canonicalName);
+    const existingById = clubs.find((club) => club.id === id);
+    if (existingById) return existingById.id;
+    clubs.push({
+      id, name: catalogueClub?.name ?? canonicalName, nation: associationId,
+      leagueId: "", cupOnly: true
+    });
+    return id;
+  }
+
   for (const { entry } of divisions) {
     sourceByUrl.set(entry.sourceUrl, {
       title: `Roster source — ${divisionName(entry)}`,
@@ -332,6 +420,212 @@ export function createCatalogDataPack(options: CatalogBuildOptions): WorldDataPa
       source: eflSource,
       verification: "verified",
       cupRules
+    });
+  }
+
+
+  // The FA Cup data pack intentionally starts at First Round Proper. It includes
+  // the 80 clubs in the published draw and the 44 Premier League/Championship clubs
+  // entering in the Third Round; the six qualifying rounds are not fabricated.
+  const englandTop = divisions.find(({ entry }) => entry.associationId === "england" && entry.tier === 1)?.entry;
+  if (englandTop) {
+    const faFirstRoundPairs: Array<[string, string]> = [
+      ["Dover Athletic", "Wealdstone"], ["Mansfield Town", "Macclesfield"],
+      ["Huddersfield Town", "Exeter City"], ["Luton Town", "Forest Green Rovers"],
+      ["Bristol Rovers", "Cambridge United"], ["Oldham Athletic", "Sheffield Wednesday"],
+      ["Kidderminster Harriers", "Doncaster Rovers"], ["Leyton Orient", "Harborough Town"],
+      ["Accrington Stanley", "Wycombe Wanderers"], ["MK Dons", "Swindon Town"],
+      ["Newport County", "Walsall"], ["Bromley", "Rotherham United"],
+      ["Barnet", "Tranmere Rovers"], ["Fleetwood Town", "Rochdale"],
+      ["Barnsley", "Aldershot Town"], ["Plymouth Parkway", "Berkhamsted"],
+      ["Chesterfield", "Yeovil Town"], ["Gillingham", "Barrow"],
+      ["Harrogate Town", "AFC Fylde"], ["Crewe Alexandra", "AFC Wimbledon"],
+      ["Oxford United", "Stevenage"], ["Burton Albion", "AFC Rushden & Diamonds"],
+      ["Cray Wanderers", "Stockport County"], ["Port Vale", "Scunthorpe United"],
+      ["Cheltenham Town", "FC Halifax Town"], ["Colchester United", "Worcester City"],
+      ["Eastleigh", "Shrewsbury Town"], ["Peterborough United", "Reading"],
+      ["Wimborne Town", "Crawley Town"], ["Plymouth Argyle", "Alvechurch"],
+      ["Hornchurch", "Blackpool"], ["Guiseley", "Sutton United"],
+      ["Stafford Rangers", "Grimsby Town"], ["Oxford City", "Leicester City"],
+      ["Bradford City", "Marine"], ["York City", "Northampton Town"],
+      ["Altrincham", "Notts County"], ["Boreham Wood", "Wigan Athletic"],
+      ["Carlisle United", "Salford City"], ["Salisbury City", "Sholing"]
+    ];
+    const championship = lowerEntries.find((entry) => entry.associationId === "england" && entry.tier === 2);
+    const faCupEntrants = [
+      ...new Set([
+        ...faFirstRoundPairs.flat(),
+        ...englandTop.clubs.map((club) => club.name),
+        ...(championship?.clubs.map((club) => club.name) ?? [])
+      ])
+    ];
+    const faClubId = new Map(faCupEntrants.map((name) => [name, addCupEntrant("england", name)]));
+    const faEntryRoundByClub: Record<string, number> = {};
+    for (const name of faFirstRoundPairs.flat()) faEntryRoundByClub[faClubId.get(name)!] = 0;
+    for (const name of [...englandTop.clubs.map((club) => club.name), ...(championship?.clubs.map((club) => club.name) ?? [])]) {
+      faEntryRoundByClub[faClubId.get(name)!] = 2;
+    }
+    const faSource = "https://www.thefa.com/news/2026/oct/19/emirates-fa-cup-first-round-proper-draw-made-20261910";
+    const faDatesSource = "https://www.thefa.com/TheFACup/News/2012/Jun/~/link.aspx?_id=AEE9B17D3D764EA2B9F96C5EDFDB19A9&_z=z";
+    sourceByUrl.set(faSource, { title: "The FA — 2026/27 FA Cup First Round Proper draw", url: faSource, accessed: top.generatedAt });
+    sourceByUrl.set(faDatesSource, { title: "The FA — 2026/27 FA Cup round dates", url: faDatesSource, accessed: top.generatedAt });
+    const faQualificationSource = "https://documents.uefa.com/r/Regulations-of-the-UEFA-Europa-League-2026/27/Article-3-Entries-for-the-competition-Online";
+    domesticCompetitions.push({
+      id: "england-fa-cup-2026-27", name: "Emirates FA Cup", shortName: "FA Cup",
+      kind: "cup", associationId: "england", season: "2026/27", calendarType: "split-season",
+      format: "124 selected entrants · starts at First Round Proper · single-match knockout · PL and Championship enter in Third Round",
+      entrantClubIds: faCupEntrants.map((name) => faClubId.get(name)!),
+      source: faSource, verification: "verified",
+      cupRules: {
+        rounds: [
+          { name: "First Round Proper", dates: ["2026-11-07"] },
+          { name: "Second Round Proper", dates: ["2026-12-05"] },
+          { name: "Third Round Proper", dates: ["2027-01-09"] },
+          { name: "Fourth Round Proper", dates: ["2027-02-13"] },
+          { name: "Fifth Round Proper", dates: ["2027-03-06"] },
+          { name: "Quarter-finals", dates: ["2027-04-03"] },
+          { name: "Semi-finals", dates: ["2027-04-24"] },
+          { name: "Final", dates: ["2027-05-22"] }
+        ],
+        entryRoundByClub: faEntryRoundByClub,
+        fixedPairingsByRound: {
+          0: faFirstRoundPairs.map(([home, away]) => [faClubId.get(home)!, faClubId.get(away)!] as [string, string])
+        },
+        source: faSource,
+        winnerQualification: { competition: "uel", stage: "League phase", season: "2027/28", source: faQualificationSource }
+      }
+    });
+  }
+
+  // DFB-Pokal: the published 64-club field is represented by the 32 official
+  // first-round ties. Missing state-cup entrants are added as cup-only clubs.
+  const germanyTop = divisions.find(({ entry }) => entry.associationId === "germany" && entry.tier === 1)?.entry;
+  if (germanyTop) {
+    const dfbPairs: Array<[string, string]> = [
+      ["Eintracht Braunschweig", "1. FC Union Berlin"],
+      ["Energie Cottbus", "FC Augsburg"],
+      ["VfL Osnabrück", "FC Bayern München"],
+      ["SpVgg Greuther Fürth", "VfL Bochum"],
+      ["Fortuna Düsseldorf", "SC Freiburg"],
+      ["SV Wehen Wiesbaden", "Bayer 04 Leverkusen"],
+      ["MSV Duisburg", "SV Elversberg"],
+      ["SC Verl", "Hamburger SV"],
+      ["FC Hansa Rostock", "VfB Stuttgart"],
+      ["Würzburger Kickers", "1. FC Köln"],
+      ["Rot-Weiss Essen", "FC St. Pauli"],
+      ["SG Sonnenhof Großaspach", "Arminia Bielefeld"],
+      ["SC Preußen Münster", "Karlsruher SC"],
+      ["FC Saarbrücken", "Hertha BSC"],
+      ["Viktoria Köln", "1. FC Nürnberg"],
+      ["SV Waldhof Mannheim", "1. FC Kaiserslautern"],
+      ["Erzgebirge Aue", "TSG Hoffenheim"],
+      ["Eintracht Trier", "RB Leipzig"],
+      ["Hallescher FC", "FC Schalke 04"],
+      ["1. FC Phönix Lübeck", "SC Paderborn 07"],
+      ["SSV Jeddeloh II", "FC Heidenheim"],
+      ["Carl Zeiss Jena", "SV Darmstadt 98"],
+      ["1860 München", "Holstein Kiel"],
+      ["SV Westfalia Rhynern", "Dynamo Dresden"],
+      ["VSG Altglienicke", "VfL Wolfsburg"],
+      ["SC St. Tönis 1910", "Eintracht Frankfurt"],
+      ["HEBC Hamburg", "Borussia Dortmund"],
+      ["TSV Schott Mainz", "Borussia Mönchengladbach"],
+      ["VfB Krieschow", "Mainz 05"],
+      ["Lüneburger SK Hansa", "Werder Bremen"],
+      ["SV Hemelingen", "Hannover 96"],
+      ["Bahlinger SC", "1. FC Magdeburg"]
+    ];
+    const dfbClubIds = new Map(dfbPairs.flat().map((name) => [name, addCupEntrant("germany", name)]));
+    const firstRoundDates = [
+      "2026-08-23","2026-08-22","2026-09-02","2026-08-23",
+      "2026-08-23","2026-08-22","2026-08-22","2026-08-24",
+      "2026-08-21","2026-08-24","2026-08-23","2026-08-23",
+      "2026-08-21","2026-08-22","2026-08-22","2026-08-21",
+      "2026-08-22","2026-08-23","2026-08-24","2026-08-24",
+      "2026-08-23","2026-08-23","2026-08-22","2026-08-23",
+      "2026-08-24","2026-08-21","2026-09-01","2026-08-23",
+      "2026-08-23","2026-08-22","2026-08-22","2026-08-23"
+    ];
+    const dfbSource = "https://www.dfb.de/news/dfb-pokal-first-round-ties-drawn/";
+    const dfbDatesSource = "https://www.dfb.de/news/dates-and-kick-off-times-confirmed-for-dfb-pokal-first-round/";
+    sourceByUrl.set(dfbSource, { title: "DFB — 2026/27 DFB-Pokal first-round draw", url: dfbSource, accessed: top.generatedAt });
+    sourceByUrl.set(dfbDatesSource, { title: "DFB — 2026/27 DFB-Pokal first-round dates", url: dfbDatesSource, accessed: top.generatedAt });
+    const dfbQualificationSource = "https://documents.uefa.com/r/Regulations-of-the-UEFA-Europa-League-2026/27/Article-3-Entries-for-the-competition-Online";
+    domesticCompetitions.push({
+      id: "germany-dfb-pokal-2026-27", name: "DFB-Pokal", shortName: "DFB-Pokal",
+      kind: "cup", associationId: "germany", season: "2026/27", calendarType: "split-season",
+      format: "64 clubs · first-round pairing field drawn by DFB · single-match knockout",
+      entrantClubIds: [...dfbClubIds.values()],
+      source: dfbSource, verification: "verified",
+      cupRules: {
+        rounds: [
+          { name: "First Round", dates: firstRoundDates },
+          { name: "Second Round", dates: ["2026-10-27", "2026-10-28"] },
+          { name: "Round of 16", dates: ["2026-12-01", "2026-12-02"] },
+          { name: "Quarter-finals", dates: ["2027-02-02", "2027-02-03", "2027-02-09", "2027-02-10"] },
+          { name: "Semi-finals", dates: ["2027-04-20", "2027-04-21"] },
+          { name: "Final", dates: ["2027-05-29"] }
+        ],
+        entryRoundByClub: Object.fromEntries([...dfbClubIds.values()].map((id) => [id, 0])),
+        fixedPairingsByRound: {
+          0: dfbPairs.map(([home, away]) => [dfbClubIds.get(home)!, dfbClubIds.get(away)!] as [string, string])
+        },
+        source: dfbSource,
+        winnerQualification: { competition: "uel", stage: "League phase", season: "2027/28", source: dfbQualificationSource }
+      }
+    });
+  }
+
+  // Coppa Italia uses the official 44-club ranking and staged entry:
+  // 8 clubs in the preliminary round, 28 join in the Trentaduesimi,
+  // and the top 8 seeds join in the Ottavi.
+  const italyTop = divisions.find(({ entry }) => entry.associationId === "italy" && entry.tier === 1)?.entry;
+  if (italyTop) {
+    const coppaRanking = [
+      "Inter", "Napoli", "Roma", "Como", "Milan", "Juventus", "Atalanta", "Bologna",
+      "Lazio", "Udinese", "Sassuolo", "Torino", "Parma", "Cagliari", "Fiorentina", "Genoa",
+      "Lecce", "Venezia", "Frosinone", "Monza", "Cremonese", "Hellas Verona", "Pisa", "Catanzaro",
+      "Palermo", "Modena", "Juve Stabia", "Avellino", "Mantova", "Padova", "Cesena", "Carrarese",
+      "Sampdoria", "Virtus Entella", "Empoli", "Südtirol", "Vicenza", "Arezzo", "Benevento", "Ascoli",
+      "Catania", "Union Brescia", "Ravenna", "Potenza"
+    ];
+    const coppaClubIds = coppaRanking.map((name) => addCupEntrant("italy", name));
+    const coppaEntryRoundByClub: Record<string, number> = {};
+    coppaClubIds.forEach((id, index) => {
+      coppaEntryRoundByClub[id] = index < 8 ? 3 : index < 36 ? 1 : 0;
+    });
+    const coppaSource = "https://images.legaseriea.it/image/private/fl_attachment/prd/aegoankwttfmjaamki5o.pdf";
+    const coppaDatesSource = "https://www.legaseriea.it/serie-a/news/le-date-della-stagione-2026-2027";
+    const coppaRankingSource = "https://sport.sky.it/calcio/coppa-italia/2026/06/24/tabellone-coppa-italia-2026-2027";
+    sourceByUrl.set(coppaSource, { title: "Lega Serie A — Coppa Italia 2026/27 competition regulations", url: coppaSource, accessed: top.generatedAt });
+    sourceByUrl.set(coppaDatesSource, { title: "Lega Serie A — 2026/27 Coppa Italia dates", url: coppaDatesSource, accessed: top.generatedAt });
+    sourceByUrl.set(coppaRankingSource, { title: "Sport Sky — 2026/27 Coppa Italia official sports ranking", url: coppaRankingSource, accessed: top.generatedAt });
+    const coppaQualificationSource = "https://documents.uefa.com/r/Regulations-of-the-UEFA-Europa-League-2026/27/Article-3-Entries-for-the-competition-Online";
+    const prelimPairs: Array<[string, string]> = [
+      ["Vicenza", "Catania"], ["Ascoli", "Potenza"], ["Arezzo", "Union Brescia"], ["Benevento", "Ravenna"]
+    ];
+    domesticCompetitions.push({
+      id: "italy-coppa-italia-2026-27", name: "Coppa Italia Frecciarossa", shortName: "Coppa Italia",
+      kind: "cup", associationId: "italy", season: "2026/27", calendarType: "split-season",
+      format: "44 clubs · official ranking-based entry · top 8 enter in the Ottavi · two-leg semi-finals",
+      entrantClubIds: coppaClubIds, source: coppaSource, verification: "verified",
+      cupRules: {
+        rounds: [
+          { name: "Turno preliminare", dates: ["2026-08-09"] },
+          { name: "Trentaduesimi", dates: ["2026-08-16"] },
+          { name: "Sedicesimi", dates: ["2026-09-02", "2026-09-15"] },
+          { name: "Ottavi di finale", dates: ["2026-12-02", "2026-12-16", "2027-01-13"] },
+          { name: "Quarti di finale", dates: ["2027-02-03", "2027-02-10"] },
+          { name: "Semifinali", dates: ["2027-03-03"], secondLegDates: ["2027-04-21"], twoLegged: true },
+          { name: "Finale", dates: ["2027-05-19"] }
+        ],
+        entryRoundByClub: coppaEntryRoundByClub,
+        fixedPairingsByRound: {
+          0: prelimPairs.map(([home, away]) => [coppaClubIds[coppaRanking.indexOf(home)]!, coppaClubIds[coppaRanking.indexOf(away)]!] as [string, string])
+        },
+        source: coppaSource,
+        winnerQualification: { competition: "uel", stage: "League phase", season: "2027/28", source: coppaQualificationSource }
+      }
     });
   }
 
