@@ -88,7 +88,7 @@ The current state is now:
 - Named 2026/27 rosters can be independently cross-checked in FootballDatabase for leagues with active season pages.
 - Several 2026/27 lists and formats are independently confirmed by official federation/league pages, including Albania, Austria, Cyprus, Czechia, Scotland, Serbia and Switzerland.
 - The previous 45-country paste list should not be used as the current to-do list.
-- Lower divisions are still far from complete. Some sources expose selected second and third tiers (for example England, Austria, Belgium and Portugal), but the complete 55-association pyramid and regional tiers are not yet verified.
+- Lower divisions are still far from complete. Some sources expose selected second and third tiers (for example England, Austria, Belgium, Bulgaria, Portugal and Spain), but the complete 55-association pyramid and regional tiers are not yet verified. Lower-division rosters currently cover 15 associations; the other 40 have no lower-tier roster imported.
 - All national cups still require actual competition identities, eligible entrants and season-specific formats.
 
 ### Remaining user-supplied data request
@@ -100,6 +100,10 @@ Please only paste data when you have a complete real entrant list that cannot be
 4. Liechtenstein's cup entrants and season rules (Liechtenstein has no domestic league; its clubs participate in other national league systems).
 
 Do **not** paste every old “missing top division” list yet. The new sources cover much more than the initial audit, and I will first reconcile the remaining top-flight discrepancies.
+
+## National cup coverage
+
+A named national cup record is now present for all 55 UEFA associations. The research register has 20 cups with broad formats researched, 14 with draws and dates found, nine partially sourced, 11 confirmed but missing format details, and one name-only entry. This does **not** mean 55 playable brackets exist: only six domestic cup brackets are currently built into the simulator (Liechtenstein Cup, FA Cup from First Round Proper, Carabao Cup, DFB-Pokal, Coppa Italia and Copa del Rey). Entrants, qualifying rounds, draws, match dates/results and UEFA cup-winner routes remain missing for most other associations; see the country-by-country cup audit in `docs/MISSING_DATA_AUDIT.md`.
 
 ## Split-phase formats
 
@@ -200,7 +204,7 @@ Sources:
 
 The catalogue now contains 54 top flights/737 club identities and 46 selected lower divisions/856 club identities (100 divisions, 1,593 club identities total). The added lower-division datasets include both Primera Federación groups, all nine Italian Serie D groups, and all five Spanish Segunda Federación 2026/27 groups.
 
-The World Builder checks each division against 29 tier-aware league-format profiles by association, expected team count and (where required) tier. Across the full catalogue, 33 divisions match a verified profile, five match a provisional profile, and 62 have no matching profile and use the user-selected generic round-robin baseline. This is a format-profile audit, not a claim that all 99 divisions have accurate fixture lists. The exact names and countries are in `docs/MISSING_DATA_AUDIT.md`; the live World Builder exposes the same list and source links.
+The World Builder checks each division against 30 tier-aware league-format profiles by association, expected team count and (where required) tier. Across the full catalogue, 33 divisions match a verified profile, five match a provisional profile, and 62 have no matching profile and use the user-selected generic round-robin baseline. This is a format-profile audit, not a claim that all 100 divisions have accurate fixture lists. The exact names and countries are in `docs/MISSING_DATA_AUDIT.md`; the live World Builder exposes the same list and source links.
 
 New verified 2026/27 profiles now cover the English Premier League, German Bundesliga, Italian Serie A, Spanish La Liga and Spanish Segunda División. The league engine still generates its own round-robin pairings rather than loading each official matchday list; the Spanish second division's promotion play-off and lower-level routes are not yet simulated.
 
