@@ -71,7 +71,7 @@ export default function WorldBuilderPage({ onCreateWorld }: WorldBuilderPageProp
     </div>
 
     <div className="metric-grid">
-      <div className="metric-card"><div className="metric-top"><span>SELECTED ASSOCIATIONS</span><i>◎</i></div><strong>{summary.associationCount}</strong><small>54 league systems · 1 cup-only association</small></div>
+      <div className="metric-card"><div className="metric-top"><span>SELECTED ASSOCIATIONS</span><i>◎</i></div><strong>{summary.associationCount}</strong><small>54 league systems · 52 with lower tiers · 2 single-tier · 1 cup-only</small></div>
       <div className="metric-card"><div className="metric-top"><span>LEAGUE DIVISIONS</span><i>▤</i></div><strong>{summary.topFlightCount + summary.lowerDivisionCount}</strong><small>{summary.topFlightCount} top flight · {summary.lowerDivisionCount} lower</small></div>
       <div className="metric-card"><div className="metric-top"><span>REAL CLUB IDENTITIES</span><i>♜</i></div><strong>{worldClubCount.toLocaleString("en-GB")}</strong><small>{summary.topFlightClubCount} top flight · {summary.lowerDivisionClubCount} lower · {cupOnlyCount} cup-only</small></div>
       <div className="metric-card"><div className="metric-top"><span>NATIONAL CUPS</span><i>🏆</i></div><strong>{summary.nationalCupCount} / {summary.associationCount}</strong><small>{summary.researchedCupCount} have format research · {summary.incompleteCupCount} still have data gaps</small></div>
@@ -181,11 +181,11 @@ export default function WorldBuilderPage({ onCreateWorld }: WorldBuilderPageProp
       </div>}
       <div className="builder-warning">
         <strong>This is a playable draft, not a verified replica of every league.</strong>
-        <span>Club identities come from the available catalogues. Eight associations have structured cup data in this build, covering nine competitions because England has both the FA Cup and EFL Cup. The other 47 national cups remain research-only with no fabricated entrants or fixtures. League formats and dates are still provisional where no sourced country profile exists. Lower-tier entrants, promotion/relegation and upstream cup qualifying rounds still need research.</span>
+        <span>Club identities come from the available catalogues. Eight associations have structured cup data in this build, covering nine competitions because England has both the FA Cup and EFL Cup. The other 47 national cups remain research-only with no fabricated entrants or fixtures. The lower-tier catalogue covers 15 associations; 37 multi-tier systems still need lower-tier rosters. Gibraltar and San Marino are single-tier; Liechtenstein is cup-only. League formats, dates, promotion/relegation and upstream cup qualifying rounds still need research.</span>
       </div>
       <label className="builder-accept">
         <input type="checkbox" checked={acceptedAssumptions} onChange={(event) => setAcceptedAssumptions(event.target.checked)} />
-        <span>I understand that many national cups are research-only until their full entrant lists and official brackets are imported, and that league rules, dates, complete lower tiers and promotion/relegation still require verification.</span>
+        <span>I understand that many national cups are research-only until their full entrant lists and official brackets are imported, and that league rules, dates, incomplete lower tiers and promotion/relegation still require verification.</span>
       </label>
     </section>
 
