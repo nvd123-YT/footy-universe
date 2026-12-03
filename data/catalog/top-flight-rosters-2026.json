@@ -10,7 +10,7 @@
     "url": "https://rankings.citizenofnowhere.org/football/world-leagues",
     "description": "Nightly API-Football league rosters matched to a club database; use as a discovery and roster candidate source, not as a definitive federation record.",
     "accessed": "2026-12-02",
-    "verificationNote": "Where verificationSourceUrl points to an association/league source, that source is the independent cross-check. Remaining association lists are aggregator-derived and intentionally flagged provisional."
+    "verificationNote": "A roster is marked official only when an association/federation/league source independently confirms the actual club identities for the named season. Aggregator-provisional means the club list is derived from an aggregated roster feed and has not been fully checked club-by-club against a first-party entrant/listing source. A separate official schedule, format regulation, or generic association page may corroborate the competition or team count without verifying every club name; the provisional label is about roster evidence quality, not a claim that the league itself is provisional. Two formerly provisional exceptions have now been upgraded using current first-party lists: Gibraltar and San Marino."
   },
   "coverage": {
     "uefaAssociations": 55,
@@ -1381,58 +1381,58 @@
       "season": "2026/27",
       "calendarType": "split-season",
       "tier": 1,
-      "competition": "Gibraltar Football League Premier Division",
+      "competition": "Gibraltar Football League",
       "expectedTeams": 11,
       "actualTeams": 11,
-      "status": "aggregator-provisional",
-      "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
+      "status": "official-federation-list",
+      "sourceUrl": "https://www.gibraltarfa.com/competitions/gibraltar-football-league-26-27-3395567",
       "clubs": [
         {
           "id": "gibraltar-college-1975-fc",
           "name": "College 1975 FC"
         },
         {
-          "id": "gibraltar-college-europa-fc",
-          "name": "College Europa FC"
-        },
-        {
-          "id": "gibraltar-europa-point-fc",
-          "name": "Europa Point FC"
-        },
-        {
-          "id": "gibraltar-fc-bruno-s-magpies",
-          "name": "FC Bruno's Magpies"
-        },
-        {
           "id": "gibraltar-fc-hound-dogs",
           "name": "FC Hound Dogs"
+        },
+        {
+          "id": "gibraltar-fc-magpies",
+          "name": "FC Magpies"
         },
         {
           "id": "gibraltar-glacis-united-fc",
           "name": "Glacis United FC"
         },
         {
-          "id": "gibraltar-lincoln-red-imps-fc",
-          "name": "Lincoln Red Imps FC"
-        },
-        {
-          "id": "gibraltar-lions-fc",
-          "name": "Lions FC"
+          "id": "gibraltar-lions-gibraltar-fc",
+          "name": "Lions Gibraltar FC"
         },
         {
           "id": "gibraltar-lynx-fc",
           "name": "Lynx FC"
         },
         {
-          "id": "gibraltar-mons-calpe-sc",
-          "name": "Mons Calpe SC"
+          "id": "gibraltar-mons-calpe-fc",
+          "name": "Mons Calpe FC"
         },
         {
-          "id": "gibraltar-st-joseph-s-gibraltar",
-          "name": "St Joseph's Gibraltar"
+          "id": "gibraltar-europa-fc",
+          "name": "Europa FC"
+        },
+        {
+          "id": "gibraltar-europa-point-fc",
+          "name": "Europa Point FC"
+        },
+        {
+          "id": "gibraltar-lincoln-red-imps-fc",
+          "name": "Lincoln Red Imps FC"
+        },
+        {
+          "id": "gibraltar-st-josephs-fc",
+          "name": "St Joseph's FC"
         }
       ],
-      "verificationSourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues"
+      "verificationSourceUrl": "https://www.gibraltarfa.com/competitions/gibraltar-football-league-26-27-3395567"
     },
     {
       "associationId": "greece",
@@ -2974,8 +2974,8 @@
       "competition": "Campionato Sammarinese",
       "expectedTeams": 16,
       "actualTeams": 16,
-      "status": "aggregator-provisional",
-      "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
+      "status": "official-federation-list",
+      "sourceUrl": "https://www.fsgc.sm/it/campionato/campionato-sammarinese/1",
       "clubs": [
         {
           "id": "san-marino-ac-juvenes-dogana",
@@ -3042,7 +3042,7 @@
           "name": "SS Virtus"
         }
       ],
-      "verificationSourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues"
+      "verificationSourceUrl": "https://www.fsgc.sm/it/campionato/campionato-sammarinese/1"
     },
     {
       "associationId": "scotland",
