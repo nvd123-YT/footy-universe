@@ -334,7 +334,7 @@ export function createCatalogDataPack(options: CatalogBuildOptions): WorldDataPa
     });
   }
 
-  const englandTop = divisions.find(({ entry }) => entry.associationId === "england" && entry.tier === 1)?.entry;
+  const englandTopForFa = divisions.find(({ entry }) => entry.associationId === "england" && entry.tier === 1)?.entry;
   const englandEflDivisions = divisions.filter(({ entry }) =>
     entry.associationId === "england" && entry.tier >= 2 && entry.tier <= 4
   ).map(({ entry }) => entry);
@@ -427,8 +427,8 @@ export function createCatalogDataPack(options: CatalogBuildOptions): WorldDataPa
   // The FA Cup data pack intentionally starts at First Round Proper. It includes
   // the 80 clubs in the published draw and the 44 Premier League/Championship clubs
   // entering in the Third Round; the six qualifying rounds are not fabricated.
-  const englandTop = divisions.find(({ entry }) => entry.associationId === "england" && entry.tier === 1)?.entry;
-  if (englandTop) {
+  const englandTopForFa = divisions.find(({ entry }) => entry.associationId === "england" && entry.tier === 1)?.entry;
+  if (englandTopForFa) {
     const faFirstRoundPairs: Array<[string, string]> = [
       ["Dover Athletic", "Wealdstone"], ["Mansfield Town", "Macclesfield"],
       ["Huddersfield Town", "Exeter City"], ["Luton Town", "Forest Green Rovers"],
@@ -455,14 +455,14 @@ export function createCatalogDataPack(options: CatalogBuildOptions): WorldDataPa
     const faCupEntrants = [
       ...new Set([
         ...faFirstRoundPairs.flat(),
-        ...englandTop.clubs.map((club) => club.name),
+        ...englandTopForFa.clubs.map((club) => club.name),
         ...(championship?.clubs.map((club) => club.name) ?? [])
       ])
     ];
     const faClubId = new Map(faCupEntrants.map((name) => [name, addCupEntrant("england", name)]));
     const faEntryRoundByClub: Record<string, number> = {};
     for (const name of faFirstRoundPairs.flat()) faEntryRoundByClub[faClubId.get(name)!] = 0;
-    for (const name of [...englandTop.clubs.map((club) => club.name), ...(championship?.clubs.map((club) => club.name) ?? [])]) {
+    for (const name of [...englandTopForFa.clubs.map((club) => club.name), ...(championship?.clubs.map((club) => club.name) ?? [])]) {
       faEntryRoundByClub[faClubId.get(name)!] = 2;
     }
     const faSource = "https://www.thefa.com/news/2026/oct/19/emirates-fa-cup-first-round-proper-draw-made-20261910";
