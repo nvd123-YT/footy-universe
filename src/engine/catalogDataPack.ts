@@ -334,7 +334,7 @@ export function createCatalogDataPack(options: CatalogBuildOptions): WorldDataPa
     });
   }
 
-  const englandTopForFa = divisions.find(({ entry }) => entry.associationId === "england" && entry.tier === 1)?.entry;
+  const englandTop = divisions.find(({ entry }) => entry.associationId === "england" && entry.tier === 1)?.entry;
   const englandEflDivisions = divisions.filter(({ entry }) =>
     entry.associationId === "england" && entry.tier >= 2 && entry.tier <= 4
   ).map(({ entry }) => entry);
