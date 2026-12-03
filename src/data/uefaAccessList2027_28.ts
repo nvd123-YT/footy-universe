@@ -2,6 +2,15 @@ export type UefaCompetitionCode = "ucl" | "uel" | "uecl";
 export type UefaEntryStage = "league-phase" | "play-offs" | "qualifying";
 export type UefaPath = "champions" | "league" | "main";
 
+export interface UefaDomesticRoute {
+  competition: UefaCompetitionCode;
+  sourceSelector: "league-position" | "cup-winner";
+  leaguePosition?: number;
+  entryStage: UefaEntryStage;
+  entryRound?: "Q1" | "Q2" | "Q3";
+  path: UefaPath;
+}
+
 export interface UefaAssociationAccess {
   associationId: string;
   rank: number;
@@ -18,7 +27,12 @@ export interface UefaAssociationAccess {
 
 export const UEFA_ACCESS_LIST_SEASON = "2027/28";
 export const UEFA_ACCESS_LIST_BASIS = "Association coefficients at the end of 2025/26 (2021/22–2025/26)";
-export const UEFA_ACCESS_LIST_SOURCE = "https://euroranking.net/en/access-list?season=2027";
+export const UEFA_ACCESS_LIST_SOURCE = "https://fortheleague.com/rankings/places";
+export const UEFA_ACCESS_LIST_NOTES = [
+  "Base allocations are set by the association ranking at the end of 2025/26 and are for the 2027/28 season.",
+  "The 2027/28 allocation is provisional: two European Performance Spots and three titleholder places are still in play for 2026/27.",
+  "The access-stage and club-position routes below follow the published 9 September 2026 base access-list enclosure; titleholder/EPS rebalancing is not applied."
+];
 export const UEFA_REGULATION_SOURCES = [
   "https://documents.uefa.com/r/Regulations-of-the-UEFA-Champions-League-2026/27/Article-3-Entries-for-the-competition-Online",
   "https://documents.uefa.com/r/Regulations-of-the-UEFA-Europa-League-2026/27/Article-3-Entries-for-the-competition-Online",
@@ -85,4 +99,137 @@ export const UEFA_ACCESS_LIST_2027_28: UefaAssociationAccess[] = [
 
 export function getUefaAssociationAccess(associationId: string): UefaAssociationAccess | undefined {
   return UEFA_ACCESS_LIST_2027_28.find((row) => row.associationId === associationId);
+}
+
+function leagueRoute(
+  competition: UefaCompetitionCode,
+  leaguePosition: number,
+  entryStage: UefaEntryStage,
+  entryRound: "Q1" | "Q2" | "Q3" | undefined,
+  path: UefaPath
+): UefaDomesticRoute {
+  return { competition, sourceSelector: "league-position", leaguePosition, entryStage, entryRound, path };
+}
+function cupRoute(
+  competition: UefaCompetitionCode,
+  entryStage: UefaEntryStage,
+  entryRound: "Q1" | "Q2" | "Q3" | undefined,
+  path: UefaPath = "main"
+): UefaDomesticRoute {
+  return { competition, sourceSelector: "cup-winner", entryStage, entryRound, path };
+}
+const LP = (competition: UefaCompetitionCode, position: number, stage: UefaEntryStage, round?: "Q1" | "Q2" | "Q3", path: UefaPath = "main") =>
+  leagueRoute(competition, position, stage, round, path);
+const CW = (competition: UefaCompetitionCode, stage: UefaEntryStage, round?: "Q1" | "Q2" | "Q3") =>
+  cupRoute(competition, stage, round);
+
+const routesByRank = new Map<number, UefaDomesticRoute[]>();
+for (let rank = 1; rank <= 4; rank++) routesByRank.set(rank, [
+  LP("ucl", 1, "league-phase", undefined, "champions"),
+  LP("ucl", 2, "league-phase", undefined, "league"),
+  LP("ucl", 3, "league-phase", undefined, "league"),
+  LP("ucl", 4, "league-phase", undefined, "league"),
+  CW("uel", "league-phase"),
+  LP("uel", 5, "league-phase"),
+  LP("uecl", 6, "play-offs")
+]);
+routesByRank.set(5, [
+  LP("ucl", 1, "league-phase", undefined, "champions"),
+  LP("ucl", 2, "league-phase", undefined, "league"),
+  LP("ucl", 3, "league-phase", undefined, "league"),
+  LP("ucl", 4, "qualifying", "Q3", "league"),
+  CW("uel", "league-phase"),
+  LP("uel", 5, "league-phase"),
+  LP("uecl", 6, "play-offs")
+]);
+routesByRank.set(6, [
+  LP("ucl", 1, "league-phase", undefined, "champions"),
+  LP("ucl", 2, "league-phase", undefined, "league"),
+  LP("ucl", 3, "qualifying", "Q3", "league"),
+  CW("uel", "league-phase"),
+  LP("uel", 4, "qualifying", "Q2"),
+  LP("uecl", 5, "qualifying", "Q2")
+]);
+routesByRank.set(7, [
+  LP("ucl", 1, "league-phase", undefined, "champions"),
+  LP("ucl", 2, "qualifying", "Q3", "league"),
+  CW("uel", "league-phase"),
+  LP("uel", 3, "qualifying", "Q2"),
+  LP("uecl", 4, "qualifying", "Q2")
+]);
+for (const rank of [8, 9]) routesByRank.set(rank, [
+  LP("ucl", 1, "league-phase", undefined, "champions"),
+  LP("ucl", 2, "qualifying", "Q3", "league"),
+  CW("uel", "play-offs"),
+  LP("uel", 3, "qualifying", "Q2"),
+  LP("uecl", 4, "qualifying", "Q2")
+]);
+routesByRank.set(10, [
+  LP("ucl", 1, "league-phase", undefined, "champions"),
+  LP("ucl", 2, "qualifying", "Q2", "league"),
+  CW("uel", "play-offs"),
+  LP("uel", 3, "qualifying", "Q2"),
+  LP("uecl", 4, "qualifying", "Q2")
+]);
+for (const rank of [11, 12]) routesByRank.set(rank, [
+  LP("ucl", 1, "play-offs", undefined, "champions"),
+  LP("ucl", 2, "qualifying", "Q2", "league"),
+  CW("uel", "play-offs"),
+  LP("uel", 3, "qualifying", "Q2"),
+  LP("uecl", 4, "qualifying", "Q2")
+]);
+for (const rank of [13, 14]) routesByRank.set(rank, [
+  LP("ucl", 1, "play-offs", undefined, "champions"),
+  LP("ucl", 2, "qualifying", "Q2", "league"),
+  CW("uel", "qualifying", "Q3"),
+  LP("uecl", 3, "qualifying", "Q2"),
+  LP("uecl", 4, "qualifying", "Q2")
+]);
+routesByRank.set(15, [
+  LP("ucl", 1, "qualifying", "Q2", "champions"),
+  LP("ucl", 2, "qualifying", "Q2", "league"),
+  CW("uel", "qualifying", "Q3"),
+  LP("uecl", 3, "qualifying", "Q2"),
+  LP("uecl", 4, "qualifying", "Q2")
+]);
+for (let rank = 16; rank <= 22; rank++) routesByRank.set(rank, [
+  LP("ucl", 1, "qualifying", "Q2", "champions"),
+  CW("uel", "qualifying", "Q1"),
+  LP("uecl", 2, "qualifying", "Q2"),
+  LP("uecl", 3, "qualifying", "Q2")
+]);
+for (let rank = 23; rank <= 29; rank++) routesByRank.set(rank, [
+  LP("ucl", 1, "qualifying", "Q1", "champions"),
+  CW("uel", "qualifying", "Q1"),
+  LP("uecl", 2, "qualifying", "Q2"),
+  LP("uecl", 3, "qualifying", "Q2")
+]);
+for (let rank = 30; rank <= 33; rank++) routesByRank.set(rank, [
+  LP("ucl", 1, "qualifying", "Q1", "champions"),
+  CW("uel", "qualifying", "Q1"),
+  LP("uecl", 2, "qualifying", "Q2"),
+  LP("uecl", 3, "qualifying", "Q1")
+]);
+for (let rank = 34; rank <= 38; rank++) routesByRank.set(rank, [
+  LP("ucl", 1, "qualifying", "Q1", "champions"),
+  CW("uecl", "qualifying", "Q2"),
+  LP("uecl", 2, "qualifying", "Q1"),
+  LP("uecl", 3, "qualifying", "Q1")
+]);
+for (let rank = 39; rank <= 50; rank++) routesByRank.set(rank, [
+  LP("ucl", 1, "qualifying", "Q1", "champions"),
+  CW("uecl", "qualifying", "Q1"),
+  LP("uecl", 2, "qualifying", "Q1"),
+  LP("uecl", 3, "qualifying", "Q1")
+]);
+routesByRank.set(42, [CW("uecl", "qualifying", "Q1")]);
+for (let rank = 51; rank <= 55; rank++) routesByRank.set(rank, [
+  LP("ucl", 1, "qualifying", "Q1", "champions"),
+  CW("uecl", "qualifying", "Q1"),
+  LP("uecl", 2, "qualifying", "Q1")
+]);
+
+export function getUefaAssociationRoutes(associationId: string): UefaDomesticRoute[] {
+  const access = getUefaAssociationAccess(associationId);
+  return access ? [...(routesByRank.get(access.rank) ?? [])] : [];
 }
