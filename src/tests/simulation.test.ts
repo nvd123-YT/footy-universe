@@ -471,7 +471,7 @@ describe("UEFA domestic access-list qualification", () => {
     expect(qualifiers.find((record) => record.competition === "uecl")?.domesticPosition).toBe(6);
     expect(new Set(qualifiers.map((record) => record.clubId)).size).toBe(qualifiers.length);
     expect(world.competitions.find((competition) => competition.id === "uefa-champions-league")?.entrantClubIds).toHaveLength(4);
-    expect(world.competitions.find((competition) => competition.id === "uefa-europa-league")?.entrantClubIds).toHaveLength(1);
+    expect(world.competitions.find((competition) => competition.id === "uefa-europa-league")?.entrantClubIds).toHaveLength(2);
   });
 
   it("replaces a cup winner already qualified for the Champions League with the next league clubs", () => {
