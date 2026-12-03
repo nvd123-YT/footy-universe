@@ -1180,7 +1180,112 @@ export function createCatalogDataPack(options: CatalogBuildOptions): WorldDataPa
     });
   }
 
-  // Copa del Rey Mapfre 2026/27: the RFEF-published 56 first-round ties
+    // Coppa Titano 2026/27: 14 clubs play a two-legged Round of 16;
+  // holders La Fiorita enter directly in the two-legged quarter-finals.
+  const sanMarinoR16Pairs: Array<[string, string]> = [
+    ["SS San Giovanni", "SS Cosmos"],
+    ["FC Domagnano", "SC Faetano"],
+    ["FC Fiorentino", "SP Tre Fiori"],
+    ["SP Tre Penne", "AC Juvenes/Dogana"],
+    ["SS Pennarossa", "SP Cailungo"],
+    ["AC Libertas", "SS Folgore"],
+    ["SS Murata", "SS Virtus"]
+  ];
+  const sanMarinoQuarterFinalPairs: Array<[string, string]> = [
+    ["FC Domagnano", "SP Tre Fiori"],
+    ["SP La Fiorita", "SS Cosmos"],
+    ["SP Tre Penne", "SS Pennarossa"],
+    ["SS Folgore", "SS Virtus"]
+  ];
+  const sanMarinoEntrants = [...new Set([
+    ...sanMarinoR16Pairs.flat(),
+    "SP La Fiorita"
+  ])];
+  if (sanMarinoEntrants.length !== 15 || sanMarinoR16Pairs.length !== 7 ||
+    sanMarinoQuarterFinalPairs.length !== 4) {
+    throw new Error("The 2026/27 Coppa Titano must contain 14 Round-of-16 entrants, a holder bye and four quarter-final ties.");
+  }
+  const sanMarinoClubIds = new Map(sanMarinoEntrants.map((name) =>
+    [name, addCupEntrant("san-marino", name)]
+  ));
+  const sanMarinoRound16FirstLegDates = [
+    "2026-09-08", "2026-09-08", "2026-09-08", "2026-09-08",
+    "2026-09-09", "2026-09-09", "2026-09-09"
+  ];
+  const sanMarinoRound16SecondLegDates = [
+    "2026-10-27", "2026-10-28", "2026-10-28", "2026-10-27",
+    "2026-10-27", "2026-10-28", "2026-10-28"
+  ];
+  const sanMarinoQuarterFinalDates = Array(4).fill("2026-11-25");
+  const sanMarinoQuarterFinalReturnDates = Array(4).fill("2026-12-09");
+  const sanMarinoRound16Source = "https://www.fsgc.sm/en/single-news/coppa-titano-2026-2027-ci-siamo-/2318";
+  const sanMarinoRound16ReturnSource = "https://www.fsgc.sm/en/single-news/coppa-titano-no-surprises-domagnano-tre-fiori-and-folgore-into-quarters/2440";
+  const sanMarinoQuarterFinalSource = "https://www.fsgc.sm/en/single-news/coppa-titano-eve-of-the-quarter-finals/2494";
+  const sanMarinoSuspendedTieSource = "https://www.fsgc.sm/en/single-news/titano-cup-domagnano-tre-fiori-to-be-completed-on-9-december/2499";
+  const sanMarinoQualificationSource = "https://www.fsgc.sm/en/single-news/coppa-titano-eve-of-the-quarter-finals/2494";
+  for (const [url, title] of [
+    [sanMarinoRound16Source, "FSGC — Coppa Titano 2026/27 Round-of-16 draw and first-leg dates"],
+    [sanMarinoRound16ReturnSource, "FSGC — Coppa Titano 2026/27 Round-of-16 return-leg results and quarter-finalists"],
+    [sanMarinoQuarterFinalSource, "FSGC — Coppa Titano 2026/27 quarter-final draw and first-leg fixtures"],
+    [sanMarinoSuspendedTieSource, "FSGC — Domagnano–Tre Fiori quarter-final rescheduling notice"],
+    [sanMarinoQualificationSource, "FSGC — Coppa Titano winner 2027/28 UEFA Conference League route"]
+  ]) {
+    sourceByUrl.set(url, { title, url, accessed: top.generatedAt });
+  }
+  domesticCompetitions.push({
+    id: "san-marino-coppa-titano-2026-27",
+    name: "Coppa Titano",
+    shortName: "Coppa Titano",
+    kind: "cup",
+    associationId: "san-marino",
+    season: "2026/27",
+    calendarType: "split-season",
+    format: "15 entrants · two-legged Round of 16 · cup holders enter directly in the two-legged quarter-finals",
+    entrantClubIds: sanMarinoEntrants.map((name) => sanMarinoClubIds.get(name)!),
+    source: sanMarinoRound16Source,
+    verification: "provisional",
+    researchLevel: "draw-and-dates",
+    knownEntrantCount: 15,
+    missingData: [
+      "The 15 named entrants, all seven Round-of-16 ties, both legs and all four quarter-final ties are loaded. Semi-final and final pairings, dates and results are not yet available in the 3 December 2026 source snapshot, so progression currently stops after the quarter-finals.",
+      "Historical scores are not preloaded. A new save replays the 2026/27 Round-of-16 and quarter-final matches rather than loading their real-world results.",
+      "The Domagnano–Tre Fiori quarter-final first leg was suspended in fog and ordered to resume on 9 December from the 29th minute; the simulator stores a normal two-leg fixture pair and does not recreate the historical in-progress match state."
+    ],
+    cupRules: {
+      rounds: [
+        {
+          name: "Round of 16",
+          dates: sanMarinoRound16FirstLegDates,
+          secondLegDates: sanMarinoRound16SecondLegDates,
+          twoLegged: true
+        },
+        {
+          name: "Quarter-finals",
+          dates: sanMarinoQuarterFinalDates,
+          secondLegDates: sanMarinoQuarterFinalReturnDates,
+          twoLegged: true
+        }
+      ],
+      entryRoundByClub: Object.fromEntries(sanMarinoEntrants.map((name) => [
+        sanMarinoClubIds.get(name)!, name === "SP La Fiorita" ? 1 : 0
+      ])),
+      fixedPairingsByRound: {
+        0: sanMarinoR16Pairs.map(([home, away]) =>
+          [sanMarinoClubIds.get(home)!, sanMarinoClubIds.get(away)!] as [string, string]
+        ),
+        1: sanMarinoQuarterFinalPairs.map(([home, away]) =>
+          [sanMarinoClubIds.get(home)!, sanMarinoClubIds.get(away)!] as [string, string]
+        )
+      },
+      winnerQualification: {
+        competition: "uecl", stage: "Q1", season: "2027/28",
+        source: sanMarinoQualificationSource
+      },
+      source: sanMarinoRound16Source
+    }
+  });
+
+// Copa del Rey Mapfre 2026/27: the RFEF-published 56 first-round ties
   // (112 clubs); four Supercopa clubs enter at the 32-team dieciseisavos.
   const spainTop = divisions.find(({ entry }) => entry.associationId === "spain" && entry.tier === 1)?.entry;
   if (spainTop) {
