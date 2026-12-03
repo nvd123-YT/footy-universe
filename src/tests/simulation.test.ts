@@ -11,7 +11,7 @@ import { simulateMatch } from "../engine/match";
 import { advanceSeasonLifecycle } from "../engine/lifecycle";
 import { calculateAssociationSeasonCoefficient, calculateFiveYearAssociationCoefficient, compareAssociationCoefficients, getUefaLeaguePhasePositionBonus, getUefaMatchPoints, getUefaProgressionBonus, rankAssociationCoefficients } from "../engine/coefficients";
 import { CATALOG_ASSOCIATION_IDS, createCatalogDataPack, summarizeCatalogSelection } from "../engine/catalogDataPack";
-import { UEFA_ACCESS_LIST_2027_28 } from "../data/uefaAccessList2027_28";
+import { getUefaAssociationRoutes, UEFA_ACCESS_LIST_2027_28 } from "../data/uefaAccessList2027_28";
 
 function makePack(): WorldDataPack {
   const clubIds = ["real-club-a", "real-club-b", "real-club-c", "real-club-d"];
@@ -175,6 +175,15 @@ describe("UEFA domestic access-list qualification", () => {
     const russia = UEFA_ACCESS_LIST_2027_28.find((row) => row.associationId === "russia")!;
     expect(russia.uclLeaguePhase + russia.uclQualifying + russia.uelLeaguePhase +
       russia.uelQualifying + russia.ueclPlayOffs + russia.ueclQualifying).toBe(0);
+    expect(getUefaAssociationRoutes("russia")).toHaveLength(0);
+    for (const row of UEFA_ACCESS_LIST_2027_28) {
+      const expectedSlots = row.uclLeaguePhase + row.uclQualifying + row.uelLeaguePhase +
+        row.uelQualifying + row.ueclPlayOffs + row.ueclQualifying;
+      expect(getUefaAssociationRoutes(row.associationId)).toHaveLength(expectedSlots);
+    }
+    expect(getUefaAssociationRoutes("belgium").map((route) => [route.competition, route.entryStage, route.entryRound]))
+      .toEqual([["ucl", "league-phase", undefined], ["ucl", "qualifying", "Q3"],
+        ["uel", "play-offs", undefined], ["uel", "qualifying", "Q2"], ["uecl", "qualifying", "Q2"]]);
   });
 
   it("waits for the domestic season to finish and assigns the 2027/28 Spanish base places", () => {
@@ -198,6 +207,33 @@ describe("UEFA domestic access-list qualification", () => {
     expect(new Set(qualifiers.map((record) => record.clubId)).size).toBe(qualifiers.length);
     expect(world.competitions.find((competition) => competition.id === "uefa-champions-league")?.entrantClubIds).toHaveLength(4);
     expect(world.competitions.find((competition) => competition.id === "uefa-europa-league")?.entrantClubIds).toHaveLength(1);
+  });
+
+  it("replaces a cup winner already qualified for the Champions League with the next league clubs", () => {
+    const pack = createCatalogDataPack({ associationIds: ["spain"], includeLowerDivisions: false, legs: 2 });
+    const world = createWorldFromDataPack(pack, 912);
+    const league = world.leagues[0];
+    const fixtures = world.fixtures.filter((fixture) => fixture.competitionId === league.id);
+    for (const fixture of fixtures) {
+      fixture.status = "played";
+      fixture.homeGoals = 1;
+      fixture.awayGoals = 0;
+    }
+    const leagueWinner = getLeagueTable(world, league.id)[0].clubId;
+    world.competitions.push({
+      id: "spain-cup-test", name: "Spanish Cup Test", shortName: "Cup", kind: "cup",
+      associationId: "spain", season: "2026/27", format: "Knockout", entrantClubIds: [leagueWinner],
+      status: "completed", verification: "provisional", source: "https://example.invalid/cup",
+      winnerClubId: leagueWinner
+    });
+    const qualifiers = resolveDomesticUefaQualifications(world, "2027/28", ["spain"]);
+    const uelQualifiers = qualifiers.filter((record) => record.competition === "uel");
+    const ueclQualifier = qualifiers.find((record) => record.competition === "uecl");
+    expect(uelQualifiers).toHaveLength(2);
+    expect(uelQualifiers.map((record) => record.domesticPosition)).toEqual([5, 6]);
+    expect(ueclQualifier?.domesticPosition).toBe(7);
+    expect(uelQualifiers.some((record) => record.sourceSelector === "cup-winner-replacement")).toBe(true);
+    expect(new Set(qualifiers.map((record) => record.clubId)).size).toBe(qualifiers.length);
   });
 
   it("uses the Liechtenstein Cup winner for its only 2027/28 European place", () => {
