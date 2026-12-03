@@ -89,7 +89,7 @@ The current state is now:
 - Several 2026/27 lists and formats are independently confirmed by official federation/league pages, including Albania, Austria, Cyprus, Czechia, Scotland, Serbia and Switzerland.
 - The previous 45-country paste list should not be used as the current to-do list.
 - Lower divisions are still far from complete. Some sources expose selected second and third tiers (for example England, Austria, Belgium, Bulgaria, Portugal and Spain), but the complete 55-association pyramid and regional tiers are not yet verified. Lower-division rosters currently cover 15 associations; the other 40 have no lower-tier roster imported.
-- All national cups still require actual competition identities, eligible entrants and season-specific formats.
+- All 55 national cup identities are now named and sourced; the remaining work is verifying eligible entrants, preliminary stages, draws, historical results and season-specific progression for most associations.
 
 ### Remaining user-supplied data request
 
@@ -103,13 +103,13 @@ Do **not** paste every old “missing top division” list yet. The new sources 
 
 ## National cup coverage
 
-A named national cup record is now present for all 55 UEFA associations. The research register has 20 cups with broad formats researched, 14 with draws and dates found, nine partially sourced, 11 confirmed but missing format details, and one name-only entry. This does **not** mean 55 playable brackets exist: only six domestic cup brackets are currently built into the simulator (Liechtenstein Cup, FA Cup from First Round Proper, Carabao Cup, DFB-Pokal, Coppa Italia and Copa del Rey). Entrants, qualifying rounds, draws, match dates/results and UEFA cup-winner routes remain missing for most other associations; see the country-by-country cup audit in `docs/MISSING_DATA_AUDIT.md`.
+A named national cup record is now present for all 55 UEFA associations. The research register has 20 cups with broad formats researched, 15 with draws and dates found, eight partially sourced, 11 confirmed but missing format details, and one name-only entry. This does **not** mean 55 playable brackets exist: seven structured cup competitions are now built into the simulator across six associations (Liechtenstein Cup, Bulgarian Cup, FA Cup from First Round Proper, Carabao Cup, DFB-Pokal, Coppa Italia and Copa del Rey). Entrants, qualifying rounds, draws, match dates/results and UEFA cup-winner routes remain missing for most other associations; see the country-by-country cup audit in `docs/MISSING_DATA_AUDIT.md`.
 
 ## Split-phase formats
 
-The 2026/27 split-phase audit is recorded separately in [COMPETITION_FORMATS.md](COMPETITION_FORMATS.md). It covers eleven leagues with documented multi-stage structures. Some phase rules are sourced from official federation/league material; other entries are explicitly provisional until the primary season regulation is obtained.
+The 2026/27 league-format audit is recorded separately in [COMPETITION_FORMATS.md](COMPETITION_FORMATS.md). The simulator now has 30 tier-aware country/division format profiles: 33 of 100 divisions match verified profiles, five are provisional and 62 still use a generic selected round-robin baseline. Selected splits, points-carry rules and asymmetric home allocations are implemented, but not every promotion/relegation route or custom play-off.
 
-Important: identifying a split format online does not mean the current simulator can already schedule it correctly. The current engine still generates generic round-robin fixtures and only stores limited split metadata. See the implementation gap at the end of [COMPETITION_FORMATS.md](COMPETITION_FORMATS.md).
+Verified format profiles determine the declared schedule shape and supported split phases, but do not imply that every official club-by-club fixture list has been imported. The implementation gaps and provisional profiles are itemized at the end of [COMPETITION_FORMATS.md](COMPETITION_FORMATS.md).
 
 ## Recommended paste format
 
@@ -139,9 +139,9 @@ The user's pasted lists will be treated as a project data source and kept distin
 
 ## Catalogue world builder (implemented 2 December 2026)
 
-The application includes a **World Builder** that converts selected catalogue entries into a schema-version-1 `footy-universe-data-pack`. It can load any subset of the 54 top-flight association rosters and optionally all 45 lower-division rosters currently catalogued (737 top-flight club identities and 838 lower-division identities, 1,575 total). It does not create placeholder league clubs.
+The application includes a **World Builder** that converts selected catalogue entries into a schema-version-1 `footy-universe-data-pack`. It can load any subset of the 54 top-flight association rosters and optionally all 46 lower-division rosters currently catalogued (737 top-flight club identities and 856 lower-division identities, 1,593 total). It does not create placeholder league clubs.
 
-The builder offers one-, two- or three-meeting round-robin schedules. Calendar-year top flights use a separate 2026 season clock from the 2026/27 autumn-to-spring leagues. Lower divisions inherit their association's top-flight calendar where their roster entry has no calendar field. The builder requires explicit acceptance of the following draft assumptions:
+The builder offers one-, two-, three- or four-meeting round-robin schedules. Calendar-year top flights use a separate 2026 season clock from the 2026/27 autumn-to-spring leagues. Lower divisions inherit their association's top-flight calendar where their roster entry has no calendar field. The builder requires explicit acceptance of the following draft assumptions:
 
 - calendar-year window: 1 March 2026 to 30 November 2026;
 - autumn-to-spring window: 1 August 2026 to 31 May 2027;
@@ -153,7 +153,7 @@ The world can be created directly from the builder, or the data pack can be expo
 
 ### National cup identities for all 55 associations
 
-The repository now includes `src/data/nationalCupResearch.ts`, with the real men's national-cup name, season/calendar basis, source type and URL, a research level, known entrant totals where found, evidence notes, and explicit missing-data items for every UEFA association. Current register levels: 20 entries have format-level research; 14 have draw/calendar evidence; 9 have partial-format evidence; 11 are confirmed as active competitions but lack full rules; 1 (Finland) currently has only a name-level record and needs primary-source research. "Format-level research" does not mean the entrant names, exact draw and result archive have all been imported.
+The repository now includes `src/data/nationalCupResearch.ts`, with the real men's national-cup name, season/calendar basis, source type and URL, a research level, known entrant totals where found, evidence notes, and explicit missing-data items for every UEFA association. Current register levels: 20 entries have format-level research; 15 have draw/calendar evidence; 8 have partial-format evidence; 11 are confirmed as active competitions but lack full rules; 1 (Finland) currently has only a name-level record and needs primary-source research. "Format-level research" does not mean the entrant names, exact draw and result archive have all been imported.
 
 The World Builder creates named competition records for every selected association. Where the real entrant list and round rules are not imported, the record remains research-only with zero entrants and no fixtures. It does **not** generate arbitrary "National Cup" brackets, pick league clubs as fake entrants, or give a synthetic winner a UEFA place.
 
@@ -165,8 +165,9 @@ The World Builder creates named competition records for every selected associati
 - **DFB-Pokal 2026/27:** all 32 published first-round ties (64 clubs) are represented. Entrant eligibility outside the imported draw and later round-by-round results/draws need continuing verification.
 - **Copa del Rey 2026/27:** the 56 first-round ties and all 28 official second-round pairings with their 1–3 December dates are imported, alongside the four Supercopa entrants (116 club identities total). The second-round draw is applied when a simulation produces the same 56 first-round winners; alternate timelines receive a generated draw instead. The round-of-32 draw is scheduled for 4 December 2026 and was not yet published at this 3 December data snapshot.
 - **Coppa Italia 2026/27:** a 44-club ranking-based entry ladder with four preliminary ties, the top eight seeds entering in the round of 16 and two-legged semi-finals. The current club ranking and actual remaining pairings/results still need cross-checking against the official bracket.
+- **Bulgarian Cup 2026/27 (partial):** 32 named First Round clubs and all 16 published ties from 16–19 October are represented, with the eight published Round-of-16 ties (11–15 December), quarter-final path (3 March), semi-final date windows (two legs in April) and final date (19 May). The 36-team preliminary phase, its 18 winners, actual First Round scores and the exact 2027/28 UEFA cup-winner entry stage remain missing; published later pairings are used only when simulated winners match the bracket. Sources: [BNT draw announcement](https://bntnews.bg/news/zhrebiyat-za-sledvashtite-dve-fazi-ot-turnira-za-kupata-na-balgariya-v-kraya-na-oktomvri-1417742news.html), [detailed cup schedule](https://en.bulgarian-football.com/season-2026-2027/kupa-na-bulgaria.html), [BFU regulations](https://bfunion.bg/uploads/2026-06-24/naredba-za-parvenstavata-26-27.pdf).
 
-The six structured cup competitions cover five associations (England has both the FA Cup and EFL Cup). The other 50 national cup identities are research-only records with zero entrants and no fixtures until the official participants and rules are imported. The Carabao Cup winner receives England's 2027/28 Conference League play-off base place; the FA Cup winner receives England's Europa League route. The FA Cup field is partial, and the 50 remaining national cups are research records only until their entrant data and round structures have been imported. Additional league/regional cups (for example England's FA Vase/Trophy, Scotland's League Cup, and national lower-tier cup systems) are separate competitions and are not all catalogued yet.
+The seven structured cup competitions cover six associations (England has both the FA Cup and EFL Cup). The other 49 national-cup identities remain research-only records without a playable entrant/bracket structure. The Bulgarian Cup is only a partial First Round onward slice; its preliminary phase is still missing. The Carabao Cup winner receives England's 2027/28 Conference League play-off base place; the FA Cup winner receives England's Europa League route. The FA Cup and Bulgarian Cup fields are partial, and the 49 remaining national cups are research records only until their entrant data and round structures have been imported. Additional league/regional cups (for example England's FA Vase/Trophy, Scotland's League Cup, and national lower-tier cup systems) are separate competitions and are not all catalogued yet.
 
 ### Current country-by-country cup research gaps
 
