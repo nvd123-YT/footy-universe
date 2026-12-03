@@ -114,6 +114,86 @@ describe("European catalogue world builder", () => {
     expect(world.competitions.find((competition) => competition.id === cupId)?.status).toBe("scheduled");
   });
 
+  it("builds and progresses the 2026/27 Carabao Cup with official 92-club entry stages", () => {
+    const pack = createCatalogDataPack({ associationIds: ["england"], includeLowerDivisions: true, legs: 2 });
+    const cupPack = pack.domesticCompetitions?.find((competition) => competition.id === "england-carabao-cup-2026-27")!;
+    expect(cupPack).toBeDefined();
+    expect(cupPack.entrantClubIds).toHaveLength(92);
+    expect(new Set(cupPack.entrantClubIds).size).toBe(92);
+    expect(cupPack.cupRules?.winnerQualification?.competition).toBe("uecl");
+    const entryRounds = Object.values(cupPack.cupRules!.entryRoundByClub);
+    expect(entryRounds.filter((round) => round === 0)).toHaveLength(4);
+    expect(entryRounds.filter((round) => round === 1)).toHaveLength(68);
+    expect(entryRounds.filter((round) => round === 2)).toHaveLength(11);
+    expect(entryRounds.filter((round) => round === 3)).toHaveLength(9);
+    expect(cupPack.cupRules?.fixedPairingsByRound?.[0]).toHaveLength(2);
+    expect(() => validateDataPack(pack)).not.toThrow();
+
+    const world = createWorldFromDataPack(pack, 1415);
+    const cup = world.competitions.find((competition) => competition.id === cupPack.id)!;
+    const initial = world.fixtures.filter((fixture) => fixture.competitionId === cup.id);
+    expect(initial).toHaveLength(2);
+    expect(initial.map((fixture) => [world.clubs.find((club) => club.id === fixture.homeClubId)?.name,
+      world.clubs.find((club) => club.id === fixture.awayClubId)?.name])).toEqual([
+      ["Tranmere Rovers", "Rochdale"], ["York City", "Crawley Town"]
+    ]);
+    expect(initial.map((fixture) => fixture.date)).toEqual(["2026-08-01", "2026-08-03"]);
+
+    const finishStage = (stage: string) => {
+      const fixtures = world.fixtures.filter((fixture) => fixture.competitionId === cup.id && fixture.stage === stage);
+      expect(fixtures.length).toBeGreaterThan(0);
+      for (const fixture of fixtures) {
+        fixture.status = "played";
+        fixture.homeGoals = 1;
+        fixture.awayGoals = 0;
+      }
+      advanceOneDay(world);
+    };
+    finishStage("Preliminary Round");
+    expect(world.fixtures.filter((fixture) => fixture.competitionId === cup.id && fixture.stage === "Round One")).toHaveLength(35);
+    finishStage("Round One");
+    expect(world.fixtures.filter((fixture) => fixture.competitionId === cup.id && fixture.stage === "Round Two")).toHaveLength(23);
+    finishStage("Round Two");
+    const roundThree = world.fixtures.filter((fixture) => fixture.competitionId === cup.id && fixture.stage === "Round Three");
+    expect(roundThree).toHaveLength(16);
+    const roundThreeClubs = new Set(roundThree.flatMap((fixture) => [fixture.homeClubId, fixture.awayClubId]));
+    expect(roundThreeClubs.size).toBe(32);
+    expect(europeanPremierLeagueClubNames(world, roundThreeClubs)).toBe(true);
+    finishStage("Round Three");
+    expect(world.fixtures.filter((fixture) => fixture.competitionId === cup.id && fixture.stage === "Round Four")).toHaveLength(8);
+    finishStage("Round Four");
+    expect(world.fixtures.filter((fixture) => fixture.competitionId === cup.id && fixture.stage === "Round Five")).toHaveLength(4);
+    finishStage("Round Five");
+    const semiFinals = world.fixtures.filter((fixture) => fixture.competitionId === cup.id && fixture.stage === "Semi-Finals");
+    expect(semiFinals).toHaveLength(4);
+    expect(semiFinals.filter((fixture) => fixture.leg === 2).every((fixture) =>
+      ["2027-02-02", "2027-02-03"].includes(fixture.date)
+    )).toBe(true);
+  });
+
+  it("assigns the completed Carabao Cup winner to England's Conference League play-off place", () => {
+    const pack = createCatalogDataPack({ associationIds: ["england"], includeLowerDivisions: true, legs: 2 });
+    const world = createWorldFromDataPack(pack, 1416);
+    const league = world.leagues.find((item) => item.associationId === "england" && item.tier === 1)!;
+    for (const fixture of world.fixtures.filter((item) => item.competitionId === league.id)) {
+      fixture.status = "played";
+      fixture.homeGoals = 1;
+      fixture.awayGoals = 0;
+    }
+    const cup = world.competitions.find((item) => item.id === "england-carabao-cup-2026-27")!;
+    cup.status = "completed";
+    cup.winnerClubId = cup.entrantClubIds.find((id) => world.clubs.find((club) => club.id === id)?.tier === 2)!;
+    const qualifications = resolveDomesticUefaQualifications(world, "2027/28", ["england"]);
+    const uecl = qualifications.find((record) => record.competition === "uecl")!;
+    expect(uecl).toMatchObject({
+      competition: "uecl", entryStage: "play-offs", path: "main", sourceSelector: "cup-winner"
+    });
+    expect(uecl.clubId).toBe(cup.winnerClubId);
+    expect(qualifications.filter((record) => record.competition === "ucl")).toHaveLength(4);
+    expect(qualifications.filter((record) => record.competition === "uel")).toHaveLength(2);
+    expect(new Set(qualifications.map((record) => record.clubId)).size).toBe(qualifications.length);
+  });
+
   it("builds a valid provisional data pack for a selected association and inherits its league calendar", () => {
     const pack = createCatalogDataPack({
       associationIds: ["spain"],
@@ -224,6 +304,8 @@ describe("UEFA domestic access-list qualification", () => {
       id: "spain-cup-test", name: "Spanish Cup Test", shortName: "Cup", kind: "cup",
       associationId: "spain", season: "2026/27", format: "Knockout", entrantClubIds: [leagueWinner],
       status: "completed", verification: "provisional", source: "https://example.invalid/cup",
+      cupRules: { rounds: [{ name: "Final" }], entryRoundByClub: { [leagueWinner]: 0 },
+        winnerQualification: { competition: "uel", stage: "League phase", season: "2027/28", source: "https://example.invalid/cup" } },
       winnerClubId: leagueWinner
     });
     const qualifiers = resolveDomesticUefaQualifications(world, "2027/28", ["spain"]);
