@@ -157,7 +157,7 @@ export function generateKnockoutRound(
   for (let index = 0; index < pairs.length; index++) {
     const [a, b] = pairs[index];
     const seasonSuffix = season ? `-season-${season.toLocaleLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}` : "";
-    const tieId = `${competitionId}${seasonSuffix}-r${round}-tie${index / 2 + 1}`;
+    const tieId = `${competitionId}${seasonSuffix}-r${round}-tie${index + 1}`;
     const matchDate = dates?.length ? dates[index % dates.length] : date;
     fixtures.push({
       id: `${tieId}-leg1`, date: matchDate, season, competitionId, stage: stageName ?? `Round ${round}`, round,
@@ -165,7 +165,8 @@ export function generateKnockoutRound(
       matchSeed: seed + index, leg: 1, tieId
     });
     if (twoLegged) fixtures.push({
-      id: `${tieId}-leg2`, date: addDays(matchDate, 7), season, competitionId, stage: stageName ?? `Round ${round}`, round,
+      id: `${tieId}-leg2`, date: secondLegDates?.length ? secondLegDates[index % secondLegDates.length] : addDays(matchDate, 7),
+      season, competitionId, stage: stageName ?? `Round ${round}`, round,
       homeClubId: b, awayClubId: a, status: "scheduled", homeGoals: null, awayGoals: null,
       matchSeed: seed + index + 1, leg: 2, tieId
     });
