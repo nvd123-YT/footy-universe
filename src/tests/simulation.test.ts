@@ -66,6 +66,12 @@ describe("European catalogue world builder", () => {
     expect(summary.provisionalFormatDivisions).toBe(5);
     expect(summary.unprofiledFormatDivisions).toBe(72);
     expect(summary.formatAuditRows.filter((row) => row.status === "unprofiled")).toHaveLength(72);
+    expect(summary.researchedCupCount).toBe(20);
+    expect(summary.drawAndDatesCupCount).toBe(14);
+    expect(summary.partialFormatCupCount).toBe(9);
+    expect(summary.confirmedCompetitionCupCount).toBe(11);
+    expect(summary.nameOnlyCupCount).toBe(1);
+    expect(summary.incompleteCupCount).toBe(55);
 
   });
 
