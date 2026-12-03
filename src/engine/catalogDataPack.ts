@@ -315,7 +315,16 @@ export function createCatalogDataPack(options: CatalogBuildOptions): WorldDataPa
     "Dobrudzha 1919": "Dobrudzha",
     "Montana 1921": "Montana",
     "Etar VT": "Etar Veliko Tarnovo",
-    "Sportist 2009 (Svoge)": "Sportist Svoge"
+    "Sportist 2009 (Svoge)": "Sportist Svoge",
+    "FK BORAC Banja Luka": "FK Borac Banja Luka",
+    "FK RADNIK Bijeljina": "FK Radnik Bijeljina",
+    "FK SLOGA DOBOJ Doboj": "FK Sloga Doboj",
+    "FK SARAJEVO Sarajevo": "FK Sarajevo",
+    "FK VELEŽ Mostar": "FK Velež Mostar",
+    "NK ČELIK Zenica": "NK Čelik Zenica",
+    "NK ŠIROKI BRIJEG": "NK Široki Brijeg",
+    "HŠK ZRINJSKI Mostar": "HŠK Zrinjski Mostar",
+    "FK ŽELJEZNIČAR Sarajevo": "NK Željezničar"
   };
 
   function addCupEntrant(associationId: string, requestedName: string): string {
@@ -881,6 +890,122 @@ export function createCatalogDataPack(options: CatalogBuildOptions): WorldDataPa
           source: "https://fortheleague.com/rankings/places"
         },
         source: bulgarianCupSource
+      }
+    });
+  }
+
+  // Bosnia and Herzegovina Cup 2026/27: the official 32-club national final phase.
+  // District, cantonal and entity federation qualifying stages remain outside this data pack.
+  const bosniaTop = divisions.find(({ entry }) => entry.associationId === "bosnia-herzegovina" && entry.tier === 1)?.entry;
+  if (bosniaTop) {
+    const bosniaRound32Pairs: Array<[string, string]> = [
+      ["FK ROMANIJA Pale", "FK SLOGA DOBOJ Doboj"],
+      ["FK ZVIJEZDA 09 Bijeljina", "FK RADNIK Bijeljina"],
+      ["FK IGMAN Konjic", "BSK Banja Luka"],
+      ["HNK TOMISLAV Tomislavgrad", "FK SARAJEVO Sarajevo"],
+      ["FK PROLETER Dvorovi", "NK ČELIK Zenica"],
+      ["NK ZVIJEZDA Gradačac", "FK VELEŽ Mostar"],
+      ["NK GOŠK Gabela", "NK ŠIROKI BRIJEG"],
+      ["FK LAKTAŠI Laktaši", "HŠK ZRINJSKI Mostar"],
+      ["FK KRAJINA Cazin", "FK BORAC Banja Luka"],
+      ["FK SLOBODA Tuzla", "FK ŽELJEZNIČAR Sarajevo"],
+      ["HŠK POSUŠJE Posušje", "NK VITEZ Vitez"],
+      ["FK FAMOS Istočna Ilidža", "FK LEOTAR Trebinje"],
+      ["FK SLAVIJA Istočno Sarajevo", "HNK ČAPLJINA Čapljina"],
+      ["NK BOSNA Visoko", "FK MAJEVICA Lopare"],
+      ["NK TOŠK Tešanj", "FK RUDAR-PRIJEDOR Prijedor"],
+      ["HNK BROTNJO Čitluk", "NK TRAVNIK Travnik"]
+    ];
+    const bosniaRound16Pairs: Array<[string, string]> = [
+      ["FK FAMOS Istočna Ilidža", "HŠK POSUŠJE Posušje"],
+      ["NK ZVIJEZDA Gradačac", "NK ČELIK Zenica"],
+      ["FK SLOGA DOBOJ Doboj", "BSK Banja Luka"],
+      ["FK RADNIK Bijeljina", "NK TOŠK Tešanj"],
+      ["HŠK ZRINJSKI Mostar", "FK ŽELJEZNIČAR Sarajevo"],
+      ["HNK ČAPLJINA Čapljina", "NK BOSNA Visoko"],
+      ["HNK TOMISLAV Tomislavgrad", "NK TRAVNIK Travnik"],
+      ["NK GOŠK Gabela", "FK BORAC Banja Luka"]
+    ];
+    const bosniaEntrants = [...new Set([...bosniaRound32Pairs.flat()])];
+    const bosniaRound16Entrants = new Set(bosniaRound16Pairs.flat());
+    if (bosniaEntrants.length !== 32 || bosniaRound32Pairs.length !== 16 ||
+      bosniaRound16Pairs.length !== 8 ||
+      bosniaRound32Pairs.some((pair) => pair.filter((club) => bosniaRound16Entrants.has(club)).length !== 1) ||
+      bosniaRound16Pairs.some((pair) => pair.some((club) => !bosniaEntrants.includes(club)))) {
+      throw new Error("The published BiH Cup draw must contain 32 unique clubs, one Round-of-16 qualifier in each first-round tie and eight valid Round-of-16 pairings.");
+    }
+    const bosniaClubIds = new Map(bosniaEntrants.map((name) =>
+      [name, addCupEntrant("bosnia-herzegovina", name)]
+    ));
+    const bosniaRound32Dates = [
+      "2026-10-28", "2026-10-27", "2026-10-27", "2026-10-27",
+      "2026-10-28", "2026-10-28", "2026-10-28", "2026-10-27",
+      "2026-10-28", "2026-10-27", "2026-10-28", "2026-10-28",
+      "2026-10-28", "2026-10-28", "2026-10-28", "2026-10-28"
+    ];
+    // The federation publishes 30–31 January for the round, but not a date for every tie.
+    // Alternate those published match days for fixture scheduling; the ordering is provisional.
+    const bosniaRound16Dates = [
+      "2027-01-30", "2027-01-31", "2027-01-30", "2027-01-31",
+      "2027-01-30", "2027-01-31", "2027-01-30", "2027-01-31"
+    ];
+    const bosniaCupSource = "https://www.nfsbih.ba/en/news/football-m/cup-bih-m/bih-cup-round-of-32-pairings/";
+    const bosniaRound16Source = "https://www.nfsbih.ba/en/news/football-m/cup-bih-m/bih-cup-round-of-16-and-quarterfinal-pairings-confirmed/";
+    const bosniaScheduleSource = "https://onlinekladionice.ba/gdje-gledati-kup-bih/";
+    for (const [url, title] of [
+      [bosniaCupSource, "NFSBiH — 2026/27 Bosnia and Herzegovina Cup Round of 32 draw"],
+      [bosniaRound16Source, "NFSBiH — 2026/27 Bosnia and Herzegovina Cup Round of 16 and quarter-final draws"],
+      [bosniaScheduleSource, "Bosnia and Herzegovina Cup 2026/27 dates and final-round regulations (secondary calendar summary)"]
+    ]) {
+      sourceByUrl.set(url, { title, url, accessed: top.generatedAt });
+    }
+    domesticCompetitions.push({
+      id: "bosnia-herzegovina-cup-2026-27",
+      name: "Kup Bosne i Hercegovine",
+      shortName: "BiH Cup",
+      kind: "cup",
+      associationId: "bosnia-herzegovina",
+      season: "2026/27",
+      calendarType: "split-season",
+      format: "32-club national final phase · single-match Round of 32 and Round of 16 · two-leg quarter-finals, semi-finals and final",
+      entrantClubIds: bosniaEntrants.map((name) => bosniaClubIds.get(name)!),
+      source: bosniaCupSource,
+      verification: "provisional",
+      researchLevel: "draw-and-dates",
+      knownEntrantCount: 32,
+      missingData: [
+        "The preceding municipal, cantonal and entity federation qualifying competitions that select the 32 national-stage clubs are not imported; the final-stage field is 10 WWin League clubs, 13 Federation of BiH clubs and 9 Republika Srpska clubs.",
+        "Historical scores are not preloaded for the Round of 32; the official Igman–BSK 0–3 awarded result is not reproduced as a historical score, so the simulator plays the tie.",
+        "The Round-of-16 match day assignments alternate 30 and 31 January because the federation publishes the two-day round window but not a tie-by-tie date in the draw notice.",
+        "The semi-final draw and final pairings are generated from simulated winners; no historical match results are loaded. The official calendar date windows are imported.",
+        "The two-leg quarter-finals, semi-finals and final use the published points-per-match (3/1/0), then goal-difference, then penalties decision rule rather than an ordinary single aggregate-goals rule."
+      ],
+      cupRules: {
+        rounds: [
+          { name: "Round of 32", dates: bosniaRound32Dates },
+          { name: "Round of 16", dates: bosniaRound16Dates },
+          { name: "Quarter-finals", dates: ["2027-02-24"], secondLegDates: ["2027-03-17"], twoLegged: true },
+          { name: "Semi-finals", dates: ["2027-04-07"], secondLegDates: ["2027-04-21"], twoLegged: true },
+          { name: "Final", dates: ["2027-05-05"], secondLegDates: ["2027-05-12"], twoLegged: true }
+        ],
+        entryRoundByClub: Object.fromEntries(bosniaEntrants.map((name) => [bosniaClubIds.get(name)!, 0])),
+        fixedPairingsByRound: {
+          0: bosniaRound32Pairs.map(([home, away]) =>
+            [bosniaClubIds.get(home)!, bosniaClubIds.get(away)!] as [string, string]
+          ),
+          1: bosniaRound16Pairs.map(([home, away]) =>
+            [bosniaClubIds.get(home)!, bosniaClubIds.get(away)!] as [string, string]
+          )
+        },
+        fixedWinnerPairingsByRound: {
+          2: [[2, 7], [4, 1], [5, 3], [0, 6]]
+        },
+        twoLeggedDecision: "match-points-then-goal-difference",
+        winnerQualification: {
+          competition: "uecl", stage: "Q2", season: "2027/28",
+          source: "https://fortheleague.com/rankings/places"
+        },
+        source: bosniaRound16Source
       }
     });
   }
