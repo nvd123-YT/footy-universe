@@ -23,7 +23,7 @@ export interface LeagueDefinition {
   teams: number; legs: number; pointsForWin: number; promotionPlaces: number;
   relegationPlaces: number; playoffPlaces: number; calendarType?: SeasonCalendarType;
   splitAfterRounds?: number; splitGroups?: number; splitGroupSizes?: number[]; splitGroupLegs?: number[];
-  splitGroupNames?: string[]; splitPointsPolicy?: SplitPointsPolicy; splitGoalDifferencePolicy?: SplitGoalDifferencePolicy;
+  splitGroupNames?: string[]; splitPointsPolicy?: SplitPointsPolicy; splitGoalDifferencePolicy?: SplitGoalDifferencePolicy;\n  splitGroupHomeTargets?: number[][]; placementPlayoff?: { groupIndex: number; semiFinalLegs: 2; finalLegs: 2; seededSemiFinals: true };\n  formatVerification?: "verified" | "provisional"; formatSource?: string; formatNotes?: string[];
   verification: "verified" | "provisional"; source?: string; season?: string;
   seasonStart?: string; seasonEnd?: string; playoffFormat?: string; tieBreakers?: string[];
 }
