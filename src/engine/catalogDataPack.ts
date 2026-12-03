@@ -789,13 +789,14 @@ export function createCatalogDataPack(options: CatalogBuildOptions): WorldDataPa
     if (bulgarianEntrants.length !== 50 || bulgarianPreliminaryPairs.length !== 18 ||
       bulgarianRound32Pairs.length !== 16 || bulgarianRound16Pairs.length !== 8 ||
       bulgarianTopFlightEntrants.length !== 14 ||
-      bulgarianRound32Pairs.some((pair) =>
-        pair.filter((club) => bulgarianPreliminaryEntrants.includes(club)).length !== 1
+      bulgarianPreliminaryPairs.some((pair) =>
+        pair.filter((club) => bulgarianRound32Entrants.includes(club)).length !== 1
       ) ||
+      bulgarianRound32Entrants.filter((club) => bulgarianPreliminaryEntrants.includes(club)).length !== 18 ||
       bulgarianRound32Pairs.some((pair) =>
         pair.filter((club) => bulgarianRound16Pairs.flat().includes(club)).length !== 1
       )) {
-      throw new Error("The Bulgarian Cup data must contain 36 preliminary entrants, 14 top-flight byes, 32 first-round clubs and the exact published downstream bracket.");
+      throw new Error("The Bulgarian Cup data must contain 36 preliminary entrants, one qualifier from each preliminary tie, 14 first-round byes, 32 first-round clubs and the exact published downstream bracket.");
     }
     const bulgarianClubIds = new Map(bulgarianEntrants.map((name) =>
       [name, addCupEntrant("bulgaria", name)]
