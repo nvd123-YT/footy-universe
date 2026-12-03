@@ -100,6 +100,8 @@ describe("European catalogue world builder", () => {
       "The later EFL draw is not yet restricted to the official northern/southern geographic sections."
     ]);
     expect(pack.coverage?.missingCups?.some((gap) => gap.includes("Suomen Cup"))).toBe(true);
+    expect(pack.coverage?.missingUefa?.some((gap) => gap.includes("club coefficients"))).toBe(true);
+    expect(pack.coverage?.missingUefa?.some((gap) => gap.includes("European Performance Spots"))).toBe(true);
     expect(() => validateDataPack(pack)).not.toThrow();
   });
 
