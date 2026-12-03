@@ -363,7 +363,15 @@ export function createCatalogDataPack(options: CatalogBuildOptions): WorldDataPa
     "Kabel": "FK Kabel Novi Sad",
     "Trajal": "FK Trajal Kruševac",
     "Ušće": "FK Ušće Novi Beograd",
-    "Mokra Gora": "FK Mokra Gora Zubin Potok"
+    "Mokra Gora": "FK Mokra Gora Zubin Potok",
+    "Sloven": "GFK Sloven Ruma",
+    "Radnik": "Radnik Surdulica",
+    "Radnički Niš": "FK Radnički Niš",
+    "FAP Priboj": "FK FAP Priboj",
+    "TSC Bačka Topola": "FK TSC",
+    "Crvena zvezda": "Red Star Belgrade",
+    "Javor": "FK Javor Matis",
+    "Javor Matis": "FK Javor Matis"
   };
 
   function addCupEntrant(associationId: string, requestedName: string): string {
@@ -1053,10 +1061,10 @@ export function createCatalogDataPack(options: CatalogBuildOptions): WorldDataPa
   const serbiaTop = divisions.find(({ entry }) => entry.associationId === "serbia" && entry.tier === 1)?.entry;
   if (serbiaTop) {
     const serbiaPreliminaryPairs: Array<[string, string]> = [
-      ["GFK Sloven Ruma", "FK Kabel Novi Sad"],
-      ["FK Jedinstvo 1936 Kruševac", "FK Trajal Kruševac"],
-      ["FK Budućnost Krušik 2014 Valjevo", "FK Ušće Novi Beograd"],
-      ["FK Mokra Gora Zubin Potok", "FK FAP Priboj"]
+      ["Sloven (Ruma)", "FK Kabel Novi Sad"],
+      ["Jedinstvo 1936", "FK Trajal Kruševac"],
+      ["Budućnost Krušik", "FK Ušće Novi Beograd"],
+      ["FK Mokra Gora Zubin Potok", "FAP"]
     ];
     const serbiaRound32Pairs: Array<[string, string]> = [
       ["Jedinstvo 1936", "Javor Matis"],
@@ -1079,12 +1087,12 @@ export function createCatalogDataPack(options: CatalogBuildOptions): WorldDataPa
     const serbiaRound16Pairs: Array<[string, string]> = [
       ["Mačva", "Novi Pazar"],
       ["OFK Beograd", "Tekstilac"],
-      ["Zemun", "Radnički (Niš)"],
-      ["FAP", "TSC"],
-      ["Radnik (Surdulica)", "Grafičar"],
-      ["Sloven (Ruma)", "Crvena Zvezda"],
+      ["Zemun", "Radnički Niš"],
+      ["FAP Priboj", "TSC Bačka Topola"],
+      ["Radnik", "Grafičar"],
+      ["Sloven", "Crvena zvezda"],
       ["Teleoptik", "Partizan"],
-      ["Čukarički", "Javor Matis"]
+      ["Čukarički", "Javor"]
     ];
     const serbiaPreliminaryEntrants = serbiaPreliminaryPairs.flat();
     const serbiaRound32Entrants = serbiaRound32Pairs.flat();
@@ -1092,8 +1100,11 @@ export function createCatalogDataPack(options: CatalogBuildOptions): WorldDataPa
     const serbiaEntrants = [...new Set([...serbiaPreliminaryEntrants, ...serbiaRound32Entrants])];
     if (serbiaEntrants.length !== 36 || serbiaPreliminaryPairs.length !== 4 ||
       serbiaRound32Pairs.length !== 16 || serbiaRound16Pairs.length !== 8 ||
+      new Set(serbiaEntrants).size !== 36 ||
       serbiaPreliminaryPairs.some((pair) => pair.filter((club) => serbiaRound32Entrants.includes(club)).length !== 1) ||
-      serbiaRound32Pairs.some((pair) => pair.filter((club) => serbiaRound16Entrants.includes(club)).length !== 1)) {
+      serbiaRound32Entrants.filter((club) => serbiaPreliminaryEntrants.includes(club)).length !== 4 ||
+      serbiaRound32Pairs.some((pair) => pair.filter((club) => serbiaRound16Entrants.includes(club)).length !== 1) ||
+      new Set(serbiaRound16Entrants).size !== 16) {
       throw new Error("Serbian Cup requires 36 named entrants, four preliminary ties, 16 fixed round-of-32 ties and eight valid round-of-16 ties.");
     }
     const serbiaClubIds = new Map(serbiaEntrants.map((name) =>
