@@ -11,9 +11,10 @@
 ## Simulation services
 
 - Player generator: association-specific given/family name pools; roster composition and player potential.
-- Fixture engine: round robin, two-leg knockout and competition-specific scheduling.
+- Fixture engine: one-to-three-leg round robins, split-phase home allocations, two-leg seeded play-offs and staged domestic cup knockouts.
 - Match engine: deterministic minute-step event stream; live viewer and instant simulation use the same state transitions.
-- Competition engine: standings, playoff qualification and promotion/relegation resolution.
+- Competition engine: standings, playoff qualification, split-table carry rules and domestic cup round progression.
+- UEFA access resolver: per-association domestic league/cup selectors mapped to the 2027/28 base access list; runs against completed calendar-year or autumn-to-spring seasons.
 - Lifecycle engine: growth, peak years, decline, retirement and youth intake.
 - World engine: advances one calendar day, simulates every fixture due that day, and transitions split-season and calendar-year leagues independently. Player lifecycle and statistics follow the player's club league calendar.
 
@@ -27,4 +28,4 @@ Career saves are local and versioned. New schema changes require a migration ste
 
 ## Current known gaps
 
-The current roster catalogue covers 54 UEFA top flights (737 clubs) and a selected set of 30 lower divisions (566 clubs); it is not yet a complete European pyramid. The World Builder can initialize a playable draft from any subset or all of those catalogues, with one-, two- or three-meeting round robins and independent calendar-year/autumn-to-spring schedules. The generated pack explicitly records provisional season windows and missing formats; it does not claim those schedules match the real competitions. Domestic cup catalogues and rules remain incomplete outside the researched Liechtenstein Cup. The 2026/27 UEFA coefficient/access-list data and coefficient calculation are implemented, but the continental league-phase draw is not fully constrained. The league engine supports common split-group round robins, while custom knockout play-offs, unusual home/away calendars, and some promotion/relegation transitions still need explicit implementations. The full Laws of the Game and detailed referee/disciplinary system are also outside the current scope.
+The current roster catalogue covers 54 UEFA top flights (737 clubs) and a selected set of 30 lower divisions (566 clubs); it is not yet a complete European pyramid. The World Builder can initialize a playable draft from any subset or all of those catalogues, with one-, two- or three-meeting round robins and independent calendar-year/autumn-to-spring schedules. The generated pack explicitly records provisional season windows and missing formats; it does not claim those schedules match the real competitions. Domestic cup catalogues and rules remain incomplete outside the researched Liechtenstein Cup. The 2026/27 UEFA coefficient calculations are implemented. The 2027/28 base domestic access routes are also modelled for all 55 associations, but titleholder/EPS rebalancing and the continental qualifying draws/tie progression are not yet implemented. The league engine supports common split-group round robins, while custom knockout play-offs, unusual home/away calendars, and some promotion/relegation transitions still need explicit implementations. The full Laws of the Game and detailed referee/disciplinary system are also outside the current scope.
