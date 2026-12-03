@@ -3,7 +3,8 @@ import type { Club, WorldDataPack } from "../domain/types";
 import { ASSOCIATIONS } from "../data/associations";
 import { NATION_NAME_POOLS, createFullName } from "../data/namePools";
 import { UEFA_FORMATS, UEFA_QUALIFYING_TRANSFERS } from "../data/uefaFormats";
-import { generateRoundRobinFixtures } from "../engine/fixtures";
+import { generateRoundRobinFixtures, generateSeededKnockoutRound } from "../engine/fixtures";
+import { DOMESTIC_LEAGUE_FORMATS } from "../data/domesticLeagueFormats";
 import { generateUefaLeaguePhase } from "../engine/uefaDraw";
 import { advanceOneDay, createEmptyWorld, createWorldFromDataPack, getLeagueTable, importWorld, startWatchingMatch, advanceWatchedMatch, validateDataPack } from "../engine/world";
 import { simulateMatch } from "../engine/match";
@@ -110,6 +111,78 @@ describe("European catalogue world builder", () => {
     expect(world.fixtures).toHaveLength(380);
     expect(world.dataAssumptions).toEqual(pack.assumptions);
     expect(world.leagues[0].calendarType).toBe("split-season");
+  });
+});
+
+describe("Country-specific league formats", () => {
+  it("applies researched 2026/27 split rules to matching top-flight club counts", () => {
+    const expected: Array<{ associationId: string; legs: number; rounds: number; sizes: number[]; groupLegs: number[] }> = [
+      { associationId: "albania", legs: 3, rounds: 27, sizes: [6, 4], groupLegs: [2, 3] },
+      { associationId: "austria", legs: 2, rounds: 22, sizes: [6, 6], groupLegs: [2, 2] },
+      { associationId: "bulgaria", legs: 2, rounds: 26, sizes: [4, 4, 6], groupLegs: [2, 2, 1] },
+      { associationId: "czechia", legs: 2, rounds: 30, sizes: [6, 4, 6], groupLegs: [1, 0, 1] },
+      { associationId: "denmark", legs: 2, rounds: 22, sizes: [6, 6], groupLegs: [2, 2] },
+      { associationId: "romania", legs: 2, rounds: 30, sizes: [6, 10], groupLegs: [2, 1] },
+      { associationId: "scotland", legs: 3, rounds: 33, sizes: [6, 6], groupLegs: [1, 1] },
+      { associationId: "switzerland", legs: 3, rounds: 33, sizes: [6, 6], groupLegs: [1, 1] }
+    ];
+    for (const item of expected) {
+      const profile = DOMESTIC_LEAGUE_FORMATS.find((entry) => entry.associationId === item.associationId)!;
+      expect(profile.regularLegs).toBe(item.legs);
+      expect((profile.expectedTeams - 1) * profile.regularLegs).toBe(item.rounds);
+      expect(profile.splitGroupSizes).toEqual(item.sizes);
+      expect(profile.splitGroupLegs).toEqual(item.groupLegs);
+    }
+    expect(DOMESTIC_LEAGUE_FORMATS.find((entry) => entry.associationId === "albania")?.splitPointsPolicy).toBe("halve-floor");
+    expect(DOMESTIC_LEAGUE_FORMATS.find((entry) => entry.associationId === "austria")?.splitPointsPolicy).toBe("carry");
+    expect(DOMESTIC_LEAGUE_FORMATS.find((entry) => entry.associationId === "romania")?.splitGoalDifferencePolicy).toBe("reset");
+  });
+
+  it("uses country profiles instead of the generic round-robin selector", () => {
+    const albania = createCatalogDataPack({ associationIds: ["albania"], includeLowerDivisions: false, legs: 2 });
+    const austria = createCatalogDataPack({ associationIds: ["austria"], includeLowerDivisions: false, legs: 1 });
+    const scotland = createCatalogDataPack({ associationIds: ["scotland"], includeLowerDivisions: false, legs: 2 });
+    expect(albania.leagues[0].legs).toBe(3);
+    expect(albania.leagues[0].splitAfterRounds).toBe(27);
+    expect(albania.leagues[0].splitPointsPolicy).toBe("halve-floor");
+    expect(austria.leagues[0].legs).toBe(2);
+    expect(austria.leagues[0].splitGroupLegs).toEqual([2, 2]);
+    expect(austria.leagues[0].splitPointsPolicy).toBe("carry");
+    expect(scotland.leagues[0].legs).toBe(3);
+    expect(scotland.leagues[0].splitAfterRounds).toBe(33);
+  });
+
+  it("enforces Bulgaria's three-home/two-away allocation in the six-team lower group", () => {
+    const clubIds = ["ninth", "tenth", "eleventh", "twelfth", "thirteenth", "fourteenth"];
+    const fixtures = generateRoundRobinFixtures(clubIds, "bulgaria-lower", "2027-04-01", 1, 91, "2026/27", "Relegation group", [3, 3, 3, 2, 2, 2]);
+    const homeCounts = new Map(clubIds.map((id) => [id, fixtures.filter((fixture) => fixture.homeClubId === id).length]));
+    expect(clubIds.map((id) => homeCounts.get(id))).toEqual([3, 3, 3, 2, 2, 2]);
+  });
+
+  it("seeds Czechia's 7th–10th play-off as 7th v 10th and 8th v 9th", () => {
+    const fixtures = generateSeededKnockoutRound(
+      ["seventh", "eighth", "ninth", "tenth"],
+      "czech-league", "Placement play-off · Semi-final",
+      "2027-05-01", 13, true, "2026/27"
+    );
+    const firstLegs = fixtures.filter((fixture) => fixture.leg === 1);
+    expect(firstLegs.map((fixture) => [fixture.homeClubId, fixture.awayClubId])).toEqual([
+      ["seventh", "tenth"], ["eighth", "ninth"]
+    ]);
+    expect(fixtures).toHaveLength(4);
+    expect(fixtures.every((fixture) => fixture.stage === "Placement play-off · Semi-final")).toBe(true);
+  });
+
+  it("rejects a split-group play-off unless the four-team knockout group is explicit", () => {
+    const pack = makePack();
+    pack.leagues[0].legs = 1;
+    pack.leagues[0].splitAfterRounds = 3;
+    pack.leagues[0].splitGroups = 2;
+    pack.leagues[0].splitGroupSizes = [2, 2];
+    pack.leagues[0].splitGroupLegs = [1, 0];
+    pack.leagues[0].splitPointsPolicy = "carry";
+    pack.leagues[0].splitGoalDifferencePolicy = "carry";
+    expect(() => createWorldFromDataPack(pack)).toThrow(/valid meeting count|four-club split group/);
   });
 });
 
