@@ -1236,6 +1236,7 @@ export function createCatalogDataPack(options: CatalogBuildOptions): WorldDataPa
   // Macedonia Cup 2026/27: 15 Round-of-32 ties plus defending holders Sileks
   // advancing directly to the Round of 16. FFM later confirmed the precise
   // dates/results through the Round of 16; future quarter-final details remain open.
+  if (options.associationIds.includes("north-macedonia")) {
   const macedoniaCupRound32Pairs: Array<[string, string]> = [
     ["Ovche Pole Sveti Nikole", "Vardar"],
     ["Pobeda Valandovo", "Struga Trim Lum"],
@@ -1339,7 +1340,9 @@ export function createCatalogDataPack(options: CatalogBuildOptions): WorldDataPa
       source: macedoniaRound32Source
     }
   });
+  }
 
+  if (options.associationIds.includes("san-marino")) {
     // Coppa Titano 2026/27: 14 clubs play a two-legged Round of 16;
   // holders La Fiorita enter directly in the two-legged quarter-finals.
   const sanMarinoR16Pairs: Array<[string, string]> = [
@@ -1444,6 +1447,7 @@ export function createCatalogDataPack(options: CatalogBuildOptions): WorldDataPa
       source: sanMarinoRound16Source
     }
   });
+  }
 
 // Copa del Rey Mapfre 2026/27: the RFEF-published 56 first-round ties
   // (112 clubs); four Supercopa clubs enter at the 32-team dieciseisavos.
