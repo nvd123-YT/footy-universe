@@ -223,8 +223,9 @@ function Competitions({ world, onViewLeague }: { world: WorldState; onViewLeague
           const winner = world.clubs.find((club) => club.id === cup.winnerClubId);
           const fixtureCount = world.fixtures.filter((fixture) => fixture.competitionId === cup.id).length;
           return <div className="domestic-league-row" key={cup.id}>
-            <div className="domestic-league-main"><strong>{cup.name}</strong><small>{association?.name ?? cup.associationId} · {cup.season} · {cup.entrantClubIds.length} entrants · {fixtureCount} scheduled ties</small></div>
-            <div className="domestic-league-format">{cup.status === "completed" ? "Winner: " + (winner?.name ?? "recorded") : cup.verification}</div>
+            <div className="domestic-league-main"><strong>{cup.name}</strong><small>{association?.name ?? cup.associationId} · {cup.season} · {cup.entrantClubIds.length ? cup.entrantClubIds.length + " loaded entrants" : "Entrants not loaded"} · {fixtureCount} scheduled ties</small>
+              {cup.missingData?.length ? <small>{cup.missingData.length} outstanding data items · {cup.researchLevel ?? "research pending"}</small> : null}</div>
+            <div className="domestic-league-format">{cup.status === "completed" ? "Winner: " + (winner?.name ?? "recorded") : cup.cupRules ? cup.verification + " · playable" : "Research record · not yet playable"}</div>
             <span className="tier-tag">{cup.status.toUpperCase()}</span>
           </div>;
         })}
