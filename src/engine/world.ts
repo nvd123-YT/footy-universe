@@ -1,7 +1,7 @@
 import type { Club, CompetitionDefinition, CupRulesDefinition, Fixture, LeagueDefinition, NewsItem, UefaQualification, WorldDataPack, WorldState } from "../domain/types";
 import { ASSOCIATIONS, ASSOCIATION_BY_ID } from "../data/associations";
 import { buildUefaCompetitionDefinitions } from "../data/uefaFormats";
-import { getUefaAssociationRoutes, UEFA_ACCESS_LIST_SEASON } from "../data/uefaAccessList2027_28";
+import { getUefaAssociationAccess, getUefaAssociationRoutes, UEFA_ACCESS_LIST_SEASON } from "../data/uefaAccessList2027_28";
 import { generateSquad } from "./playerGenerator";
 import { generateRoundRobinFixtures, generateKnockoutRound, generateSeededKnockoutRound } from "./fixtures";
 import { calculateLeagueTable } from "./competition";
@@ -293,8 +293,7 @@ export function resolveDomesticUefaQualifications(
       selectedClubIds.add(clubId);
       resolved.push({
         id: targetSeason + "-" + associationId + "-" + route.competition + "-" + clubId,
-        season: targetSeason, associationId, associationRank: league
-          ? getUefaAssociationAccessRank(associationId) : getUefaAssociationAccessRank(associationId),
+        season: targetSeason, associationId, associationRank: getUefaAssociationAccess(associationId)?.rank ?? 0,
         clubId, competition: route.competition, entryStage: route.entryStage,
         entryRound: route.entryRound, path: route.path, sourceSelector, domesticPosition,
         accessListSeason: targetSeason, status: "provisional"
