@@ -744,6 +744,7 @@ function advanceLeaguePhases(world: WorldState): void {
     }
   }
   advanceCupCompetitions(world);
+  progressUefaQualifying(world);
 }
 
 function advanceCupCompetitions(world: WorldState): void {
