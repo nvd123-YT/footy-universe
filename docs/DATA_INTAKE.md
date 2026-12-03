@@ -142,14 +142,24 @@ The builder offers one-, two- or three-meeting round-robin schedules. Calendar-y
 - calendar-year window: 1 March 2026 to 30 November 2026;
 - autumn-to-spring window: 1 August 2026 to 31 May 2027;
 - generated fixture ordering is a simple round robin, with no country-specific split, custom play-off, or asymmetric calendar;
-- promotion, relegation and domestic cups are not activated in this initial draft;
+- automatic promotion/relegation is not activated in this initial draft;
 - all generated league definitions are marked `provisional`.
 
 The world can be created directly from the builder, or the data pack can be exported and later imported through the existing data import control. The pack carries an `assumptions` list and an incomplete-coverage manifest so the caveats survive export and are stored with the created world.
 
-### Not yet included as playable competitions
+### Playable domestic cups
 
-Liechtenstein remains a cup-only association. Its 18 entrants and UEFA Conference League qualifying route are displayed in the catalogue, but the cup is not auto-imported because reserve entrants need correct separate club records and real league affiliations. Wider lower-league pyramids, verified season dates, league split/play-off details and domestic cup progression still require sourced data and specific engine support.
+- **Liechtenstein Cup 2026/27:** 18 distinct senior/reserve entrants, staggered entry into preliminary rounds and quarter-finals, and a Conference League Q1 winner route. The final remains unscheduled because the federation has not published a date. Reserve entrants without a separately sourced Swiss league affiliation remain cup-only.
+- **English Carabao Cup 2026/27:** 92 entrants across the Premier League and all three EFL divisions. The official Tranmere Rovers–Rochdale and York City–Crawley Town preliminary pairings are fixed. The remaining entry structure is 70 clubs in Round One, 46 in Round Two and 32 in Round Three; 11 non-European Premier League clubs enter in Round Two and the nine European entrants join in Round Three. Semi-finals are two-legged and the final is 21 March 2027. The EFL's regionalised North/South draw is not yet geo-modelled; later round pairings are generated as seeded simulated draws rather than reproducing the real draw.
+
+The EFL Cup winner is assigned the English Conference League play-off base place for 2027/28. England's FA Cup is not yet catalogued, so its separate Europa League cup-winner place remains unassigned rather than being invented. The same rule applies to any missing national cup: no cup winner or substitute is fabricated. Wider lower-league pyramids, verified season dates, more country-specific league formats, and all other domestic cups still need sourced data and specific engine support.
+
+Sources:
+- EFL, 23 June 2026, Round One draw details and confirmed preliminary pairings: https://www.efl.com/news/2026/june/23/carabao-cup-round-one-draw-details-confirmed/
+- EFL, 29 July 2026, preliminary round and 2026/27 format: https://www.efl.com/news/2026/july/29/carabao-cup-preliminary-round--all-you-need-to-know/
+- EFL, 6 August 2026, competition format and round dates: https://www.efl.com/news/2026/august/06/carabao-cup-2026-27---key-information-/
+- Premier League, 22 March 2026, Conference League play-off route for EFL Cup winner and league-place replacement: https://www.premierleague.com/en/news/4580801
+- UEFA Conference League 2026/27, Article 3.03: https://documents.uefa.com/r/Regulations-of-the-UEFA-Conference-League-2026/27/Article-3-Entries-for-the-competition-Online
 
 
 ## UEFA 2027/28 base access list and domestic qualification (2 December 2026)
