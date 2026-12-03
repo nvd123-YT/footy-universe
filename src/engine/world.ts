@@ -17,7 +17,7 @@ export function createEmptyWorld(seed = 20261202): WorldState {
     associations: structuredClone(ASSOCIATIONS), clubs: [], players: [], leagues: [],
     competitions: buildUefaCompetitionDefinitions("2026/27"), fixtures: [], news: [],
     retiredPlayers: [], watchedMatch: null, dataMode: "empty", uefaQualifications: [],
-    dataCoverage: { complete: false, loadedAssociations: [], missingAssociations: ASSOCIATIONS.map((association) => association.id), missingDivisions: [], missingCups: [], missingFormats: [] }
+    dataCoverage: { complete: false, loadedAssociations: [], missingAssociations: ASSOCIATIONS.map((association) => association.id), missingDivisions: [], missingCups: [], missingFormats: [], missingUefa: [] }
   };
 }
 
@@ -110,14 +110,16 @@ export function createWorldFromDataPack(pack: WorldDataPack, seed = pack.seed ??
       const missingDivisions = [...(pack.coverage?.missingDivisions ?? [])];
       const missingCups = [...(pack.coverage?.missingCups ?? [])];
       const missingFormats = [...(pack.coverage?.missingFormats ?? [])];
+      const missingUefa = [...(pack.coverage?.missingUefa ?? [])];
       return {
         complete: pack.coverage?.complete === true && missingAssociations.length === 0 &&
-          missingDivisions.length === 0 && missingCups.length === 0 && missingFormats.length === 0,
+          missingDivisions.length === 0 && missingCups.length === 0 && missingFormats.length === 0 && missingUefa.length === 0,
         loadedAssociations,
         missingAssociations,
         missingDivisions,
         missingCups,
-        missingFormats
+        missingFormats,
+        missingUefa
       };
     })()
   };
@@ -865,11 +867,13 @@ export function importWorld(json: string): WorldState {
       missingAssociations: ASSOCIATIONS.filter((association) => !loadedAssociations.includes(association.id)).map((association) => association.id),
       missingDivisions: [],
       missingCups: [],
-      missingFormats: []
+      missingFormats: [],
+      missingUefa: []
     };
   }
   if (!world.dataCoverage.missingCups) world.dataCoverage.missingCups = [];
   if (!world.dataCoverage.missingFormats) world.dataCoverage.missingFormats = [];
+  if (!world.dataCoverage.missingUefa) world.dataCoverage.missingUefa = [];
   return world;
 }
 function shiftDateYear(date: string, years: number): string {
