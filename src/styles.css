@@ -329,3 +329,12 @@ button{cursor:pointer}
 .coverage-details summary{cursor:pointer;color:#d5cda9;font-size:9px;font-weight:700}
 .coverage-details ul{margin:7px 0 0;padding-left:16px;display:grid;gap:6px}
 .coverage-details li{font-size:8px;line-height:1.5;color:#9aabb8}
+
+.builder-format-coverage{display:grid;gap:9px;margin:14px 0;padding:13px;border:1px solid #344a5d;background:#111f2c;border-radius:7px}
+.builder-format-coverage-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.builder-format-coverage-stats span{display:grid;gap:3px;padding:8px;border:1px solid #26394d;border-radius:6px;background:#101d2b;color:#91a4b2;font-size:8px}
+.builder-format-coverage-stats strong{font:700 17px Manrope,sans-serif;color:#d9e7e8}
+.cup-research-level.verified{color:#a9d77a;border-color:#466a40;background:#172619}
+.cup-research-level.provisional{color:#e1c28a;border-color:#65532c;background:#261f12}
+.cup-research-level.unprofiled{color:#d39f91;border-color:#69443d;background:#251917}
+@media(max-width:600px){.builder-format-coverage-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
