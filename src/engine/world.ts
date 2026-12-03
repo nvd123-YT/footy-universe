@@ -656,7 +656,10 @@ function calculateSplitLeagueTable(league: LeagueDefinition, clubs: Club[], fixt
   return finalRows;
 }
 
-function resolveKnockoutTieWinners(fixtures: Fixture[]): Array<{ winnerClubId: string; loserClubId: string; tieId: string }> {
+function resolveKnockoutTieWinners(
+  fixtures: Fixture[],
+  decision: "aggregate-goals" | "match-points-then-goal-difference" = "aggregate-goals"
+): Array<{ winnerClubId: string; loserClubId: string; tieId: string }> {
   const byTie = new Map<string, Fixture[]>();
   for (const fixture of fixtures) {
     if (!fixture.tieId || fixture.status !== "played" || fixture.homeGoals === null || fixture.awayGoals === null) continue;
@@ -666,12 +669,34 @@ function resolveKnockoutTieWinners(fixtures: Fixture[]): Array<{ winnerClubId: s
   }
   return [...byTie.entries()].map(([tieId, tieFixtures]) => {
     const goals = new Map<string, number>();
+    const matchPoints = new Map<string, number>();
     for (const fixture of tieFixtures) {
       goals.set(fixture.homeClubId, (goals.get(fixture.homeClubId) ?? 0) + fixture.homeGoals!);
       goals.set(fixture.awayClubId, (goals.get(fixture.awayClubId) ?? 0) + fixture.awayGoals!);
+      matchPoints.set(fixture.homeClubId, matchPoints.get(fixture.homeClubId) ?? 0);
+      matchPoints.set(fixture.awayClubId, matchPoints.get(fixture.awayClubId) ?? 0);
+      if (fixture.homeGoals! > fixture.awayGoals!) {
+        matchPoints.set(fixture.homeClubId, (matchPoints.get(fixture.homeClubId) ?? 0) + 3);
+      } else if (fixture.homeGoals! < fixture.awayGoals!) {
+        matchPoints.set(fixture.awayClubId, (matchPoints.get(fixture.awayClubId) ?? 0) + 3);
+      } else {
+        matchPoints.set(fixture.homeClubId, (matchPoints.get(fixture.homeClubId) ?? 0) + 1);
+        matchPoints.set(fixture.awayClubId, (matchPoints.get(fixture.awayClubId) ?? 0) + 1);
+      }
     }
-    const clubs = [...goals.entries()].sort((a, b) => b[1] - a[1]);
+    let clubs: Array<[string, number]>;
+    if (decision === "match-points-then-goal-difference") {
+      const points = [...matchPoints.entries()].sort((a, b) => b[1] - a[1]);
+      if (points[0][1] !== points[1][1]) {
+        return { winnerClubId: points[0][0], loserClubId: points[1][0], tieId };
+      }
+      // When match points are level, regulations compare the total goal difference.
+      clubs = [...goals.entries()].sort((a, b) => b[1] - a[1]);
+    } else {
+      clubs = [...goals.entries()].sort((a, b) => b[1] - a[1]);
+    }
     if (clubs[0][1] !== clubs[1][1]) return { winnerClubId: clubs[0][0], loserClubId: clubs[1][0], tieId };
+    // The simulation resolves a level tie with a deterministic penalty-shootout placeholder.
     const seed = tieFixtures.reduce((sum, fixture) => sum + fixture.matchSeed, 0) + tieId.length;
     const winnerIndex = new SeededRandom(seed).int(0, 1);
     return { winnerClubId: clubs[winnerIndex][0], loserClubId: clubs[1 - winnerIndex][0], tieId };
@@ -767,7 +792,7 @@ function advanceCupCompetitions(world: WorldState): void {
         (!fixture.season || fixture.season === season)
       );
       if (!roundFixtures.length || !roundFixtures.every((fixture) => fixture.status === "played")) break;
-      const tieWinners = resolveKnockoutTieWinners(roundFixtures);
+      const tieWinners = resolveKnockoutTieWinners(roundFixtures, rules.twoLeggedDecision ?? "aggregate-goals");
       if (roundIndex === rules.rounds.length - 1) {
         if (tieWinners.length === 1) {
           competition.winnerClubId = tieWinners[0].winnerClubId;
