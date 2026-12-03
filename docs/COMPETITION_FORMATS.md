@@ -1,6 +1,6 @@
 # 2026/27 domestic competition formats
 
-Research snapshot: 2026-12-02.
+Research snapshot: 2026-12-03.
 
 This file records season-specific format research. It is not a statement that the simulator already implements these rules. A split league requires phase-aware fixture generation, phase-specific standings, carry-over rules, and the correct final ranking logic.
 
@@ -10,7 +10,7 @@ This file records season-specific format research. It is not a statement that th
 |---|---|---|---|---|
 | Albania | 10 clubs; three round-robin cycles, 27 rounds | 1–6 play-off: double round robin, 10 games. 7–10 play-out: triple round robin, 9 games. | Halved before both groups | Official FSHF decision |
 | Austria | 12 clubs; home-and-away, 22 rounds | 1–6 championship group and 7–12 qualification group; each group plays another double round robin (10 games). Three clubs then enter the European play-off. | Full points retained from 2026/27; halving is suspended | Official Bundesliga 2026/27 announcement |
-| Bulgaria | 14 clubs; double round robin, 26 rounds | Places 1–4 and 5–8 each play double round robin (6 games); places 9–14 play single round robin (5 games). | Full points retained | Detailed 2026/27 competition regulations page; confirm against the federation's season regulations before marking the imported pack fully verified |
+| Bulgaria | 14 clubs; double round robin, 26 rounds | Places 1–4 and 5–8 each play double round robin (6 games); places 9–14 play single round robin (5 games). The bottom group has an asymmetric 3/2 home allocation. | Full points retained | Official BFU 2026/27 season regulations, Article 2 |
 | Cyprus | 14 clubs; double round robin, 26 rounds | Top 6 play double round robin (10 games); bottom 8 play single round robin (7 games). | Full points carried into both final groups. The bottom group has an asymmetric home allocation: regular-phase places 7–10 receive four home games; places 11–14 receive three. | Official 2026/27 CFA competition regulation and season calendar |
 | Czechia | 16 clubs; double round robin, 30 rounds | 1–6 title group: single round robin (5 games); 7–10 placement play-off: two-leg semi-finals and two-leg final; 11–16 survival group: single round robin (5 games). | Full points retained in the title and survival groups | Official Chance Liga playing model and 2026/27 calendar |
 | Denmark | 12 clubs; double round robin, 22 rounds | 1–6 championship group and 7–12 relegation group; each group plays another double round robin (10 games). | Full points and goal difference carried | 2026/27 league guide and current official Superliga calendar; keep rule verification provisional until the competition regulation itself is attached |
@@ -36,7 +36,7 @@ This file records season-specific format research. It is not a statement that th
 - Albania FSHF 2026/27 opening fixtures (confirms the participating 10 clubs): https://fshf.org/sq/abissnet-superiore-2026-2027-percaktohen-datat-dhe-oraret-e-5-javeve-te-para-te-sezonit-te-ri/
 - Austrian Bundesliga, 29 July 2026, season format: https://www.bundesliga.at/de/news/artikel/alles-wissenswerte-zur-saison-2026-27
 - Austrian Bundesliga, 15 October 2025, no point halving from 2026/27: https://www.bundesliga.at/de/news/artikel/neu-ab-2026-27-keine-punkteteilung-neuer-tv-verteilungsschluessel-inkl-oesterreicher-topf
-- Bulgaria 2026/27 competition regulations page: https://bulgarian-football.com/reglament.html
+- Bulgarian Football Union, 2026/27 competition regulations, Article 2 (format and points carry): https://bfunion.bg/uploads/2026-06-24/naredba-za-parvenstavata-26-27.pdf
 - Cyprus Football Association, 10 July 2026, 2026/27 competition announcement and 14-club list: https://www.cfa.com.cy/Gr/news/53532
 - Chance Liga, official 2026/27 playing model and calendar: https://www.chanceliga.cz/text/122-
 - Danish Superliga official 2026/27 date plans: https://www.superliga.dk/datoplaner
@@ -53,7 +53,7 @@ This file records season-specific format research. It is not a statement that th
 ## Engine implementation status (2 December 2026)
 
 The core simulator now supports:
-- one-, two-, and three-meeting round robins, with a distinct season identifier in every fixture ID;
+- one-, two-, three-, and four-meeting round robins, with a distinct season identifier in every fixture ID;
 - independent calendar-year and autumn-to-spring division seasons, including separate player ageing, retirement, youth intake, and season-stat resets for only the leagues that roll over;
 - regular-season splits into two or more ordered final groups, including unequal group sizes;
 - a configurable number of round-robin meetings for each final group;
@@ -68,4 +68,6 @@ The group phase engine models round-robin groups and country-specific home alloc
 
 The 2027/28 UEFA base access list is now modelled for all 55 associations, including individual league-position/cup-winner selectors, entry stages, qualifying rounds and Champions/League/Main paths. Domestic UEFA places are assigned when the relevant domestic season is completed, including separate January rollover for calendar-year associations. This is the *base* list from UEFA Circular Letter No. 54/2026 (9 September 2026). The 2026/27 season's two European Performance Spots and three titleholder places still require final rebalancing; qualifying draws, seeded ties, progression and automatic UEFA transfers are not yet fully simulated.
 
-The 54-association top-flight roster catalogue and 45 selected lower-division divisions (838 clubs) are browseable in the Club database page. The World Builder can include the Liechtenstein Cup (18 separate senior/reserve entrants), English 2026/27 FA Cup (partial 124-club field), Carabao Cup (92 Premier League/EFL entrants), DFB-Pokal (64 clubs), Coppa Italia (44 clubs) and Copa del Rey (116 clubs) as staged knockout competitions. England's EFL Cup winner receives the 2027/28 Conference League play-off base place. The FA Cup is included as a partial First Round Proper slice, while 50 other national cup identities remain research-only with zero entrants and no fixtures until official participant and round data is imported. Additional league/regional cups (for example England's FA Vase/Trophy, Scotland's League Cup, and national lower-tier cup systems) are separate competitions and are not all catalogued yet. A playable league pack still uses provisional dates/round-robin baselines where detailed national rules have not been sourced; aggregator-derived rosters remain provisional until independently checked.
+The country-format data pack now contains 30 profiles: 33 of 100 listed divisions match verified formats, five are provisional and 62 still use the generic baseline. These counts describe format coverage, not official round-by-round fixture completeness. Bulgaria's 18-club Second Professional Football League roster is newly added as a tier-two division, but its club-name list is provisional from an API-Football-powered secondary source pending federation cross-check.
+
+The 54-association top-flight roster catalogue and 46 selected lower-division divisions (856 clubs) are browseable in the Club database page. The World Builder can include the Liechtenstein Cup (18 separate senior/reserve entrants), English 2026/27 FA Cup (partial 124-club field), Carabao Cup (92 Premier League/EFL entrants), DFB-Pokal (64 clubs), Coppa Italia (44 clubs) and Copa del Rey (116 clubs) as staged knockout competitions. England's EFL Cup winner receives the 2027/28 Conference League play-off base place. The FA Cup is included as a partial First Round Proper slice, while 50 other national cup identities remain research-only with zero entrants and no fixtures until official participant and round data is imported. Additional league/regional cups (for example England's FA Vase/Trophy, Scotland's League Cup, and national lower-tier cup systems) are separate competitions and are not all catalogued yet. A playable league pack still uses provisional dates/round-robin baselines where detailed national rules have not been sourced; aggregator-derived rosters remain provisional until independently checked.
