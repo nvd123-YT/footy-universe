@@ -2,6 +2,7 @@ import type { Club, CompetitionDefinition, CupRulesDefinition, Fixture, LeagueDe
 import { ASSOCIATIONS, ASSOCIATION_BY_ID } from "../data/associations";
 import { buildUefaCompetitionDefinitions } from "../data/uefaFormats";
 import { getUefaAssociationAccess, getUefaAssociationRoutes, UEFA_ACCESS_LIST_SEASON } from "../data/uefaAccessList2027_28";
+import { progressUefaQualifying, scheduleUefaQualifyingDraws, startUefaLeaguePhases } from "./uefaQualifying";
 import { generateSquad } from "./playerGenerator";
 import { generateRoundRobinFixtures, generateKnockoutRound, generateSeededKnockoutRound } from "./fixtures";
 import { calculateLeagueTable } from "./competition";
@@ -16,7 +17,7 @@ export function createEmptyWorld(seed = 20261202): WorldState {
     associations: structuredClone(ASSOCIATIONS), clubs: [], players: [], leagues: [],
     competitions: buildUefaCompetitionDefinitions("2026/27"), fixtures: [], news: [],
     retiredPlayers: [], watchedMatch: null, dataMode: "empty", uefaQualifications: [],
-    dataCoverage: { complete: false, loadedAssociations: [], missingAssociations: ASSOCIATIONS.map((association) => association.id), missingDivisions: [] }
+    dataCoverage: { complete: false, loadedAssociations: [], missingAssociations: ASSOCIATIONS.map((association) => association.id), missingDivisions: [], missingCups: [], missingFormats: [] }
   };
 }
 
@@ -105,11 +106,16 @@ export function createWorldFromDataPack(pack: WorldDataPack, seed = pack.seed ??
       const loadedAssociations = [...new Set([...leagues.map((league) => league.associationId), ...clubs.map((club) => club.nation)])].sort();
       const missingAssociations = ASSOCIATIONS.filter((association) => !loadedAssociations.includes(association.id)).map((association) => association.id);
       const missingDivisions = [...(pack.coverage?.missingDivisions ?? [])];
+      const missingCups = [...(pack.coverage?.missingCups ?? [])];
+      const missingFormats = [...(pack.coverage?.missingFormats ?? [])];
       return {
-        complete: pack.coverage?.complete === true && missingAssociations.length === 0 && missingDivisions.length === 0,
+        complete: pack.coverage?.complete === true && missingAssociations.length === 0 &&
+          missingDivisions.length === 0 && missingCups.length === 0 && missingFormats.length === 0,
         loadedAssociations,
         missingAssociations,
-        missingDivisions
+        missingDivisions,
+        missingCups,
+        missingFormats
       };
     })()
   };
@@ -339,6 +345,8 @@ export function resolveDomesticUefaQualifications(
     record.season !== targetSeason || !requested.has(record.associationId)
   );
   world.uefaQualifications = [...preserved, ...resolved];
+  scheduleUefaQualifyingDraws(world, targetSeason);
+  startUefaLeaguePhases(world, targetSeason);
   for (const [code, competitionId] of Object.entries(codes) as Array<[keyof typeof codes, string]>) {
     const competition = world.competitions.find((item) => item.id === competitionId);
     if (!competition) continue;
@@ -848,9 +856,13 @@ export function importWorld(json: string): WorldState {
       complete: false,
       loadedAssociations,
       missingAssociations: ASSOCIATIONS.filter((association) => !loadedAssociations.includes(association.id)).map((association) => association.id),
-      missingDivisions: []
+      missingDivisions: [],
+      missingCups: [],
+      missingFormats: []
     };
   }
+  if (!world.dataCoverage.missingCups) world.dataCoverage.missingCups = [];
+  if (!world.dataCoverage.missingFormats) world.dataCoverage.missingFormats = [];
   return world;
 }
 function shiftDateYear(date: string, years: number): string {
