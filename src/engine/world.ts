@@ -129,6 +129,8 @@ export function validateDataPack(pack: WorldDataPack): void {
   const clubs = new Map<string, typeof pack.clubs[number]>();
   for (const club of pack.clubs) {
     if (!club.id || !club.name || !associationIds.has(club.nation)) throw new Error(`Invalid club record: ${club.id || club.name || "unknown"}.`);
+    if (!club.cupOnly && !club.leagueId) throw new Error("League-affiliated club " + club.name + " is missing its league ID.");
+    if (club.cupOnly && club.leagueId) throw new Error("Cup-only entrant " + club.name + " must not be assigned to a domestic league.");
     if (clubs.has(club.id)) throw new Error(`Duplicate club ID: ${club.id}.`);
     clubs.set(club.id, club);
     if (club.baseRating !== undefined && (club.baseRating < 0 || club.baseRating > 99)) throw new Error(`Club rating outside 0–99: ${club.name}.`);
@@ -196,7 +198,8 @@ export function validateDataPack(pack: WorldDataPack): void {
     if (assigned.has(clubId)) throw new Error(`Club ${club.name} is assigned to multiple divisions in the same season.`);
     assigned.add(clubId);
   }
-  if (assigned.size !== clubs.size) throw new Error("Every club must belong to exactly one league division in the data pack.");
+  const leagueClubCount = pack.clubs.filter((club) => !club.cupOnly).length;
+  if (assigned.size !== leagueClubCount) throw new Error("Every league-affiliated club must belong to exactly one league division in the data pack.");
 
   const competitionIds = new Set(leagueIds);
   for (const competition of pack.domesticCompetitions ?? []) {
@@ -208,6 +211,24 @@ export function validateDataPack(pack: WorldDataPack): void {
     }
     for (const clubId of competition.entrantClubIds) {
       if (!clubs.has(clubId)) throw new Error("Domestic competition " + competition.name + " references missing club " + clubId + ".");
+    }
+    if (competition.cupRules) {
+      if (!competition.cupRules.rounds.length) throw new Error("Cup " + competition.name + " needs at least one round definition.");
+      const roundNames = competition.cupRules.rounds.map((round) => round.name);
+      if (roundNames.some((name) => !name) || new Set(roundNames).size !== roundNames.length) {
+        throw new Error("Cup " + competition.name + " has missing or duplicate round names.");
+      }
+      const entryMap = competition.cupRules.entryRoundByClub;
+      for (const clubId of competition.entrantClubIds) {
+        const entryRound = entryMap[clubId] ?? 0;
+        if (!Number.isInteger(entryRound) || entryRound < 0 || entryRound >= competition.cupRules.rounds.length) {
+          throw new Error("Cup " + competition.name + " has an invalid entry round for " + clubId + ".");
+        }
+      }
+      const initialEntrants = competition.entrantClubIds.filter((clubId) => (entryMap[clubId] ?? 0) === 0);
+      if (initialEntrants.length < 2 || initialEntrants.length % 2 !== 0) {
+        throw new Error("Cup " + competition.name + " must begin with an even number of active entrants.");
+      }
     }
     competitionIds.add(competition.id);
   }
