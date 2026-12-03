@@ -436,7 +436,7 @@ function calculateSplitLeagueTable(league: LeagueDefinition, clubs: Club[], fixt
   if (!league.splitAfterRounds || !league.splitGroups) return calculateLeagueTable(clubs, fixtures, league.pointsForWin);
   const regularFixtures = fixtures.filter((fixture) => fixture.stage === "Regular season");
   const phaseFixtures = fixtures.filter((fixture) => fixture.stage !== "Regular season");
-  if (!regularFixtures.length) return calculateLeagueTable(clubs, fixtures, league.pointsForWin);
+  if (!regularFixtures.length || !phaseFixtures.length) return calculateLeagueTable(clubs, fixtures, league.pointsForWin);
 
   const tableAtSplit = calculateLeagueTable(clubs, regularFixtures, league.pointsForWin);
   const sizes = deriveSplitGroupSizes(league.clubIds.length, league.splitGroups, league.splitGroupSizes);
