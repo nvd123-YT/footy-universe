@@ -74,7 +74,9 @@ export function createWorldFromDataPack(pack: WorldDataPack, seed = pack.seed ??
     ...(pack.domesticCompetitions ?? []).map((item): CompetitionDefinition => ({
       id: item.id, name: item.name, shortName: item.shortName, kind: item.kind,
       associationId: item.associationId, season: item.season ?? pack.season, calendarType: item.calendarType, format: item.format,
-      entrantClubIds: [...item.entrantClubIds], cupRules: item.cupRules, status: "scheduled", verification: item.verification, source: item.source
+      entrantClubIds: [...item.entrantClubIds], cupRules: item.cupRules,
+      researchLevel: item.researchLevel, knownEntrantCount: item.knownEntrantCount, missingData: item.missingData,
+      status: "scheduled", verification: item.verification, source: item.source
     }))
   ];
   for (const competition of competitions) {
@@ -219,7 +221,11 @@ export function validateDataPack(pack: WorldDataPack): void {
   for (const competition of pack.domesticCompetitions ?? []) {
     if (!competition.id || competitionIds.has(competition.id)) throw new Error("Missing or duplicate domestic competition ID: " + competition.id + ".");
     if (!associationIds.has(competition.associationId)) throw new Error("Unknown association for domestic competition " + competition.name + ".");
-    if (competition.entrantClubIds.length < 2) throw new Error("Domestic competition " + competition.name + " needs at least two entrants.");
+    const isCupResearchStub = competition.kind === "cup" && competition.entrantClubIds.length === 0 &&
+      Boolean(competition.researchLevel) && Boolean(competition.source) && !competition.cupRules;
+    if (competition.entrantClubIds.length < 2 && !isCupResearchStub) {
+      throw new Error("Domestic competition " + competition.name + " needs at least two entrants or a sourced research-only record.");
+    }
     if (new Set(competition.entrantClubIds).size !== competition.entrantClubIds.length) {
       throw new Error("Domestic competition " + competition.name + " contains duplicate entrants.");
     }
