@@ -33,6 +33,14 @@ export default function WorldBuilderPage({ onCreateWorld }: WorldBuilderPageProp
   const worldClubCount = pack?.clubs.length ?? summary.clubCount;
   const cupOnlyCount = pack?.clubs.filter((club) => club.cupOnly).length ?? summary.cupOnlyClubCount;
   const countryName = (id: string) => ASSOCIATIONS.find((association) => association.id === id)?.name ?? id;
+  const cupLevelLabel = (level: string) => ({
+    "complete-format": "Format researched",
+    "draw-and-dates": "Dates and draw found",
+    "format-partial": "Partial format",
+    "competition-confirmed": "Competition confirmed",
+    "name-only": "Name only · primary research needed",
+    missing: "No cup record"
+  } as Record<string, string>)[level] ?? level;
 
   function toggleAssociation(id: string, checked: boolean) {
     setSelectedIds((current) => checked ? [...current, id] : current.filter((item) => item !== id));
@@ -66,7 +74,7 @@ export default function WorldBuilderPage({ onCreateWorld }: WorldBuilderPageProp
       <div className="metric-card"><div className="metric-top"><span>SELECTED ASSOCIATIONS</span><i>◎</i></div><strong>{summary.associationCount}</strong><small>54 league systems · 1 cup-only association</small></div>
       <div className="metric-card"><div className="metric-top"><span>LEAGUE DIVISIONS</span><i>▤</i></div><strong>{summary.topFlightCount + summary.lowerDivisionCount}</strong><small>{summary.topFlightCount} top flight · {summary.lowerDivisionCount} lower</small></div>
       <div className="metric-card"><div className="metric-top"><span>REAL CLUB IDENTITIES</span><i>♜</i></div><strong>{worldClubCount.toLocaleString("en-GB")}</strong><small>{summary.topFlightClubCount} top flight · {summary.lowerDivisionClubCount} lower · {cupOnlyCount} cup-only</small></div>
-      <div className="metric-card"><div className="metric-top"><span>NATIONAL CUPS</span><i>🏆</i></div><strong>{summary.nationalCupCount} / {summary.associationCount}</strong><small>{summary.provisionalCupCount} have provisional formats · {pack?.domesticCompetitions?.length ?? 0} cup competitions loaded</small></div>
+      <div className="metric-card"><div className="metric-top"><span>NATIONAL CUPS</span><i>🏆</i></div><strong>{summary.nationalCupCount} / {summary.associationCount}</strong><small>{summary.researchedCupCount} have format research · {summary.incompleteCupCount} still have data gaps</small></div>
     </div>
 
     <section className="panel builder-panel">
@@ -92,7 +100,7 @@ export default function WorldBuilderPage({ onCreateWorld }: WorldBuilderPageProp
       <div className="builder-option-row">
         <label className="database-check builder-toggle">
           <input type="checkbox" checked={includeLower} onChange={(event) => { setIncludeLower(event.target.checked); setAcceptedAssumptions(false); }} />
-          Include all 30 currently catalogued lower divisions (566 clubs)
+          Include all 40 currently catalogued lower divisions (748 clubs)
         </label>
         <label className="builder-leg-setting">
           <span>Meetings per opponent</span>
@@ -117,13 +125,25 @@ export default function WorldBuilderPage({ onCreateWorld }: WorldBuilderPageProp
         <div><strong>Promotion and relegation</strong><span>Disabled in this generated draft. No promotion, relegation, or playoff places are invented.</span></div>
       </div>
       <div className="builder-cup-coverage">
-        <div className="eyebrow">NATIONAL CUP COVERAGE · EVERY ASSOCIATION</div>
-        <strong>{summary.nationalCupCount} of {summary.associationCount} selected associations have a national cup record.</strong>
-        <span>England, Germany, Italy and Liechtenstein have individually researched primary cup structures. The other {summary.provisionalCupCount} are playable provisional brackets drawn from the actual clubs in the currently loaded league catalogues. Their official entrants, preliminary qualifying rounds, eligibility rules, regional sections and dates have not been verified.</span>
-        {summary.provisionalCupAssociationIds.length > 0 && <div className="builder-cup-country-list">
-          {summary.provisionalCupAssociationIds.map((id) => <span key={id}>{countryName(id)}</span>)}
-        </div>}
-        <small>{pack?.domesticCompetitions?.length ?? 0} cup competitions are in this draft, including additional league cups where catalogued. Missing lower tiers mean some clubs are not yet eligible entrants.</small>
+        <div className="eyebrow">NATIONAL CUP RESEARCH · ALL UEFA ASSOCIATIONS</div>
+        <strong>{summary.nationalCupCount} of {summary.associationCount} selected associations have a named national cup record.</strong>
+        <span>{summary.researchedCupCount} cup entries have a researched competition format or official draw/calendar evidence. This does not mean all entrants or rounds are loaded: the explicit gaps below are still outstanding. Where the actual club list is unavailable, the cup appears as a research-only record with no invented teams or fixtures.</span>
+        <small>{pack?.domesticCompetitions?.length ?? 0} cup competitions/records in this draft. England has both the FA Cup and EFL Cup; other additional league cups and regional cups still need separate cataloguing.</small>
+        <details className="cup-research-details">
+          <summary>Show all {summary.cupResearchRows.length} national cups, sources and missing data</summary>
+          <div className="cup-research-list">
+            {summary.cupResearchRows.map((row) => <article className="cup-research-row" key={row.associationId}>
+              <div className="cup-research-row-head">
+                <strong>{countryName(row.associationId)} — {row.name}</strong>
+                <span className={"cup-research-level " + row.level}>{cupLevelLabel(row.level)}</span>
+              </div>
+              <small>{row.knownEntrants ? row.knownEntrants + " entrants reported" : "Entrant count not confirmed"} · source type: {row.sourceType}</small>
+              <p>{row.evidence}</p>
+              {row.sourceUrl && <a href={row.sourceUrl} target="_blank" rel="noreferrer">Open research source ↗</a>}
+              {row.missingData.length > 0 ? <ul>{row.missingData.map((gap, index) => <li key={index}>{gap}</li>)}</ul> : <small>No cup-data gaps listed in the research record.</small>}
+            </article>)}
+          </div>
+        </details>
       </div>
       {formatProfiles.length > 0 && <div className="builder-format-list">
         <div className="eyebrow">RESEARCHED COUNTRY FORMATS APPLIED</div>
@@ -141,7 +161,7 @@ export default function WorldBuilderPage({ onCreateWorld }: WorldBuilderPageProp
       </div>
       <label className="builder-accept">
         <input type="checkbox" checked={acceptedAssumptions} onChange={(event) => setAcceptedAssumptions(event.target.checked)} />
-        <span>I understand that the 51 currently unprofiled national cup systems use provisional brackets and that league rules, season dates, complete lower-tier entrants, cup qualifying rounds and promotion/relegation still require verification.</span>
+        <span>I understand that many national cups are research-only until their full entrant lists and official brackets are imported, and that league rules, dates, complete lower tiers and promotion/relegation still require verification.</span>
       </label>
     </section>
 
