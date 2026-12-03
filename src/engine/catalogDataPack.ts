@@ -3,6 +3,8 @@ import lowerDivisionCatalog from "../../data/catalog/lower-division-rosters-2026
 import liechtensteinCupCatalog from "../../data/catalog/liechtenstein-cup-2026-27.json";
 import type { ClubDataEntry, CompetitionDataEntry, CupRulesDefinition, LeagueDataEntry, WorldDataPack } from "../domain/types";
 import { getDomesticLeagueFormat } from "../data/domesticLeagueFormats";
+import { ASSOCIATIONS } from "../data/associations";
+import { getUefaAssociationRoutes, UEFA_REGULATION_SOURCES } from "../data/uefaAccessList2027_28";
 
 type CatalogClub = { id: string; name: string };
 type CatalogDivision = {
@@ -71,6 +73,9 @@ export interface CatalogBuildSummary {
   profiledAssociations: string[];
   cupEntrantCount: number;
   cupOnlyClubCount: number;
+  nationalCupCount: number;
+  provisionalCupCount: number;
+  provisionalCupAssociationIds: string[];
 }
 
 function slug(value: string): string {
@@ -140,7 +145,9 @@ export function summarizeCatalogSelection(options: CatalogBuildOptions): Catalog
     cupOnlyClubCount: options.associationIds.includes("liechtenstein")
       ? liechtensteinCup.entrants.filter((name) => !divisions.some(({ entry }) => entry.clubs.some((club) =>
         club.id === "switzerland-fc-vaduz" && name === "FC Vaduz 1"))).length
-      : 0
+      : 0,
+    nationalCupCount: options.associationIds.length,
+    provisionalCupAssociationIds: options.associationIds.filter((id) => !["england", "germany", "italy", "liechtenstein"].includes(id))
   };
 }
 
@@ -680,22 +687,118 @@ export function createCatalogDataPack(options: CatalogBuildOptions): WorldDataPa
     }
   }
 
+  const cupRoundDates = (calendarType: "calendar-year" | "split-season", roundIndex: number): string[] => {
+    const splitDates = [
+      ["2026-10-03"], ["2026-11-07"], ["2026-12-12"], ["2027-02-06"],
+      ["2027-03-13"], ["2027-04-17"], ["2027-05-22"]
+    ];
+    const calendarDates = [
+      ["2026-06-27"], ["2026-07-25"], ["2026-08-22"], ["2026-09-19"],
+      ["2026-10-10"], ["2026-10-31"], ["2026-11-21"]
+    ];
+    return (calendarType === "calendar-year" ? calendarDates : splitDates)[roundIndex] ?? ["2027-05-22"];
+  };
+  const genericRoundName = (clubsRemaining: number, roundIndex: number, finalIndex: number): string => {
+    if (roundIndex === 0) return "Preliminary round";
+    if (roundIndex === finalIndex) return "Final";
+    if (clubsRemaining === 4) return "Semi-finals";
+    if (clubsRemaining === 8) return "Quarter-finals";
+    return "Round of " + clubsRemaining;
+  };
+  const bespokeCupAssociations = new Set(domesticCompetitions
+    .filter((competition) => competition.kind === "cup")
+    .map((competition) => competition.associationId));
+  const provisionalCupAssociationIds: string[] = [];
+  const associationsWithoutCup: string[] = [];
+
+  for (const associationId of [...new Set(options.associationIds)]) {
+    if (bespokeCupAssociations.has(associationId)) continue;
+    const associationClubs = clubs.filter((club) => club.nation === associationId)
+      .sort((a, b) => a.tier - b.tier || b.reputation - a.reputation || a.name.localeCompare(b.name));
+    if (associationClubs.length < 2) {
+      associationsWithoutCup.push(associationId);
+      continue;
+    }
+    let bracketSize = 1;
+    while (bracketSize < associationClubs.length) bracketSize *= 2;
+    const roundCount = Math.log2(bracketSize);
+    const initialActiveCount = roundCount === 1 ? associationClubs.length : 2 * (associationClubs.length - bracketSize / 2);
+    const entryRoundByClub: Record<string, number> = {};
+    associationClubs.forEach((club, index) => {
+      entryRoundByClub[club.id] = index < initialActiveCount ? 0 : 1;
+    });
+    const rounds = Array.from({ length: roundCount }, (_, index) => {
+      const clubsRemaining = bracketSize / (2 ** index);
+      return {
+        name: genericRoundName(clubsRemaining, index, roundCount - 1),
+        dates: cupRoundDates(
+          leagues.find((league) => league.associationId === associationId)?.calendarType ?? "split-season",
+          index
+        )
+      };
+    });
+    const route = getUefaAssociationRoutes(associationId).find((item) => item.sourceSelector === "cup-winner");
+    const regulationByCode = route?.competition === "ucl" ? UEFA_REGULATION_SOURCES[0]
+      : route?.competition === "uel" ? UEFA_REGULATION_SOURCES[1]
+      : route?.competition === "uecl" ? UEFA_REGULATION_SOURCES[2] : undefined;
+    const associationName = ASSOCIATIONS.find((association) => association.id === associationId)?.name ?? associationId;
+    domesticCompetitions.push({
+      id: associationId + "-national-cup-2026-27",
+      name: associationName + " National Cup",
+      shortName: "National Cup",
+      kind: "cup",
+      associationId,
+      season: leagues.find((league) => league.associationId === associationId)?.season ?? "2026/27",
+      calendarType: leagues.find((league) => league.associationId === associationId)?.calendarType ?? "split-season",
+      format: associationClubs.length + " loaded clubs · provisional single-match knockout · unverified entry eligibility and dates",
+      entrantClubIds: associationClubs.map((club) => club.id),
+      verification: "provisional",
+      cupRules: {
+        rounds,
+        entryRoundByClub,
+        winnerQualification: route && regulationByCode ? {
+          competition: route.competition,
+          stage: route.entryStage === "league-phase" ? "League phase" :
+            route.entryStage === "play-offs" ? "Play-offs" : (route.entryRound ?? "Qualifying"),
+          season: "2027/28",
+          source: regulationByCode
+        } : undefined
+      }
+    });
+    provisionalCupAssociationIds.push(associationId);
+  }
+
   const hasSplitSeason = leagues.some((league) => league.calendarType === "split-season") || domesticCompetitions.some((competition) => competition.calendarType === "split-season");
   const assumptions = [
     `${leagues.filter((league) => !league.splitGroups).length} unprofiled divisions use the selected ${options.legs}-meeting round-robin baseline; ${leagues.filter((league) => league.splitGroups).length} top flights use a researched country-specific phase profile where one is available.`,
     "Every generated league roster remains provisional. Where a country-specific format profile exists, its sourced split, per-group points policy and home allocation are applied; only profiles explicitly marked verified are presented as verified format rules. Lower-division formats and national promotion/relegation remain unverified.",
     "Calendar-year divisions use a provisional 1 March 2026 to 30 November 2026 season window; split-season divisions use 1 August 2026 to 31 May 2027.",
     "Lower divisions inherit their association's top-flight calendar and season label where the lower-division catalogue does not specify one.",
-    "Promotion and relegation remain unactivated in the initial catalogue draft. The Liechtenstein Cup is included when Liechtenstein is selected, and the English Carabao Cup is included when England and its three EFL tiers are loaded. Other national domestic cups are not yet catalogued.",
+    "Every selected UEFA association has a national cup in the world. England, Germany, Italy and Liechtenstein use their specifically researched 2026/27 cup structures. The remaining national cups are provisional brackets built from the selected association's loaded clubs; official entrant eligibility, qualifying rounds, regionalisation and dates are not yet verified.",
+    "National cup entrants are limited to clubs present in the selected top-flight and optional lower-division catalogues. Clubs from unlisted divisions and non-league qualifying rounds are absent until those rosters are researched.",
+    "Promotion and relegation remain unactivated in the initial catalogue draft.",
     includeLiechtensteinCup ? "Liechtenstein remains cup-only. Its 18 official cup entrants, including reserve sides, are loaded as distinct tournament entrants; sides without selected Swiss league rosters remain cup-only rather than receiving invented league affiliations." : "Liechtenstein remains cup-only; its official cup is included only when the Liechtenstein association is selected.",
     domesticCompetitions.some((competition) => competition.id === "england-carabao-cup-2026-27") ? "The 2026/27 Carabao Cup uses all 20 Premier League and 72 EFL clubs. The two published preliminary pairings are fixed; later draws are seeded generated draws. Regionalisation is approximated by the current general knockout draw and is not yet modelled in geographic North/South sections." : "The 2026/27 Carabao Cup is added only when England's Premier League, Championship, League One and League Two rosters are all selected."
   ];
+  const provisionalCupNames = provisionalCupAssociationIds.map((id) =>
+    ASSOCIATIONS.find((association) => association.id === id)?.name ?? id
+  );
+  const missingCupData = [
+    ...provisionalCupNames.map((name) => name + ": official 2026/27 cup name, qualifying entrants, eligibility, round rules and dates are not sourced; provisional cup currently contains only loaded catalogue clubs."),
+    ...associationsWithoutCup.map((id) => (ASSOCIATIONS.find((association) => association.id === id)?.name ?? id) + ": no cup could be generated because fewer than two clubs are loaded.")
+  ];
+  const missingFormatData = leagues
+    .filter((league) => !league.splitGroups)
+    .map((league) => league.name + " (" + (ASSOCIATIONS.find((association) => association.id === league.associationId)?.name ?? league.associationId) + "): country-specific season dates, format and promotion/relegation are not fully verified.");
+  const missingDivisionData = [
+    "Lower divisions are incomplete in most associations; the optional catalogue currently contains 40 selected divisions and is not a complete European pyramid.",
+    "Promotion/relegation, reserve-team and regional-pyramid membership need further federation-verified data."
+  ];
   const missingDivisions = [
-    "Verified country-specific league calendars and formats are still required for every generated division.",
-    "Domestic cups outside the researched Liechtenstein Cup and 2026/27 English Carabao Cup, plus national promotion/relegation routes, are not yet included in this generated pack.",
-    "Lower-division coverage is limited to the selected 30 catalogued divisions and is not a complete European pyramid.",
-    includeLiechtensteinCup ? "The Liechtenstein Cup is playable through its published preliminary rounds; the final remains unscheduled because the federation has not published its date." : "The Liechtenstein Cup can be included by selecting Liechtenstein.",
-    "National cup catalogues other than Liechtenstein and England's 2026/27 Carabao Cup are still missing; in particular, the FA Cup is not yet imported."
+    ...missingDivisionData,
+    ...missingFormatData,
+    ...missingCupData,
+    ...(includeLiechtensteinCup ? ["Liechtenstein Cup final date is not yet published in the sourced catalogue."] : ["Liechtenstein Cup is included only when Liechtenstein is selected."])
   ];
 
   return {
@@ -707,7 +810,12 @@ export function createCatalogDataPack(options: CatalogBuildOptions): WorldDataPa
     clubs,
     leagues,
     domesticCompetitions,
-    coverage: { complete: false, missingDivisions },
+    coverage: {
+      complete: false,
+      missingDivisions,
+      missingCups: missingCupData,
+      missingFormats: missingFormatData
+    },
     assumptions
   };
 }
