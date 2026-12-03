@@ -89,13 +89,13 @@ describe("European catalogue world builder", () => {
     expect(summary.lowerDivisionCount).toBe(49);
     expect(summary.topFlightClubCount).toBe(737);
     expect(summary.lowerDivisionClubCount).toBe(900);
-    expect(summary.verifiedLeagues).toBe(41);
+    expect(summary.verifiedLeagues).toBe(45);
     expect(summary.multiTierAssociationCount).toBe(52);
     expect(summary.singleTierAssociationCount).toBe(2);
     expect(summary.cupOnlyAssociationCount).toBe(1);
     expect(summary.associationsWithLowerRosters).toBe(16);
     expect(summary.lowerAssociationsNotYetCatalogued).toBe(36);
-    expect(summary.provisionalLeagues).toBe(62);
+    expect(summary.provisionalLeagues).toBe(58);
     expect(summary.multiTierAssociationCount).toBe(52);
     expect(summary.singleTierAssociationCount).toBe(2);
     expect(summary.cupOnlyAssociationCount).toBe(1);
@@ -167,6 +167,21 @@ describe("European catalogue world builder", () => {
       "OFK Mladost Donja Gorica", "OFK Petrovac"
     ].sort());
     expect(() => validateDataPack(pack)).not.toThrow();
+  });
+
+  it("uses official current-season club lists for France, Greece, the Netherlands and Poland", () => {
+    const pack = createCatalogDataPack({
+      associationIds: ["france", "greece", "netherlands", "poland"],
+      includeLowerDivisions: false,
+      legs: 2
+    });
+    for (const associationId of ["france", "greece", "netherlands", "poland"]) {
+      expect(pack.leagues.find((league) => league.associationId === associationId)?.verification).toBe("verified");
+    }
+    expect(pack.leagues.find((league) => league.associationId === "france")?.clubIds).toHaveLength(18);
+    expect(pack.leagues.find((league) => league.associationId === "greece")?.clubIds).toHaveLength(14);
+    expect(pack.leagues.find((league) => league.associationId === "netherlands")?.clubIds).toHaveLength(18);
+    expect(pack.leagues.find((league) => league.associationId === "poland")?.clubIds).toHaveLength(18);
   });
 
   it("uses the complete RFEF 2026/27 Primera Federación Group 1 roster", () => {
