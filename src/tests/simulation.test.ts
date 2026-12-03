@@ -78,8 +78,8 @@ describe("European catalogue world builder", () => {
     expect(summary.formatAuditRows.find((row) => row.associationId === "germany" && row.tier === 2)?.status).toBe("unprofiled");
     expect(summary.formatAuditRows.find((row) => row.associationId === "spain" && row.tier === 2)?.status).toBe("verified");
     expect(summary.researchedCupCount).toBe(20);
-    expect(summary.drawAndDatesCupCount).toBe(14);
-    expect(summary.partialFormatCupCount).toBe(9);
+    expect(summary.drawAndDatesCupCount).toBe(15);
+    expect(summary.partialFormatCupCount).toBe(8);
     expect(summary.confirmedCompetitionCupCount).toBe(11);
     expect(summary.nameOnlyCupCount).toBe(1);
     expect(summary.incompleteCupCount).toBe(55);
@@ -142,6 +142,70 @@ describe("European catalogue world builder", () => {
       "england-fa-cup-2026-27", "england-carabao-cup-2026-27",
       "germany-dfb-pokal-2026-27", "italy-coppa-italia-2026-27"
     ]));
+  });
+
+  it("builds the Bulgarian Cup published first-round draw, round-of-16 draw and winner-path quarter-finals", () => {
+    const pack = createCatalogDataPack({ associationIds: ["bulgaria"], includeLowerDivisions: true, legs: 2 });
+    const cupPack = pack.domesticCompetitions?.find((competition) => competition.id === "bulgaria-cup-2026-27")!;
+    expect(cupPack).toBeDefined();
+    expect(cupPack.entrantClubIds).toHaveLength(32);
+    expect(new Set(cupPack.entrantClubIds).size).toBe(32);
+    expect(cupPack.researchLevel).toBe("draw-and-dates");
+    expect(cupPack.knownEntrantCount).toBe(32);
+    expect(cupPack.cupRules?.fixedPairingsByRound?.[0]).toHaveLength(16);
+    expect(cupPack.cupRules?.fixedPairingsByRound?.[1]).toHaveLength(8);
+    expect(cupPack.cupRules?.fixedWinnerPairingsByRound?.[2]).toEqual([[2, 6], [5, 7], [4, 0], [3, 1]]);
+    expect(cupPack.cupRules?.rounds.map((round) => round.dates?.[0])).toEqual([
+      "2026-10-16", "2026-12-11", "2027-03-03", "2027-04-13", "2027-05-19"
+    ]);
+    expect(() => validateDataPack(pack)).not.toThrow();
+
+    const world = createWorldFromDataPack(pack, 1807);
+    const cupId = cupPack.id;
+    const firstRound = world.fixtures.filter((fixture) => fixture.competitionId === cupId);
+    expect(firstRound).toHaveLength(16);
+    expect(firstRound.map((fixture) => fixture.date)).toEqual([
+      "2026-10-16", "2026-10-16",
+      "2026-10-17", "2026-10-17", "2026-10-17", "2026-10-17",
+      "2026-10-17", "2026-10-17", "2026-10-17",
+      "2026-10-18", "2026-10-18", "2026-10-18", "2026-10-18", "2026-10-18",
+      "2026-10-19", "2026-10-19"
+    ]);
+    const knownRound16Entrants = new Set(cupPack.cupRules!.fixedPairingsByRound![1].flat());
+    for (const fixture of firstRound) {
+      const winner = [fixture.homeClubId, fixture.awayClubId].find((clubId) => knownRound16Entrants.has(clubId));
+      expect(winner).toBeDefined();
+      fixture.status = "played";
+      fixture.homeGoals = winner === fixture.homeClubId ? 1 : 0;
+      fixture.awayGoals = winner === fixture.awayClubId ? 1 : 0;
+    }
+    advanceOneDay(world);
+    const round16 = world.fixtures.filter((fixture) => fixture.competitionId === cupId &&
+      fixture.stage === "Second Round (Round of 16)");
+    expect(round16).toHaveLength(8);
+    expect(round16.map((fixture) => fixture.date)).toEqual([
+      "2026-12-11", "2026-12-12", "2026-12-12", "2026-12-13",
+      "2026-12-13", "2026-12-13", "2026-12-14", "2026-12-15"
+    ]);
+    for (const fixture of round16) {
+      fixture.status = "played";
+      fixture.homeGoals = 1;
+      fixture.awayGoals = 0;
+    }
+    advanceOneDay(world);
+    const quarterFinals = world.fixtures.filter((fixture) => fixture.competitionId === cupId &&
+      fixture.stage === "Third Round (Quarter-finals)");
+    expect(quarterFinals).toHaveLength(4);
+    expect(quarterFinals.map((fixture) => [
+      world.clubs.find((club) => club.id === fixture.homeClubId)?.name,
+      world.clubs.find((club) => club.id === fixture.awayClubId)?.name
+    ])).toEqual([
+      ["PFC Cherno More Varna", "PFC Slavia Sofia"],
+      ["Lokomotiv G. Oryahovitsa", "PFC Levski Sofia"],
+      ["FC CSKA 1948 Sofia", "FC Arda Kardzhali"],
+      ["PFC Spartak Varna", "Dunav Rousse"]
+    ]);
+    expect(quarterFinals.every((fixture) => fixture.date === "2027-03-03")).toBe(true);
   });
 
   it("creates a playable Liechtenstein Cup-only data pack with 18 distinct entrants", () => {
