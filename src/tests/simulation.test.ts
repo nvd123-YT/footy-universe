@@ -75,6 +75,7 @@ describe("European catalogue world builder", () => {
     expect(pack.clubs.every((club) => club.cupOnly && club.leagueId === "")).toBe(true);
     expect(pack.domesticCompetitions).toHaveLength(1);
     expect(pack.domesticCompetitions?.[0].entrantClubIds).toHaveLength(18);
+    expect(new Set(pack.domesticCompetitions?.[0].entrantClubIds).size).toBe(18);
     expect(pack.domesticCompetitions?.[0].cupRules?.winnerQualification?.competition).toBe("uecl");
     expect(() => validateDataPack(pack)).not.toThrow();
 
