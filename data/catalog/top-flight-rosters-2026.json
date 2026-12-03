@@ -1252,7 +1252,7 @@
       "competition": "Erovnuli Liga",
       "expectedTeams": 10,
       "actualTeams": 10,
-      "status": "aggregator-provisional",
+      "status": "official-federation-list",
       "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
       "clubs": [
         {
@@ -1296,7 +1296,7 @@
           "name": "FC Torpedo Kutaisi"
         }
       ],
-      "verificationSourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues"
+      "verificationSourceUrl": "https://www.erovnuliliga.ge/en/tables"
     },
     {
       "associationId": "germany",
@@ -2675,7 +2675,7 @@
       "competition": "Primeira Liga",
       "expectedTeams": 18,
       "actualTeams": 18,
-      "status": "aggregator-provisional",
+      "status": "official-federation-list",
       "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
       "clubs": [
         {
@@ -2751,7 +2751,7 @@
           "name": "Vitória Guimarães"
         }
       ],
-      "verificationSourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues"
+      "verificationSourceUrl": "https://www.ligaportugal.pt/competicao/618/liga-portugal-betclic/20262027"
     },
     {
       "associationId": "republic-of-ireland",
