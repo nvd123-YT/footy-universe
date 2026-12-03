@@ -297,3 +297,10 @@ button{cursor:pointer}
 .uefa-base-panel .league-table{min-width:670px}
 .uefa-base-panel .source-note{margin-bottom:0}
 @media(max-width:600px){.uefa-panel-foot{flex-direction:column;gap:5px}.uefa-access-notice{align-items:flex-start}}
+
+.builder-cup-coverage{display:grid;gap:8px;margin:14px 0;padding:13px;border:1px solid #344a5d;background:#111f2c;border-radius:7px}
+.builder-cup-coverage>strong{font:700 11px Manrope,sans-serif;color:#dce8e8}
+.builder-cup-coverage>span{font-size:9px;line-height:1.55;color:#9aabb8}
+.builder-cup-coverage>small{font-size:8px;line-height:1.5;color:#778c9e}
+.builder-cup-country-list{display:flex;flex-wrap:wrap;gap:5px}
+.builder-cup-country-list span{padding:4px 7px;border:1px solid #4d493a;border-radius:4px;background:#242115;color:#d7c28b;font-size:8px}
