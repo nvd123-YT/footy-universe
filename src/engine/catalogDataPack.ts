@@ -80,6 +80,10 @@ export interface CatalogBuildSummary {
   cupOnlyClubCount: number;
   nationalCupCount: number;
   researchedCupCount: number;
+  drawAndDatesCupCount: number;
+  partialFormatCupCount: number;
+  confirmedCompetitionCupCount: number;
+  nameOnlyCupCount: number;
   incompleteCupCount: number;
   provisionalCupCount: number;
   provisionalCupAssociationIds: string[];
@@ -177,6 +181,10 @@ export function summarizeCatalogSelection(options: CatalogBuildOptions): Catalog
       : 0,
     nationalCupCount: options.associationIds.length,
     researchedCupCount: options.associationIds.filter((id) => NATIONAL_CUP_BY_ASSOCIATION[id]?.level === "complete-format").length,
+    drawAndDatesCupCount: options.associationIds.filter((id) => NATIONAL_CUP_BY_ASSOCIATION[id]?.level === "draw-and-dates").length,
+    partialFormatCupCount: options.associationIds.filter((id) => NATIONAL_CUP_BY_ASSOCIATION[id]?.level === "format-partial").length,
+    confirmedCompetitionCupCount: options.associationIds.filter((id) => NATIONAL_CUP_BY_ASSOCIATION[id]?.level === "competition-confirmed").length,
+    nameOnlyCupCount: options.associationIds.filter((id) => NATIONAL_CUP_BY_ASSOCIATION[id]?.level === "name-only").length,
     incompleteCupCount: options.associationIds.filter((id) => (NATIONAL_CUP_BY_ASSOCIATION[id]?.missingData.length ?? 1) > 0).length,
     provisionalCupCount: options.associationIds.filter((id) => NATIONAL_CUP_BY_ASSOCIATION[id]?.level !== "complete-format").length,
     provisionalCupAssociationIds: options.associationIds.filter((id) => NATIONAL_CUP_BY_ASSOCIATION[id]?.level !== "complete-format"),
@@ -943,7 +951,7 @@ export function createCatalogDataPack(options: CatalogBuildOptions): WorldDataPa
   const assumptions = [
     `${leagues.filter((league) => !league.splitGroups).length} unprofiled divisions use the selected ${options.legs}-meeting round-robin baseline; ${leagues.filter((league) => league.splitGroups).length} top flights use a researched country-specific phase profile where one is available.`,
     "Every generated league roster remains provisional. Where a country-specific format profile exists, its sourced split, per-group points policy and home allocation are applied; only profiles explicitly marked verified are presented as verified format rules. Lower-division formats and national promotion/relegation remain unverified.",
-    "Calendar-year divisions use a provisional 1 March 2026 to 30 November 2026 season window; split-season divisions use 1 August 2026 to 31 May 2027.",
+    "Divisions with a sourced country profile use its published season dates. Only unprofiled calendar-year divisions use the provisional 1 March 2026 to 30 November 2026 baseline, and only unprofiled split-season divisions use the provisional 1 August 2026 to 31 May 2027 baseline.",
     "Lower divisions inherit their association's top-flight calendar and season label where the lower-division catalogue does not specify one.",
     "Every one of the 55 UEFA associations has its real national cup identity represented. Where a fully sourced participant list and playable draw are not yet imported, the cup is represented as a named competition record with zero fabricated entrants rather than a synthetic bracket.",
     "National cup entrant eligibility, lower-tier qualifiers, regional sections and competition schedules are only playable where sourced and imported. Cup names and format research levels are not equivalent to a complete entrant database.",
