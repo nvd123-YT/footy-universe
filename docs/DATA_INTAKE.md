@@ -149,7 +149,7 @@ The builder offers one-, two-, three- or four-meeting round-robin schedules. Cal
 - autumn-to-spring window: 1 August 2026 to 31 May 2027;
 - generated fixture ordering is a simple round robin, with no country-specific split, custom play-off, or asymmetric calendar;
 - automatic promotion/relegation is not activated in this initial draft;
-- all generated league definitions are marked `provisional`.
+- league roster confidence follows the roster catalogue's evidence status: official federation/league or official club-directory lists are marked `verified`, while aggregator-derived and secondary-only lists remain `provisional`. League-format confidence is shown separately; a verified roster does not certify its fixture pattern, split rules, season dates or promotion/relegation.
 
 The world can be created directly from the builder, or the data pack can be exported and later imported through the existing data import control. The pack carries an `assumptions` list and an incomplete-coverage manifest so the caveats survive export and are stored with the created world.
 
