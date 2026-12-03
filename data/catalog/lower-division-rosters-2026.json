@@ -307,8 +307,8 @@
       "season": "2026/27",
       "expectedTeams": 24,
       "actualTeams": 24,
-      "status": "aggregator-provisional",
-      "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
+      "status": "official-league-table",
+      "sourceUrl": "https://www.efl.com/competitions/efl-championship",
       "clubs": [
         {
           "id": "england-birmingham-city",
@@ -406,7 +406,8 @@
           "id": "england-wrexham",
           "name": "Wrexham"
         }
-      ]
+      ],
+      "verificationSourceUrl": "https://www.efl.com/competitions/efl-championship"
     },
     {
       "associationId": "england",
@@ -415,8 +416,8 @@
       "season": "2026/27",
       "expectedTeams": 24,
       "actualTeams": 24,
-      "status": "aggregator-provisional",
-      "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
+      "status": "official-league-table",
+      "sourceUrl": "https://www.efl.com/news/2026/november/15/sky-bet-league-one-results--table---stats/",
       "clubs": [
         {
           "id": "england-afc-wimbledon",
@@ -514,7 +515,8 @@
           "id": "england-wycombe-wanderers",
           "name": "Wycombe Wanderers"
         }
-      ]
+      ],
+      "verificationSourceUrl": "https://www.efl.com/news/2026/november/15/sky-bet-league-one-results--table---stats/"
     },
     {
       "associationId": "england",
@@ -523,8 +525,8 @@
       "season": "2026/27",
       "expectedTeams": 24,
       "actualTeams": 24,
-      "status": "aggregator-provisional",
-      "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
+      "status": "official-league-table",
+      "sourceUrl": "https://www.efl.com/news/2026/september/12/sky-bet-league-two--barnet-hit-top-spot/",
       "clubs": [
         {
           "id": "england-accrington-stanley-fc",
@@ -622,7 +624,8 @@
           "id": "england-york-city",
           "name": "York City"
         }
-      ]
+      ],
+      "verificationSourceUrl": "https://www.efl.com/news/2026/september/12/sky-bet-league-two--barnet-hit-top-spot/"
     },
     {
       "associationId": "england",
@@ -4378,6 +4381,21 @@
     {
       "title": "Lega B — Serie BKT 2026/27 official standings",
       "url": "https://www.legab.it/seriebkt/classifica",
+      "accessed": "2026-12-03"
+    },
+    {
+      "title": "EFL — 2026/27 Championship table",
+      "url": "https://www.efl.com/competitions/efl-championship",
+      "accessed": "2026-12-03"
+    },
+    {
+      "title": "EFL — 2026/27 League One table",
+      "url": "https://www.efl.com/news/2026/november/15/sky-bet-league-one-results--table---stats/",
+      "accessed": "2026-12-03"
+    },
+    {
+      "title": "EFL — 2026/27 League Two table",
+      "url": "https://www.efl.com/news/2026/september/12/sky-bet-league-two--barnet-hit-top-spot/",
       "accessed": "2026-12-03"
     }
   ],
