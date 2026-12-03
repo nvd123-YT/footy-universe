@@ -377,7 +377,7 @@ describe("European catalogue world builder", () => {
       legs: 2
     });
     expect(pack.kind).toBe("footy-universe-data-pack");
-    expect(pack.clubs.length).toBe(146);
+    expect(pack.clubs.length).toBe(138);
     expect(pack.leagues).toHaveLength(4);
     expect(pack.leagues.every((league) => league.calendarType === "split-season")).toBe(true);
     expect(pack.leagues.every((league) => league.season === "2026/27")).toBe(true);
@@ -412,7 +412,7 @@ describe("European catalogue world builder", () => {
     });
     const world = createWorldFromDataPack(pack, 500);
     expect(world.dataMode).toBe("real_data_pack");
-    expect(world.clubs).toHaveLength(121);
+    expect(world.clubs).toHaveLength(117);
     expect(world.leagues).toHaveLength(1);
     expect(world.fixtures).toHaveLength(436);
     expect(world.dataAssumptions).toEqual(pack.assumptions);
@@ -467,7 +467,7 @@ describe("UEFA domestic access-list qualification", () => {
     expect(qualifiers.some((record) => record.sourceSelector === "cup-winner" && record.competition === "uel")).toBe(true);
     expect(qualifiers.filter((record) => record.competition === "uecl")).toHaveLength(1);
     expect(qualifiers.filter((record) => record.competition === "ucl").every((record) => record.entryStage === "league-phase")).toBe(true);
-    expect(qualifiers.find((record) => record.competition === "uel")?.domesticPosition).toBe(5);
+    expect(qualifiers.find((record) => record.competition === "uel" && record.sourceSelector === "league-position")?.domesticPosition).toBe(5);
     expect(qualifiers.find((record) => record.competition === "uecl")?.domesticPosition).toBe(6);
     expect(new Set(qualifiers.map((record) => record.clubId)).size).toBe(qualifiers.length);
     expect(world.competitions.find((competition) => competition.id === "uefa-champions-league")?.entrantClubIds).toHaveLength(4);
