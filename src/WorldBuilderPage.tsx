@@ -100,7 +100,7 @@ export default function WorldBuilderPage({ onCreateWorld }: WorldBuilderPageProp
       <div className="builder-option-row">
         <label className="database-check builder-toggle">
           <input type="checkbox" checked={includeLower} onChange={(event) => { setIncludeLower(event.target.checked); setAcceptedAssumptions(false); }} />
-          Include all 46 currently catalogued lower divisions (856 clubs)
+          Include all 49 currently catalogued lower divisions (900 clubs)
         </label>
         <label className="builder-leg-setting">
           <span>Meetings per opponent</span>
@@ -181,7 +181,7 @@ export default function WorldBuilderPage({ onCreateWorld }: WorldBuilderPageProp
       </div>}
       <div className="builder-warning">
         <strong>This is a playable draft, not a verified replica of every league.</strong>
-        <span>Club identities come from the available catalogues. Nine associations have structured cup data in this build, covering ten competitions because England has both the FA Cup and EFL Cup. The other 46 national cups remain research-only with no fabricated entrants or fixtures. The lower-tier catalogue covers 15 associations; 37 multi-tier systems still need lower-tier rosters. Gibraltar and San Marino are single-tier; Liechtenstein is cup-only. League formats, dates, promotion/relegation and upstream cup qualifying rounds still need research.</span>
+        <span>Club identities come from the available catalogues. Nine associations have structured cup data in this build, covering ten competitions because England has both the FA Cup and EFL Cup. The other 46 national cups remain research-only with no fabricated entrants or fixtures. The lower-tier catalogue covers 16 associations; 36 multi-tier systems still need lower-tier rosters. Gibraltar and San Marino are single-tier; Liechtenstein is cup-only. League formats, dates, promotion/relegation and upstream cup qualifying rounds still need research.</span>
       </div>
       <label className="builder-accept">
         <input type="checkbox" checked={acceptedAssumptions} onChange={(event) => setAcceptedAssumptions(event.target.checked)} />
