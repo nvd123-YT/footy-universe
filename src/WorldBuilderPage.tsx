@@ -14,7 +14,7 @@ const allAssociationIds = availableAssociations.map((association) => association
 export default function WorldBuilderPage({ onCreateWorld }: WorldBuilderPageProps) {
   const [selectedIds, setSelectedIds] = useState<string[]>(allAssociationIds);
   const [includeLower, setIncludeLower] = useState(true);
-  const [legs, setLegs] = useState<1 | 2 | 3>(2);
+  const [legs, setLegs] = useState<1 | 2 | 3 | 4>(2);
   const [search, setSearch] = useState("");
   const [acceptedAssumptions, setAcceptedAssumptions] = useState(false);
 
@@ -100,14 +100,15 @@ export default function WorldBuilderPage({ onCreateWorld }: WorldBuilderPageProp
       <div className="builder-option-row">
         <label className="database-check builder-toggle">
           <input type="checkbox" checked={includeLower} onChange={(event) => { setIncludeLower(event.target.checked); setAcceptedAssumptions(false); }} />
-          Include all 45 currently catalogued lower divisions (838 clubs)
+          Include all 46 currently catalogued lower divisions (856 clubs)
         </label>
         <label className="builder-leg-setting">
           <span>Meetings per opponent</span>
-          <select value={legs} onChange={(event) => { setLegs(Number(event.target.value) as 1 | 2 | 3); setAcceptedAssumptions(false); }}>
+          <select value={legs} onChange={(event) => { setLegs(Number(event.target.value) as 1 | 2 | 3 | 4); setAcceptedAssumptions(false); }}>
             <option value={1}>1 meeting</option>
             <option value={2}>2 meetings (home and away)</option>
             <option value={3}>3 meetings</option>
+            <option value={4}>4 meetings</option>
           </select>
         </label>
       </div>
@@ -180,7 +181,7 @@ export default function WorldBuilderPage({ onCreateWorld }: WorldBuilderPageProp
       </div>}
       <div className="builder-warning">
         <strong>This is a playable draft, not a verified replica of every league.</strong>
-        <span>Club identities come from the available catalogues. Five associations have structured cup data in this build (Liechtenstein, England, Germany, Italy and Spain), covering six competitions because England has both the FA Cup and EFL Cup. The other 50 national cups are research-only with zero fabricated entrants or fixtures. League formats and dates are still provisional where no sourced country profile exists. Lower-tier entrants, promotion/relegation and national cup qualifying rounds still need research.</span>
+        <span>Club identities come from the available catalogues. Eight associations have structured cup data in this build, covering nine competitions because England has both the FA Cup and EFL Cup. The other 47 national cups remain research-only with no fabricated entrants or fixtures. League formats and dates are still provisional where no sourced country profile exists. Lower-tier entrants, promotion/relegation and upstream cup qualifying rounds still need research.</span>
       </div>
       <label className="builder-accept">
         <input type="checkbox" checked={acceptedAssumptions} onChange={(event) => setAcceptedAssumptions(event.target.checked)} />
