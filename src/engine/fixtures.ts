@@ -140,7 +140,7 @@ export function generateSeededKnockoutRound(
 
 export function generateKnockoutRound(
   clubIds: string[], competitionId: string, round: number,
-  date: string, seed: number, twoLegged = false, season?: string
+  date: string, seed: number, twoLegged = false, season?: string, stageName?: string, dates?: string[]
 ): Fixture[] {
   if (clubIds.length < 2 || clubIds.length % 2 !== 0) throw new Error("Knockout draws require an even number of clubs.");
   const shuffled = new SeededRandom(seed).shuffle(clubIds);
@@ -149,13 +149,14 @@ export function generateKnockoutRound(
     const a = shuffled[index]; const b = shuffled[index + 1];
     const seasonSuffix = season ? `-season-${season.toLocaleLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}` : "";
     const tieId = `${competitionId}${seasonSuffix}-r${round}-tie${index / 2 + 1}`;
+    const matchDate = dates?.length ? dates[index / 2 % dates.length] : date;
     fixtures.push({
-      id: `${tieId}-leg1`, date, season, competitionId, stage: `Round ${round}`, round,
+      id: `${tieId}-leg1`, date: matchDate, season, competitionId, stage: stageName ?? `Round ${round}`, round,
       homeClubId: a, awayClubId: b, status: "scheduled", homeGoals: null, awayGoals: null,
       matchSeed: seed + index, leg: 1, tieId
     });
     if (twoLegged) fixtures.push({
-      id: `${tieId}-leg2`, date: addDays(date, 7), season, competitionId, stage: `Round ${round}`, round,
+      id: `${tieId}-leg2`, date: addDays(matchDate, 7), season, competitionId, stage: stageName ?? `Round ${round}`, round,
       homeClubId: b, awayClubId: a, status: "scheduled", homeGoals: null, awayGoals: null,
       matchSeed: seed + index + 1, leg: 2, tieId
     });
