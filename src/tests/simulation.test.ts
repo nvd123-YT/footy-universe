@@ -1239,6 +1239,33 @@ describe("Footy Universe core", () => {
     expect([...pairCounts.values()].every((count) => count === 3)).toBe(true);
   });
 
+  it("uses Croatia's four-leg profile and supports a four-meeting generic World Builder baseline", () => {
+    const croatiaPack = createCatalogDataPack({
+      associationIds: ["croatia"], includeLowerDivisions: false, legs: 2
+    });
+    const croatiaLeague = croatiaPack.leagues.find((league) =>
+      league.associationId === "croatia" && league.tier === 1
+    )!;
+    expect(croatiaLeague.clubIds).toHaveLength(10);
+    expect(croatiaLeague.legs).toBe(4);
+    const croatiaWorld = createWorldFromDataPack(croatiaPack, 1809);
+    const croatiaFixtures = croatiaWorld.fixtures.filter((fixture) => fixture.competitionId === croatiaLeague.id);
+    expect(croatiaFixtures).toHaveLength(180);
+    expect(new Set(croatiaFixtures.map((fixture) => fixture.leg))).toEqual(new Set([1, 2, 3, 4]));
+
+    const genericPack = createCatalogDataPack({
+      associationIds: ["montenegro"], includeLowerDivisions: false, legs: 4
+    });
+    const genericLeague = genericPack.leagues.find((league) =>
+      league.associationId === "montenegro" && league.tier === 1
+    )!;
+    expect(genericLeague.legs).toBe(4);
+    const genericWorld = createWorldFromDataPack(genericPack, 1810);
+    const genericFixtures = genericWorld.fixtures.filter((fixture) => fixture.competitionId === genericLeague.id);
+    expect(genericFixtures).toHaveLength((genericLeague.clubIds.length * (genericLeague.clubIds.length - 1) / 2) * 4);
+    expect(new Set(genericFixtures.map((fixture) => fixture.leg))).toEqual(new Set([1, 2, 3, 4]));
+  });
+
   it("generates four complete meetings per opponent for a quadruple round robin", () => {
     const ids = ["dinamo", "hajduk", "gorica", "istra", "lokomotiva", "osijek", "rijeka", "rudes", "slaven", "varazdin"];
     const fixtures = generateRoundRobinFixtures(ids, "hnl", "2026-07-31", 4, 812, "2026/27");
