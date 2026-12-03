@@ -304,6 +304,7 @@ describe("European catalogue world builder", () => {
     expect(cupPack.entrantClubIds).toHaveLength(116);
     expect(new Set(cupPack.entrantClubIds).size).toBe(116);
     expect(cupPack.cupRules?.fixedPairingsByRound?.[0]).toHaveLength(56);
+    expect(cupPack.cupRules?.fixedPairingsByRound?.[1]).toHaveLength(28);
     const entries = cupPack.cupRules!.entryRoundByClub;
     expect(Object.values(entries).filter((round) => round === 0)).toHaveLength(112);
     expect(Object.values(entries).filter((round) => round === 2)).toHaveLength(4);
@@ -311,19 +312,61 @@ describe("European catalogue world builder", () => {
     expect(cupPack.researchLevel).toBe("complete-format");
     expect(() => validateDataPack(pack)).not.toThrow();
 
+    const expectedSecondRound: Array<[string, string]> = [
+      ["Reus FC Reddis", "Racing Santander"],
+      ["Antequera CF", "Levante UD"],
+      ["SD Huesca", "Girona FC"],
+      ["SD Ponferradina", "FC Andorra"],
+      ["Albacete Balompié", "UD Las Palmas"],
+      ["RS Gimnástica Torrelavega", "Deportivo Alavés"],
+      ["CE Europa", "Rayo Vallecano"],
+      ["FC Cartagena", "Elche CF"],
+      ["CD Extremadura", "Real Betis"],
+      ["CD Numancia", "Athletic Club"],
+      ["AD Ceuta FC", "Cádiz CF"],
+      ["Club Portugalete", "Deportivo de La Coruña"],
+      ["UE Sant Andreu", "SD Eibar"],
+      ["Cultural y Deportiva Leonesa", "CD Castellón"],
+      ["Zamora CF", "Real Valladolid"],
+      ["CD Mirandés", "CD Leganés"],
+      ["UD Almería", "Granada CF"],
+      ["CD Eldense", "CD Tenerife"],
+      ["CE Sabadell", "Real Sporting de Gijón"],
+      ["CF Rayo Majadahonda", "RCD Mallorca"],
+      ["Sestao River Club", "Villarreal CF"],
+      ["Arosa SC", "RC Celta"],
+      ["CD Atlético Paso", "Sevilla FC"],
+      ["Real Ávila CF", "Getafe CF"],
+      ["SD Amorebieta", "CA Osasuna"],
+      ["Real Zaragoza", "Burgos CF"],
+      ["CD Coria", "Málaga CF"],
+      ["Real Jaén CF", "Valencia CF"]
+    ];
+    const expectedSecondRoundDates = [
+      ...Array(10).fill("2026-12-01"),
+      ...Array(12).fill("2026-12-02"),
+      ...Array(6).fill("2026-12-03")
+    ];
+
     const world = createWorldFromDataPack(pack, 1601);
     const firstRound = world.fixtures.filter((fixture) => fixture.competitionId === cupPack.id);
     expect(firstRound).toHaveLength(56);
     expect(new Set(firstRound.flatMap((fixture) => [fixture.homeClubId, fixture.awayClubId])).size).toBe(112);
     expect(firstRound.every((fixture) => ["2026-10-27", "2026-10-28", "2026-10-29"].includes(fixture.date))).toBe(true);
+    const officialSecondRoundIds = new Set(cupPack.cupRules!.fixedPairingsByRound![1].flat());
+    const nameById = new Map(world.clubs.map((club) => [club.id, club.name]));
     for (const fixture of firstRound) {
+      const publishedWinner = [fixture.homeClubId, fixture.awayClubId].find((clubId) => officialSecondRoundIds.has(clubId));
+      expect(publishedWinner).toBeDefined();
       fixture.status = "played";
-      fixture.homeGoals = 1;
-      fixture.awayGoals = 0;
+      fixture.homeGoals = publishedWinner === fixture.homeClubId ? 1 : 0;
+      fixture.awayGoals = publishedWinner === fixture.awayClubId ? 1 : 0;
     }
     advanceOneDay(world);
     const secondRound = world.fixtures.filter((fixture) => fixture.competitionId === cupPack.id && fixture.stage === "Segunda eliminatoria");
     expect(secondRound).toHaveLength(28);
+    expect(secondRound.map((fixture) => [nameById.get(fixture.homeClubId), nameById.get(fixture.awayClubId)])).toEqual(expectedSecondRound);
+    expect(secondRound.map((fixture) => fixture.date)).toEqual(expectedSecondRoundDates);
     for (const fixture of secondRound) {
       fixture.status = "played";
       fixture.homeGoals = 1;
@@ -336,6 +379,23 @@ describe("European catalogue world builder", () => {
     for (const name of ["FC Barcelona", "Real Sociedad", "Real Madrid", "Atlético de Madrid"]) {
       expect([...entrantsAtRoundOf32].map((id) => world.clubs.find((club) => club.id === id)?.name)).toContain(name);
     }
+
+    const alternateWorld = createWorldFromDataPack(pack, 1602);
+    const alternateFirstRound = alternateWorld.fixtures.filter((fixture) => fixture.competitionId === cupPack.id);
+    for (const fixture of alternateFirstRound) {
+      const alternateWinner = [fixture.homeClubId, fixture.awayClubId].find((clubId) => !officialSecondRoundIds.has(clubId))!;
+      fixture.status = "played";
+      fixture.homeGoals = alternateWinner === fixture.homeClubId ? 1 : 0;
+      fixture.awayGoals = alternateWinner === fixture.awayClubId ? 1 : 0;
+    }
+    advanceOneDay(alternateWorld);
+    const alternateSecondRound = alternateWorld.fixtures.filter((fixture) =>
+      fixture.competitionId === cupPack.id && fixture.stage === "Segunda eliminatoria"
+    );
+    expect(alternateSecondRound).toHaveLength(28);
+    const alternateEntrants = new Set(alternateSecondRound.flatMap((fixture) => [fixture.homeClubId, fixture.awayClubId]));
+    expect(alternateEntrants.size).toBe(56);
+    expect([...alternateEntrants].every((clubId) => !officialSecondRoundIds.has(clubId))).toBe(true);
   });
 
   it("adds the full 64-club 2026/27 DFB-Pokal field with the actual first-round draw", () => {
