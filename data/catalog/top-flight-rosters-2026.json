@@ -3315,7 +3315,7 @@
       "competition": "La Liga",
       "expectedTeams": 20,
       "actualTeams": 20,
-      "status": "aggregator-provisional",
+      "status": "official-federation-list",
       "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
       "clubs": [
         {
@@ -3399,7 +3399,7 @@
           "name": "Villarreal"
         }
       ],
-      "verificationSourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues"
+      "verificationSourceUrl": "https://www.laliga.com/en-US/laliga-easports/clubs"
     },
     {
       "associationId": "sweden",
