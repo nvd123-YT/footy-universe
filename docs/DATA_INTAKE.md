@@ -200,7 +200,9 @@ Sources:
 
 The catalogue now contains 54 top flights/737 club identities and 45 selected lower divisions/838 club identities (99 divisions, 1,575 clubs total). The added lower-division datasets include both Primera Federación groups, all nine Italian Serie D groups, and all five Spanish Segunda Federación 2026/27 groups.
 
-The World Builder checks each division against 19 country format profiles by association and expected team count. Across the full catalogue, 22 divisions match a verified profile, five match a provisional profile, and 72 have no matching profile and use the user-selected generic round-robin baseline. This is a format-profile audit, not a claim that all 99 divisions have accurate fixture lists. The exact names and countries are in `docs/MISSING_DATA_AUDIT.md`; the live World Builder exposes the same list and source links.
+The World Builder checks each division against 24 tier-aware league-format profiles by association, expected team count and (where required) tier. Across the full catalogue, 27 divisions match a verified profile, five match a provisional profile, and 67 have no matching profile and use the user-selected generic round-robin baseline. This is a format-profile audit, not a claim that all 99 divisions have accurate fixture lists. The exact names and countries are in `docs/MISSING_DATA_AUDIT.md`; the live World Builder exposes the same list and source links.
+
+New verified 2026/27 profiles now cover the English Premier League, German Bundesliga, Italian Serie A, Spanish La Liga and Spanish Segunda División. The league engine still generates its own round-robin pairings rather than loading each official matchday list; the Spanish second division's promotion play-off and lower-level routes are not yet simulated.
 
 For Spain's five Segunda Federación groups, the RFEF has published group calendars and a 34-round competition structure. Club names are drawn from a secondary post-August group list cross-referenced to the official RFEF PDFs. The simulator currently uses the verified membership/season structure but generates its own round-robin pairings rather than importing every RFEF fixture exactly.
 
