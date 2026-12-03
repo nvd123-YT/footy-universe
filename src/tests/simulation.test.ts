@@ -50,7 +50,7 @@ function makeClub(id: string, rating: number, nation = "england"): Club {
 describe("European catalogue world builder", () => {
   it("keeps official roster verification separate from competition-format confidence", () => {
     const pack = createCatalogDataPack({
-      associationIds: ["england", "gibraltar", "san-marino", "italy", "armenia"],
+      associationIds: ["england", "gibraltar", "san-marino", "italy", "armenia", "faroe-islands", "iceland"],
       includeLowerDivisions: true,
       legs: 2
     });
@@ -133,12 +133,17 @@ describe("European catalogue world builder", () => {
       includeLowerDivisions: false,
       legs: 2
     });
-    const namesFor = (associationId: string) => pack.clubs
+    const leagueClubs = pack.clubs.filter((club) => club.leagueId !== "");
+    const namesFor = (associationId: string) => leagueClubs
       .filter((club) => club.nation === associationId)
       .map((club) => club.name)
       .sort();
-    expect(pack.clubs).toHaveLength(42);
-    expect(new Set(pack.clubs.map((club) => club.id)).size).toBe(42);
+    expect(leagueClubs).toHaveLength(42);
+    expect(new Set(leagueClubs.map((club) => club.id)).size).toBe(42);
+    const macedoniaCup = pack.domesticCompetitions.find((competition) => competition.id === "north-macedonia-cup-2026-27");
+    expect(macedoniaCup?.entrantClubIds).toHaveLength(31);
+    expect(macedoniaCup?.entrantClubIds.every((id) => pack.clubs.some((club) => club.id === id))).toBe(true);
+    expect(new Set(pack.clubs.map((club) => club.id)).size).toBe(pack.clubs.length);
     expect(namesFor("north-macedonia")).toEqual([
       "FC Aresimi 1973", "FC Bregalnica 2008", "FC Shkendija",
       "FC Shkendija Arachinovo 77", "FC Sileks", "FC Skopje",
@@ -273,7 +278,7 @@ describe("European catalogue world builder", () => {
     expect(albania.cupRules).toBeUndefined();
     const finland = cups.find((cup) => cup.associationId === "finland")!;
     expect(finland.name).toBe("Suomen Cup");
-    expect(finland.researchLevel).toBe("name-only");
+    expect(finland.researchLevel).toBe("draw-and-dates");
     expect(finland.entrantClubIds).toHaveLength(0);
     const carabao = cups.find((cup) => cup.id === "england-carabao-cup-2026-27")!;
     expect(carabao.knownEntrantCount).toBe(92);
@@ -293,7 +298,7 @@ describe("European catalogue world builder", () => {
       legs: 2
     });
     expect(() => validateDataPack(pack)).not.toThrow();
-    expect(pack.leagues).toHaveLength(100);
+    expect(pack.leagues).toHaveLength(103);
     expect(pack.clubs.length).toBeGreaterThanOrEqual(1485);
     expect(new Set(pack.clubs.map((club) => club.id)).size).toBe(pack.clubs.length);
     expect(pack.domesticCompetitions?.map((cup) => cup.id)).toEqual(expect.arrayContaining([
