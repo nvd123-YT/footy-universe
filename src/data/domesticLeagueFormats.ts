@@ -93,6 +93,17 @@ export const DOMESTIC_LEAGUE_FORMATS: DomesticLeagueFormatProfile[] = [
     notes: ["HNS 2026/27 regulations list ten participating clubs and require a four-cycle league format (9 + 9 + 9 + 9 = 36 rounds)", "The official season begins on 31 July 2026 and ends on 23 May 2027", "The ten participating clubs in the federation regulations match the catalogue identities; the fixture engine now supports four meetings per opponent"]
   },
   {
+    associationId: "serbia", expectedTeams: 16, tier: 2, regularLegs: 2,
+    splitGroupSizes: [6, 10], splitGroupNames: ["Promotion play-off", "Relegation play-out"],
+    splitGroupLegs: [1, 1], splitPointsPolicy: "carry", splitGoalDifferencePolicy: "carry",
+    formatVerification: "provisional", formatSource: "https://fss.rs/wp-content/uploads/2019/07/Odluka-o-planu-reorganizacije-sistema-takmicenja-FSS.pdf",
+    notes: [
+      "The FSS restructuring decision states that the 16-club Prva Liga plays a 30-round double round robin before splitting into a six-club promotion play-off and ten-club relegation play-out; each group then plays one single round robin.",
+      "The top two play-off clubs are promoted to the SuperLiga; the bottom six play-out clubs are relegated to the Srpske lige.",
+      "The split and match counts are sourced from the FSS decision. Full points-carry and phase tie-break wording still needs confirmation from the current-season competition regulations, so the format profile remains provisional."
+    ]
+  },
+  {
     associationId: "serbia", expectedTeams: 14, tier: 1, regularLegs: 2,
     splitGroupSizes: [6, 8], splitGroupNames: ["Championship play-off", "Relegation play-out"],
     splitGroupLegs: [1, 1], splitPointsPolicy: "carry", splitGoalDifferencePolicy: "carry",
