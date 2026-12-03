@@ -3434,6 +3434,431 @@
       ]
     },
     {
+      "associationId": "spain",
+      "name": "Segunda Federación Group 1",
+      "tier": 4,
+      "season": "2026/27",
+      "expectedTeams": 18,
+      "actualTeams": 18,
+      "status": "official-calendar-secondary-roster",
+      "sourceUrl": "https://minutonoventa.com/segunda-federacion-2026-27-grupos-equipos-calendarios/",
+      "verificationSourceUrl": "https://rfef.es/sites/default/files/segunda_federacion_grupo_i.pdf",
+      "clubs": [
+        {
+          "id": "spain-deportivo-alaves-b",
+          "name": "Deportivo Alavés \"B\""
+        },
+        {
+          "id": "spain-coruxo-fc",
+          "name": "Coruxo FC"
+        },
+        {
+          "id": "spain-atletico-astorga-fc",
+          "name": "Atlético Astorga FC"
+        },
+        {
+          "id": "spain-club-portugalete",
+          "name": "Club Portugalete"
+        },
+        {
+          "id": "spain-sd-compostela",
+          "name": "SD Compostela"
+        },
+        {
+          "id": "spain-club-marino-de-luanco",
+          "name": "Club Marino de Luanco"
+        },
+        {
+          "id": "spain-sd-gernika-club",
+          "name": "SD Gernika Club"
+        },
+        {
+          "id": "spain-bergantinos-fc",
+          "name": "Bergantiños FC"
+        },
+        {
+          "id": "spain-ourense-cf",
+          "name": "Ourense CF"
+        },
+        {
+          "id": "spain-cd-basconia",
+          "name": "CD Basconia"
+        },
+        {
+          "id": "spain-real-oviedo-vetusta",
+          "name": "Real Oviedo Vetusta"
+        },
+        {
+          "id": "spain-sd-eibar-b",
+          "name": "SD Eibar \"B\""
+        },
+        {
+          "id": "spain-rs-gimnastica-de-torrelavega",
+          "name": "RS Gimnástica de Torrelavega"
+        },
+        {
+          "id": "spain-ud-llanera",
+          "name": "UD Llanera"
+        },
+        {
+          "id": "spain-rayo-cantabria",
+          "name": "Rayo Cantabria"
+        },
+        {
+          "id": "spain-sestao-river-club",
+          "name": "Sestao River Club"
+        },
+        {
+          "id": "spain-sd-amorebieta",
+          "name": "SD Amorebieta"
+        },
+        {
+          "id": "spain-arosa-sc",
+          "name": "Arosa SC"
+        }
+      ]
+    },
+    {
+      "associationId": "spain",
+      "name": "Segunda Federación Group 2",
+      "tier": 4,
+      "season": "2026/27",
+      "expectedTeams": 18,
+      "actualTeams": 18,
+      "status": "official-calendar-secondary-roster",
+      "sourceUrl": "https://minutonoventa.com/segunda-federacion-2026-27-grupos-equipos-calendarios/",
+      "verificationSourceUrl": "https://rfef.es/sites/default/files/segunda_federacion_grupo_ii.pdf",
+      "clubs": [
+        {
+          "id": "spain-cd-arnedo",
+          "name": "CD Arnedo"
+        },
+        {
+          "id": "spain-ce-manresa",
+          "name": "CE Manresa"
+        },
+        {
+          "id": "spain-fc-barcelona-atletic",
+          "name": "FC Barcelona Atlètic"
+        },
+        {
+          "id": "spain-naxara-cd",
+          "name": "Náxara CD"
+        },
+        {
+          "id": "spain-ue-olot",
+          "name": "UE Olot"
+        },
+        {
+          "id": "spain-cd-ebro",
+          "name": "CD Ebro"
+        },
+        {
+          "id": "spain-pena-sport-fc",
+          "name": "Peña Sport FC"
+        },
+        {
+          "id": "spain-utebo-fc",
+          "name": "Utebo FC"
+        },
+        {
+          "id": "spain-reus-fc-reddis",
+          "name": "Reus FC Reddis"
+        },
+        {
+          "id": "spain-club-atletico-osasuna-b",
+          "name": "Club Atlético Osasuna \"B\""
+        },
+        {
+          "id": "spain-sd-logrones",
+          "name": "SD Logroñés"
+        },
+        {
+          "id": "spain-rcd-espanyol-de-barcelona-b",
+          "name": "RCD Espanyol de Barcelona \"B\""
+        },
+        {
+          "id": "spain-cf-calamocha",
+          "name": "CF Calamocha"
+        },
+        {
+          "id": "spain-terrassa-fc",
+          "name": "Terrassa FC"
+        },
+        {
+          "id": "spain-cd-tudelano",
+          "name": "CD Tudelano"
+        },
+        {
+          "id": "spain-ud-logrones-b",
+          "name": "UD Logroñés \"B\""
+        },
+        {
+          "id": "spain-ud-barbastro",
+          "name": "UD Barbastro"
+        },
+        {
+          "id": "spain-girona-fc-b",
+          "name": "Girona FC \"B\""
+        }
+      ]
+    },
+    {
+      "associationId": "spain",
+      "name": "Segunda Federación Group 3",
+      "tier": 4,
+      "season": "2026/27",
+      "expectedTeams": 18,
+      "actualTeams": 18,
+      "status": "official-calendar-secondary-roster",
+      "sourceUrl": "https://minutonoventa.com/segunda-federacion-2026-27-grupos-equipos-calendarios/",
+      "verificationSourceUrl": "https://rfef.es/sites/default/files/segunda_federacion_grupo_iii.pdf",
+      "clubs": [
+        {
+          "id": "spain-cd-alcoyano",
+          "name": "CD Alcoyano"
+        },
+        {
+          "id": "spain-c-d-cieza",
+          "name": "C.D. Cieza"
+        },
+        {
+          "id": "spain-u-d-castellonense",
+          "name": "U.D. Castellonense"
+        },
+        {
+          "id": "spain-ucam-universidad-catolica-de-murcia-cf",
+          "name": "UCAM Universidad Católica de Murcia CF"
+        },
+        {
+          "id": "spain-cf-la-nucia",
+          "name": "CF La Nucía"
+        },
+        {
+          "id": "spain-ud-poblense",
+          "name": "UD Poblense"
+        },
+        {
+          "id": "spain-cf-lorca-deportiva",
+          "name": "CF Lorca Deportiva"
+        },
+        {
+          "id": "spain-elche-ilicitano",
+          "name": "Elche Ilicitano"
+        },
+        {
+          "id": "spain-cd-minera",
+          "name": "CD Minera"
+        },
+        {
+          "id": "spain-scr-pena-deportiva",
+          "name": "SCR Peña Deportiva"
+        },
+        {
+          "id": "spain-real-murcia-imperial",
+          "name": "Real Murcia Imperial"
+        },
+        {
+          "id": "spain-orihuela-cf",
+          "name": "Orihuela CF"
+        },
+        {
+          "id": "spain-cd-castellon-b",
+          "name": "CD Castellón \"B\""
+        },
+        {
+          "id": "spain-cf-intercity",
+          "name": "CF Intercity"
+        },
+        {
+          "id": "spain-valencia-mestalla",
+          "name": "Valencia-Mestalla"
+        },
+        {
+          "id": "spain-rcd-mallorca-b",
+          "name": "RCD Mallorca \"B\""
+        },
+        {
+          "id": "spain-yeclano-deportivo",
+          "name": "Yeclano Deportivo"
+        },
+        {
+          "id": "spain-cd-atletico-baleares",
+          "name": "CD Atlético Baleares"
+        }
+      ]
+    },
+    {
+      "associationId": "spain",
+      "name": "Segunda Federación Group 4",
+      "tier": 4,
+      "season": "2026/27",
+      "expectedTeams": 18,
+      "actualTeams": 18,
+      "status": "official-calendar-secondary-roster",
+      "sourceUrl": "https://minutonoventa.com/segunda-federacion-2026-27-grupos-equipos-calendarios/",
+      "verificationSourceUrl": "https://rfef.es/sites/default/files/segunda_federacion_grupo_iv.pdf",
+      "clubs": [
+        {
+          "id": "spain-club-atletico-antoniano",
+          "name": "Club Atlético Antoniano"
+        },
+        {
+          "id": "spain-cd-don-benito",
+          "name": "CD Don Benito"
+        },
+        {
+          "id": "spain-salerm-cosmetics-puente-genil-fc",
+          "name": "Salerm Cosmetics Puente Genil FC"
+        },
+        {
+          "id": "spain-club-polideportivo-mijas-las-lagunas",
+          "name": "Club Polideportivo Mijas Las Lagunas"
+        },
+        {
+          "id": "spain-cd-badajoz",
+          "name": "CD Badajoz"
+        },
+        {
+          "id": "spain-cd-tenerife-b",
+          "name": "CD Tenerife \"B\""
+        },
+        {
+          "id": "spain-club-atletico-central",
+          "name": "Club Atlético Central"
+        },
+        {
+          "id": "spain-rc-recreativo-de-huelva",
+          "name": "RC Recreativo de Huelva"
+        },
+        {
+          "id": "spain-cd-estepona-futbol-senior",
+          "name": "CD Estepona Fútbol Sénior"
+        },
+        {
+          "id": "spain-xerez-cd",
+          "name": "Xerez CD"
+        },
+        {
+          "id": "spain-linares-deportivo",
+          "name": "Linares Deportivo"
+        },
+        {
+          "id": "spain-cd-ciudad-de-lucena",
+          "name": "CD Ciudad de Lucena"
+        },
+        {
+          "id": "spain-las-palmas-atletico",
+          "name": "Las Palmas Atlético"
+        },
+        {
+          "id": "spain-betis-deportivo-balompie",
+          "name": "Betis Deportivo Balompié"
+        },
+        {
+          "id": "spain-marbella-fc",
+          "name": "Marbella FC"
+        },
+        {
+          "id": "spain-atletico-sanluqueno-cf",
+          "name": "Atlético Sanluqueño CF"
+        },
+        {
+          "id": "spain-ud-tamaraceite",
+          "name": "UD Tamaraceite"
+        },
+        {
+          "id": "spain-sevilla-atletico",
+          "name": "Sevilla Atlético"
+        }
+      ]
+    },
+    {
+      "associationId": "spain",
+      "name": "Segunda Federación Group 5",
+      "tier": 4,
+      "season": "2026/27",
+      "expectedTeams": 18,
+      "actualTeams": 18,
+      "status": "official-calendar-secondary-roster",
+      "sourceUrl": "https://minutonoventa.com/segunda-federacion-2026-27-grupos-equipos-calendarios/",
+      "verificationSourceUrl": "https://rfef.es/sites/default/files/segunda_federacion_grupo_v.pdf",
+      "clubs": [
+        {
+          "id": "spain-real-madrid-cf-c",
+          "name": "Real Madrid CF \"C\""
+        },
+        {
+          "id": "spain-atletico-albacete",
+          "name": "Atlético Albacete"
+        },
+        {
+          "id": "spain-club-atletico-de-madrid-c",
+          "name": "Club Atlético de Madrid \"C\""
+        },
+        {
+          "id": "spain-real-avila-cf",
+          "name": "Real Ávila CF"
+        },
+        {
+          "id": "spain-cd-atletico-paso",
+          "name": "CD Atlético Paso"
+        },
+        {
+          "id": "spain-cd-numancia-de-soria",
+          "name": "CD Numancia de Soria"
+        },
+        {
+          "id": "spain-cd-guadalajara",
+          "name": "CD Guadalajara"
+        },
+        {
+          "id": "spain-salamanca-cf-uds",
+          "name": "Salamanca CF UDS"
+        },
+        {
+          "id": "spain-calvo-sotelo-puertollano-cf",
+          "name": "Calvo Sotelo Puertollano CF"
+        },
+        {
+          "id": "spain-gimnastica-segoviana-cf",
+          "name": "Gimnástica Segoviana CF"
+        },
+        {
+          "id": "spain-rsd-alcala",
+          "name": "RSD Alcalá"
+        },
+        {
+          "id": "spain-cf-talavera-de-la-reina",
+          "name": "CF Talavera de la Reina"
+        },
+        {
+          "id": "spain-real-valladolid-promesas",
+          "name": "Real Valladolid Promesas"
+        },
+        {
+          "id": "spain-cda-navalcarnero",
+          "name": "CDA Navalcarnero"
+        },
+        {
+          "id": "spain-atletico-tordesillas",
+          "name": "Atlético Tordesillas"
+        },
+        {
+          "id": "spain-ud-san-sebastian-de-los-reyes",
+          "name": "UD San Sebastián de los Reyes"
+        },
+        {
+          "id": "spain-ub-conquense",
+          "name": "UB Conquense"
+        },
+        {
+          "id": "spain-getafe-cf-b",
+          "name": "Getafe CF \"B\""
+        }
+      ]
+    },
+    {
       "associationId": "switzerland",
       "name": "Challenge League",
       "tier": 2,
@@ -3501,6 +3926,46 @@
       "title": "LND — Serie D 2026/27 official groups",
       "url": "https://lnd.it/seried/attivita-interregionale/i-gironi-del-campionato-2026-2027/",
       "accessed": "2026-12-02"
+    },
+    {
+      "title": "RFEF — Segunda Federación 2026/27 official group 1 calendar",
+      "url": "https://rfef.es/sites/default/files/segunda_federacion_grupo_i.pdf",
+      "accessed": "2026-12-03"
+    },
+    {
+      "title": "RFEF — Segunda Federación 2026/27 official group 2 calendar",
+      "url": "https://rfef.es/sites/default/files/segunda_federacion_grupo_ii.pdf",
+      "accessed": "2026-12-03"
+    },
+    {
+      "title": "RFEF — Segunda Federación 2026/27 official group 3 calendar",
+      "url": "https://rfef.es/sites/default/files/segunda_federacion_grupo_iii.pdf",
+      "accessed": "2026-12-03"
+    },
+    {
+      "title": "RFEF — Segunda Federación 2026/27 official group 4 calendar",
+      "url": "https://rfef.es/sites/default/files/segunda_federacion_grupo_iv.pdf",
+      "accessed": "2026-12-03"
+    },
+    {
+      "title": "RFEF — Segunda Federación 2026/27 official group 5 calendar",
+      "url": "https://rfef.es/sites/default/files/segunda_federacion_grupo_v.pdf",
+      "accessed": "2026-12-03"
+    },
+    {
+      "title": "RFEF — Segunda Federación 2026/27 official five-group structure",
+      "url": "https://rfef.es/es/noticias/definidos-los-grupos-de-segunda-federacion-para-la-temporada-202627",
+      "accessed": "2026-12-03"
+    },
+    {
+      "title": "RFEF — Segunda Federación calendar publication and fixture archive",
+      "url": "https://rfef.es/es/noticias/calendarios-completos-segunda-federacion-temporada-202627",
+      "accessed": "2026-12-03"
+    },
+    {
+      "title": "Minuto Noventa — 2026/27 Segunda Federación club group composition after August adjustments",
+      "url": "https://minutonoventa.com/segunda-federacion-2026-27-grupos-equipos-calendarios/",
+      "accessed": "2026-12-03"
     }
   ]
 }
