@@ -755,7 +755,7 @@
       "competition": "Chance Liga",
       "expectedTeams": 16,
       "actualTeams": 16,
-      "status": "aggregator-provisional",
+      "status": "official-league-table",
       "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
       "clubs": [
         {
@@ -823,7 +823,7 @@
           "name": "SK Slavia Praha"
         }
       ],
-      "verificationSourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues"
+      "verificationSourceUrl": "https://www.chanceliga.cz/tabulka/2027/aktualni?order=1&order_direction=1&part=1&round=0"
     },
     {
       "associationId": "denmark",
@@ -3489,7 +3489,7 @@
       "competition": "Swiss Super League",
       "expectedTeams": 12,
       "actualTeams": 12,
-      "status": "aggregator-provisional",
+      "status": "official-league-table",
       "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
       "clubs": [
         {
@@ -3541,7 +3541,7 @@
           "name": "Servette FC"
         }
       ],
-      "verificationSourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues"
+      "verificationSourceUrl": "https://sfl.ch/calendar/calendrier-superleague?week=27"
     },
     {
       "associationId": "turkiye",
