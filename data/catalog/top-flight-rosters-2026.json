@@ -1165,7 +1165,7 @@
       "competition": "Ligue 1",
       "expectedTeams": 18,
       "actualTeams": 18,
-      "status": "aggregator-provisional",
+      "status": "official-federation-list",
       "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
       "clubs": [
         {
@@ -1241,7 +1241,7 @@
           "name": "Troyes AC"
         }
       ],
-      "verificationSourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues"
+      "verificationSourceUrl": "https://www.lfp.fr/article/ligue-1-mc-donald-s-le-calendrier-de-la-saison-2026-2027"
     },
     {
       "associationId": "georgia",
@@ -1453,7 +1453,7 @@
       "competition": "Super League 1",
       "expectedTeams": 14,
       "actualTeams": 14,
-      "status": "aggregator-provisional",
+      "status": "official-federation-list",
       "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
       "clubs": [
         {
@@ -1513,7 +1513,7 @@
           "name": "Volos NFC"
         }
       ],
-      "verificationSourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues"
+      "verificationSourceUrl": "https://www.pao.gr/en/the-matches/standings/"
     },
     {
       "associationId": "hungary",
@@ -2304,7 +2304,7 @@
       "competition": "Eredivisie",
       "expectedTeams": 18,
       "actualTeams": 18,
-      "status": "aggregator-provisional",
+      "status": "official-federation-list",
       "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
       "clubs": [
         {
@@ -2380,7 +2380,7 @@
           "name": "Willem II Tilburg"
         }
       ],
-      "verificationSourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues"
+      "verificationSourceUrl": "https://eredivisie.nl/competitie/clubs/"
     },
     {
       "associationId": "north-macedonia",
@@ -2588,7 +2588,7 @@
       "competition": "Ekstraklasa",
       "expectedTeams": 18,
       "actualTeams": 18,
-      "status": "aggregator-provisional",
+      "status": "official-federation-list",
       "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
       "clubs": [
         {
@@ -2664,7 +2664,7 @@
           "name": "Zagłębie Lubin"
         }
       ],
-      "verificationSourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues"
+      "verificationSourceUrl": "https://ekstraklasa.org/en/standings/2026-2027/"
     },
     {
       "associationId": "portugal",
