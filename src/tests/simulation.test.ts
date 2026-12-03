@@ -13,6 +13,13 @@ import { calculateAssociationSeasonCoefficient, calculateFiveYearAssociationCoef
 import { CATALOG_ASSOCIATION_IDS, createCatalogDataPack, summarizeCatalogSelection } from "../engine/catalogDataPack";
 import { getUefaAssociationRoutes, UEFA_ACCESS_LIST_2027_28 } from "../data/uefaAccessList2027_28";
 
+function europeanPremierLeagueClubNames(world: ReturnType<typeof createWorldFromDataPack>, clubs: Set<string>): boolean {
+  const names = new Set([...clubs].map((id) => world.clubs.find((club) => club.id === id)?.name));
+  return ["Arsenal", "Manchester City", "Manchester United", "Aston Villa", "Liverpool",
+    "AFC Bournemouth", "Sunderland", "Crystal Palace", "Brighton & Hove Albion"]
+    .every((name) => names.has(name));
+}
+
 function makePack(): WorldDataPack {
   const clubIds = ["real-club-a", "real-club-b", "real-club-c", "real-club-d"];
   return {
@@ -264,6 +271,11 @@ describe("UEFA domestic access-list qualification", () => {
     expect(getUefaAssociationRoutes("belgium").map((route) => [route.competition, route.entryStage, route.entryRound]))
       .toEqual([["ucl", "league-phase", undefined], ["ucl", "qualifying", "Q3"],
         ["uel", "play-offs", undefined], ["uel", "qualifying", "Q2"], ["uecl", "qualifying", "Q2"]]);
+    expect(getUefaAssociationRoutes("england").map((route) => [route.competition, route.sourceSelector, route.entryStage]))
+      .toEqual([["ucl", "league-position", "league-phase"], ["ucl", "league-position", "league-phase"],
+        ["ucl", "league-position", "league-phase"], ["ucl", "league-position", "league-phase"],
+        ["uel", "cup-winner", "league-phase"], ["uel", "league-position", "league-phase"],
+        ["uecl", "cup-winner", "play-offs"]]);
   });
 
   it("waits for the domestic season to finish and assigns the 2027/28 Spanish base places", () => {
