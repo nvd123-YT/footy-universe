@@ -89,13 +89,13 @@ describe("European catalogue world builder", () => {
     expect(summary.lowerDivisionCount).toBe(49);
     expect(summary.topFlightClubCount).toBe(737);
     expect(summary.lowerDivisionClubCount).toBe(900);
-    expect(summary.verifiedLeagues).toBe(40);
+    expect(summary.verifiedLeagues).toBe(41);
     expect(summary.multiTierAssociationCount).toBe(52);
     expect(summary.singleTierAssociationCount).toBe(2);
     expect(summary.cupOnlyAssociationCount).toBe(1);
     expect(summary.associationsWithLowerRosters).toBe(16);
     expect(summary.lowerAssociationsNotYetCatalogued).toBe(36);
-    expect(summary.provisionalLeagues).toBe(63);
+    expect(summary.provisionalLeagues).toBe(62);
     expect(summary.multiTierAssociationCount).toBe(52);
     expect(summary.singleTierAssociationCount).toBe(2);
     expect(summary.cupOnlyAssociationCount).toBe(1);
@@ -140,7 +140,7 @@ describe("European catalogue world builder", () => {
       .sort();
     expect(leagueClubs).toHaveLength(42);
     expect(new Set(leagueClubs.map((club) => club.id)).size).toBe(42);
-    const macedoniaCup = pack.domesticCompetitions.find((competition) => competition.id === "north-macedonia-cup-2026-27");
+    const macedoniaCup = pack.domesticCompetitions?.find((competition) => competition.id === "north-macedonia-cup-2026-27");
     expect(macedoniaCup?.entrantClubIds).toHaveLength(31);
     expect(macedoniaCup?.entrantClubIds.every((id) => pack.clubs.some((club) => club.id === id))).toBe(true);
     expect(new Set(pack.clubs.map((club) => club.id)).size).toBe(pack.clubs.length);
