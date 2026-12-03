@@ -167,6 +167,8 @@ describe("Country-specific league formats", () => {
   it("applies researched 2026/27 split rules to matching top-flight club counts", () => {
     const expected: Array<{ associationId: string; legs: number; rounds: number; sizes: number[]; groupLegs: number[] }> = [
       { associationId: "albania", legs: 3, rounds: 27, sizes: [6, 4], groupLegs: [2, 3] },
+      { associationId: "cyprus", legs: 2, rounds: 26, sizes: [6, 8], groupLegs: [2, 1] },
+      { associationId: "greece", legs: 2, rounds: 26, sizes: [4, 4, 6], groupLegs: [2, 2, 2] },
       { associationId: "austria", legs: 2, rounds: 22, sizes: [6, 6], groupLegs: [2, 2] },
       { associationId: "bulgaria", legs: 2, rounds: 26, sizes: [4, 4, 6], groupLegs: [2, 2, 1] },
       { associationId: "czechia", legs: 2, rounds: 30, sizes: [6, 4, 6], groupLegs: [1, 0, 1] },
@@ -185,6 +187,15 @@ describe("Country-specific league formats", () => {
     expect(DOMESTIC_LEAGUE_FORMATS.find((entry) => entry.associationId === "albania")?.splitPointsPolicy).toBe("halve-floor");
     expect(DOMESTIC_LEAGUE_FORMATS.find((entry) => entry.associationId === "austria")?.splitPointsPolicy).toBe("carry");
     expect(DOMESTIC_LEAGUE_FORMATS.find((entry) => entry.associationId === "romania")?.splitGoalDifferencePolicy).toBe("reset");
+    const cyprus = DOMESTIC_LEAGUE_FORMATS.find((entry) => entry.associationId === "cyprus")!;
+    expect(cyprus.formatVerification).toBe("verified");
+    expect(cyprus.splitPointsPolicy).toBe("carry");
+    expect(cyprus.splitGroupHomeTargets).toEqual([[], [4, 4, 4, 4, 3, 3, 3, 3]]);
+    expect(cyprus.seasonStart).toBe("2026-08-29");
+    expect(cyprus.seasonEnd).toBe("2027-05-23");
+    const greece = DOMESTIC_LEAGUE_FORMATS.find((entry) => entry.associationId === "greece")!;
+    expect(greece.formatVerification).toBe("provisional");
+    expect(greece.splitGroupPointsPolicies).toEqual(["carry", "halve-nearest", "carry"]);
   });
 
   it("uses country profiles instead of the generic round-robin selector", () => {
@@ -199,6 +210,65 @@ describe("Country-specific league formats", () => {
     expect(austria.leagues[0].splitPointsPolicy).toBe("carry");
     expect(scotland.leagues[0].legs).toBe(3);
     expect(scotland.leagues[0].splitAfterRounds).toBe(33);
+  });
+
+  it("builds Cyprus's sourced 2026/27 fixture phases and lower-group home allocation", () => {
+    const pack = createCatalogDataPack({ associationIds: ["cyprus"], includeLowerDivisions: false, legs: 1 });
+    const leaguePack = pack.leagues[0];
+    expect(leaguePack.legs).toBe(2);
+    expect(leaguePack.seasonStart).toBe("2026-08-29");
+    expect(leaguePack.seasonEnd).toBe("2027-05-23");
+    expect(leaguePack.splitPointsPolicy).toBe("carry");
+    expect(leaguePack.splitGroupHomeTargets).toEqual([[], [4, 4, 4, 4, 3, 3, 3, 3]]);
+
+    const world = createWorldFromDataPack(pack, 812);
+    const league = world.leagues[0];
+    const regular = world.fixtures.filter((fixture) => fixture.competitionId === league.id);
+    expect(regular).toHaveLength(182);
+    for (const fixture of regular) {
+      fixture.status = "played";
+      fixture.homeGoals = 1;
+      fixture.awayGoals = 0;
+    }
+    const tableAtSplit = getLeagueTable(world, league.id);
+    const lowerGroupIds = tableAtSplit.slice(6).map((row) => row.clubId);
+    world.date = regular.map((fixture) => fixture.date).sort().at(-1)!;
+    advanceOneDay(world);
+
+    const lowerFixtures = world.fixtures.filter((fixture) => fixture.competitionId === league.id && fixture.stage === "Relegation group");
+    expect(lowerFixtures).toHaveLength(28);
+    const homeCounts = new Map(lowerGroupIds.map((id) => [id, lowerFixtures.filter((fixture) => fixture.homeClubId === id).length]));
+    expect(lowerGroupIds.map((id) => homeCounts.get(id))).toEqual([4, 4, 4, 4, 3, 3, 3, 3]);
+  });
+
+  it("uses different points carry rules for Greece's 2026/27 final groups", () => {
+    const pack = createCatalogDataPack({ associationIds: ["greece"], includeLowerDivisions: false, legs: 1 });
+    expect(pack.leagues[0].splitGroupPointsPolicies).toEqual(["carry", "halve-nearest", "carry"]);
+    expect(pack.leagues[0].formatVerification).toBe("provisional");
+    const world = createWorldFromDataPack(pack, 813);
+    const league = world.leagues[0];
+    const regular = world.fixtures.filter((fixture) => fixture.competitionId === league.id);
+    for (const fixture of regular) {
+      fixture.status = "played";
+      fixture.homeGoals = 1;
+      fixture.awayGoals = 0;
+    }
+    const tableAtSplit = getLeagueTable(world, league.id);
+    const regularPoints = new Map(tableAtSplit.map((row) => [row.clubId, row.points]));
+    world.date = regular.map((fixture) => fixture.date).sort().at(-1)!;
+    advanceOneDay(world);
+    const groupFixtures = world.fixtures.filter((fixture) => fixture.competitionId === league.id && fixture.stage !== "Regular season");
+    for (const fixture of groupFixtures) {
+      fixture.status = "played";
+      fixture.homeGoals = 0;
+      fixture.awayGoals = 0;
+    }
+    const finalTable = getLeagueTable(world, league.id);
+    for (const row of finalTable) {
+      const pointsBefore = regularPoints.get(row.clubId)!;
+      const expectedCarry = row.groupName === "European play-offs" ? Math.round(pointsBefore / 2) : pointsBefore;
+      expect(row.points).toBe(expectedCarry);
+    }
   });
 
   it("enforces Bulgaria's three-home/two-away allocation in the six-team lower group", () => {
