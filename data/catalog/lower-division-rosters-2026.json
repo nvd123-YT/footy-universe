@@ -3555,16 +3555,16 @@
       "season": "2026/27",
       "expectedTeams": 20,
       "actualTeams": 20,
-      "status": "aggregator-provisional",
-      "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
+      "status": "official-federation",
+      "sourceUrl": "https://rfef.es/es/noticias/aprobados-los-grupos-de-primera-federacion-para-la-temporada-202627",
       "clubs": [
         {
           "id": "spain-arenas-de-getxo",
-          "name": "Arenas de Getxo"
+          "name": "Arenas Club"
         },
         {
           "id": "spain-athletic-bilbao-b",
-          "name": "Athletic Bilbao B"
+          "name": "Athletic Club B"
         },
         {
           "id": "spain-barakaldo-cf",
@@ -3572,7 +3572,7 @@
         },
         {
           "id": "spain-cacereno",
-          "name": "Cacereño"
+          "name": "CP Cacereño"
         },
         {
           "id": "spain-cd-coria",
@@ -3588,19 +3588,19 @@
         },
         {
           "id": "spain-cultural-leonesa",
-          "name": "Cultural Leonesa"
+          "name": "Cultural y Deportiva Leonesa"
         },
         {
           "id": "spain-deportivo-fabril",
-          "name": "Deportivo Fabril"
+          "name": "RC Deportivo Fabril"
         },
         {
           "id": "spain-extremadura",
-          "name": "Extremadura"
+          "name": "CD Extremadura"
         },
         {
           "id": "spain-merida-ad",
-          "name": "Mérida AD"
+          "name": "AD Mérida"
         },
         {
           "id": "spain-pontevedra-cf",
@@ -3608,7 +3608,7 @@
         },
         {
           "id": "spain-racing-ferrol",
-          "name": "Racing Ferrol"
+          "name": "Racing Club Ferrol"
         },
         {
           "id": "spain-real-aviles",
@@ -3632,13 +3632,14 @@
         },
         {
           "id": "spain-unionistas-de-salamanca",
-          "name": "Unionistas de Salamanca"
+          "name": "Unionistas de Salamanca CF"
         },
         {
           "id": "spain-zamora-cf",
           "name": "Zamora CF"
         }
-      ]
+      ],
+      "verificationSourceUrl": "https://rfef.es/es/noticias/aprobados-los-grupos-de-primera-federacion-para-la-temporada-202627"
     },
     {
       "associationId": "spain",
