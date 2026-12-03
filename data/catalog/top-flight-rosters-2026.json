@@ -38,7 +38,7 @@
       "competition": "Abissnet Superiore",
       "expectedTeams": 10,
       "actualTeams": 10,
-      "status": "aggregator-provisional",
+      "status": "official-federation-list",
       "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
       "clubs": [
         {
@@ -82,7 +82,7 @@
           "name": "Vora FK"
         }
       ],
-      "verificationSourceUrl": "https://fshf.org/sq/abissnet-superiore-2026-2027-percaktohen-datat-dhe-oraret-e-5-javeve-te-para-te-sezonit-te-ri/"
+      "verificationSourceUrl": "https://fshf.org/sq/ne-shtepine-e-futbollit-nentori-kuqezi-kombetaret-ne-aksion-zhvillimet-ne-abissnet-superiore/"
     },
     {
       "associationId": "andorra",
@@ -503,7 +503,7 @@
       "competition": "Premijer Liga",
       "expectedTeams": 10,
       "actualTeams": 10,
-      "status": "aggregator-provisional",
+      "status": "official-federation-list",
       "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
       "clubs": [
         {
@@ -547,7 +547,7 @@
           "name": "HŠK Zrinjski Mostar"
         }
       ],
-      "verificationSourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues"
+      "verificationSourceUrl": "https://www.nfsbih.ba/en/competitions/football-men/wwin-league-bh/"
     },
     {
       "associationId": "bulgaria",
