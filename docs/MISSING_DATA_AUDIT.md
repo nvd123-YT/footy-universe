@@ -625,6 +625,6 @@ Sources:
 
 - Most national second, third, fourth and regional tiers remain missing; the lists above are not a full pyramid.
 - Official club-by-club calendars and exact pairings are not imported for most leagues, including the newly added Segunda Federación groups.
-- Country-specific match format, split, tiebreak and home/away allocation remains missing for the 62 unprofiled divisions and provisional for the five listed above.
+- Country-specific match format, split, tiebreak and home/away allocation remains missing for the 62 unprofiled divisions and provisional for the six listed above.
 - Promotion/relegation places, playoff entrants, reserve-team affiliation and cross-border league membership need broader source-backed modelling. Liechtenstein is cup-only domestically; Vaduz and other sides' Swiss affiliation must remain correct.
 - Some roster sources remain aggregator or secondary snapshots and need independent federation confirmation. City, stadium, club identity changes and 2026/27 amendments may still be incomplete.
