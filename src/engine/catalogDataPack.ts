@@ -122,8 +122,13 @@ function selectedDivisions(options: CatalogBuildOptions): Array<{ entry: Catalog
 
 function calendarFor(entry: CatalogDivision, isLower: boolean): "calendar-year" | "split-season" {
   if (entry.calendarType) return entry.calendarType;
-  if (isLower) return topByAssociation.get(entry.associationId)?.calendarType ?? "split-season";
-  return "split-season";
+  if (isLower) {
+    const topEntry = topByAssociation.get(entry.associationId);
+    return topEntry?.calendarType ??
+      getDomesticLeagueFormat(entry.associationId, topEntry?.clubs.length ?? -1)?.calendarType ??
+      "split-season";
+  }
+  return getDomesticLeagueFormat(entry.associationId, entry.clubs.length)?.calendarType ?? "split-season";
 }
 
 export function summarizeCatalogSelection(options: CatalogBuildOptions): CatalogBuildSummary {
@@ -798,6 +803,7 @@ export function createCatalogDataPack(options: CatalogBuildOptions): WorldDataPa
     const dates = datesFor(calendarType);
     const formatProfile = getDomesticLeagueFormat(entry.associationId, entry.clubs.length);
     const legs = formatProfile?.regularLegs ?? options.legs;
+    const hasSplitFormat = Boolean(formatProfile && formatProfile.splitGroupSizes.length > 0);
     const leagueId = `${entry.associationId}-tier-${entry.tier}-${slug(divisionName(entry))}`;
     const clubIds = entry.clubs.map((club) => club.id);
 
@@ -808,15 +814,15 @@ export function createCatalogDataPack(options: CatalogBuildOptions): WorldDataPa
       tier: entry.tier,
       clubIds,
       legs,
-      splitAfterRounds: formatProfile ? ((clubIds.length % 2 === 0 ? clubIds.length - 1 : clubIds.length) * legs) : undefined,
-      splitGroups: formatProfile?.splitGroupSizes.length,
-      splitGroupSizes: formatProfile?.splitGroupSizes,
-      splitGroupNames: formatProfile?.splitGroupNames,
-      splitGroupLegs: formatProfile?.splitGroupLegs,
-      splitPointsPolicy: formatProfile?.splitPointsPolicy,
-      splitGroupPointsPolicies: formatProfile?.splitGroupPointsPolicies,
-      splitGoalDifferencePolicy: formatProfile?.splitGoalDifferencePolicy,
-      splitGroupHomeTargets: formatProfile?.splitGroupHomeTargets,
+      splitAfterRounds: hasSplitFormat ? ((clubIds.length % 2 === 0 ? clubIds.length - 1 : clubIds.length) * legs) : undefined,
+      splitGroups: hasSplitFormat ? formatProfile?.splitGroupSizes.length : undefined,
+      splitGroupSizes: hasSplitFormat ? formatProfile?.splitGroupSizes : undefined,
+      splitGroupNames: hasSplitFormat ? formatProfile?.splitGroupNames : undefined,
+      splitGroupLegs: hasSplitFormat ? formatProfile?.splitGroupLegs : undefined,
+      splitPointsPolicy: hasSplitFormat ? formatProfile?.splitPointsPolicy : undefined,
+      splitGroupPointsPolicies: hasSplitFormat ? formatProfile?.splitGroupPointsPolicies : undefined,
+      splitGoalDifferencePolicy: hasSplitFormat ? formatProfile?.splitGoalDifferencePolicy : undefined,
+      splitGroupHomeTargets: hasSplitFormat ? formatProfile?.splitGroupHomeTargets : undefined,
       placementPlayoff: formatProfile?.placementPlayoff,
       formatVerification: formatProfile?.formatVerification,
       formatSource: formatProfile?.formatSource,
