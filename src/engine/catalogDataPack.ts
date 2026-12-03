@@ -693,12 +693,21 @@ export function createCatalogDataPack(options: CatalogBuildOptions): WorldDataPa
     });
 
     for (const club of entry.clubs) {
-      clubs.push({
-        id: club.id,
-        name: club.name,
-        nation: entry.associationId,
-        leagueId
-      });
+      const existingCupClub = clubs.find((item) => item.id === club.id);
+      if (existingCupClub) {
+        // A Liechtenstein Cup entrant such as FC Vaduz can play in the
+        // Swiss league pyramid. Keep its national identity while attaching
+        // the real Swiss league affiliation to the same club record.
+        existingCupClub.leagueId = leagueId;
+        existingCupClub.cupOnly = undefined;
+      } else {
+        clubs.push({
+          id: club.id,
+          name: club.name,
+          nation: entry.associationId,
+          leagueId
+        });
+      }
     }
   }
 
