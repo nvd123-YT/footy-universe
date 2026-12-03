@@ -2,6 +2,7 @@ export type CompetitionKind = "league" | "cup" | "continental" | "super_cup";
 export type SeasonCalendarType = "calendar-year" | "split-season";
 export type SplitPointsPolicy = "carry" | "halve-floor" | "halve-nearest" | "reset";
 export type SplitGoalDifferencePolicy = "carry" | "reset";
+export type CupResearchLevel = "complete-format" | "draw-and-dates" | "format-partial" | "competition-confirmed" | "name-only";
 export type MatchStatus = "scheduled" | "live" | "played" | "postponed";
 export type Position = "GK" | "CB" | "FB" | "DM" | "CM" | "AM" | "W" | "ST";
 export interface Association { id: string; name: string; isoCode: string; region: "north" | "west" | "central" | "south" | "east"; status: "active" | "restricted" | "suspended"; }
@@ -41,6 +42,7 @@ export interface CompetitionDefinition {
   id: string; name: string; shortName: string; kind: CompetitionKind; associationId?: string;
   season: string; format: string; entrantClubIds: string[]; calendarType?: SeasonCalendarType;
   cupRules?: CupRulesDefinition; winnerClubId?: string;
+  researchLevel?: CupResearchLevel; knownEntrantCount?: number; missingData?: string[];
   status: "active" | "scheduled" | "completed"; verification: "verified" | "provisional"; source?: string;
 }
 export interface UefaQualification {
@@ -101,6 +103,9 @@ export interface CompetitionDataEntry {
   id: string; name: string; shortName: string; kind: "cup" | "super_cup"; associationId: string;
   season: string; format: string; entrantClubIds: string[]; source?: string; verification: "verified" | "provisional"; calendarType?: SeasonCalendarType;
   cupRules?: CupRulesDefinition;
+  researchLevel?: CupResearchLevel;
+  knownEntrantCount?: number;
+  missingData?: string[];
 }
 export interface WorldDataPack {
   kind: "footy-universe-data-pack"; schemaVersion: 1; season: string; seed?: number;
