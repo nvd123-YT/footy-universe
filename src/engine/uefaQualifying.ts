@@ -286,7 +286,7 @@ export function scheduleUefaQualifyingDraws(world: WorldState, season = "2027/28
  * matrix, and schedules the next available qualifying phase. */
 export function progressUefaQualifying(world: WorldState, season = "2027/28"): number {
   const qualifyingFixtures = world.fixtures.filter((fixture) =>
-    fixture.season === season && fixture.competitionId in COMPETITION_CODES &&
+    fixture.season === season && COMPETITION_CODES.has(fixture.competitionId) &&
     fixture.stage.startsWith("Qualifying · ")
   );
   const byStage = new Map<string, Fixture[]>();
