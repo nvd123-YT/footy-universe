@@ -89,13 +89,13 @@ describe("European catalogue world builder", () => {
     expect(summary.lowerDivisionCount).toBe(50);
     expect(summary.topFlightClubCount).toBe(737);
     expect(summary.lowerDivisionClubCount).toBe(916);
-    expect(summary.verifiedLeagues).toBe(49);
+    expect(summary.verifiedLeagues).toBe(50);
     expect(summary.multiTierAssociationCount).toBe(52);
     expect(summary.singleTierAssociationCount).toBe(2);
     expect(summary.cupOnlyAssociationCount).toBe(1);
     expect(summary.associationsWithLowerRosters).toBe(17);
     expect(summary.lowerAssociationsNotYetCatalogued).toBe(35);
-    expect(summary.provisionalLeagues).toBe(55);
+    expect(summary.provisionalLeagues).toBe(54);
     expect(summary.clubCount).toBe(1670);
     expect(summary.formatAuditRows).toHaveLength(104);
     expect(summary.verifiedFormatDivisions).toBe(33);
@@ -162,6 +162,13 @@ describe("European catalogue world builder", () => {
       "OFK Mladost Donja Gorica", "OFK Petrovac"
     ].sort());
     expect(() => validateDataPack(pack)).not.toThrow();
+  });
+
+  it("verifies the Scottish Premiership roster against SPFL's official table", () => {
+    const pack = createCatalogDataPack({ associationIds: ["scotland"], includeLowerDivisions: false, legs: 2 });
+    const league = pack.leagues.find((item) => item.associationId === "scotland");
+    expect(league?.verification).toBe("verified");
+    expect(league?.clubIds).toHaveLength(12);
   });
 
   it("verifies Georgia and Portugal from their official 2026 tables", () => {
