@@ -211,7 +211,7 @@
       "competition": "Austrian Bundesliga",
       "expectedTeams": 12,
       "actualTeams": 12,
-      "status": "aggregator-provisional",
+      "status": "official-federation-list",
       "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
       "clubs": [
         {
@@ -263,7 +263,7 @@
           "name": "WSG Tirol"
         }
       ],
-      "verificationSourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues"
+      "verificationSourceUrl": "https://www.bundesliga.at/de/tabelle"
     },
     {
       "associationId": "azerbaijan",
@@ -897,7 +897,7 @@
       "competition": "Premier League",
       "expectedTeams": 20,
       "actualTeams": 20,
-      "status": "aggregator-provisional",
+      "status": "official-federation-list",
       "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
       "clubs": [
         {
@@ -981,7 +981,7 @@
           "name": "Tottenham Hotspur"
         }
       ],
-      "verificationSourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues"
+      "verificationSourceUrl": "https://www.premierleague.com/en/tables/premier-league/2026-27?ha=H"
     },
     {
       "associationId": "estonia",
@@ -1721,7 +1721,7 @@
       "competition": "Serie A",
       "expectedTeams": 20,
       "actualTeams": 20,
-      "status": "aggregator-provisional",
+      "status": "official-federation-list",
       "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
       "clubs": [
         {
@@ -1805,7 +1805,7 @@
           "name": "Venezia"
         }
       ],
-      "verificationSourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues"
+      "verificationSourceUrl": "https://www.legaseriea.it/serie-a/classifica"
     },
     {
       "associationId": "kazakhstan",
@@ -1994,7 +1994,7 @@
           "name": "Ogre United"
         }
       ],
-      "verificationSourceUrl": "https://balticfootballnews.com/all-ten-clubs-granted-licences-for-virsliga-2026-season/"
+      "verificationSourceUrl": "https://lff.lv/zinas/18768/apstiprinats-virsligas-cempionata-dalibnieku-saraksts/"
     },
     {
       "associationId": "lithuania",
@@ -2139,7 +2139,7 @@
       "competition": "Maltese Premier League",
       "expectedTeams": 12,
       "actualTeams": 12,
-      "status": "aggregator-provisional",
+      "status": "official-federation-list",
       "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
       "clubs": [
         {
@@ -2191,7 +2191,7 @@
           "name": "Żabbar St. Patrick FC"
         }
       ],
-      "verificationSourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues"
+      "verificationSourceUrl": "https://www.maltapremierleague.mt/"
     },
     {
       "associationId": "moldova",
@@ -2446,7 +2446,7 @@
       "competition": "NIFL Premiership",
       "expectedTeams": 12,
       "actualTeams": 12,
-      "status": "aggregator-provisional",
+      "status": "official-federation-list",
       "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
       "clubs": [
         {
@@ -2498,7 +2498,7 @@
           "name": "Portadown FC"
         }
       ],
-      "verificationSourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues"
+      "verificationSourceUrl": "https://www.nifootballleague.com/about-us/"
     },
     {
       "associationId": "norway",
@@ -2509,7 +2509,7 @@
       "competition": "Eliteserien",
       "expectedTeams": 16,
       "actualTeams": 16,
-      "status": "aggregator-provisional",
+      "status": "official-federation-list",
       "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
       "clubs": [
         {
@@ -2577,7 +2577,7 @@
           "name": "Viking FK"
         }
       ],
-      "verificationSourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues"
+      "verificationSourceUrl": "https://www.fotball.no/eliteserien/"
     },
     {
       "associationId": "poland",
@@ -3552,7 +3552,7 @@
       "competition": "Süper Lig",
       "expectedTeams": 18,
       "actualTeams": 18,
-      "status": "aggregator-provisional",
+      "status": "official-federation-list",
       "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
       "clubs": [
         {
@@ -3628,7 +3628,7 @@
           "name": "Trabzonspor"
         }
       ],
-      "verificationSourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues"
+      "verificationSourceUrl": "https://www.tff.org/?pageID=198"
     },
     {
       "associationId": "ukraine",
