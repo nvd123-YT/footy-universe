@@ -497,7 +497,7 @@ Update this document whenever the research register changes.
 | Selected lower divisions | 49 | 900 |
 | **Total currently catalogued** | **103** | **1637**
 
-The lower-division catalogue contains 49 selected divisions/900 club identities across 16 associations. Of the 54 league-system associations, Gibraltar and San Marino are single-tier men's systems and have no lower-division competition to import; Liechtenstein is cup-only and has no domestic league. The remaining 52 multi-tier associations include 16 with at least one lower-division roster represented and **36 still awaiting lower-tier roster imports**. The 15 represented systems may themselves have additional unimported tiers.
+The lower-division catalogue contains 49 selected divisions/900 club identities across 16 associations. Of the 54 league-system associations, Gibraltar and San Marino are single-tier men's systems and have no lower-division competition to import; Liechtenstein is cup-only and has no domestic league. The remaining 52 multi-tier associations include 16 with at least one lower-division roster represented and **36 still awaiting lower-tier roster imports**. The 16 represented systems may themselves have additional unimported tiers.
 
 This is not a complete European pyramid. The 49 lower divisions cover only a selected set of systems, with heavy coverage in England and Italy and recent additions in Spain and Bulgaria. Bulgaria's second-tier club list is still provisional because the roster source is secondary.
 
