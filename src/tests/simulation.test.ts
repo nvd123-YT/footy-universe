@@ -48,6 +48,23 @@ function makeClub(id: string, rating: number, nation = "england"): Club {
 }
 
 describe("European catalogue world builder", () => {
+  it("keeps official roster verification separate from competition-format confidence", () => {
+    const pack = createCatalogDataPack({
+      associationIds: ["england", "gibraltar", "san-marino", "italy", "armenia"],
+      includeLowerDivisions: true,
+      legs: 2
+    });
+    const league = (associationId: string, tier = 1) =>
+      pack.leagues.find((item) => item.associationId === associationId && item.tier === tier);
+    expect(league("england")?.verification).toBe("verified");
+    expect(league("gibraltar")?.verification).toBe("verified");
+    expect(league("san-marino")?.verification).toBe("verified");
+    expect(league("italy")?.verification).toBe("verified");
+    expect(league("armenia")?.verification).toBe("provisional");
+    expect(league("italy", 4)?.verification).toBe("verified");
+    expect(pack.coverage?.missingDivisions?.some((item) => item.includes("gibraltar, san-marino"))).toBe(true);
+  });
+
   it("summarizes the published catalogue coverage without fabricating clubs", () => {
     const summary = summarizeCatalogSelection({
       associationIds: [...CATALOG_ASSOCIATION_IDS, "liechtenstein"],
@@ -60,13 +77,13 @@ describe("European catalogue world builder", () => {
     expect(summary.lowerDivisionCount).toBe(49);
     expect(summary.topFlightClubCount).toBe(737);
     expect(summary.lowerDivisionClubCount).toBe(900);
-    expect(summary.verifiedLeagues).toBe(30);
+    expect(summary.verifiedLeagues).toBe(37);
     expect(summary.multiTierAssociationCount).toBe(52);
     expect(summary.singleTierAssociationCount).toBe(2);
     expect(summary.cupOnlyAssociationCount).toBe(1);
     expect(summary.associationsWithLowerRosters).toBe(16);
     expect(summary.lowerAssociationsNotYetCatalogued).toBe(36);
-    expect(summary.provisionalLeagues).toBe(73);
+    expect(summary.provisionalLeagues).toBe(66);
     expect(summary.multiTierAssociationCount).toBe(52);
     expect(summary.singleTierAssociationCount).toBe(2);
     expect(summary.cupOnlyAssociationCount).toBe(1);
