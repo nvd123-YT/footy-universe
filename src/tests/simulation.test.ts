@@ -398,8 +398,12 @@ describe("European catalogue world builder", () => {
     for (const country of ["norway", "finland", "sweden", "lithuania"]) {
       expect(leagueFor(country).calendarType).toBe("calendar-year");
       expect(leagueFor(country).season).toBe("2026");
-      expect(leagueFor(country).seasonStart).toBe("2026-03-01");
     }
+    expect(leagueFor("norway").seasonStart).toBe("2026-03-14");
+    expect(leagueFor("norway").seasonEnd).toBe("2026-12-06");
+    expect(leagueFor("finland").seasonStart).toBe("2026-04-04");
+    expect(leagueFor("sweden").seasonStart).toBe("2026-04-04");
+    expect(leagueFor("lithuania").seasonStart).toBe("2026-03-01");
     expect(leagueFor("england").calendarType).toBe("split-season");
     expect(leagueFor("england").season).toBe("2026/27");
     expect(leagueFor("england").seasonStart).toBe("2026-08-01");
