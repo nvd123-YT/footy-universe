@@ -200,7 +200,7 @@ export function summarizeCatalogSelection(options: CatalogBuildOptions): Catalog
 }
 
 export function createCatalogDataPack(options: CatalogBuildOptions): WorldDataPack {
-  if (![1, 2, 3].includes(options.legs)) throw new Error("Choose one, two or three meetings per opponent.");
+  if (![1, 2, 3, 4].includes(options.legs)) throw new Error("Choose one, two, three or four meetings per opponent.");
   const divisions = selectedDivisions(options);
   const includeLiechtensteinCup = options.associationIds.includes("liechtenstein");
   if (!divisions.length && !includeLiechtensteinCup) throw new Error("Select at least one association with a catalogued league or cup.");
