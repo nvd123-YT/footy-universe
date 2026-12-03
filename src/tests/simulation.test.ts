@@ -107,10 +107,10 @@ describe("European catalogue world builder", () => {
     expect(summary.formatAuditRows.find((row) => row.associationId === "germany" && row.tier === 2)?.status).toBe("unprofiled");
     expect(summary.formatAuditRows.find((row) => row.associationId === "spain" && row.tier === 2)?.status).toBe("verified");
     expect(summary.researchedCupCount).toBe(20);
-    expect(summary.drawAndDatesCupCount).toBe(16);
+    expect(summary.drawAndDatesCupCount).toBe(17);
     expect(summary.partialFormatCupCount).toBe(8);
     expect(summary.confirmedCompetitionCupCount).toBe(10);
-    expect(summary.nameOnlyCupCount).toBe(1);
+    expect(summary.nameOnlyCupCount).toBe(0);
     expect(summary.incompleteCupCount).toBe(55);
 
   });
