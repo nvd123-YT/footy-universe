@@ -74,9 +74,9 @@ function roundFromTransfer(value: string): DrawRound | undefined {
 
 function competitionCode(value: string): UefaCompetitionCode | undefined {
   const upper = value.toLocaleUpperCase();
-  if (upper.includes("CHAMPIONS LEAGUE") || upper === "UCL") return "ucl";
-  if (upper.includes("EUROPA LEAGUE") || upper === "UEL") return "uel";
-  if (upper.includes("CONFERENCE LEAGUE") || upper === "UECL") return "uecl";
+  if (upper.includes("CHAMPIONS LEAGUE") || upper.startsWith("UCL") || upper === "UCL") return "ucl";
+  if (upper.includes("EUROPA LEAGUE") || upper.startsWith("UEL") || upper === "UEL") return "uel";
+  if (upper.includes("CONFERENCE LEAGUE") || upper.startsWith("UECL") || upper === "UECL") return "uecl";
   return undefined;
 }
 
