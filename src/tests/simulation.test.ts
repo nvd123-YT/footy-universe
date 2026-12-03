@@ -57,10 +57,10 @@ describe("European catalogue world builder", () => {
     expect(CATALOG_ASSOCIATION_IDS).toHaveLength(54);
     expect(summary.associationCount).toBe(54);
     expect(summary.topFlightCount).toBe(54);
-    expect(summary.lowerDivisionCount).toBe(40);
+    expect(summary.lowerDivisionCount).toBe(45);
     expect(summary.topFlightClubCount).toBe(737);
-    expect(summary.lowerDivisionClubCount).toBe(748);
-    expect(summary.clubCount).toBe(1485);
+    expect(summary.lowerDivisionClubCount).toBe(838);
+    expect(summary.clubCount).toBe(1575);
   });
 
   it("has a real national cup identity recorded for every UEFA association", () => {
@@ -112,7 +112,7 @@ describe("European catalogue world builder", () => {
       legs: 2
     });
     expect(() => validateDataPack(pack)).not.toThrow();
-    expect(pack.leagues).toHaveLength(94);
+    expect(pack.leagues).toHaveLength(99);
     expect(pack.clubs.length).toBeGreaterThanOrEqual(1485);
     expect(new Set(pack.clubs.map((club) => club.id)).size).toBe(pack.clubs.length);
     expect(pack.domesticCompetitions?.map((cup) => cup.id)).toEqual(expect.arrayContaining([
@@ -370,6 +370,10 @@ describe("European catalogue world builder", () => {
     expect(pack.leagues.some((league) => league.name === "Primera Federación Group 2" && league.tier === 3)).toBe(true);
     expect(pack.leagues.filter((league) => league.name.startsWith("Serie D Girone "))).toHaveLength(9);
     expect(pack.leagues.filter((league) => league.name.startsWith("Serie D Girone ")).reduce((sum, league) => sum + league.clubIds.length, 0)).toBe(162);
+    const segundaFederacion = pack.leagues.filter((league) => league.name.startsWith("Segunda Federación Group "));
+    expect(segundaFederacion).toHaveLength(5);
+    expect(segundaFederacion.reduce((sum, league) => sum + league.clubIds.length, 0)).toBe(90);
+    expect(segundaFederacion.every((league) => league.seasonStart === "2026-09-06" && league.seasonEnd === "2027-05-09" && league.legs === 2)).toBe(true);
     expect(new Set(pack.clubs.map((club) => club.id)).size).toBe(pack.clubs.length);
   });
 
@@ -381,7 +385,7 @@ describe("European catalogue world builder", () => {
     });
     expect(pack.kind).toBe("footy-universe-data-pack");
     expect(pack.clubs.length).toBe(138);
-    expect(pack.leagues).toHaveLength(4);
+    expect(pack.leagues).toHaveLength(9);
     expect(pack.leagues.every((league) => league.calendarType === "split-season")).toBe(true);
     expect(pack.leagues.every((league) => league.season === "2026/27")).toBe(true);
     expect(pack.leagues.every((league) => league.seasonStart === "2026-08-01")).toBe(true);
