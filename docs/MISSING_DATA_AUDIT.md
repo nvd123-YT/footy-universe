@@ -486,18 +486,19 @@ There are **29 league-format profiles** in `src/data/domesticLeagueFormats.ts`. 
 
 | Status | Divisions |
 |---|---:|
-| Verified format profile | 31 |
-| Provisional format profile | 6 |
+| Verified format profile | 32 |
+| Provisional format profile | 5 |
 | No matching country profile; generic round robin is used | 62 |
 | **Total** | **99** |
 
 **The 62 unprofiled divisions are not using fully researched season formats.** Their schedule shape is a generic one-, two- or three-meeting round robin chosen in the builder. Dates are broad baseline windows, not official club-by-club fixture lists.
 
-### Verified-format divisions (31)
+### Verified-format divisions (32)
 
 - albania · Abissnet Superiore — tier 1, 10 clubs
 - austria · Austrian Bundesliga — tier 1, 12 clubs
 - belgium · Jupiler Pro League — tier 1, 18 clubs
+- bulgaria · First Professional Football League — tier 1, 14 clubs
 - croatia · HNL — tier 1, 10 clubs
 - cyprus · Cyprus First Division — tier 1, 14 clubs
 - czechia · Chance Liga — tier 1, 16 clubs
@@ -527,9 +528,8 @@ There are **29 league-format profiles** in `src/data/domesticLeagueFormats.ts`. 
 - turkiye · Süper Lig — tier 1, 18 clubs
 - wales · Cymru Premier — tier 1, 16 clubs
 
-### Provisional-format divisions (6)
+### Provisional-format divisions (5)
 
-- bulgaria · First Professional Football League — tier 1, 14 clubs; regulation/format detail needs primary confirmation
 - denmark · 1. Division — tier 2, 12 clubs; regulation/format detail needs primary confirmation
 - denmark · 3F Superliga — tier 1, 12 clubs; regulation/format detail needs primary confirmation
 - greece · Super League 1 — tier 1, 14 clubs; regulation/format detail needs primary confirmation
@@ -600,6 +600,8 @@ There are **29 league-format profiles** in `src/data/domesticLeagueFormats.ts`. 
 - spain · Primera Federación Group 1 — tier 3, 20 clubs
 - spain · Primera Federación Group 2 — tier 3, 20 clubs
 - switzerland · Challenge League — tier 2, 10 clubs
+
+Bulgaria's 2026/27 First Professional League format is now marked verified against Article 2 of the Bulgarian Football Union's official 2026/27 regulations: 14 clubs, 26 regular-season rounds, then 4/4/6 groups playing 6/6/5 matches, full points carried, and explicit home allocation in the lower group.
 
 The four new verified league-format additions cover Belgium, Croatia, the Netherlands and Poland. Croatia's HNS regulations specify ten clubs and four meetings per pair (36 rounds), which the simulator now supports. The Serbian SuperLiga has its unusual 14-club 2026/27 transition split in the data but remains provisional while split-point rules and post-season UEFA play-offs are incomplete.
 
