@@ -60,6 +60,8 @@ describe("European catalogue world builder", () => {
     expect(league("gibraltar")?.verification).toBe("verified");
     expect(league("san-marino")?.verification).toBe("verified");
     expect(league("italy")?.verification).toBe("verified");
+    expect(league("faroe-islands")?.verification).toBe("verified");
+    expect(league("iceland")?.verification).toBe("verified");
     expect(league("armenia")?.verification).toBe("provisional");
     expect(league("italy", 4)?.verification).toBe("verified");
     expect(pack.coverage?.missingDivisions?.some((item) => item.includes("gibraltar, san-marino"))).toBe(true);
@@ -77,13 +79,13 @@ describe("European catalogue world builder", () => {
     expect(summary.lowerDivisionCount).toBe(49);
     expect(summary.topFlightClubCount).toBe(737);
     expect(summary.lowerDivisionClubCount).toBe(900);
-    expect(summary.verifiedLeagues).toBe(37);
+    expect(summary.verifiedLeagues).toBe(39);
     expect(summary.multiTierAssociationCount).toBe(52);
     expect(summary.singleTierAssociationCount).toBe(2);
     expect(summary.cupOnlyAssociationCount).toBe(1);
     expect(summary.associationsWithLowerRosters).toBe(16);
     expect(summary.lowerAssociationsNotYetCatalogued).toBe(36);
-    expect(summary.provisionalLeagues).toBe(66);
+    expect(summary.provisionalLeagues).toBe(64);
     expect(summary.multiTierAssociationCount).toBe(52);
     expect(summary.singleTierAssociationCount).toBe(2);
     expect(summary.cupOnlyAssociationCount).toBe(1);
