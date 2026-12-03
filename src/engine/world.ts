@@ -804,18 +804,51 @@ function advanceCupCompetitions(world: WorldState): void {
         publishedPairings.length * 2 === nextEntrants.length &&
         new Set(publishedPairings.flat()).size === nextEntrants.length &&
         publishedPairings.flat().every((clubId) => nextEntrants.includes(clubId)));
+
+      // Some cup draws publish a bracket path as "winner of tie X vs winner of tie Y".
+      // Resolve these by the stable order of first-leg fixtures from the preceding round.
+      // Only reuse the published bracket when that preceding round itself used its published draw.
+      const currentRoundFirstLegs = roundFixtures.filter((fixture) => fixture.leg !== 2);
+      const currentRoundPublishedPairs = rules.fixedPairingsByRound?.[roundIndex];
+      const currentRoundDrawMatchesPublished = Boolean(currentRoundPublishedPairs &&
+        currentRoundFirstLegs.length === currentRoundPublishedPairs.length &&
+        currentRoundFirstLegs.every((fixture, index) =>
+          fixture.homeClubId === currentRoundPublishedPairs[index][0] &&
+          fixture.awayClubId === currentRoundPublishedPairs[index][1]
+        ));
+      const winnerSlots = rules.fixedWinnerPairingsByRound?.[nextIndex];
+      let resolvedWinnerPairings: Array<[string, string]> | undefined;
+      if (winnerSlots && currentRoundDrawMatchesPublished) {
+        const winnerByTie = new Map(tieWinners.map((tie) => [tie.tieId, tie.winnerClubId]));
+        const tieIds = currentRoundFirstLegs.map((fixture) => fixture.tieId);
+        const candidate = winnerSlots.map(([firstTieIndex, secondTieIndex]) => [
+          winnerByTie.get(tieIds[firstTieIndex] ?? "") ?? "",
+          winnerByTie.get(tieIds[secondTieIndex] ?? "") ?? ""
+        ] as [string, string]);
+        const allCandidateClubs = candidate.flat();
+        const candidateIsValid = candidate.length * 2 === nextEntrants.length &&
+          allCandidateClubs.every(Boolean) &&
+          new Set(allCandidateClubs).size === nextEntrants.length &&
+          allCandidateClubs.every((clubId) => nextEntrants.includes(clubId));
+        if (candidateIsValid) resolvedWinnerPairings = candidate;
+      }
+      const fixedNextPairings = publishedDrawMatchesThisTimeline
+        ? publishedPairings
+        : resolvedWinnerPairings;
+      const hasPublishedNextDraw = Boolean(publishedPairings || winnerSlots);
+      const publishedNextDrawApplied = Boolean(fixedNextPairings);
       world.fixtures.push(...generateKnockoutRound(
         nextEntrants, competition.id, nextIndex + 1, nextRound.dates[0],
         world.seed + world.dayNumber + nextIndex * 7919,
         nextRound.twoLegged ?? false, season, nextRound.name, nextRound.dates,
-        nextRound.secondLegDates, publishedDrawMatchesThisTimeline ? publishedPairings : undefined
+        nextRound.secondLegDates, fixedNextPairings
       ));
       world.news.unshift({
         id: "cup-round-" + competition.id + "-" + season + "-" + nextIndex, date: world.date, category: "competition",
         headline: nextRound.name + " draw confirmed in the " + competition.name,
         body: tieWinners.length + " teams advanced from " + round.name + (directEntrants.length ? "; " + directEntrants.length + " teams enter at this stage." : "") +
-          (publishedPairings && !publishedDrawMatchesThisTimeline
-            ? " The published real-world draw could not be reused because this save produced different qualifiers, so an alternate draw was generated."
+          (hasPublishedNextDraw && !publishedNextDrawApplied
+            ? " The published real-world draw or bracket path could not be reused because this save followed a different set of qualifiers or an alternate preceding draw, so an alternate draw was generated."
             : "") + ".",
         clubIds: nextEntrants, playerIds: []
       });
