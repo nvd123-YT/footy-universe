@@ -13,7 +13,7 @@ export interface Player {
 }
 export interface Club {
   id: string; name: string; shortName: string; nation: string; city: string; leagueId: string;
-  tier: number; baseRating: number; currentRating: number; reputation: number;
+  cupOnly?: boolean; tier: number; baseRating: number; currentRating: number; reputation: number;
   stadium: string; foundedYear: number;
   seasonStats: { played: number; won: number; drawn: number; lost: number; goalsFor: number; goalsAgainst: number; points: number };
   history: Array<{ season: string; leagueId: string; position: number; points: number }>;
@@ -29,9 +29,17 @@ export interface LeagueDefinition {
   verification: "verified" | "provisional"; source?: string; season?: string;
   seasonStart?: string; seasonEnd?: string; playoffFormat?: string; tieBreakers?: string[];
 }
+export interface CupRoundDefinition { name: string; dates?: string[]; twoLegged?: boolean; }
+export interface CupRulesDefinition {
+  rounds: CupRoundDefinition[];
+  entryRoundByClub: Record<string, number>;
+  source?: string;
+  winnerQualification?: { competition: "uecl" | "uel" | "ucl"; stage: string; season: string; source: string };
+}
 export interface CompetitionDefinition {
   id: string; name: string; shortName: string; kind: CompetitionKind; associationId?: string;
   season: string; format: string; entrantClubIds: string[]; calendarType?: SeasonCalendarType;
+  cupRules?: CupRulesDefinition; winnerClubId?: string;
   status: "active" | "scheduled" | "completed"; verification: "verified" | "provisional"; source?: string;
 }
 export interface Fixture {
@@ -65,7 +73,7 @@ export interface LeagueRow {
 }
 export interface ClubDataEntry {
   id: string; name: string; shortName?: string; nation: string; city?: string; leagueId: string;
-  stadium?: string; foundedYear?: number; baseRating?: number; reputation?: number;
+  cupOnly?: boolean; stadium?: string; foundedYear?: number; baseRating?: number; reputation?: number;
 }
 export interface LeagueDataEntry {
   id: string; associationId: string; name: string; tier: number; clubIds: string[]; legs: number;
@@ -80,6 +88,7 @@ export interface LeagueDataEntry {
 export interface CompetitionDataEntry {
   id: string; name: string; shortName: string; kind: "cup" | "super_cup"; associationId: string;
   season: string; format: string; entrantClubIds: string[]; source: string; verification: "verified" | "provisional"; calendarType?: SeasonCalendarType;
+  cupRules?: CupRulesDefinition;
 }
 export interface WorldDataPack {
   kind: "footy-universe-data-pack"; schemaVersion: 1; season: string; seed?: number;
