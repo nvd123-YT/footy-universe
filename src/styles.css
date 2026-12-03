@@ -276,3 +276,11 @@ button{cursor:pointer}
 .builder-world-assumptions{margin-bottom:18px}
 .builder-world-assumptions>strong{display:block;font:700 8px "DM Mono",monospace;letter-spacing:.8px;color:#e6c98f;margin-bottom:7px}
 .builder-world-assumptions ul{margin:0;padding-left:17px;display:grid;gap:4px;color:#a99e86;font-size:8px;line-height:1.5}
+
+.builder-format-list{display:grid;gap:7px;margin:14px 0}
+.builder-format-row{display:grid;gap:5px;padding:10px 11px;border:1px solid #2a4051;border-radius:7px;background:#101e2b}
+.builder-format-row strong{font:700 10px Manrope,sans-serif;color:#e0ebed}
+.builder-format-row span{font-size:9px;line-height:1.45;color:#a6bdc2}
+.builder-format-row small{font-size:8px;line-height:1.5;color:#8195a6}
+.builder-format-row a{width:max-content;color:#a8d77a;font-size:8px;text-decoration:none}
+.builder-format-row em{font-size:8px;color:#e2bd7a;font-style:normal}
