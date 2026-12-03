@@ -9,9 +9,9 @@ The register contains a named national cup record for all **55 UEFA associations
 | Research level | Associations |
 |---|---:|
 | Complete format researched | 20 |
-| Draw and dates found | 15 |
+| Draw and dates found | 16 |
 | Format partially sourced | 8 |
-| Competition confirmed, format missing | 11 |
+| Competition confirmed, format missing | 10 |
 | Name only | 1 |
 
 **All 55 records still have at least one outstanding data note.** “Complete format researched” means the broad cup structure has been researched; it does not certify that all entrants, pairings, match results, licensing rules or UEFA winner routes have been imported.
@@ -191,7 +191,7 @@ The register contains a named national cup record for all **55 UEFA associations
 - Research level: `draw-and-dates`
 - Source type: federation
 - Known entrant count: not established
-- Outstanding data: Need the men's cup entrants and actual pairings; current published fixture grid is not yet populated with club names.
+- Outstanding data: GFA's 2026/27 calendar confirms four First Round, four quarter-final, two semi-final and final date slots, but the grid still uses generic Home Team/Away team labels. The actual men's entrant field and draw pairings are not published in that schedule; later-round progress and the winner's current UEFA route still need import.
 - Source: https://www.gibraltarfa.com/news/men-s-domestic-football-fixtures-confirmed-for-the-2026-27-season-866
 
 ### Greek Football Cup (greece)
@@ -380,10 +380,11 @@ The register contains a named national cup record for all **55 UEFA associations
 
 ### Coppa Titano (san-marino)
 - Season: 2026/27
-- Research level: `competition-confirmed`
-- Source type: uefa
-- Known entrant count: not established
-- Outstanding data: Need FSGC 2026/27 entrants, competition rules, round dates and draw.
+- Research level: `draw-and-dates`
+- Source type: federation
+- Known entrant count: 15 (14 clubs in seven two-legged Round-of-16 ties plus defending champions La Fiorita entering in the quarter-finals)
+- Structured research: FSGC publishes the seven Round-of-16 ties, both legs in September/October, four quarter-final first-leg pairings and the 9 December return-leg window. The Domagnano–Tre Fiori quarter-final first leg was abandoned in fog and is scheduled to resume on 9 December from minute 29.
+- Outstanding data: Named entrants/pairings are not yet imported into a structured simulator bracket; the semi-final/final draws, dates and results are still missing.
 - Source: https://www.uefa.com/nationalassociations/smr/
 
 ### Scottish Gas Men's Scottish Cup (scotland)
@@ -491,7 +492,7 @@ Update this document whenever the research register changes.
 | Selected lower divisions | 46 | 856 |
 | **Total currently catalogued** | **100** | **1593**
 
-The lower-division catalogue now covers 15 of the 55 UEFA associations. **40 associations still have no lower-division club list at all**, and several of the 15 covered associations remain incomplete below their top flight.
+The lower-division catalogue contains 46 selected divisions/856 club identities across 15 associations. Of the 54 league-system associations, Gibraltar and San Marino are single-tier men's systems and have no lower-division competition to import; Liechtenstein is cup-only and has no domestic league. The remaining 52 multi-tier associations include 15 with at least one lower-division roster represented and **37 still awaiting lower-tier roster imports**. The 15 represented systems may themselves have additional unimported tiers.
 
 This is not a complete European pyramid. The 46 lower divisions cover only a selected set of systems, with heavy coverage in England and Italy and recent additions in Spain and Bulgaria. Bulgaria's second-tier club list is still provisional because the roster source is secondary.
 
@@ -503,7 +504,7 @@ There are **30 league-format profiles** in `src/data/domesticLeagueFormats.ts`. 
 
 | Status | Divisions |
 |---|---:|
-| Verified format profile | 32 |
+| Verified format profile | 33 |
 | Provisional format profile | 5 |
 | No matching country profile; generic round robin is used | 62 |
 | **Total** | **100** |
@@ -646,6 +647,6 @@ Sources:
 
 - Most national second, third, fourth and regional tiers remain missing; the lists above are not a full pyramid.
 - Official club-by-club calendars and exact pairings are not imported for most leagues, including the newly added Segunda Federación groups.
-- Country-specific match format, split, tiebreak and home/away allocation remains missing for the 62 unprofiled divisions and provisional for the six listed above.
+- Country-specific match format, split, tiebreak and home/away allocation remains missing for the 62 unprofiled divisions and provisional for the five provisional-format divisions.
 - Promotion/relegation places, playoff entrants, reserve-team affiliation and cross-border league membership need broader source-backed modelling. Liechtenstein is cup-only domestically; Vaduz and other sides' Swiss affiliation must remain correct.
 - Some roster sources remain aggregator or secondary snapshots and need independent federation confirmation. City, stadium, club identity changes and 2026/27 amendments may still be incomplete.
