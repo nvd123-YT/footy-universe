@@ -151,6 +151,13 @@ export default function WorldBuilderPage({ onCreateWorld }: WorldBuilderPageProp
     </section>
 
     <section className="panel builder-cup-note">
+      <div className="eyebrow">ENGLISH DOMESTIC CUP · 2026/27</div>
+      <h2>EFL Carabao Cup · 92 entrants</h2>
+      <p>Automatically included when England's Premier League, Championship, League One and League Two are all selected. All 92 real entrants are included, with the official Tranmere–Rochdale and York–Crawley preliminary ties, late entry for the 11 non-European Premier League clubs in Round Two, and the nine European Premier League clubs in Round Three. The EFL's North/South regionalised draw is not yet geo-modelled; later ties use deterministic simulated draws. The Carabao Cup winner is assigned England's Conference League play-off route.</p>
+      <p className="source-note">The FA Cup is not included yet, so England's FA Cup-based Europa League place remains unassigned until that competition is added.</p>
+    </section>
+
+    <section className="panel builder-cup-note">
       <div className="eyebrow">CUP-ONLY ASSOCIATION · LIECHTENSTEIN</div>
       <h2>Liechtensteiner Cup · 18 entrants</h2>
       <p>Liechtenstein has no domestic league. Selecting it loads the official 18-entry cup as a playable staged knockout, preserves the four senior-team quarter-final entries and the two preliminary byes, and records the winner's Conference League qualifying route. Reserve sides without a selected Swiss league record remain separate cup-only clubs.</p>
