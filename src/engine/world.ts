@@ -385,8 +385,8 @@ function splitGroupName(league: LeagueDefinition, index: number): string {
 function calculateSplitLeagueTable(league: LeagueDefinition, clubs: Club[], fixtures: Fixture[]) {
   if (!league.splitAfterRounds || !league.splitGroups) return calculateLeagueTable(clubs, fixtures, league.pointsForWin);
   const regularFixtures = fixtures.filter((fixture) => fixture.stage === "Regular season");
-  const groupFixtures = fixtures.filter((fixture) => fixture.stage !== "Regular season");
-  if (!regularFixtures.length || !groupFixtures.length) return calculateLeagueTable(clubs, fixtures, league.pointsForWin);
+  const phaseFixtures = fixtures.filter((fixture) => fixture.stage !== "Regular season");
+  if (!regularFixtures.length) return calculateLeagueTable(clubs, fixtures, league.pointsForWin);
 
   const tableAtSplit = calculateLeagueTable(clubs, regularFixtures, league.pointsForWin);
   const sizes = deriveSplitGroupSizes(league.clubIds.length, league.splitGroups, league.splitGroupSizes);
@@ -396,14 +396,37 @@ function calculateSplitLeagueTable(league: LeagueDefinition, clubs: Club[], fixt
 
   sizes.forEach((groupSize, index) => {
     const groupName = splitGroupName(league, index);
-    const groupClubIds = tableAtSplit.slice(clubOffset, clubOffset + groupSize).map((row) => row.clubId);
-    const groupClubs = clubs.filter((club) => groupClubIds.includes(club.id));
-    const thisGroupFixtures = groupFixtures.filter((fixture) => fixture.stage === groupName);
+    const seededClubIds = tableAtSplit.slice(clubOffset, clubOffset + groupSize).map((row) => row.clubId);
+    const isPlacementPlayoff = league.placementPlayoff?.groupIndex === index;
+    let orderedClubIds = seededClubIds;
+    let groupPhaseResults: Fixture[] = [];
+
+    if (isPlacementPlayoff) {
+      const semiFinals = phaseFixtures.filter((fixture) => fixture.stage === "Placement play-off · Semi-final");
+      const final = phaseFixtures.filter((fixture) => fixture.stage === "Placement play-off · Final");
+      if (semiFinals.length && semiFinals.every((fixture) => fixture.status === "played")) {
+        const semiWinners = semiFinals.length ? resolveKnockoutTieWinners(semiFinals) : [];
+        if (final.length && final.every((fixture) => fixture.status === "played")) {
+          const finalWinner = resolveKnockoutTieWinners(final)[0];
+          const semiLosers = seededClubIds.filter((clubId) => !semiWinners.some((tie) => tie.winnerClubId === clubId))
+            .sort((a, b) => seededClubIds.indexOf(a) - seededClubIds.indexOf(b));
+          orderedClubIds = [finalWinner.winnerClubId, finalWinner.loserClubId, ...semiLosers];
+        } else {
+          orderedClubIds = [...semiWinners.map((tie) => tie.winnerClubId), ...seededClubIds.filter((clubId) => !semiWinners.some((tie) => tie.winnerClubId === clubId))]
+            .slice(0, groupSize);
+        }
+      }
+    } else {
+      groupPhaseResults = phaseFixtures.filter((fixture) => fixture.stage === groupName);
+    }
+
+    const groupClubs = clubs.filter((club) => seededClubIds.includes(club.id));
     const beforeByClub = new Map(tableAtSplit.map((row) => [row.clubId, row]));
-    const afterRows = calculateLeagueTable(groupClubs, thisGroupFixtures, league.pointsForWin);
+    const afterRows = calculateLeagueTable(groupClubs, groupPhaseResults, league.pointsForWin);
     const afterByClub = new Map(afterRows.map((row) => [row.clubId, row]));
-    const combined = groupClubIds.map((clubId) => beforeByClub.get(clubId)!).map((before) => {
-      const after = afterByClub.get(before.clubId)!;
+    const combined = orderedClubIds.map((clubId) => {
+      const before = beforeByClub.get(clubId)!;
+      const after = afterByClub.get(clubId)!;
       const carriedPoints = league.splitPointsPolicy === "reset" ? 0
         : league.splitPointsPolicy === "halve-floor" ? Math.floor(before.points / 2)
         : league.splitPointsPolicy === "halve-nearest" ? Math.round(before.points / 2)
@@ -423,8 +446,9 @@ function calculateSplitLeagueTable(league: LeagueDefinition, clubs: Club[], fixt
         groupName, groupPosition: 0
       };
     });
-    combined.sort((a, b) =>
-      b.points - a.points || b.goalDifference - a.goalDifference || b.goalsFor - a.goalsFor || a.clubId.localeCompare(b.clubId)
+    combined.sort((a, b) => isPlacementPlayoff
+      ? orderedClubIds.indexOf(a.clubId) - orderedClubIds.indexOf(b.clubId)
+      : b.points - a.points || b.goalDifference - a.goalDifference || b.goalsFor - a.goalsFor || a.clubId.localeCompare(b.clubId)
     );
     combined.forEach((row, groupIndex) => {
       row.position = positionOffset + groupIndex + 1;
@@ -437,6 +461,28 @@ function calculateSplitLeagueTable(league: LeagueDefinition, clubs: Club[], fixt
   return finalRows;
 }
 
+function resolveKnockoutTieWinners(fixtures: Fixture[]): Array<{ winnerClubId: string; loserClubId: string; tieId: string }> {
+  const byTie = new Map<string, Fixture[]>();
+  for (const fixture of fixtures) {
+    if (!fixture.tieId || fixture.status !== "played" || fixture.homeGoals === null || fixture.awayGoals === null) continue;
+    const tie = byTie.get(fixture.tieId) ?? [];
+    tie.push(fixture);
+    byTie.set(fixture.tieId, tie);
+  }
+  return [...byTie.entries()].map(([tieId, tieFixtures]) => {
+    const goals = new Map<string, number>();
+    for (const fixture of tieFixtures) {
+      goals.set(fixture.homeClubId, (goals.get(fixture.homeClubId) ?? 0) + fixture.homeGoals!);
+      goals.set(fixture.awayClubId, (goals.get(fixture.awayClubId) ?? 0) + fixture.awayGoals!);
+    }
+    const clubs = [...goals.entries()].sort((a, b) => b[1] - a[1]);
+    if (clubs[0][1] !== clubs[1][1]) return { winnerClubId: clubs[0][0], loserClubId: clubs[1][0], tieId };
+    const seed = tieFixtures.reduce((sum, fixture) => sum + fixture.matchSeed, 0) + tieId.length;
+    const winnerIndex = new SeededRandom(seed).int(0, 1);
+    return { winnerClubId: clubs[winnerIndex][0], loserClubId: clubs[1 - winnerIndex][0], tieId };
+  });
+}
+
 function advanceLeaguePhases(world: WorldState): void {
   for (const league of world.leagues) {
     if (!league.splitAfterRounds || !league.splitGroups) continue;
@@ -446,33 +492,69 @@ function advanceLeaguePhases(world: WorldState): void {
     );
     const regularFixtures = fixtures.filter((fixture) => fixture.stage === "Regular season");
     const groupFixtures = fixtures.filter((fixture) => fixture.stage !== "Regular season");
-    if (!regularFixtures.length || groupFixtures.length || !regularFixtures.every((fixture) => fixture.status === "played")) continue;
+    if (regularFixtures.length && !groupFixtures.length && regularFixtures.every((fixture) => fixture.status === "played")) {
+      const clubs = world.clubs.filter((club) => league.clubIds.includes(club.id));
+      const regularTable = calculateLeagueTable(clubs, regularFixtures, league.pointsForWin);
+      const sizes = deriveSplitGroupSizes(league.clubIds.length, league.splitGroups, league.splitGroupSizes);
+      const lastRegularDate = regularFixtures.map((fixture) => fixture.date).sort().at(-1) ?? world.date;
+      const startDate = addDays(lastRegularDate, 7);
+      let clubOffset = 0;
 
-    const clubs = world.clubs.filter((club) => league.clubIds.includes(club.id));
-    const regularTable = calculateLeagueTable(clubs, regularFixtures, league.pointsForWin);
-    const sizes = deriveSplitGroupSizes(league.clubIds.length, league.splitGroups, league.splitGroupSizes);
-    const lastRegularDate = regularFixtures.map((fixture) => fixture.date).sort().at(-1) ?? world.date;
-    const startDate = addDays(lastRegularDate, 7);
-    let clubOffset = 0;
-
-    sizes.forEach((groupSize, index) => {
-      const groupName = splitGroupName(league, index);
-      const groupClubIds = regularTable.slice(clubOffset, clubOffset + groupSize).map((row) => row.clubId);
-      const groupLegs = league.splitGroupLegs?.[index] ?? 2;
-      world.fixtures.push(...generateRoundRobinFixtures(
-        groupClubIds, league.id, startDate, groupLegs,
-        world.seed + world.dayNumber + league.tier * 173 + index * 7919,
-        season, groupName
-      ));
-      clubOffset += groupSize;
-    });
-    world.news.unshift({
-      id: "split-" + league.id + "-" + season, date: world.date, category: "competition",
-      headline: league.name + " enters its split phase",
-      body: "The regular phase is complete. Clubs have been seeded into " + league.splitGroups + " groups using the regular-season table; " + league.splitPointsPolicy + " points carry-over is applied in the final standings.",
-      clubIds: [...league.clubIds], playerIds: []
-    });
-    world.news = world.news.slice(0, 1000);
+      sizes.forEach((groupSize, index) => {
+        const groupName = splitGroupName(league, index);
+        const groupClubIds = regularTable.slice(clubOffset, clubOffset + groupSize).map((row) => row.clubId);
+        if (league.placementPlayoff?.groupIndex === index) {
+          world.fixtures.push(...generateSeededKnockoutRound(
+            groupClubIds, league.id, "Placement play-off · Semi-final", startDate,
+            world.seed + world.dayNumber + league.tier * 173 + index * 7919,
+            league.placementPlayoff.semiFinalLegs === 2, season
+          ));
+        } else {
+          const groupLegs = league.splitGroupLegs?.[index] ?? 2;
+          const homeTargets = league.splitGroupHomeTargets?.[index]?.length ? league.splitGroupHomeTargets[index] : undefined;
+          world.fixtures.push(...generateRoundRobinFixtures(
+            groupClubIds, league.id, startDate, groupLegs,
+            world.seed + world.dayNumber + league.tier * 173 + index * 7919,
+            season, groupName, homeTargets
+          ));
+        }
+        clubOffset += groupSize;
+      });
+      world.news.unshift({
+        id: "split-" + league.id + "-" + season, date: world.date, category: "competition",
+        headline: league.name + " enters its final phase",
+        body: "The regular phase is complete. Clubs have been seeded into " + league.splitGroups + " final groups. The declared points and goal-difference carry-over policies apply; any separate seeded placement play-off runs independently of the group standings.",
+        clubIds: [...league.clubIds], playerIds: []
+      });
+      world.news = world.news.slice(0, 1000);
+    }
+    if (league.placementPlayoff) {
+      const semiStage = "Placement play-off · Semi-final";
+      const finalStage = "Placement play-off · Final";
+      const currentSeasonFixtures = world.fixtures.filter((fixture) =>
+        fixture.competitionId === league.id && (!fixture.season || fixture.season === season)
+      );
+      const semiFinals = currentSeasonFixtures.filter((fixture) => fixture.stage === semiStage);
+      const finals = currentSeasonFixtures.filter((fixture) => fixture.stage === finalStage);
+      if (semiFinals.length && semiFinals.every((fixture) => fixture.status === "played") && !finals.length) {
+        const winners = resolveKnockoutTieWinners(semiFinals).map((tie) => tie.winnerClubId);
+        if (winners.length === 2) {
+          const lastSemiDate = semiFinals.map((fixture) => fixture.date).sort().at(-1)!;
+          const finalDate = addDays(lastSemiDate, 7);
+          world.fixtures.push(...generateSeededKnockoutRound(
+            winners, league.id, finalStage, finalDate,
+            world.seed + world.dayNumber + league.tier * 911,
+            league.placementPlayoff.finalLegs === 2, season
+          ));
+          world.news.unshift({
+            id: "placement-final-" + league.id + "-" + season, date: world.date, category: "competition",
+            headline: league.name + " placement play-off final is set",
+            body: "The seeded semi-finals are complete. The two winners will contest the two-leg final to determine seventh and eighth place.",
+            clubIds: winners, playerIds: []
+          });
+        }
+      }
+    }
   }
 }
 
