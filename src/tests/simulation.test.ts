@@ -144,28 +144,46 @@ describe("European catalogue world builder", () => {
     ]));
   });
 
-  it("builds the Bulgarian Cup published first-round draw, round-of-16 draw and winner-path quarter-finals", () => {
+  it("builds the full Bulgarian Cup preliminary field and published knockout bracket", () => {
     const pack = createCatalogDataPack({ associationIds: ["bulgaria"], includeLowerDivisions: true, legs: 2 });
     const cupPack = pack.domesticCompetitions?.find((competition) => competition.id === "bulgaria-cup-2026-27")!;
     expect(cupPack).toBeDefined();
-    expect(cupPack.entrantClubIds).toHaveLength(32);
-    expect(new Set(cupPack.entrantClubIds).size).toBe(32);
+    expect(cupPack.entrantClubIds).toHaveLength(50);
+    expect(new Set(cupPack.entrantClubIds).size).toBe(50);
     expect(cupPack.researchLevel).toBe("draw-and-dates");
-    expect(cupPack.knownEntrantCount).toBe(32);
+    expect(cupPack.knownEntrantCount).toBe(50);
+    expect(cupPack.cupRules?.fixedPairingsByRound?.[0]).toHaveLength(18);
+    expect(cupPack.cupRules?.fixedPairingsByRound?.[1]).toHaveLength(16);
+    expect(cupPack.cupRules?.fixedPairingsByRound?.[2]).toHaveLength(8);
+    expect(cupPack.cupRules?.fixedWinnerPairingsByRound?.[3]).toEqual([[2, 6], [5, 7], [4, 0], [3, 1]]);
     expect(cupPack.cupRules?.winnerQualification).toMatchObject({
       competition: "uel", stage: "Q1", season: "2027/28"
     });
-    expect(cupPack.cupRules?.fixedPairingsByRound?.[0]).toHaveLength(16);
-    expect(cupPack.cupRules?.fixedPairingsByRound?.[1]).toHaveLength(8);
-    expect(cupPack.cupRules?.fixedWinnerPairingsByRound?.[2]).toEqual([[2, 6], [5, 7], [4, 0], [3, 1]]);
     expect(cupPack.cupRules?.rounds.map((round) => round.dates?.[0])).toEqual([
-      "2026-10-16", "2026-12-11", "2027-03-03", "2027-04-13", "2027-05-19"
+      "2026-10-03", "2026-10-16", "2026-12-11",
+      "2027-03-03", "2027-04-13", "2027-05-19"
     ]);
     expect(() => validateDataPack(pack)).not.toThrow();
 
     const world = createWorldFromDataPack(pack, 1807);
     const cupId = cupPack.id;
-    const firstRound = world.fixtures.filter((fixture) => fixture.competitionId === cupId);
+    const preliminary = world.fixtures.filter((fixture) => fixture.competitionId === cupId);
+    expect(preliminary).toHaveLength(18);
+    expect(preliminary.map((fixture) => fixture.date)).toEqual([
+      "2026-10-03", "2026-10-03", "2026-10-03", "2026-10-03",
+      ...Array(14).fill("2026-10-04")
+    ]);
+    const round32Entrants = new Set(cupPack.cupRules!.fixedPairingsByRound![1].flat());
+    for (const fixture of preliminary) {
+      const winner = [fixture.homeClubId, fixture.awayClubId].find((clubId) => round32Entrants.has(clubId));
+      expect(winner).toBeDefined();
+      fixture.status = "played";
+      fixture.homeGoals = winner === fixture.homeClubId ? 1 : 0;
+      fixture.awayGoals = winner === fixture.awayClubId ? 1 : 0;
+    }
+    advanceOneDay(world);
+    const firstRound = world.fixtures.filter((fixture) => fixture.competitionId === cupId &&
+      fixture.stage === "First Round (Round of 32)");
     expect(firstRound).toHaveLength(16);
     expect(firstRound.map((fixture) => fixture.date)).toEqual([
       "2026-10-16", "2026-10-16",
@@ -174,9 +192,9 @@ describe("European catalogue world builder", () => {
       "2026-10-18", "2026-10-18", "2026-10-18", "2026-10-18", "2026-10-18",
       "2026-10-19", "2026-10-19"
     ]);
-    const knownRound16Entrants = new Set(cupPack.cupRules!.fixedPairingsByRound![1].flat());
+    const round16Entrants = new Set(cupPack.cupRules!.fixedPairingsByRound![2].flat());
     for (const fixture of firstRound) {
-      const winner = [fixture.homeClubId, fixture.awayClubId].find((clubId) => knownRound16Entrants.has(clubId));
+      const winner = [fixture.homeClubId, fixture.awayClubId].find((clubId) => round16Entrants.has(clubId));
       expect(winner).toBeDefined();
       fixture.status = "played";
       fixture.homeGoals = winner === fixture.homeClubId ? 1 : 0;
