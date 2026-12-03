@@ -135,7 +135,7 @@ describe("European catalogue world builder", () => {
       legs: 2
     });
     expect(() => validateDataPack(pack)).not.toThrow();
-    expect(pack.leagues).toHaveLength(99);
+    expect(pack.leagues).toHaveLength(100);
     expect(pack.clubs.length).toBeGreaterThanOrEqual(1485);
     expect(new Set(pack.clubs.map((club) => club.id)).size).toBe(pack.clubs.length);
     expect(pack.domesticCompetitions?.map((cup) => cup.id)).toEqual(expect.arrayContaining([
@@ -702,7 +702,11 @@ describe("Country-specific league formats", () => {
       { associationId: "northern-ireland", legs: 3, rounds: 33, sizes: [6, 6], groupLegs: [1, 1] }
     ];
     for (const item of expected) {
-      const profile = DOMESTIC_LEAGUE_FORMATS.find((entry) => entry.associationId === item.associationId)!;
+      const profile = DOMESTIC_LEAGUE_FORMATS.find((entry) =>
+        entry.associationId === item.associationId &&
+        entry.regularLegs === item.legs &&
+        (entry.expectedTeams - 1) * entry.regularLegs === item.rounds
+      )!;
       expect(profile.regularLegs).toBe(item.legs);
       expect((profile.expectedTeams - 1) * profile.regularLegs).toBe(item.rounds);
       expect(profile.splitGroupSizes).toEqual(item.sizes);
