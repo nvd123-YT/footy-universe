@@ -2,13 +2,13 @@ import { useMemo, useState } from "react";
 import type { WorldDataPack } from "./domain/types";
 import { ASSOCIATIONS } from "./data/associations";
 import { DOMESTIC_LEAGUE_FORMATS } from "./data/domesticLeagueFormats";
-import { CATALOG_ASSOCIATION_IDS, createCatalogDataPack, summarizeCatalogSelection } from "./engine/catalogDataPack";
+import { CATALOG_ASSOCIATION_IDS, CATALOG_CUP_ONLY_ASSOCIATION_IDS, createCatalogDataPack, summarizeCatalogSelection } from "./engine/catalogDataPack";
 
 interface WorldBuilderPageProps {
   onCreateWorld: (pack: WorldDataPack) => void;
 }
 
-const availableAssociations = ASSOCIATIONS.filter((association) => CATALOG_ASSOCIATION_IDS.includes(association.id));
+const availableAssociations = ASSOCIATIONS.filter((association) => CATALOG_ASSOCIATION_IDS.includes(association.id) || CATALOG_CUP_ONLY_ASSOCIATION_IDS.includes(association.id));
 const allAssociationIds = availableAssociations.map((association) => association.id);
 
 export default function WorldBuilderPage({ onCreateWorld }: WorldBuilderPageProps) {
@@ -55,14 +55,14 @@ export default function WorldBuilderPage({ onCreateWorld }: WorldBuilderPageProp
       <div>
         <div className="eyebrow">EUROPEAN FOOTBALL · SEASON SETUP</div>
         <h1>Build your world.</h1>
-        <p>Turn the sourced club catalogues into a playable 2026/27 draft. Choose the associations and divisions to load, review the explicit schedule assumptions, then create the world or export its data pack.</p>
+        <p>Turn the sourced club and cup catalogues into a playable 2026/27 draft. Choose the associations and divisions to load, review the explicit schedule assumptions, then create the world or export its data pack.</p>
       </div>
     </div>
 
     <div className="metric-grid">
-      <div className="metric-card"><div className="metric-top"><span>SELECTED ASSOCIATIONS</span><i>◎</i></div><strong>{summary.associationCount}</strong><small>Of 54 league catalogues</small></div>
+      <div className="metric-card"><div className="metric-top"><span>SELECTED ASSOCIATIONS</span><i>◎</i></div><strong>{summary.associationCount}</strong><small>54 league systems · 1 cup-only association</small></div>
       <div className="metric-card"><div className="metric-top"><span>LEAGUE DIVISIONS</span><i>▤</i></div><strong>{summary.topFlightCount + summary.lowerDivisionCount}</strong><small>{summary.topFlightCount} top flight · {summary.lowerDivisionCount} lower</small></div>
-      <div className="metric-card"><div className="metric-top"><span>REAL CLUB IDENTITIES</span><i>♜</i></div><strong>{summary.clubCount.toLocaleString("en-GB")}</strong><small>{summary.topFlightClubCount} top flight · {summary.lowerDivisionClubCount} lower</small></div>
+      <div className="metric-card"><div className="metric-top"><span>REAL CLUB IDENTITIES</span><i>♜</i></div><strong>{summary.clubCount.toLocaleString("en-GB")}</strong><small>{summary.topFlightClubCount} top flight · {summary.lowerDivisionClubCount} lower · {summary.cupOnlyClubCount} cup-only</small></div>
       <div className="metric-card"><div className="metric-top"><span>COUNTRY FORMATS</span><i>⚑</i></div><strong>{summary.profiledLeagues} / {summary.topFlightCount}</strong><small>Top-flight leagues with researched phase rules</small></div>
     </div>
 
@@ -82,7 +82,7 @@ export default function WorldBuilderPage({ onCreateWorld }: WorldBuilderPageProp
         {visibleAssociations.map((association) => <label className="builder-association" key={association.id}>
           <input type="checkbox" checked={selected.has(association.id)} onChange={(event) => toggleAssociation(association.id, event.target.checked)} />
           <span>{association.name}</span>
-          <small>{association.status === "suspended" ? "Suspended by UEFA" : association.region}</small>
+          <small>{association.id === "liechtenstein" ? "Cup only" : association.status === "suspended" ? "Suspended by UEFA" : association.region}</small>
         </label>)}
         {visibleAssociations.length === 0 && <div className="empty-state">No associations match that filter.</div>}
       </div>
@@ -153,7 +153,7 @@ export default function WorldBuilderPage({ onCreateWorld }: WorldBuilderPageProp
     <section className="panel builder-cup-note">
       <div className="eyebrow">CUP-ONLY ASSOCIATION · LIECHTENSTEIN</div>
       <h2>Liechtensteiner Cup · 18 entrants</h2>
-      <p>Liechtenstein has no domestic league. Its official cup catalogue and the winner's UEFA Conference League qualifying route remain visible in the Club database, but cup entry is held back until the first teams and reserve teams can be mapped to their actual Swiss-league affiliations.</p>
+      <p>Liechtenstein has no domestic league. Selecting it loads the official 18-entry cup as a playable staged knockout, preserves the four senior-team quarter-final entries and the two preliminary byes, and records the winner's Conference League qualifying route. Reserve sides without a selected Swiss league record remain separate cup-only clubs.</p>
     </section>
   </>;
 }
