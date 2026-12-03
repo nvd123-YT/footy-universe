@@ -117,7 +117,9 @@ export function summarizeCatalogSelection(options: CatalogBuildOptions): Catalog
     associationCount: new Set([...divisions.map(({ entry }) => entry.associationId), ...(options.associationIds.includes("liechtenstein") ? ["liechtenstein"] : [])]).size,
     topFlightCount: topSelected.length,
     lowerDivisionCount: lowerSelected.length,
-    clubCount: divisions.reduce((sum, { entry }) => sum + entry.clubs.length, 0),
+    clubCount: divisions.reduce((sum, { entry }) => sum + entry.clubs.length, 0) + (options.associationIds.includes("liechtenstein")
+      ? liechtensteinCup.entrants.filter((name) => !(name === "FC Vaduz 1" && divisions.some(({ entry }) => entry.clubs.some((club) => club.id === "switzerland-fc-vaduz")))).length
+      : 0),
     topFlightClubCount: topSelected.reduce((sum, { entry }) => sum + entry.clubs.length, 0),
     lowerDivisionClubCount: lowerSelected.reduce((sum, { entry }) => sum + entry.clubs.length, 0),
     calendarYearLeagues: divisions.filter(({ entry, isLower }) => calendarFor(entry, isLower) === "calendar-year").length,
