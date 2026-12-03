@@ -82,6 +82,14 @@ function divisionName(entry: CatalogDivision): string {
   return entry.competition ?? entry.name ?? "Unnamed division";
 }
 
+function normalizeUefaCompetition(value: string): "uecl" | "uel" | "ucl" {
+  const normalized = value.toLocaleLowerCase();
+  if (normalized.includes("conference") || normalized.includes("uecl")) return "uecl";
+  if (normalized.includes("europa") || normalized.includes("uel")) return "uel";
+  if (normalized.includes("champions") || normalized.includes("ucl")) return "ucl";
+  throw new Error("Unsupported UEFA cup-winner qualification competition: " + value);
+}
+
 function datesFor(calendarType: "calendar-year" | "split-season"): { start: string; end: string } {
   return calendarType === "calendar-year"
     ? { start: "2026-03-01", end: "2026-11-30" }
@@ -216,7 +224,7 @@ export function createCatalogDataPack(options: CatalogBuildOptions): WorldDataPa
       entryRoundByClub,
       source: liechtensteinCup.sourceUrl,
       winnerQualification: {
-        competition: liechtensteinCup.winnerQualification.competition,
+        competition: normalizeUefaCompetition(liechtensteinCup.winnerQualification.competition),
         stage: liechtensteinCup.winnerQualification.stage,
         season: liechtensteinCup.winnerQualification.season,
         source: liechtensteinCup.winnerQualification.sourceUrl
