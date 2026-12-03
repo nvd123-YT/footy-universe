@@ -56,7 +56,7 @@ export const CATALOG_CUP_ONLY_ASSOCIATION_IDS = ["liechtenstein"];
 export interface CatalogBuildOptions {
   associationIds: string[];
   includeLowerDivisions: boolean;
-  legs: 1 | 2 | 3;
+  legs: 1 | 2 | 3 | 4;
 }
 
 export interface CatalogBuildSummary {
