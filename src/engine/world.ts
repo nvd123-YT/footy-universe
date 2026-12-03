@@ -517,6 +517,8 @@ export function beginCalendarYearSeason(world: WorldState, startDate: string): v
   const year = Number(startDate.slice(0, 4));
   const advancingLeagues = world.leagues.filter((league) => leagueCalendarType(league) === "calendar-year" && (league.season ?? "") !== String(year));
   if (!advancingLeagues.length) return;
+  resolveDomesticUefaQualifications(world, UEFA_ACCESS_LIST_SEASON,
+    advancingLeagues.map((league) => league.associationId));
   storeSeasonHistoryAndApplyMovement(world, advancingLeagues);
   const advancingClubIds = new Set(advancingLeagues.flatMap((league) => league.clubIds));
   const advancingClubs = world.clubs.filter((club) => advancingClubIds.has(club.id));
