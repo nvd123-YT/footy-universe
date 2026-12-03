@@ -3126,7 +3126,7 @@
       "competition": "Serbian SuperLiga",
       "expectedTeams": 14,
       "actualTeams": 14,
-      "status": "aggregator-provisional",
+      "status": "official-federation-list",
       "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
       "clubs": [
         {
@@ -3186,7 +3186,7 @@
           "name": "Red Star Belgrade"
         }
       ],
-      "verificationSourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues"
+      "verificationSourceUrl": "https://fss.rs/takmicenje/mozzart-bet-super-liga-srbije-26-27/?script=lat"
     },
     {
       "associationId": "slovakia",
