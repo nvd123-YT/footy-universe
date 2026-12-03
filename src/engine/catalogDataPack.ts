@@ -1148,7 +1148,7 @@ export function createCatalogDataPack(options: CatalogBuildOptions): WorldDataPa
   if (includeLiechtensteinCup) missingCupData.push("Liechtensteiner Cup: the 2026/27 final date is not yet published in the sourced catalogue.");
   else missingCupData.push("Liechtensteiner Cup: omitted because Liechtenstein was not selected (Liechtenstein has no domestic league).");
   const missingDivisionData = [
-    "Lower divisions are incomplete in most associations; the optional catalogue currently contains 40 selected divisions and is not a complete European pyramid.",
+    "Lower divisions are incomplete in most associations; the optional catalogue currently contains 46 selected divisions across 15 associations and is not a complete European pyramid.",
     "Promotion/relegation, reserve-team and regional-pyramid membership need further federation-verified data."
   ];
   const missingDivisions = [...missingDivisionData];
