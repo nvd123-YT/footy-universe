@@ -194,7 +194,7 @@ describe("European catalogue world builder", () => {
     }
     const cup = world.competitions.find((item) => item.id === "england-carabao-cup-2026-27")!;
     cup.status = "completed";
-    cup.winnerClubId = cup.entrantClubIds.find((id) => world.clubs.find((club) => club.id === id)?.tier === 2)!;
+    cup.winnerClubId = cup.entrantClubIds.find((id) => world.clubs.find((club) => club.id === id)?.tier === 3)!;
     const faCup = world.competitions.find((item) => item.id === "england-fa-cup-2026-27")!;
     faCup.status = "completed";
     faCup.winnerClubId = faCup.entrantClubIds.find((id) => world.clubs.find((club) => club.id === id)?.tier === 2)!;
@@ -205,7 +205,9 @@ describe("European catalogue world builder", () => {
     });
     expect(uecl.clubId).toBe(cup.winnerClubId);
     expect(qualifications.filter((record) => record.competition === "ucl")).toHaveLength(4);
-    expect(qualifications.filter((record) => record.competition === "uel")).toHaveLength(1);
+    expect(qualifications.filter((record) => record.competition === "uel")).toHaveLength(2);
+    expect(qualifications.some((record) => record.competition === "uel" && record.clubId === faCup.winnerClubId &&
+      record.sourceSelector === "cup-winner")).toBe(true);
     expect(new Set(qualifications.map((record) => record.clubId)).size).toBe(qualifications.length);
   });
 
