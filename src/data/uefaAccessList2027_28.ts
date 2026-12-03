@@ -231,5 +231,6 @@ for (let rank = 51; rank <= 55; rank++) routesByRank.set(rank, [
 
 export function getUefaAssociationRoutes(associationId: string): UefaDomesticRoute[] {
   const access = getUefaAssociationAccess(associationId);
-  return access ? [...(routesByRank.get(access.rank) ?? [])] : [];
+  if (!access || access.rank === 28) return [];
+  return [...(routesByRank.get(access.rank) ?? [])];
 }
