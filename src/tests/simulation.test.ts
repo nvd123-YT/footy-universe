@@ -61,6 +61,11 @@ describe("European catalogue world builder", () => {
     expect(summary.topFlightClubCount).toBe(737);
     expect(summary.lowerDivisionClubCount).toBe(900);
     expect(summary.verifiedLeagues).toBe(30);
+    expect(summary.multiTierAssociationCount).toBe(52);
+    expect(summary.singleTierAssociationCount).toBe(2);
+    expect(summary.cupOnlyAssociationCount).toBe(1);
+    expect(summary.associationsWithLowerRosters).toBe(16);
+    expect(summary.lowerAssociationsNotYetCatalogued).toBe(36);
     expect(summary.provisionalLeagues).toBe(73);
     expect(summary.multiTierAssociationCount).toBe(52);
     expect(summary.singleTierAssociationCount).toBe(2);
