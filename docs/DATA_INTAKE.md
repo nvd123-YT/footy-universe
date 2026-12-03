@@ -88,7 +88,7 @@ The current state is now:
 - Named 2026/27 rosters can be independently cross-checked in FootballDatabase for leagues with active season pages.
 - Several 2026/27 lists and formats are independently confirmed by official federation/league pages, including Albania, Austria, Cyprus, Czechia, Scotland, Serbia and Switzerland.
 - The previous 45-country paste list should not be used as the current to-do list.
-- Lower divisions are still far from complete. Some sources expose selected second and third tiers (for example England, Austria, Belgium, Bulgaria, Portugal and Spain), but the complete 55-association pyramid and regional tiers are not yet verified. Lower-division rosters currently cover 15 associations; the other 40 have no lower-tier roster imported.
+- Lower divisions are still far from complete. The catalog has 46 selected lower divisions/856 club identities across 15 associations. Gibraltar and San Marino are single-tier men's league systems, while Liechtenstein is cup-only. Of the 52 multi-tier league systems, 15 have at least one lower-tier roster represented and 37 still need lower-tier roster imports; even some represented systems remain incomplete below their top flight.
 - All 55 national cup identities are now named and sourced; the remaining work is verifying eligible entrants, preliminary stages, draws, historical results and season-specific progression for most associations.
 
 ### Remaining user-supplied data request
@@ -103,7 +103,7 @@ Do **not** paste every old “missing top division” list yet. The new sources 
 
 ## National cup coverage
 
-A named national cup record is now present for all 55 UEFA associations. The research register has 20 cups with broad formats researched, 15 with draws and dates found, eight partially sourced, 11 confirmed but missing format details, and one name-only entry. This does **not** mean 55 playable brackets exist: nine structured cup competitions are now built into the simulator across eight associations (Liechtenstein Cup, Bosnia and Herzegovina Cup, Bulgarian Cup, Serbian Cup, FA Cup from First Round Proper, Carabao Cup, DFB-Pokal, Coppa Italia and Copa del Rey). Entrants, qualifying rounds, draws, match dates/results and UEFA cup-winner routes remain missing for most other associations; see the country-by-country cup audit in `docs/MISSING_DATA_AUDIT.md`.
+A named national cup record is now present for all 55 UEFA associations. The research register has 20 cups with broad formats researched, 16 with draws and dates found, eight partially sourced, 10 confirmed but missing format details, and one name-only entry. This does **not** mean 55 playable brackets exist: nine structured cup competitions are now built into the simulator across eight associations (Liechtenstein Cup, Bosnia and Herzegovina Cup, Bulgarian Cup, Serbian Cup, FA Cup from First Round Proper, Carabao Cup, DFB-Pokal, Coppa Italia and Copa del Rey). Entrants, qualifying rounds, draws, match dates/results and UEFA cup-winner routes remain missing for most other associations; see the country-by-country cup audit in `docs/MISSING_DATA_AUDIT.md`.
 
 ## Split-phase formats
 
@@ -139,7 +139,7 @@ The user's pasted lists will be treated as a project data source and kept distin
 
 ## Catalogue world builder (implemented 2 December 2026)
 
-The application includes a **World Builder** that converts selected catalogue entries into a schema-version-1 `footy-universe-data-pack`. It can load any subset of the 54 top-flight association rosters and optionally all 46 lower-division rosters currently catalogued (737 top-flight club identities and 856 lower-division identities, 1,593 total). It does not create placeholder league clubs.
+The application includes a **World Builder** that converts selected catalogue entries into a schema-version-1 `footy-universe-data-pack`. It can load any subset of the 54 top-flight association rosters and optionally all 46 lower-division rosters currently catalogued (737 top-flight club identities and 856 lower-division identities, 1,593 total). Lower-tier coverage is 15 associations populated, 37 multi-tier systems still awaiting lower-tier roster imports, two single-tier systems (Gibraltar and San Marino), and one cup-only association (Liechtenstein). It does not create placeholder league clubs.
 
 The builder offers one-, two-, three- or four-meeting round-robin schedules. Calendar-year top flights use a separate 2026 season clock from the 2026/27 autumn-to-spring leagues. Lower divisions inherit their association's top-flight calendar where their roster entry has no calendar field. The builder requires explicit acceptance of the following draft assumptions:
 
@@ -153,7 +153,7 @@ The world can be created directly from the builder, or the data pack can be expo
 
 ### National cup identities for all 55 associations
 
-The repository now includes `src/data/nationalCupResearch.ts`, with the real men's national-cup name, season/calendar basis, source type and URL, a research level, known entrant totals where found, evidence notes, and explicit missing-data items for every UEFA association. Current register levels: 20 entries have format-level research; 15 have draw/calendar evidence; 8 have partial-format evidence; 11 are confirmed as active competitions but lack full rules; 1 (Finland) currently has only a name-level record and needs primary-source research. "Format-level research" does not mean the entrant names, exact draw and result archive have all been imported.
+The repository now includes `src/data/nationalCupResearch.ts`, with the real men's national-cup name, season/calendar basis, source type and URL, a research level, known entrant totals where found, evidence notes, and explicit missing-data items for every UEFA association. Current register levels: 20 entries have format-level research; 16 have draw/calendar evidence; 8 have partial-format evidence; 10 are confirmed as active competitions but lack full rules; 1 (Finland) currently has only a name-level record and needs primary-source research. "Format-level research" does not mean the entrant names, exact draw and result archive have all been imported.
 
 The World Builder creates named competition records for every selected association. Where the real entrant list and round rules are not imported, the record remains research-only with zero entrants and no fixtures. It does **not** generate arbitrary "National Cup" brackets, pick league clubs as fake entrants, or give a synthetic winner a UEFA place.
 
