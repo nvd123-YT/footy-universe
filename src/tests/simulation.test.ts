@@ -62,10 +62,14 @@ describe("European catalogue world builder", () => {
     expect(summary.lowerDivisionClubCount).toBe(838);
     expect(summary.clubCount).toBe(1592);
     expect(summary.formatAuditRows).toHaveLength(99);
-    expect(summary.verifiedFormatDivisions).toBe(27);
-    expect(summary.provisionalFormatDivisions).toBe(5);
-    expect(summary.unprofiledFormatDivisions).toBe(67);
-    expect(summary.formatAuditRows.filter((row) => row.status === "unprofiled")).toHaveLength(67);
+    expect(summary.verifiedFormatDivisions).toBe(31);
+    expect(summary.provisionalFormatDivisions).toBe(6);
+    expect(summary.unprofiledFormatDivisions).toBe(62);
+    expect(summary.formatAuditRows.filter((row) => row.status === "unprofiled")).toHaveLength(62);
+    for (const associationId of ["belgium", "croatia", "netherlands", "poland"]) {
+      expect(summary.formatAuditRows.find((row) => row.associationId === associationId && row.tier === 1)?.status).toBe("verified");
+    }
+    expect(summary.formatAuditRows.find((row) => row.associationId === "serbia" && row.tier === 1)?.status).toBe("provisional");
     expect(summary.formatAuditRows.find((row) => row.associationId === "england" && row.tier === 1)?.status).toBe("verified");
     expect(summary.formatAuditRows.find((row) => row.associationId === "germany" && row.tier === 1)?.status).toBe("verified");
     expect(summary.formatAuditRows.find((row) => row.associationId === "germany" && row.tier === 2)?.status).toBe("unprofiled");
@@ -971,6 +975,29 @@ describe("Footy Universe core", () => {
     }
     expect(pairCounts.size).toBe(15);
     expect([...pairCounts.values()].every((count) => count === 3)).toBe(true);
+  });
+
+  it("generates four complete meetings per opponent for a quadruple round robin", () => {
+    const ids = ["dinamo", "hajduk", "gorica", "istra", "lokomotiva", "osijek", "rijeka", "rudes", "slaven", "varazdin"];
+    const fixtures = generateRoundRobinFixtures(ids, "hnl", "2026-07-31", 4, 812, "2026/27");
+    expect(fixtures).toHaveLength(180);
+    expect(new Set(fixtures.map((fixture) => fixture.leg))).toEqual(new Set([1, 2, 3, 4]));
+    for (const id of ids) {
+      const clubFixtures = fixtures.filter((fixture) => fixture.homeClubId === id || fixture.awayClubId === id);
+      expect(clubFixtures).toHaveLength(36);
+      expect(clubFixtures.filter((fixture) => fixture.homeClubId === id)).toHaveLength(18);
+      expect(clubFixtures.filter((fixture) => fixture.awayClubId === id)).toHaveLength(18);
+    }
+    const pairCounts = new Map<string, { total: number; home: number }>();
+    for (const fixture of fixtures) {
+      const key = [fixture.homeClubId, fixture.awayClubId].sort().join("|");
+      const counts = pairCounts.get(key) ?? { total: 0, home: 0 };
+      counts.total += 1;
+      if (fixture.homeClubId === key.split("|")[0]) counts.home += 1;
+      pairCounts.set(key, counts);
+    }
+    expect(pairCounts.size).toBe(45);
+    expect([...pairCounts.values()].every((counts) => counts.total === 4 && counts.home === 2)).toBe(true);
   });
 
   it("starts final groups after the regular phase and applies the declared carry rules", () => {
