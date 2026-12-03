@@ -60,7 +60,7 @@ export interface Fixture {
   id: string; date: string; season?: string; competitionId: string; stage: string; round: number;
   homeClubId: string; awayClubId: string; status: MatchStatus; homeGoals: number | null;
   awayGoals: number | null; homeXg?: number; awayXg?: number; matchSeed: number;
-  leg?: 1 | 2 | 3; tieId?: string; watched?: boolean;
+  leg?: 1 | 2 | 3 | 4; tieId?: string; watched?: boolean;
 }
 export interface MatchStats {
   possession: number; shots: number; shotsOnTarget: number; xg: number; passes: number;
