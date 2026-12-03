@@ -651,6 +651,129 @@ export function createCatalogDataPack(options: CatalogBuildOptions): WorldDataPa
     });
   }
 
+
+  // Copa del Rey Mapfre 2026/27: the RFEF-published 56 first-round ties
+  // (112 clubs); four Supercopa clubs enter at the 32-team dieciseisavos.
+  const spainTop = divisions.find(({ entry }) => entry.associationId === "spain" && entry.tier === 1)?.entry;
+  if (spainTop) {
+    const copaDelReyPairs: Array<[string, string]> = [
+      ["CD Cuarte", "Girona FC"],
+      ["Sestao River Club", "RCD Espanyol"],
+      ["CF Calamocha", "CE Europa"],
+      ["UD Pinatar", "Elche CF"],
+      ["UD Castellonense", "UD Almería"],
+      ["RSD Alcalá", "UD Las Palmas"],
+      ["Atlético Tordesillas", "CD Mirandés"],
+      ["Gimnástica Segoviana", "Cultural y Deportiva Leonesa"],
+      ["UD Llanera", "SD Ponferradina"],
+      ["CD Ciudad de Lucena", "CF Rayo Majadahonda"],
+      ["CD Don Benito", "CD Extremadura"],
+      ["CE Manresa", "UE Sant Andreu"],
+      ["CD Atlético Paso", "Córdoba CF"],
+      ["CD Manacor", "Villarreal CF"],
+      ["Recreativo de Huelva", "Rayo Vallecano"],
+      ["CD Tudelano", "Real Zaragoza"],
+      ["Sporting de Alcázar", "Málaga CF"],
+      ["Arosa SC", "Pontevedra CF"],
+      ["Utebo FC", "CE Sabadell"],
+      ["CD Pamplona", "SD Eibar"],
+      ["UD Poblense", "AD Ceuta FC"],
+      ["Coruxo FC", "Zamora CF"],
+      ["Club Portugalete", "Real Unión Club"],
+      ["CD Anaitasuna", "Deportivo Alavés"],
+      ["CD Tarancón", "Levante UD"],
+      ["Peña Sport FC", "SD Huesca"],
+      ["SD Amorebieta", "UD Logroñés"],
+      ["CP Mijas Las Lagunas", "Real Jaén CF"],
+      ["CD Alcoyano", "RCD Mallorca"],
+      ["CF Trival Valderas Alcorcón", "CD Leganés"],
+      ["CD Covadonga", "Real Valladolid"],
+      ["CD Numancia", "Real Oviedo"],
+      ["CD Badajoz", "CD Tenerife"],
+      ["CS Puertollano", "Albacete Balompié"],
+      ["CD Cieza", "Granada CF"],
+      ["Reus FC Reddis", "Barakaldo CF"],
+      ["CD Minera", "FC Cartagena"],
+      ["RS Gimnástica Torrelavega", "UD Ourense"],
+      ["CDA Navalcarnero", "Real Betis"],
+      ["Salamanca CF UDS", "RC Celta"],
+      ["Xerez CD", "Cádiz CF"],
+      ["CFUE Tavernes de la Valldigna", "Valencia CF"],
+      ["UB Lebrijana", "Getafe CF"],
+      ["Atlético Calatayud", "CA Osasuna"],
+      ["CD Atlético Baleares", "CD Eldense"],
+      ["UD Sanse", "CD Coria"],
+      ["CD Guijuelo", "Real Sporting de Gijón"],
+      ["UB Conquense", "CD Castellón"],
+      ["CD Laredo", "Burgos CF"],
+      ["CD Varea", "FC Andorra"],
+      ["Antequera CF", "Águilas FC"],
+      ["Real Ávila CF", "Unionistas de Salamanca"],
+      ["AE Prat", "Athletic Club"],
+      ["Sporting Hortaleza", "Sevilla FC"],
+      ["Ribadesella CF", "Racing Santander"],
+      ["Auriense CA", "Deportivo de La Coruña"]
+    ];
+    const supercopaEntrants = [
+      "FC Barcelona", "Real Sociedad", "Real Madrid", "Atlético de Madrid"
+    ];
+    const entrantNames = [...new Set([...copaDelReyPairs.flat(), ...supercopaEntrants])];
+    if (copaDelReyPairs.length !== 56 || entrantNames.length !== 116) {
+      throw new Error("The RFEF first-round Copa del Rey catalogue must contain 56 ties and 116 unique clubs.");
+    }
+    const copaClubId = new Map(entrantNames.map((name) => [name, addCupEntrant("spain", name)]));
+    const entryRoundByClub: Record<string, number> = {};
+    for (const name of copaDelReyPairs.flat()) entryRoundByClub[copaClubId.get(name)!] = 0;
+    for (const name of supercopaEntrants) entryRoundByClub[copaClubId.get(name)!] = 2;
+    const copaSource = "https://rfef.es/es/noticias/56-eliminatorias-emplazadas-para-vivir-la-fiesta-de-la-copa";
+    const copaStageSource = "https://rfef.es/es/noticias/establecidos-los-dias-horarios-y-canales-nacionales-de-la-segunda-eliminatoria-de-copa";
+    const copaQualificationSource = "https://documents.uefa.com/r/Regulations-of-the-UEFA-Europa-League-2026/27/Article-3-Entries-for-the-competition-Online";
+    sourceByUrl.set(copaSource, { title: "RFEF — Copa del Rey 2026/27 official 56 first-round ties", url: copaSource, accessed: top.generatedAt });
+    sourceByUrl.set(copaStageSource, { title: "RFEF — Copa del Rey 2026/27 second-round calendar and four Supercopa byes", url: copaStageSource, accessed: top.generatedAt });
+    domesticCompetitions.push({
+      id: "spain-copa-del-rey-2026-27",
+      name: "Copa del Rey Mapfre",
+      shortName: "Copa del Rey",
+      kind: "cup",
+      associationId: "spain",
+      season: "2026/27",
+      calendarType: "split-season",
+      format: "116 entrants · 56 official first-round ties · 4 Supercopa clubs enter at the 32-team stage · single-match knockout",
+      entrantClubIds: entrantNames.map((name) => copaClubId.get(name)!),
+      source: copaSource,
+      verification: "verified",
+      researchLevel: "draw-and-dates",
+      knownEntrantCount: 116,
+      missingData: [
+        "Round-two pairings and subsequent draws are generated for a new simulation; the real 2026/27 second-round draw was published on 23 November 2026 and is not yet imported.",
+        "The first two eliminations use geographic proximity constraints; the current simulated draw does not yet enforce the RFEF's north/south groups.",
+        "Future round dates after the dieciseisavos are provisional pending the complete 2026/27 RFEF calendar import."
+      ],
+      cupRules: {
+        rounds: [
+          { name: "Primera eliminatoria", dates: ["2026-10-27", "2026-10-28", "2026-10-29"] },
+          { name: "Segunda eliminatoria", dates: ["2026-12-01", "2026-12-02", "2026-12-03"] },
+          { name: "Dieciseisavos de final", dates: ["2027-01-06"] },
+          { name: "Octavos de final", dates: ["2027-01-27"] },
+          { name: "Cuartos de final", dates: ["2027-02-10"] },
+          { name: "Semifinales", dates: ["2027-03-03"], secondLegDates: ["2027-03-10"], twoLegged: true },
+          { name: "Final", dates: ["2027-04-24"] }
+        ],
+        entryRoundByClub,
+        fixedPairingsByRound: {
+          0: copaDelReyPairs.map(([home, away]) => [copaClubId.get(home)!, copaClubId.get(away)!] as [string, string])
+        },
+        source: copaSource,
+        winnerQualification: {
+          competition: "uel",
+          stage: "League phase",
+          season: "2027/28",
+          source: copaQualificationSource
+        }
+      }
+    });
+  }
+
   for (const { entry, isLower } of divisions) {
     const calendarType = calendarFor(entry, isLower);
     const season = seasonFor(calendarType);
