@@ -34,6 +34,9 @@ const sources = {
   romania: "https://superbet.ro/wiki/ghid-complet-superliga",
   scotland: "https://spfl.co.uk/league/premiership/table",
   switzerland: "https://www.sfl-org.ch/fileadmin/user_upload/www.sfl.ch/Downloads/Reglemente_de/statuten_spielbetrieb/SFL_Reglement_Spielbetrieb_01-07-2024.pdf",
+  france: "https://ligue1.com/en/articles/l1_article_5292-the-2026-27-ligue-1-mcdonald-s-calendar-is-released",
+  portugal: "https://www.ligaportugal.pt/backoffice/assets/LP_Betclic2026_27_c30243d58d.pdf",
+  turkiye: "https://www.tff.org/Resources/TFF/Documents/STATULER/2026-2027/2026-2027-sezonu-super-lig-musabakalari-statusu.pdf",
   cyprus: "https://www.cfa.com.cy/images/DownloadsGr/%CE%A0%CF%81%CE%BF%CE%BA%CE%AE%CF%81%CF%85%CE%BE%CE%B7%20Cyprus%20League%20by%20Stoiximan.pdf",
   greece: "https://www.foxbet.gr/338995/protathlima-elladas-stoiximan-super-league-2026-27",
   wales: "https://faw.cymru/cymru-leagues/news/the-new-structure-how-the-novira-cymru-premier-will-work/",
@@ -44,6 +47,30 @@ const sources = {
 };
 
 export const DOMESTIC_LEAGUE_FORMATS: DomesticLeagueFormatProfile[] = [
+  {
+    associationId: "france", expectedTeams: 18, regularLegs: 2,
+    splitGroupSizes: [], splitGroupNames: [], splitGroupLegs: [],
+    splitPointsPolicy: "carry", splitGoalDifferencePolicy: "carry",
+    seasonStart: "2026-08-21", seasonEnd: "2027-05-29",
+    formatVerification: "verified", formatSource: sources.france,
+    notes: ["Ligue 1 has 18 clubs and plays a double round robin (34 matchdays)", "The official 2026/27 calendar starts on 21 August 2026 and ends on 29 May 2027", "The 16th-placed club enters a two-leg promotion/relegation play-off against the Ligue 2 play-off winner", "The play-off tie is not yet represented in the league engine"]
+  },
+  {
+    associationId: "portugal", expectedTeams: 18, regularLegs: 2,
+    splitGroupSizes: [], splitGroupNames: [], splitGroupLegs: [],
+    splitPointsPolicy: "carry", splitGoalDifferencePolicy: "carry",
+    seasonStart: "2026-08-09", seasonEnd: "2027-05-16",
+    formatVerification: "verified", formatSource: sources.portugal,
+    notes: ["Primeira Liga has 18 clubs and 34 matchdays (double round robin)", "The official 2026/27 match calendar starts 9 August 2026 and schedules matchday 34 for 16 May 2027", "The relegation play-off and European qualification place allocation are not yet implemented"]
+  },
+  {
+    associationId: "turkiye", expectedTeams: 18, regularLegs: 2,
+    splitGroupSizes: [], splitGroupNames: [], splitGroupLegs: [],
+    splitPointsPolicy: "carry", splitGoalDifferencePolicy: "carry",
+    seasonStart: "2026-08-14", seasonEnd: "2027-05-23",
+    formatVerification: "verified", formatSource: sources.turkiye,
+    notes: ["The TFF 2026/27 competition statute specifies 18 clubs in a double round robin (34 matches)", "The bottom three clubs are relegated to the TFF 1. Lig", "Published 2026/27 fixture coverage gives an opening weekend of 14–17 August 2026 and a 23 May 2027 season finish", "The source statute is primary; the exact calendar dates are corroborated by the published fixture announcement"]
+  },
   {
     associationId: "wales", expectedTeams: 16, regularLegs: 2,
     splitGroupSizes: [6, 4, 6], splitGroupNames: ["Championship Conference", "Play-Off Conference", "Relegation Conference"],
