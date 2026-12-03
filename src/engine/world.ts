@@ -32,7 +32,8 @@ export function createWorldFromDataPack(pack: WorldDataPack, seed = pack.seed ??
     splitAfterRounds: item.splitAfterRounds, splitGroups: item.splitGroups,
     splitGroupSizes: item.splitGroupSizes, splitGroupLegs: item.splitGroupLegs,
     splitGroupNames: item.splitGroupNames, splitPointsPolicy: item.splitPointsPolicy,
-    splitGoalDifferencePolicy: item.splitGoalDifferencePolicy, splitGroupHomeTargets: item.splitGroupHomeTargets,
+    splitGroupPointsPolicies: item.splitGroupPointsPolicies, splitGoalDifferencePolicy: item.splitGoalDifferencePolicy,
+    splitGroupHomeTargets: item.splitGroupHomeTargets,
     placementPlayoff: item.placementPlayoff, formatVerification: item.formatVerification,
     formatSource: item.formatSource, formatNotes: item.formatNotes,
     seasonStart: item.seasonStart, seasonEnd: item.seasonEnd,
@@ -160,7 +161,11 @@ export function validateDataPack(pack: WorldDataPack): void {
       if (league.splitAfterRounds !== expectedRegularRounds) {
         throw new Error("Split league " + league.name + " requires " + expectedRegularRounds + " generated regular-season rounds, not " + league.splitAfterRounds + ".");
       }
-      if (!league.splitPointsPolicy) throw new Error("Split league " + league.name + " needs an explicit points-carry policy; unresolved rules must not be guessed.");
+      if (!league.splitPointsPolicy && !league.splitGroupPointsPolicies) throw new Error("Split league " + league.name + " needs an explicit points-carry policy; unresolved rules must not be guessed.");
+      if (league.splitGroupPointsPolicies && (
+        league.splitGroupPointsPolicies.length !== league.splitGroups ||
+        league.splitGroupPointsPolicies.some((policy) => !["carry", "halve-floor", "halve-nearest", "reset"].includes(policy))
+      )) throw new Error("Split league " + league.name + " has invalid group-specific points-carry policies.");
       if (!league.splitGoalDifferencePolicy) throw new Error("Split league " + league.name + " needs an explicit goal-difference policy.");
       if (!league.splitGroupLegs || league.splitGroupLegs.length !== league.splitGroups ||
         league.splitGroupLegs.some((legs, index) => !Number.isInteger(legs) || legs < 0 || legs > 3 ||
@@ -478,9 +483,10 @@ function calculateSplitLeagueTable(league: LeagueDefinition, clubs: Club[], fixt
     const combined = orderedClubIds.map((clubId) => {
       const before = beforeByClub.get(clubId)!;
       const after = afterByClub.get(clubId)!;
-      const carriedPoints = league.splitPointsPolicy === "reset" ? 0
-        : league.splitPointsPolicy === "halve-floor" ? Math.floor(before.points / 2)
-        : league.splitPointsPolicy === "halve-nearest" ? Math.round(before.points / 2)
+      const pointsPolicy = league.splitGroupPointsPolicies?.[index] ?? league.splitPointsPolicy ?? "carry";
+      const carriedPoints = pointsPolicy === "reset" ? 0
+        : pointsPolicy === "halve-floor" ? Math.floor(before.points / 2)
+        : pointsPolicy === "halve-nearest" ? Math.round(before.points / 2)
         : before.points;
       const resetGoalDifference = league.splitGoalDifferencePolicy === "reset";
       const goalsFor = resetGoalDifference ? after.goalsFor : before.goalsFor + after.goalsFor;
