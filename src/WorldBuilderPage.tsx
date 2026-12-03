@@ -149,7 +149,7 @@ export default function WorldBuilderPage({ onCreateWorld }: WorldBuilderPageProp
         <div className="eyebrow">RESEARCHED COUNTRY FORMATS APPLIED</div>
         {formatProfiles.map((profile) => <div className="builder-format-row" key={profile.associationId}>
           <strong>{ASSOCIATIONS.find((association) => association.id === profile.associationId)?.name ?? profile.associationId}</strong>
-          <span>{profile.expectedTeams} clubs · {profile.regularLegs} regular meetings · {profile.splitGroupSizes.map((size, index) => `${profile.splitGroupNames[index]}: ${size} clubs / ${profile.splitGroupLegs[index] === 0 ? "seeded knockout play-off" : profile.splitGroupLegs[index] + " further meetings"}`).join(" · ")}</span>
+          <span>{profile.expectedTeams} clubs · {profile.regularLegs} regular meetings · {profile.splitGroupSizes.length ? profile.splitGroupSizes.map((size, index) => `${profile.splitGroupNames[index]}: ${size} clubs / ${profile.splitGroupLegs[index] === 0 ? "seeded knockout play-off" : profile.splitGroupLegs[index] + " further meetings"}`).join(" · ") : "single-table format · no league split"}</span>
           <small>{profile.notes.join(" · ")}</small>
           <a href={profile.formatSource} target="_blank" rel="noreferrer">Format source ↗</a>
           {profile.formatVerification === "provisional" && <em>Format details remain provisional pending primary-regulation confirmation.</em>}
