@@ -619,8 +619,8 @@
       "competition": "HNL",
       "expectedTeams": 10,
       "actualTeams": 10,
-      "status": "aggregator-provisional",
-      "sourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues",
+      "status": "official-federation-entrants",
+      "sourceUrl": "https://hns.family/files/documents/33080/Propozicije%20natjecanja%20SuperSport%20HNL%2026-27.pdf",
       "clubs": [
         {
           "id": "croatia-dinamo-zagreb",
@@ -663,7 +663,7 @@
           "name": "NK Varaždin"
         }
       ],
-      "verificationSourceUrl": "https://rankings.citizenofnowhere.org/football/world-leagues"
+      "verificationSourceUrl": "https://hns.family/files/documents/33080/Propozicije%20natjecanja%20SuperSport%20HNL%2026-27.pdf"
     },
     {
       "associationId": "cyprus",
@@ -3844,6 +3844,11 @@
       "title": "Belarus 2026 standings with 16-team roster",
       "url": "https://www.globalscorex.com/football/league/vysheyshaya-liga/standings",
       "accessed": "2026-12-02"
+    },
+    {
+      "title": "Hrvatski nogometni savez — SuperSport HNL 2026/27 competition regulations and participants",
+      "url": "https://hns.family/files/documents/33080/Propozicije%20natjecanja%20SuperSport%20HNL%2026-27.pdf",
+      "accessed": "2026-12-03"
     }
   ]
 }
