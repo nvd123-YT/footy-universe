@@ -482,18 +482,19 @@ This is not a complete European pyramid. The 45 lower divisions cover only a sel
 
 ### Format verification totals
 
-There are **19 country format profiles** in `src/data/domesticLeagueFormats.ts`. Matching is based on association and expected club count, so a profile only applies to a division whose roster size matches it.
+There are **24 league-format profiles** in `src/data/domesticLeagueFormats.ts`. Matching uses association, club count and an explicit tier where the same association has same-sized divisions at different levels.
 
 | Status | Divisions |
 |---|---:|
-| Verified format profile | 22 |
+| Verified format profile | 27 |
 | Provisional format profile | 5 |
-| No matching country profile; generic round robin is used | 72 |
+| No matching country profile; generic round robin is used | 67 |
 | **Total** | **99** |
 
-**The 72 unprofiled divisions are not using fully researched season formats.** Their schedule shape is a generic one-, two- or three-meeting round robin chosen in the builder. Dates are broad baseline windows, not official club-by-club fixture lists.
+**The 67 unprofiled divisions are not using fully researched season formats.** Their schedule shape is a generic one-, two- or three-meeting round robin chosen in the builder. Dates are broad baseline windows, not official club-by-club fixture lists.
 
-### Verified-format divisions (22)
+### Verified-format divisions (27)
+- england · Premier League — tier 1, 20 clubs
 
 - albania · Abissnet Superiore — tier 1, 10 clubs
 - austria · Austrian Bundesliga — tier 1, 12 clubs
@@ -501,8 +502,10 @@ There are **19 country format profiles** in `src/data/domesticLeagueFormats.ts`.
 - czechia · Chance Liga — tier 1, 16 clubs
 - finland · Veikkausliiga — tier 1, 12 clubs
 - france · Ligue 1 — tier 1, 18 clubs
+- germany · Bundesliga — tier 1, 18 clubs
 - northern-ireland · NIFL Premiership — tier 1, 12 clubs
 - norway · Eliteserien — tier 1, 16 clubs
+- italy · Serie A — tier 1, 20 clubs
 - portugal · Primeira Liga — tier 1, 18 clubs
 - scotland · Scottish Premiership — tier 1, 12 clubs
 - sweden · Allsvenskan — tier 1, 16 clubs
@@ -512,6 +515,8 @@ There are **19 country format profiles** in `src/data/domesticLeagueFormats.ts`.
 - czechia · FNL — tier 2, 16 clubs
 - france · Ligue 2 — tier 2, 18 clubs
 - portugal · Liga Portugal 2 — tier 2, 18 clubs
+- spain · La Liga — tier 1, 20 clubs
+- spain · Segunda División — tier 2, 22 clubs
 - spain · Segunda Federación Group 1 — tier 4, 18 clubs
 - spain · Segunda Federación Group 2 — tier 4, 18 clubs
 - spain · Segunda Federación Group 3 — tier 4, 18 clubs
@@ -526,7 +531,7 @@ There are **19 country format profiles** in `src/data/domesticLeagueFormats.ts`.
 - romania · SuperLiga — tier 1, 16 clubs; regulation/format detail needs primary confirmation
 - denmark · 1. Division — tier 2, 12 clubs; regulation/format detail needs primary confirmation
 
-### Divisions without a matching country format profile (72)
+### Divisions without a matching country format profile (67)
 
 - andorra · Primera Divisió — tier 1, 10 clubs
 - armenia · Armenian Premier League — tier 1, 12 clubs
@@ -535,16 +540,13 @@ There are **19 country format profiles** in `src/data/domesticLeagueFormats.ts`.
 - belgium · Jupiler Pro League — tier 1, 18 clubs
 - bosnia-herzegovina · Premijer Liga — tier 1, 10 clubs
 - croatia · HNL — tier 1, 10 clubs
-- england · Premier League — tier 1, 20 clubs
 - estonia · Meistriliiga — tier 1, 10 clubs
 - faroe-islands · Meistaradeildin — tier 1, 10 clubs
 - georgia · Erovnuli Liga — tier 1, 10 clubs
-- germany · Bundesliga — tier 1, 18 clubs
 - gibraltar · Gibraltar Football League Premier Division — tier 1, 11 clubs
 - hungary · Nemzeti Bajnokság I — tier 1, 12 clubs
 - iceland · Besta deild karla — tier 1, 12 clubs
 - israel · Ligat Ha'al — tier 1, 14 clubs
-- italy · Serie A — tier 1, 20 clubs
 - kazakhstan · Premier League — tier 1, 16 clubs
 - kosovo · Superliga e Kosovës — tier 1, 10 clubs
 - latvia · Virslīga — tier 1, 10 clubs
@@ -562,7 +564,6 @@ There are **19 country format profiles** in `src/data/domesticLeagueFormats.ts`.
 - serbia · Serbian SuperLiga — tier 1, 14 clubs
 - slovakia · Niké Liga — tier 1, 12 clubs
 - slovenia · PrvaLiga — tier 1, 10 clubs
-- spain · La Liga — tier 1, 20 clubs
 - ukraine · Ukrainian Premier League — tier 1, 16 clubs
 - austria · 2. Liga — tier 2, 16 clubs
 - england · Championship — tier 2, 24 clubs
@@ -596,7 +597,6 @@ There are **19 country format profiles** in `src/data/domesticLeagueFormats.ts`.
 - scotland · Championship — tier 2, 10 clubs
 - scotland · League One — tier 3, 10 clubs
 - scotland · League Two — tier 4, 10 clubs
-- spain · Segunda División — tier 2, 22 clubs
 - spain · Primera Federación Group 1 — tier 3, 20 clubs
 - spain · Primera Federación Group 2 — tier 3, 20 clubs
 - switzerland · Challenge League — tier 2, 10 clubs
@@ -621,6 +621,6 @@ Sources:
 
 - Most national second, third, fourth and regional tiers remain missing; the lists above are not a full pyramid.
 - Official club-by-club calendars and exact pairings are not imported for most leagues, including the newly added Segunda Federación groups.
-- Country-specific match format, split, tiebreak and home/away allocation remains missing for the 72 unprofiled divisions and provisional for the five listed above.
+- Country-specific match format, split, tiebreak and home/away allocation remains missing for the 67 unprofiled divisions and provisional for the five listed above.
 - Promotion/relegation places, playoff entrants, reserve-team affiliation and cross-border league membership need broader source-backed modelling. Liechtenstein is cup-only domestically; Vaduz and other sides' Swiss affiliation must remain correct.
 - Some roster sources remain aggregator or secondary snapshots and need independent federation confirmation. City, stadium, club identity changes and 2026/27 amendments may still be incomplete.
