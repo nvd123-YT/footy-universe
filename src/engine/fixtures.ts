@@ -140,13 +140,22 @@ export function generateSeededKnockoutRound(
 
 export function generateKnockoutRound(
   clubIds: string[], competitionId: string, round: number,
-  date: string, seed: number, twoLegged = false, season?: string, stageName?: string, dates?: string[]
+  date: string, seed: number, twoLegged = false, season?: string, stageName?: string, dates?: string[],
+  secondLegDates?: string[], fixedPairings?: Array<[string, string]>
 ): Fixture[] {
   if (clubIds.length < 2 || clubIds.length % 2 !== 0) throw new Error("Knockout draws require an even number of clubs.");
   const shuffled = new SeededRandom(seed).shuffle(clubIds);
+  const pairs: Array<[string, string]> = fixedPairings ?? Array.from(
+    { length: shuffled.length / 2 }, (_, index) => [shuffled[index * 2], shuffled[index * 2 + 1]]
+  );
+  if (pairs.length * 2 !== clubIds.length ||
+    new Set(pairs.flat()).size !== clubIds.length ||
+    pairs.flat().some((clubId) => !clubIds.includes(clubId))) {
+    throw new Error("Fixed knockout pairings must include every entrant exactly once.");
+  }
   const fixtures: Fixture[] = [];
-  for (let index = 0; index < shuffled.length; index += 2) {
-    const a = shuffled[index]; const b = shuffled[index + 1];
+  for (let index = 0; index < pairs.length; index++) {
+    const [a, b] = pairs[index];
     const seasonSuffix = season ? `-season-${season.toLocaleLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}` : "";
     const tieId = `${competitionId}${seasonSuffix}-r${round}-tie${index / 2 + 1}`;
     const matchDate = dates?.length ? dates[index / 2 % dates.length] : date;
