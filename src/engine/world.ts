@@ -277,11 +277,20 @@ export function resolveDomesticUefaQualifications(
       if (!leagueFixtures.length || leagueFixtures.some((fixture) => fixture.status !== "played")) continue;
     }
     const cupSeason = league?.season ?? world.season;
-    const cup = world.competitions.find((competition) =>
-      competition.kind === "cup" && competition.associationId === associationId &&
-      competition.season === cupSeason && competition.status === "completed" && Boolean(competition.winnerClubId)
-    );
-    const cupWinnerId = cup?.winnerClubId;
+    const cupsByCompetition = new Map<"ucl" | "uel" | "uecl", string>();
+    const pendingCupRoutes = new Set<"ucl" | "uel" | "uecl">();
+    for (const domesticCup of world.competitions) {
+      if (domesticCup.kind !== "cup" || domesticCup.associationId !== associationId ||
+        domesticCup.season !== cupSeason || !domesticCup.cupRules?.winnerQualification) continue;
+      const target = domesticCup.cupRules.winnerQualification.competition;
+      if (domesticCup.status === "completed" && domesticCup.winnerClubId) {
+        cupsByCompetition.set(target, domesticCup.winnerClubId);
+      } else {
+        pendingCupRoutes.add(target);
+      }
+    }
+    if (routes.some((route) => route.sourceSelector === "cup-winner" &&
+      pendingCupRoutes.has(route.competition))) continue;
     const selectedClubIds = new Set<string>();
 
     const addQualification = (
@@ -313,8 +322,10 @@ export function resolveDomesticUefaQualifications(
 
     for (const route of routes) {
       if (route.sourceSelector === "cup-winner") {
-        if (!cupWinnerId) continue;
-        if (selectedClubIds.has(cupWinnerId)) {
+        const cupWinnerId = cupsByCompetition.get(route.competition);
+        if (!cupWinnerId) {
+          nextEligibleLeagueClub(1, route, "cup-winner-replacement");
+        } else if (selectedClubIds.has(cupWinnerId)) {
           nextEligibleLeagueClub(1, route, "cup-winner-replacement");
         } else {
           addQualification(cupWinnerId, route, "cup-winner");
