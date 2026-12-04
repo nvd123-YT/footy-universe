@@ -121,6 +121,7 @@ function divisionName(entry: CatalogDivision): string {
 
 const OFFICIALLY_VERIFIED_ROSTER_STATUSES = new Set([
   "official-federation-entrants",
+  "official-league-table",
   "official-federation-list",
   "official-club-directory",
   "official-federation-cross-checked",
