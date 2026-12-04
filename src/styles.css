@@ -199,6 +199,8 @@ button{cursor:pointer}
 .club-profile-hero{align-items:center}
 .club-profile-hero .club-crest{flex-shrink:0}
 .club-profile-hero .player-tags{flex-wrap:wrap}
+.rating-source-link{font:8px "DM Mono",monospace;color:#c8f88a;text-decoration:none;border:1px solid #49623e;border-radius:5px;padding:4px 6px}
+.rating-source-link:hover{text-decoration:underline;color:#e2ffc1}
 .result-pill{width:22px;height:22px;border-radius:5px;display:grid;place-items:center;font:800 9px "DM Mono",monospace;flex-shrink:0}
 .result-w{color:#a8e29a;background:#183426;border:1px solid #315e3e}
 .result-d{color:#d0d9df;background:#263442;border:1px solid #465768}
