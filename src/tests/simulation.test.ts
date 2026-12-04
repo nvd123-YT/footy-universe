@@ -1951,6 +1951,13 @@ describe("Footy Universe core", () => {
     expect(first.minute).toBe(90);
     expect(first.status).toBe("finished");
     expect(first.events.at(-1)?.kind).toBe("fulltime");
+    expect(first.homeStats.passes).toBeGreaterThan(300);
+    expect(first.awayStats.passes).toBeGreaterThan(300);
+    expect(first.homeStats.accuratePasses).toBeLessThanOrEqual(first.homeStats.passes);
+    expect(first.awayStats.accuratePasses).toBeLessThanOrEqual(first.awayStats.passes);
+    expect(first.homeStats.tackles + first.awayStats.tackles).toBeGreaterThan(8);
+    expect(first.homeStats.corners + first.awayStats.corners).toBeGreaterThan(2);
+
   });
 
   it("supports a live watched match and commits its final result", () => {
