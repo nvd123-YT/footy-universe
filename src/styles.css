@@ -123,10 +123,11 @@ button{cursor:pointer}
 .club-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .club-card{border:1px solid #22364a;border-radius:10px;background:#101e2e;padding:15px}
 .club-card-head{display:flex;justify-content:space-between;align-items:start}
-.club-crest{width:39px;height:39px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,#234336,#172b34);border:1px solid #375a4d;color:#c7ef96;font:800 12px Manrope,sans-serif}
+.club-crest{width:39px;height:39px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,#234336,#172b34);border:1px solid #375a4d;color:#c7ef96;font:800 12px Manrope,sans-serif;overflow:hidden}
+.club-crest img{width:100%;height:100%;padding:4px;box-sizing:border-box;object-fit:contain;background:#fff;border-radius:inherit}
 .tier-tag{font:8px "DM Mono",monospace;color:#8ba1af;border:1px solid #34485c;border-radius:4px;padding:4px 6px}
 .club-card-title{margin:14px 0 17px}.club-card-title h3{margin:0 0 4px;font:700 13px Manrope,sans-serif}.club-card-title span{font-size:9px;color:#8194a6}
-.rating-comparison{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.rating-comparison{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .rating-comparison div{display:grid;gap:4px}.rating-comparison small{font:8px "DM Mono",monospace;color:#72879b}.rating-comparison strong{font:700 17px Manrope,sans-serif}
 .rating-track{margin:10px 0 11px}
 .club-card-foot{display:flex;justify-content:space-between;font-size:8px;color:#7b8ea1}
