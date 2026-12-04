@@ -15,6 +15,7 @@ export interface Player {
 export interface Club {
   id: string; name: string; shortName: string; nation: string; city: string; leagueId: string;
   cupOnly?: boolean; tier: number; baseRating: number; currentRating: number; reputation: number;
+  eloRating?: number; eloAsOf?: string; eloSource?: string; ratingSource?: string;
   stadium: string; foundedYear: number;
   seasonStats: { played: number; won: number; drawn: number; lost: number; goalsFor: number; goalsAgainst: number; points: number };
   history: Array<{ season: string; leagueId: string; position: number; points: number }>;
@@ -92,6 +93,7 @@ export interface LeagueRow {
 export interface ClubDataEntry {
   id: string; name: string; shortName?: string; nation: string; city?: string; leagueId: string;
   cupOnly?: boolean; stadium?: string; foundedYear?: number; baseRating?: number; reputation?: number;
+  eloRating?: number; eloAsOf?: string; eloSource?: string;
 }
 export interface LeagueDataEntry {
   id: string; associationId: string; name: string; tier: number; clubIds: string[]; legs: number;
