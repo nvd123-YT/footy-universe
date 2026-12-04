@@ -112,26 +112,29 @@ export function generateSeededKnockoutRound(
   if (seededClubIds.length < 2 || seededClubIds.length % 2 !== 0) {
     throw new Error("Seeded knockout rounds require an even number of clubs.");
   }
+  // Historical function name retained for compatibility. Pairings are an open,
+  // fully randomized draw; league position does not create protected pots or fixed
+  // 1-v-4 / 2-v-3 semi-final paths. The seed only makes the draw reproducible.
+  const random = new SeededRandom(seed);
+  const drawnClubIds = random.shuffle(seededClubIds);
   const pairs: Array<[string, string]> = [];
-  if (seededClubIds.length === 4 && stage.toLocaleLowerCase().includes("semi")) {
-    pairs.push([seededClubIds[0], seededClubIds[3]], [seededClubIds[1], seededClubIds[2]]);
-  } else {
-    for (let index = 0; index < seededClubIds.length; index += 2) {
-      pairs.push([seededClubIds[index], seededClubIds[index + 1]]);
-    }
+  for (let index = 0; index < drawnClubIds.length; index += 2) {
+    pairs.push([drawnClubIds[index], drawnClubIds[index + 1]]);
   }
   const fixtures: Fixture[] = [];
   const seasonSuffix = season ? `-season-${season.toLocaleLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}` : "";
-  pairs.forEach(([home, away], index) => {
+  pairs.forEach(([first, second], index) => {
+    const firstLegHome = random.int(0, 1) === 0 ? first : second;
+    const firstLegAway = firstLegHome === first ? second : first;
     const tieId = `${competitionId}${seasonSuffix}-${stage.toLocaleLowerCase().replace(/[^a-z0-9]+/g, "-")}-tie${index + 1}`;
     fixtures.push({
       id: `${tieId}-leg1`, date, season, competitionId, stage, round: 1,
-      homeClubId: home, awayClubId: away, status: "scheduled", homeGoals: null, awayGoals: null,
+      homeClubId: firstLegHome, awayClubId: firstLegAway, status: "scheduled", homeGoals: null, awayGoals: null,
       matchSeed: seed + index * 2, leg: 1, tieId
     });
     if (twoLegged) fixtures.push({
       id: `${tieId}-leg2`, date: addDays(date, 7), season, competitionId, stage, round: 1,
-      homeClubId: away, awayClubId: home, status: "scheduled", homeGoals: null, awayGoals: null,
+      homeClubId: firstLegAway, awayClubId: firstLegHome, status: "scheduled", homeGoals: null, awayGoals: null,
       matchSeed: seed + index * 2 + 1, leg: 2, tieId
     });
   });
