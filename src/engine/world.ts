@@ -1,5 +1,6 @@
 import type { Club, CompetitionDefinition, CupRulesDefinition, Fixture, LeagueDefinition, NewsItem, UefaQualification, WorldDataPack, WorldState } from "../domain/types";
 import { ASSOCIATIONS, ASSOCIATION_BY_ID } from "../data/associations";
+import { clubRatingFromElo } from "../data/clubEloRatings";
 import { buildUefaCompetitionDefinitions } from "../data/uefaFormats";
 import { getUefaAssociationAccess, getUefaAssociationRoutes, UEFA_ACCESS_LIST_SEASON } from "../data/uefaAccessList2027_28";
 import { progressUefaQualifying, scheduleUefaQualifyingDraws, startUefaLeaguePhases } from "./uefaQualifying";
@@ -23,7 +24,6 @@ export function createEmptyWorld(seed = 20261202): WorldState {
 
 export function createWorldFromDataPack(pack: WorldDataPack, seed = pack.seed ?? 20261202): WorldState {
   validateDataPack(pack);
-  const random = new SeededRandom(seed);
   const leagues: LeagueDefinition[] = pack.leagues.map((item) => ({
     id: item.id, associationId: item.associationId, name: item.name, tier: item.tier,
     clubIds: [...item.clubIds], teams: item.clubIds.length, legs: item.legs,
@@ -44,12 +44,23 @@ export function createWorldFromDataPack(pack: WorldDataPack, seed = pack.seed ??
   const leagueById = new Map(leagues.map((league) => [league.id, league]));
   const clubs: Club[] = pack.clubs.map((entry) => {
     const league = entry.cupOnly ? undefined : leagueById.get(entry.leagueId);
-    const baseline = league ? clamp(78 - (league.tier - 1) * 10 + random.int(-8, 8), 0, 99) : clamp(34 + random.int(-7, 7), 0, 99);
-    const baseRating = clamp(Math.round(entry.baseRating ?? baseline), 0, 99);
+    // A stable competition prior is only a fallback for clubs without a sourced Elo record.
+    // It deliberately avoids the old random league-tier ratings, which could reorder
+    // established clubs arbitrarily every time a world was created.
+    const stableHash = entry.id.split("").reduce((hash, character) =>
+      (Math.imul(hash, 31) + character.charCodeAt(0)) | 0, 7);
+    const offset = (Math.abs(stableHash) % 11) - 5;
+    const baseline = league
+      ? clamp(76 - (league.tier - 1) * 9 + offset, 0, 99)
+      : clamp(30 + offset, 0, 99);
+    const baseRating = clamp(Math.round(entry.baseRating ?? (entry.eloRating !== undefined
+      ? clubRatingFromElo(entry.eloRating) : baseline)), 0, 99);
     return {
       id: entry.id, name: entry.name, shortName: entry.shortName ?? entry.name,
       nation: entry.nation, city: entry.city ?? "", leagueId: league?.id ?? "", cupOnly: entry.cupOnly,
       tier: league?.tier ?? 0, baseRating, currentRating: baseRating, reputation: entry.reputation ?? baseRating,
+      eloRating: entry.eloRating, eloAsOf: entry.eloAsOf, eloSource: entry.eloSource,
+      ratingSource: entry.eloRating !== undefined ? "ClubElo" : "Estimated competition prior",
       stadium: entry.stadium ?? "", foundedYear: entry.foundedYear ?? 0,
       seasonStats: { played: 0, won: 0, drawn: 0, lost: 0, goalsFor: 0, goalsAgainst: 0, points: 0 }, history: []
     };
@@ -447,8 +458,16 @@ function finishFixture(world: WorldState, fixture: Fixture, match: NonNullable<W
   if (match.homeScore > match.awayScore) { home.seasonStats.won++; away.seasonStats.lost++; home.seasonStats.points += leaguePointsForWin; }
   else if (match.homeScore < match.awayScore) { away.seasonStats.won++; home.seasonStats.lost++; away.seasonStats.points += leaguePointsForWin; }
   else { home.seasonStats.drawn++; away.seasonStats.drawn++; home.seasonStats.points++; away.seasonStats.points++; }
-  home.currentRating = Math.round(clamp(home.currentRating + (match.homeScore > match.awayScore ? 0.25 : match.homeScore < match.awayScore ? -0.18 : 0.03), 1, 99));
-  away.currentRating = Math.round(clamp(away.currentRating + (match.awayScore > match.homeScore ? 0.25 : match.awayScore < match.homeScore ? -0.18 : 0.03), 1, 99));
+  // Result-based Elo-style form update. Home advantage is included in expectation,
+  // not added as a post-match bonus, so a home win is worth slightly less than an
+  // otherwise identical away win. Upsets remain fully possible and are rewarded.
+  const resultDifference = match.homeScore - match.awayScore;
+  const actualHome = resultDifference > 0 ? 1 : resultDifference < 0 ? 0 : 0.5;
+  const expectedHome = 1 / (1 + Math.pow(10, -((home.currentRating + 3) - away.currentRating) / 35));
+  const marginMultiplier = 1 + Math.min(0.45, Math.log1p(Math.abs(resultDifference)) * 0.12);
+  const ratingChange = 2.2 * marginMultiplier * (actualHome - expectedHome);
+  home.currentRating = Math.round(clamp((home.currentRating + ratingChange) * 10, 0, 990)) / 10;
+  away.currentRating = Math.round(clamp((away.currentRating - ratingChange) * 10, 0, 990)) / 10;
   world.news.unshift({ id: `result-${fixture.id}`, date: fixture.date, category: "match",
     headline: `${home.shortName} ${match.homeScore}–${match.awayScore} ${away.shortName}`,
     body: `${fixture.stage} · ${home.name} hosted ${away.name}. Expected goals: ${match.homeStats.xg.toFixed(2)}–${match.awayStats.xg.toFixed(2)}.`,
