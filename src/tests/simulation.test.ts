@@ -4,6 +4,8 @@ import { ASSOCIATIONS } from "../data/associations";
 import { NATION_NAME_POOLS, createFullName } from "../data/namePools";
 import { UEFA_FORMATS, UEFA_QUALIFYING_TRANSFERS } from "../data/uefaFormats";
 import { generateRoundRobinFixtures, generateSeededKnockoutRound } from "../engine/fixtures";
+import { getClubEloRecord, clubRatingFromElo } from "../data/clubEloRatings";
+import { HOME_ADVANTAGE_RATING_POINTS } from "../engine/match";
 import { DOMESTIC_LEAGUE_FORMATS } from "../data/domesticLeagueFormats";
 import { generateUefaLeaguePhase } from "../engine/uefaDraw";
 import { advanceOneDay, beginCalendarYearSeason, createEmptyWorld, createWorldFromDataPack, getLeagueTable, importWorld, startWatchingMatch, advanceWatchedMatch, validateDataPack, resolveDomesticUefaQualifications } from "../engine/world";
@@ -48,6 +50,32 @@ function makeClub(id: string, rating: number, nation = "england"): Club {
 }
 
 describe("European catalogue world builder", () => {
+  it("uses sourced ClubElo ratings for clubs behind the original rating-order complaints", () => {
+    expect(getClubEloRecord("scotland", "Rangers")?.elo).toBe(1638);
+    expect(getClubEloRecord("scotland", "Hibernian")?.elo).toBe(1473);
+    expect(getClubEloRecord("czechia", "AC Sparta Praha")?.elo).toBe(1635);
+    expect(getClubEloRecord("serbia", "Red Star Belgrade")?.elo).toBe(1672);
+    expect(clubRatingFromElo(1638)).toBe(64);
+    expect(clubRatingFromElo(1473)).toBe(50);
+    expect(clubRatingFromElo(1635)).toBe(64);
+    expect(clubRatingFromElo(1672)).toBe(67);
+  });
+
+  it("carries sourced ClubElo ratings and provenance into generated worlds", () => {
+    const pack = createCatalogDataPack({
+      associationIds: ["scotland", "czechia", "serbia"], includeLowerDivisions: false, legs: 2
+    });
+    const world = createWorldFromDataPack(pack, 991);
+    const find = (id: string) => world.clubs.find((club) => club.id === id)!;
+    expect(find("scotland-rangers")).toMatchObject({
+      eloRating: 1638, eloAsOf: "2026-12-04", ratingSource: "ClubElo"
+    });
+    expect(find("scotland-hibernian").baseRating).toBe(50);
+    expect(find("czechia-ac-sparta-praha").baseRating).toBe(64);
+    expect(find("serbia-red-star-belgrade").baseRating).toBe(67);
+  });
+
+
   it("keeps official roster verification separate from competition-format confidence", () => {
     const pack = createCatalogDataPack({
       associationIds: ["england", "gibraltar", "san-marino", "italy", "armenia", "faroe-islands", "iceland"],
@@ -1521,18 +1549,25 @@ describe("Country-specific league formats", () => {
     expect(clubIds.map((id) => homeCounts.get(id))).toEqual([3, 3, 3, 2, 2, 2]);
   });
 
-  it("seeds Czechia's 7th–10th play-off as 7th v 10th and 8th v 9th", () => {
+  it("makes placement play-off draws open and reproducibly random, not standings-seeded", () => {
+    const entrants = ["seventh", "eighth", "ninth", "tenth"];
     const fixtures = generateSeededKnockoutRound(
-      ["seventh", "eighth", "ninth", "tenth"],
-      "czech-league", "Placement play-off · Semi-final",
-      "2027-05-01", 13, true, "2026/27"
+      entrants, "czech-league", "Placement play-off · Semi-final",
+      "2027-05-01", 5, true, "2026/27"
     );
     const firstLegs = fixtures.filter((fixture) => fixture.leg === 1);
-    expect(firstLegs.map((fixture) => [fixture.homeClubId, fixture.awayClubId])).toEqual([
-      ["seventh", "tenth"], ["eighth", "ninth"]
-    ]);
+    const pairKeys = firstLegs.map((fixture) =>
+      [fixture.homeClubId, fixture.awayClubId].sort().join("|")
+    ).sort();
+    expect(pairKeys).toEqual(["eighth|seventh", "ninth|tenth"]);
+    expect(new Set(firstLegs.flatMap((fixture) => [fixture.homeClubId, fixture.awayClubId]))).toEqual(new Set(entrants));
     expect(fixtures).toHaveLength(4);
     expect(fixtures.every((fixture) => fixture.stage === "Placement play-off · Semi-final")).toBe(true);
+    expect(generateSeededKnockoutRound(
+      entrants, "czech-league", "Placement play-off · Semi-final",
+      "2027-05-01", 5, true, "2026/27"
+    )).toEqual(fixtures);
+    expect(HOME_ADVANTAGE_RATING_POINTS).toBe(3);
   });
 
   it("rejects a split-group play-off unless the four-team knockout group is explicit", () => {
