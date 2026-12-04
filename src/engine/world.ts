@@ -1,6 +1,6 @@
 import type { Club, CompetitionDefinition, CupRulesDefinition, Fixture, LeagueDefinition, NewsItem, UefaQualification, WorldDataPack, WorldState } from "../domain/types";
 import { ASSOCIATIONS, ASSOCIATION_BY_ID } from "../data/associations";
-import { clubRatingFromElo } from "../data/clubEloRatings";
+import { clubRatingFromElo, getAssociationClubRatingBaseline } from "../data/clubEloRatings";
 import { buildUefaCompetitionDefinitions } from "../data/uefaFormats";
 import { getUefaAssociationAccess, getUefaAssociationRoutes, UEFA_ACCESS_LIST_SEASON } from "../data/uefaAccessList2027_28";
 import { progressUefaQualifying, scheduleUefaQualifyingDraws, startUefaLeaguePhases } from "./uefaQualifying";
@@ -50,9 +50,12 @@ export function createWorldFromDataPack(pack: WorldDataPack, seed = pack.seed ??
     const stableHash = entry.id.split("").reduce((hash, character) =>
       (Math.imul(hash, 31) + character.charCodeAt(0)) | 0, 7);
     const offset = (Math.abs(stableHash) % 11) - 5;
+    const associationPrior = getAssociationClubRatingBaseline(entry.nation);
+    // Associations without a ClubElo sample use a conservative European baseline;
+    // small associations with a sample inherit their real, much lower rating band.
     const baseline = league
-      ? clamp(76 - (league.tier - 1) * 9 + offset, 0, 99)
-      : clamp(30 + offset, 0, 99);
+      ? clamp((associationPrior ?? 54) - (league.tier - 1) * 8 + offset, 0, 99)
+      : clamp((associationPrior ?? 30) - 8 + offset, 0, 99);
     const baseRating = clamp(Math.round(entry.baseRating ?? (entry.eloRating !== undefined
       ? clubRatingFromElo(entry.eloRating) : baseline)), 0, 99);
     return {
