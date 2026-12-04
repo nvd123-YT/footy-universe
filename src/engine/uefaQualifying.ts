@@ -261,8 +261,8 @@ export function scheduleUefaQualifyingDraws(world: WorldState, season = "2027/28
         round: roundNumber, homeClubId: firstAway, awayClubId: firstHome,
         status: "scheduled", homeGoals: null, awayGoals: null, matchSeed: matchSeed + 1, leg: 2
       });
-      seededRecord.status = "scheduled";
-      unseededRecord.status = "scheduled";
+      firstRecord.status = "scheduled";
+      secondRecord.status = "scheduled";
       fixtureCount += 2;
     }
     const competition = ensureCompetition(world, code, season);
