@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import type { ReactNode } from "react";
 import type { Club, Fixture, LeagueDefinition, Player, WorldDataPack, WorldState } from "./domain/types";
 import { ASSOCIATION_BY_ID } from "./data/associations";
+import { CLUB_LOGO_URLS } from "./data/clubLogos";
 import { UEFA_FORMATS, UEFA_QUALIFYING_TRANSFERS } from "./data/uefaFormats";
 import { calculateLeagueTable, leagueProgress } from "./engine/competition";
 import CoefficientPage from "./CoefficientPage";
@@ -66,6 +67,17 @@ export default function App() {
     try { setWorld(importWorld(await file.text())); notify("World data imported."); }
     catch (error) { notify(error instanceof Error ? error.message : "Import failed."); }
   }
+  function resetAllData() {
+    if (!window.confirm("Reset the entire saved Footy Universe world? Export a save first if you may want to restore it.")) return;
+    localStorage.removeItem(SAVE_KEY);
+    setWorld(createEmptyWorld());
+    setPage("overview");
+    setSelectedLeague("");
+    setSelectedPlayer(null);
+    setSelectedClub(null);
+    setSearch("");
+    notify("All saved world data has been reset.");
+  }
   const pages: Array<{ id: Page; label: string; icon: string }> = [
     { id: "overview", label: "World overview", icon: "◫" }, { id: "competitions", label: "Competitions", icon: "▤" },
     { id: "coefficients", label: "UEFA coefficients", icon: "∑" },
@@ -88,6 +100,7 @@ export default function App() {
         <div className="muted small">Day {world.dayNumber.toLocaleString()} · {world.season}</div>
         <button className="side-link" onClick={exportSave}>↧ Export world save</button>
         <label className="side-link import-label">↥ Import real data / save<input type="file" accept="application/json" onChange={(event) => importSave(event.target.files?.[0])} /></label>
+        <button className="side-link danger-link" onClick={resetAllData}>↻ Reset all data</button>
       </div>
       <div className="sidebar-version">FOOTY UNIVERSE <span>v0.1.0</span></div>
     </aside>
@@ -237,12 +250,23 @@ function Competitions({ world, onViewLeague }: { world: WorldState; onViewLeague
     <div className="data-disclaimer">Only sourced club lists and rule sets are loaded. A country without a verified 2026/27 division stays empty instead of being filled with invented clubs.</div>
   </>;
 }
+function ClubCrest({ club, className = "" }: { club: Club; className?: string }) {
+  const [imageFailed, setImageFailed] = useState(false);
+  const logoUrl = CLUB_LOGO_URLS[club.id];
+  return <div className={`club-crest ${className}`} aria-label={club.name}>
+    {logoUrl && !imageFailed
+      ? <img src={logoUrl} alt={`${club.name} crest`} loading="lazy" onError={() => setImageFailed(true)} />
+      : club.shortName.slice(0, 2).toUpperCase()}
+  </div>;
+}
+
 function ClubsPage({ world, selectedClubId, onSelectClub, onSelectPlayer }: {
   world: WorldState; selectedClubId: string | null; onSelectClub: (id: string | null) => void; onSelectPlayer: (id: string) => void;
 }) {
   const [query, setQuery] = useState("");
   const selectedClub = world.clubs.find((club) => club.id === selectedClubId);
-  const clubs = world.clubs.filter((club) => `${club.name} ${club.city} ${ASSOCIATION_BY_ID[club.nation]?.name ?? club.nation}`.toLowerCase().includes(query.toLowerCase()));
+  const clubs = world.clubs.filter((club) => `${club.name} ${club.city} ${ASSOCIATION_BY_ID[club.nation]?.name ?? club.nation}`.toLowerCase().includes(query.toLowerCase()))
+    .sort((a, b) => b.currentRating - a.currentRating || b.baseRating - a.baseRating || a.name.localeCompare(b.name));
   if (selectedClub) return <ClubProfile world={world} club={selectedClub} onBack={() => onSelectClub(null)} onSelectPlayer={onSelectPlayer} />;
   return <>
     <PageHeading eyebrow="CLUB DIRECTORY" title="The clubs." subtitle="Real football clubs only. Open a club to inspect its squad, history and performance." right={<div className="search-box"><span>⌕</span><input placeholder="Search clubs..." value={query} onChange={(e) => setQuery(e.target.value)} /></div>} />
@@ -250,9 +274,9 @@ function ClubsPage({ world, selectedClubId, onSelectClub, onSelectPlayer }: {
       const players = world.players.filter((player) => player.clubId === club.id && !player.retired);
       const average = players.length ? Math.round(players.reduce((sum, player) => sum + player.overall, 0) / players.length) : 0;
       return <button className="club-card clickable-club" key={club.id} onClick={() => onSelectClub(club.id)}>
-        <div className="club-card-head"><div className="club-crest">{club.shortName.slice(0, 2).toUpperCase()}</div><span className="tier-tag">TIER {club.tier}</span></div>
+        <div className="club-card-head"><ClubCrest club={club} /><span className="tier-tag">TIER {club.tier}</span></div>
         <div className="club-card-title"><h3>{club.name}</h3><span>{club.city || "City not supplied"} · {ASSOCIATION_BY_ID[club.nation]?.name ?? club.nation}</span></div>
-        <div className="rating-comparison"><div><small>BASE RATING</small><strong>{club.baseRating}</strong></div><div><small>CURRENT</small><strong>{club.currentRating}</strong></div><div><small>SQUAD AVG.</small><strong>{average}</strong></div></div>
+        <div className="rating-comparison"><div><small>BASE / 99</small><strong>{club.baseRating}</strong></div><div><small>CURRENT</small><strong>{club.currentRating.toFixed(1)}</strong></div><div><small>CLUBELO</small><strong>{club.eloRating ?? "—"}</strong></div><div><small>SQUAD AVG.</small><strong>{average || "—"}</strong></div></div>
         <div className="rating-track"><span style={{ width: `${club.currentRating}%` }} /></div>
         <div className="club-card-foot"><span>{club.stadium || "Stadium not supplied"}</span><span>{players.length} players</span></div>
         <span className="club-open-hint">OPEN CLUB PROFILE ↗</span>
@@ -275,7 +299,7 @@ function ClubProfile({ world, club, onBack, onSelectPlayer }: {
   const history = [...club.history].sort((a,b) => b.season.localeCompare(a.season)).slice(0,6);
   return <>
     <PageHeading eyebrow="CLUB PROFILE" title={club.name} subtitle={`${ASSOCIATION_BY_ID[club.nation]?.name ?? club.nation} · ${club.city || "City not supplied"} · ${league?.name ?? "League not assigned"}`} right={<button className="secondary-button small-button" onClick={onBack}>← Back to clubs</button>} />
-    <div className="player-hero club-profile-hero"><div className="club-crest large-crest">{club.shortName.slice(0,2).toUpperCase()}</div><div><div className="eyebrow">REAL CLUB · TIER {club.tier}</div><h2>{club.name}</h2><p>{club.stadium || "Stadium not supplied"}{club.foundedYear ? ` · Founded ${club.foundedYear}` : ""}</p><div className="player-tags"><span>{league?.name ?? "No league"}</span><span>{squad.length} PLAYERS</span><span>{club.reputation} REPUTATION</span></div></div><div className="overall-display"><small>CURRENT</small><strong>{club.currentRating}</strong><span>BASE {club.baseRating}</span></div></div>
+    <div className="player-hero club-profile-hero"><ClubCrest club={club} className="large-crest" /><div><div className="eyebrow">REAL CLUB · TIER {club.tier}</div><h2>{club.name}</h2><p>{club.stadium || "Stadium not supplied"}{club.foundedYear ? ` · Founded ${club.foundedYear}` : ""}</p><div className="player-tags"><span>{league?.name ?? "No league"}</span><span>{squad.length} PLAYERS</span><span>{club.reputation} REPUTATION</span><span>{club.eloRating !== undefined ? `CLUBELO ${club.eloRating} · ${club.eloAsOf ?? "dated snapshot"}` : "ESTIMATED RATING"}</span></div></div><div className="overall-display"><small>CURRENT</small><strong>{club.currentRating}</strong><span>BASE {club.baseRating}</span></div></div>
     <div className="metric-grid"><Metric label="BASE RATING" value={String(club.baseRating)} sub="Fixed when world was created" icon="◆" /><Metric label="CURRENT RATING" value={String(club.currentRating)} sub="Changes with results" icon="↗" /><Metric label="SQUAD AVERAGE" value={String(average)} sub="Generated player overalls" icon="♙" /><Metric label="LEAGUE POSITION" value={position ? `#${position}` : "—"} sub={league?.name ?? "No league loaded"} icon="▤" /></div>
     <div className="two-column">
       <section className="panel"><div className="panel-head"><div><div className="eyebrow">FIRST TEAM</div><h2>Squad overview</h2></div><span className="count-badge">{squad.length} players</span></div>
@@ -330,9 +354,9 @@ function LivePage({ world, fixture, home, away, onWatch, onAdvance }: {
     </section></>;
   return <>
     <PageHeading eyebrow="LIVE MATCH CENTRE" title="The match, minute by minute." subtitle={`${home.name} vs ${away.name} · ${formatDate(fixture.date)}`} right={<span className={match.status === "finished" ? "finished-tag" : "live-tag"}>{match.status === "finished" ? "FULL TIME" : match.status === "halftime" ? "HALF-TIME" : "● LIVE"}</span>} />
-    <section className="live-score-panel"><div className="live-team"><div className="club-crest large-crest">{home.shortName.slice(0, 2).toUpperCase()}</div><h2>{home.name}</h2><small>HOME</small></div>
+    <section className="live-score-panel"><div className="live-team"><ClubCrest club={home} className="large-crest" /><h2>{home.name}</h2><small>HOME</small></div>
       <div className="live-score"><div className="match-clock">{match.status === "finished" ? "FT" : match.status === "halftime" ? "HT" : `${match.minute}'`}</div><div className="score">{match.homeScore}<span>:</span>{match.awayScore}</div><div className="match-stage">{fixture.stage}</div></div>
-      <div className="live-team"><div className="club-crest large-crest">{away.shortName.slice(0, 2).toUpperCase()}</div><h2>{away.name}</h2><small>AWAY</small></div></section>
+      <div className="live-team"><ClubCrest club={away} className="large-crest" /><h2>{away.name}</h2><small>AWAY</small></div></section>
     <div className="match-actions">{match.status !== "finished" ? <><button className="primary-button" onClick={() => onAdvance(1)}>▶ Advance 1 minute</button><button className="secondary-button" onClick={() => onAdvance(5)}>+5 minutes</button><button className="secondary-button" onClick={() => onAdvance(15)}>+15 minutes</button><button className="secondary-button" onClick={() => onAdvance(45)}>Finish half / match</button></> : <span className="finished-tag">MATCH COMPLETE · RESULT SAVED TO WORLD</span>}</div>
     <div className="two-column"><section className="panel"><div className="panel-head"><div><div className="eyebrow">COMMENTARY</div><h2>Match feed</h2></div><span className="count-badge">{match.events.length} events</span></div>
       <div className="event-feed">{[...match.events].reverse().map((event) => <div className={`event-item ${event.kind}`} key={event.id}><div className="event-minute">{event.minute}'</div><div><p>{event.text}</p><small>{event.kind.toUpperCase()}</small></div><b>{event.homeScore}–{event.awayScore}</b></div>)}</div>
