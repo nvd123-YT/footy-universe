@@ -440,7 +440,7 @@ const RAW: readonly RawRecord[] = [
   ["poland",1580,"2026-12-03","Rakow|Rakow Czestochowa"],
   ["poland",1559,"2026-12-03","Katowice|GKS Katowice"],
   ["poland",1555,"2026-12-03","Piast Gliwice"],
-  ["poland",1547,"2026-12-03","Wisla|Wisla Plock"],
+  ["poland",1547,"2026-12-03","Wisla Krakow|Wisła Kraków"],
   ["poland",1533,"2026-12-03","Lubin|Zaglebie Lubin"],
   ["poland",1510,"2026-12-03","Cracovia|KS Cracovia"],
   ["poland",1509,"2026-12-03","Motor Lublin"],
