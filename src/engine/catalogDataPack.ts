@@ -6,6 +6,7 @@ import { getDomesticLeagueFormat } from "../data/domesticLeagueFormats";
 import { ASSOCIATIONS } from "../data/associations";
 import { NATIONAL_CUP_BY_ASSOCIATION, nationalCupDataGaps, assertEveryAssociationHasACup } from "../data/nationalCupResearch";
 import { getUefaAssociationRoutes, UEFA_REGULATION_SOURCES } from "../data/uefaAccessList2027_28";
+import { clubRatingFromElo, getClubEloRecord } from "../data/clubEloRatings";
 
 type CatalogClub = { id: string; name: string };
 type CatalogDivision = {
@@ -246,8 +247,25 @@ export function createCatalogDataPack(options: CatalogBuildOptions): WorldDataPa
   const leagues: LeagueDataEntry[] = [];
   const domesticCompetitions: CompetitionDataEntry[] = [];
   const sourceByUrl = new Map<string, CatalogSource>();
+  const clubRatingFields = (associationId: string, clubName: string) => {
+    const record = getClubEloRecord(associationId, clubName);
+    return record ? {
+      baseRating: clubRatingFromElo(record.elo),
+      eloRating: record.elo,
+      eloAsOf: record.asOf,
+      eloSource: record.source
+    } : {};
+  };
 
   for (const source of [...top.sources, ...lower.sources]) sourceByUrl.set(source.url, source);
+  for (const asOf of ["2026-12-04", "2026-12-03"]) {
+    const url = `https://clubelo.com/${asOf}`;
+    sourceByUrl.set(url, {
+      title: `ClubElo club strength snapshot — ${asOf}`,
+      url,
+      accessed: top.generatedAt
+    });
+  }
 
   const selectedClubsByName = new Map<string, CatalogClub>();
   const allClubsByName = new Map<string, CatalogClub>();
@@ -443,9 +461,11 @@ export function createCatalogDataPack(options: CatalogBuildOptions): WorldDataPa
     const id = catalogueClub?.id ?? associationId + "-" + slug(canonicalName);
     const existingById = clubs.find((club) => club.id === id);
     if (existingById) return existingById.id;
+    const displayName = catalogueClub?.name ?? canonicalName;
     clubs.push({
-      id, name: catalogueClub?.name ?? canonicalName, nation: associationId,
-      leagueId: "", cupOnly: true
+      id, name: displayName, nation: associationId,
+      leagueId: "", cupOnly: true,
+      ...clubRatingFields(associationId, displayName)
     });
     return id;
   }
@@ -1672,12 +1692,14 @@ export function createCatalogDataPack(options: CatalogBuildOptions): WorldDataPa
         // the real Swiss league affiliation to the same club record.
         existingCupClub.leagueId = leagueId;
         existingCupClub.cupOnly = undefined;
+        Object.assign(existingCupClub, clubRatingFields(entry.associationId, club.name));
       } else {
         clubs.push({
           id: club.id,
           name: club.name,
           nation: entry.associationId,
-          leagueId
+          leagueId,
+          ...clubRatingFields(entry.associationId, club.name)
         });
       }
     }
