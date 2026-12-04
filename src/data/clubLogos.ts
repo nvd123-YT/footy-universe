@@ -995,4 +995,5 @@ export const CLUB_LOGO_URLS: Readonly<Record<string, string>> = {
   "serbia-fk-javor-matis": "https://raw.githubusercontent.com/JoseArroyave/football-logos/refs/heads/main/logos/serbia/Javor_Matis.svg",
   "serbia-fk-napredak-krusevac": "https://raw.githubusercontent.com/JoseArroyave/football-logos/refs/heads/main/logos/serbia/FK_Napredak_Kruševac.svg",
   "serbia-fk-vozdovac": "https://raw.githubusercontent.com/JoseArroyave/football-logos/refs/heads/main/logos/serbia/FK_Voždovac.svg"
+  ,"serbia-red-star-belgrade": "https://raw.githubusercontent.com/JoseArroyave/football-logos/refs/heads/main/logos/serbia/Crvena_Zvezda.svg"
 } as const;
