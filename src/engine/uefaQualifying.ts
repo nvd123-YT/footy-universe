@@ -191,8 +191,9 @@ function resolveAggregateTie(fixtures: Fixture[], world: WorldState): { winnerId
 
 /**
  * Schedules the next qualifying draw from all domestic base places currently loaded.
- * The draw uses current club rating as a clearly provisional coefficient proxy. It
- * pairs the higher-rated half against the lower-rated half and creates two-legged ties.
+ * The access list determines which clubs enter each qualifying round. When an odd
+ * number of clubs needs pairing, the highest-rated entrant receives the bye; all
+ * remaining pairings are then made by a fully randomized open draw.
  */
 export function scheduleUefaQualifyingDraws(world: WorldState, season = "2027/28"): number {
   const records = (world.uefaQualifications ?? []).filter((record) =>
@@ -238,16 +239,15 @@ export function scheduleUefaQualifyingDraws(world: WorldState, season = "2027/28
       }
     }
     if (ranked.length < 2) continue;
-    const half = ranked.length / 2;
-    const seeded = ranked.slice(0, half);
-    const unseeded = ranked.slice(half);
     const random = new SeededRandom(world.seed + world.dayNumber + key.length * 701);
+    const drawn = random.shuffle(ranked);
+    const half = drawn.length / 2;
     const roundNumber = roundIndex(round);
     for (let index = 0; index < half; index++) {
-      const seededRecord = seeded[index];
-      const unseededRecord = unseeded[half - index - 1];
-      const firstHome = random.int(0, 1) === 0 ? seededRecord.clubId : unseededRecord.clubId;
-      const firstAway = firstHome === seededRecord.clubId ? unseededRecord.clubId : seededRecord.clubId;
+      const firstRecord = drawn[index * 2];
+      const secondRecord = drawn[index * 2 + 1];
+      const firstHome = random.int(0, 1) === 0 ? firstRecord.clubId : secondRecord.clubId;
+      const firstAway = firstHome === firstRecord.clubId ? secondRecord.clubId : firstRecord.clubId;
       const tieId = competitionId + "-" + season.replace("/", "-") + "-" + path + "-" + round + "-tie" + (index + 1);
       const dates = fixtureDatePair(round, index);
       const matchSeed = world.seed + world.dayNumber + roundNumber * 1009 + index * 97;
@@ -271,9 +271,9 @@ export function scheduleUefaQualifyingDraws(world: WorldState, season = "2027/28
       id: "uefa-qualifying-draw-" + season + "-" + code + "-" + path + "-" + round,
       date: world.date, category: "competition",
       headline: stage + " draw confirmed",
-      body: "A provisional seeded draw has been generated for " + ranked.length +
+      body: "An open random draw has been generated for " + ranked.length +
         " clubs" + (byeRecord ? "; " + world.clubs.find((club) => club.id === byeRecord.clubId)?.name + " receives a bye." : "") +
-        ". Current club ratings are being used as a stand-in for official UEFA club-coefficient seeding; the 2027/28 match-date window is provisional.",
+        ". The qualifying access list determined the entrants; pairings were not split into seeded and unseeded pots. The 2027/28 match-date window is provisional.",
       clubIds: group.map((record) => record.clubId), playerIds: []
     });
   }
