@@ -765,7 +765,7 @@ function advanceLeaguePhases(world: WorldState): void {
       world.news.unshift({
         id: "split-" + league.id + "-" + season, date: world.date, category: "competition",
         headline: league.name + " enters its final phase",
-        body: "The regular phase is complete. Clubs have been seeded into " + league.splitGroups + " final groups. The declared points and goal-difference carry-over policies apply; any separate seeded placement play-off runs independently of the group standings.",
+        body: "The regular phase is complete. Clubs have been seeded into " + league.splitGroups + " final groups. The declared points and goal-difference carry-over policies apply; any separate open-draw placement play-off runs independently of the group standings.",
         clubIds: [...league.clubIds], playerIds: []
       });
       world.news = world.news.slice(0, 1000);
@@ -791,7 +791,7 @@ function advanceLeaguePhases(world: WorldState): void {
           world.news.unshift({
             id: "placement-final-" + league.id + "-" + season, date: world.date, category: "competition",
             headline: league.name + " placement play-off final is set",
-            body: "The seeded semi-finals are complete. The two winners will contest the two-leg final to determine seventh and eighth place.",
+            body: "The open-draw semi-finals are complete. The two winners will contest the two-leg final to determine seventh and eighth place.",
             clubIds: winners, playerIds: []
           });
         }
