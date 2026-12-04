@@ -488,8 +488,22 @@ for (const [associationId, elo, asOf, names] of RAW) {
 }
 for (const key of looseCollisions) looseIndex.delete(key);
 
+const associationEloTotals = new Map<string, { total: number; count: number }>();
+for (const [associationId, elo] of RAW) {
+  const value = associationEloTotals.get(associationId) ?? { total: 0, count: 0 };
+  value.total += elo;
+  value.count++;
+  associationEloTotals.set(associationId, value);
+}
+
 export function clubRatingFromElo(elo: number): number {
   return Math.max(0, Math.min(99, Math.round((elo - 900) / 11.5)));
+}
+
+/** Average raw ClubElo prior for an association with at least two records. */
+export function getAssociationClubRatingBaseline(associationId: string): number | undefined {
+  const value = associationEloTotals.get(associationId);
+  return value && value.count >= 2 ? clubRatingFromElo(value.total / value.count) : undefined;
 }
 
 export function getClubEloRecord(associationId: string, clubName: string): ClubEloRecord | undefined {
