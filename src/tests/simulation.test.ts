@@ -75,6 +75,16 @@ describe("European catalogue world builder", () => {
     expect(find("serbia-red-star-belgrade").baseRating).toBe(67);
   });
 
+  it("rates Romanian clubs individually instead of assigning them an inflated generic European prior", () => {
+    const pack = createCatalogDataPack({ associationIds: ["romania"], includeLowerDivisions: false, legs: 2 });
+    const world = createWorldFromDataPack(pack, 992);
+    const arges = world.clubs.find((club) => club.id === "romania-fc-arges")!;
+    expect(arges).toMatchObject({
+      eloRating: 1435, eloAsOf: "2026-12-04", ratingSource: "ClubElo"
+    });
+    expect(arges.baseRating).toBe(47);
+  });
+
 
   it("keeps official roster verification separate from competition-format confidence", () => {
     const pack = createCatalogDataPack({
@@ -1910,6 +1920,24 @@ describe("Footy Universe core", () => {
     club.currentRating = Math.min(99, club.currentRating + 6);
     expect(club.baseRating).toBe(baseline);
     expect(club.currentRating).not.toBe(baseline);
+  });
+
+  it("keeps a large strength gap capable of dominant scorelines without filtering the result", () => {
+    const elite = makeClub("elite", 95);
+    const semiPro = makeClub("semi-pro", 15);
+    const scores = Array.from({ length: 100 }, (_, index) => {
+      const fixture = {
+        id: "mismatch-" + index, date: "2026-12-01", competitionId: "friendly",
+        stage: "Friendly", round: 1, homeClubId: elite.id, awayClubId: semiPro.id,
+        status: "scheduled" as const, homeGoals: null, awayGoals: null, matchSeed: index + 1
+      };
+      return simulateMatch(fixture, elite, semiPro, []);
+    });
+    const averageEliteGoals = scores.reduce((sum, match) => sum + match.homeScore, 0) / scores.length;
+    const averageUnderdogGoals = scores.reduce((sum, match) => sum + match.awayScore, 0) / scores.length;
+    expect(averageEliteGoals).toBeGreaterThan(8);
+    expect(averageUnderdogGoals).toBeLessThan(0.5);
+    expect(Math.max(...scores.map((match) => match.homeScore))).toBeGreaterThanOrEqual(15);
   });
 
   it("simulates a deterministic match and records the match event stream", () => {
