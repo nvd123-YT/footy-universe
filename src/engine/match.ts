@@ -49,12 +49,13 @@ export function stepLiveMatch(match: LiveMatch, home: Club, away: Club, players:
   const attackStats = homeHasBall ? match.homeStats : match.awayStats;
   const defenceStats = homeHasBall ? match.awayStats : match.homeStats;
   if (homeHasBall) match.homePossessionTicks++; else match.awayPossessionTicks++;
-  const passCount = 4 + Math.floor(nextRandom(match) * 5);
+  // A side typically completes several hundred passes over a full match.
+  const passCount = 8 + Math.floor(nextRandom(match) * 6);
   attackStats.passes += passCount;
   for (let pass = 0; pass < passCount; pass++) {
     if (nextRandom(match) < 0.84) attackStats.accuratePasses++;
   }
-  if (nextRandom(match) < 0.16) defenceStats.tackles++;
+  if (nextRandom(match) < 0.25) defenceStats.tackles++;
 
   // Evaluate the current attacking side against the actual defending side. The old
   // implementation reused home-minus-away strength for both teams' shots, which
@@ -77,8 +78,8 @@ export function stepLiveMatch(match: LiveMatch, home: Club, away: Club, players:
     } else if (onTarget) emit(match, "save", `${shooter} tests the goalkeeper, who makes a smart save for ${defendingClub.name}.`, defendingClub.id, attacker?.id);
     else emit(match, "chance", `${shooter} gets a sight of goal but sends the effort wide.`, attackingClub.id, attacker?.id);
   }
-  if (nextRandom(match) < 0.055) { attackStats.corners++; emit(match, "corner", `${attackingClub.name} win a corner.`, attackingClub.id); }
-  if (nextRandom(match) < 0.19) {
+  if (nextRandom(match) < 0.085) { attackStats.corners++; emit(match, "corner", `${attackingClub.name} win a corner.`, attackingClub.id); }
+  if (nextRandom(match) < 0.22) {
     attackStats.fouls++;
     if (nextRandom(match) < 0.15) { attackStats.yellowCards++; emit(match, "yellow", `Yellow card shown to ${attackingClub.name} after a late challenge.`, attackingClub.id); }
   }
